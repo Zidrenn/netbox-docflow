@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Contribution guidelines (`CONTRIBUTING.md`).
 - Incremental project roadmap (`ROADMAP.md`).
 - Changelog to track notable project changes.
+- Initial security policy and vulnerability reporting guidance (`SECURITY.md`).
 
 No installable plugin release is available yet.
 
