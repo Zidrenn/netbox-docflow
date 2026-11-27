@@ -39,7 +39,13 @@ Installation instructions and supported NetBox and Python versions will be publi
 
 ## Contributing
 
-The project is in its foundation phase. Development and contribution guidelines will be added as the project evolves.
+The project is in its foundation phase. See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines and [AGENTS.md](AGENTS.md) for AI-assisted contributions.
+
+## Project documentation
+
+- [Roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Security policy](SECURITY.md)
 
 ## License
 
