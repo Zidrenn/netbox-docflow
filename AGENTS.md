@@ -1,0 +1,56 @@
+# AGENTS.md
+
+## Project purpose
+
+NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, centralizing, and automating network documentation workflows. Start small and evolve incrementally. Native NetBox installation is the initial target; Docker and package distribution follow after validation.
+
+## Collaboration and Git
+
+- Use English for source code, repository documentation, commits, issues, and pull requests.
+- Never commit directly to main. Use a task-specific branch (feature/, fix/, docs/, or chore/).
+- Use Conventional Commits and keep changes focused.
+- Open pull requests describing scope, validation, risks, and remaining work.
+- Do not merge pull requests, publish releases, change repository settings, or make the repository public without explicit maintainer authorization.
+- Branch protection is currently not enforced; respect these rules regardless.
+- Inspect existing files before changing them. Preserve unrelated work and do not overwrite or revert changes without authorization.
+
+## Architecture and compatibility
+
+- Keep the plugin separate from NetBox core. Do not patch core files.
+- Prefer native NetBox models, forms, permissions, validation, and UI components.
+- Organize functionality into cohesive modules as complexity grows; avoid premature abstractions.
+- Separate presentation, validation, planning, and persistence where appropriate.
+- Avoid hardcoded organization-specific names, object IDs, custom fields, or policies. Make such conventions configurable.
+- Verify APIs against the targeted NetBox version. Declare only tested compatibility; do not assume support for other NetBox or Python versions.
+- Keep the package installable independently of a particular deployment method.
+
+## Security and data integrity
+
+- Enforce authentication and relevant object-level permissions on the server, including auxiliary endpoints.
+- Validate user input on the server regardless of client-side validation.
+- For multi-object write workflows, provide dry-run planning and explicit confirmation; revalidate before writing and use atomic transactions where appropriate.
+- Reuse existing objects without silently modifying them. Respect native uniqueness rules and assess concurrent write risks.
+- Never commit secrets, private keys, production data, internal documentation, or proprietary code without authorization.
+- Treat historical implementation documents as functional references, not verified current source code. Do not import employer-owned code without permission.
+
+## Quality and testing
+
+- Add regression tests for bug fixes and tests for new behavior as infrastructure becomes available.
+- Cover successful operations, invalid inputs, permission restrictions, dry-run side effects, rollback, and relevant concurrency risks.
+- Run applicable checks before proposing a merge, including NetBox system checks and targeted tests when the environment supports them.
+- Clearly distinguish implemented behavior, tests actually executed, and unverified assumptions. Never claim tests passed if they were not run.
+- Update user and developer documentation when behavior or configuration changes.
+
+## Releases
+
+- Use Semantic Versioning and maintain a changelog.
+- Keep package and plugin version metadata consistent.
+- Document breaking changes, compatibility, and installation or upgrade requirements.
+- Do not publish a release until its scope and validation have been reviewed and approved by the maintainer.
+
+## Working with assistants
+
+- Follow the maintainer's requested scope and proceed incrementally.
+- Explain consequential design decisions and disclose blockers, limitations, and deviations.
+- Ask before destructive changes, new external dependencies with significant impact, or major changes to agreed architecture.
+- Prefer small, reviewable changes and leave the repository in a coherent state.

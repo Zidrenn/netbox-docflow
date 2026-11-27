@@ -1,0 +1,58 @@
+# NetBox DocFlow Roadmap
+
+This roadmap describes proposed milestones, not release dates or guarantees. Scope may change after maintainer review. Features from the previous prototype are functional references, not implemented or validated features of DocFlow.
+
+## v0.1.0 — Plugin Foundation
+
+- Establish the Python package and NetBox plugin configuration.
+- Add a navigation menu and a landing page suitable for future modules.
+- Validate installation and removal on a native NetBox test instance.
+- Document tested NetBox and Python versions, installation and upgrade procedures.
+- Establish basic automated checks and a repeatable development workflow.
+
+## v0.2.0 — IPAM Documentation
+
+- Introduce guided prefix creation with IPv4/IPv6 and native prefix attributes.
+- Support Region, Site Group, Site, Location, and unscoped destinations in normal mode.
+- Support optional VLAN association, exact-scope VLAN group selection, and explicitly authorized group creation.
+- Reuse existing VLANs without silently changing their attributes; support separate prefix and VLAN tags.
+- Provide a dry-run preview, explicit write confirmation, server-side validation, permission checks, and atomic persistence.
+
+## v0.3.0 — Interconnections and Advanced IPAM
+
+- Support multiple distinct typed destinations in interconnection mode, excluding unscoped destinations.
+- Evaluate the prototype's approach of creating separate prefix records for the same CIDR and VRF against native uniqueness constraints; do not assume that it represents a persistent physical link.
+- Handle existing CIDR/VRF conflicts, related scopes, VLAN name conflicts, and dynamic prefix custom fields, including unique fields and schema changes.
+- Improve dynamic destination selection and native UI integration.
+- Validate mixed destinations, restricted permissions, rollback, and concurrent writes; address the prototype's lack of global CIDR/VRF serialization before claiming concurrency safety.
+
+## v0.4.0 — Customization
+
+- Introduce documented, configurable naming and description policies for VLANs and VLAN groups.
+- Avoid mandatory uppercase conversion or organization-specific naming conventions.
+- Review duplicate-handling policies while preserving native NetBox constraints and data integrity.
+- Improve configuration validation and usability.
+
+## v0.5.0 — Distribution
+
+- Document and validate installation with NetBox Docker.
+- Use the same Python package for native and container deployments.
+- Build and verify distributable packages and release artifacts.
+- Evaluate PyPI publication, subject to maintainer approval.
+
+## v1.0.0 — Stable Release
+
+- Complete regression and compatibility testing for declared supported environments.
+- Validate permissions, dry-run behavior, rollback, upgrade and removal procedures, and relevant concurrency scenarios.
+- Complete user and contributor documentation and resolve release-blocking defects.
+- Obtain maintainer approval before publishing.
+
+## Beyond the initial roadmap
+
+Additional documentation workflows may be introduced as independent modules based on user needs and community feedback. Their scope is intentionally not fixed yet.
+
+## Release gates
+
+Each milestone should have a reviewed pull request, documented validation results, an updated changelog, and an explicit compatibility statement where applicable. No release is published without maintainer approval. Security and data-integrity requirements apply from the first relevant feature, not only at v1.0.0.
+
+Track implementation tasks in GitHub Issues and milestones as they are established. Do not treat unchecked or untested roadmap items as available functionality.

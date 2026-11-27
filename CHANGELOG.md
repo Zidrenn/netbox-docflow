@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to NetBox DocFlow will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Initial project README describing the vision, scope, and development status.
+- Agent collaboration and development guidelines (`AGENTS.md`).
+- Contribution guidelines (`CONTRIBUTING.md`).
+- Incremental project roadmap (`ROADMAP.md`).
+- Changelog to track notable project changes.
+- Initial security policy and vulnerability reporting guidance (`SECURITY.md`).
+
+No installable plugin release is available yet.
+
+<!--
+Release maintenance:
+- Record notable changes under Unreleased as development progresses.
+- Use Added, Changed, Deprecated, Removed, Fixed, and Security as applicable.
+- On an approved release, move the relevant entries into a version heading
+  using the format: ## [X.Y.Z] - YYYY-MM-DD
+- Add release and comparison links when the corresponding Git tags exist.
+- Keep unreleased changes separate from published releases.
+-->
