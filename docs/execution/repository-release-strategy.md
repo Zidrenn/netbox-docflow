@@ -7,7 +7,7 @@ Phase: PHASE-01 — Project Foundation & Governance.
 Coordination: 00 — Project Control.
 Predecessor: STEP-004A — Administrative Reconciliation.
 Governing decision: DEC-001.
-Status: In progress — STEP-005.3.
+Status: In progress — STEP-005.3 completed; STEP-005.4 not started.
 Branch: `docs/repository-release-strategy`.
 
 ## Authorization and scope
@@ -20,7 +20,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 |---|---|---|
 | STEP-005.1 | Repository Assessment & Initialization | Completed |
 | STEP-005.2 | Branching Strategy | Completed; DEC-002 approved and formalized |
-| STEP-005.3 | Commit & Pull Request Standards | In progress; DEC-003 proposed |
+| STEP-005.3 | Commit & Pull Request Standards | Completed; DEC-003 approved and formalized |
 | STEP-005.4 | Versioning & Release Strategy | Pending |
 | STEP-005.5 | Release Gates & Definition of Done | Pending |
 | STEP-005.6 | Governance Documentation | Pending |
@@ -33,7 +33,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 |---|---|---|
 | AC-001 | Dedicated branch created and initial documentation published before execution | Satisfied; initial publication verified |
 | AC-002 | Branching strategy formalized and approved | Satisfied |
-| AC-003 | Commit and Pull Request standards formalized and approved | Pending |
+| AC-003 | Commit and Pull Request standards formalized and approved | Satisfied |
 | AC-004 | Versioning and release strategy formalized and approved | Pending |
 | AC-005 | Detailed Definition of Done approved | Pending |
 | AC-006 | Release gates defined and approved | Pending |
@@ -264,3 +264,19 @@ Example commit: `feat(core): add plugin configuration` with optional body and `R
 Proposed PR template sections: Summary and scope; Related issues/activity/decisions/milestone; Changes; Acceptance criteria and validation (including revision/environment where relevant); Compatibility/security/data integrity/migration/rollback; Risks and remaining work; Review checklist (scope, tests, docs, changelog where applicable, no sensitive data, maintainer approval pending). Use explicit Not applicable or Not run with reason rather than false checkmarks.
 
 No new governance policy formalized, template created, technical implementation, GitHub configuration changes, PR, tag or merge performed. RISK-001–007 remain Open; RISK-008 Resolved for tested scenarios only; IDEA-001 Deferred / Non-blocking. VM synchronization remains deferred. Global Execution Plan recovery and STEP-004A administrative reconciliation remain pending. Approval gate: present Option B and CP-001–044 for explicit disposition; do not formalize or start STEP-005.4 before approval and verified closure.
+
+
+## Checkpoint 6 — DEC-003 approval and STEP-005.3 closure
+
+Maintainer approval, 2026-12-07: Option B — Structured Standards, CP-001–044 in full, formalization and creation of the Pull Request template authorized. Preserve DEC-001 and DEC-002, publish and verify the checkpoint, reconcile AC-003 and close STEP-005.3; present results before STEP-005.4. No merge authorized. This is an English rendering of the approval supplied in the dedicated session.
+
+- Canonical standards: docs/project/commit-pull-request-standards.md (4839209f0880b1ddba3d19ccaa7888fd9be5827d).
+- Reusable template: .github/pull_request_template.md (1ad531808ec283d0f4542fc5a645e64ec9d9a28f).
+- Decision register updated (111a809b156ef7412103a7f992d657b45bb3f884); DEC-001 and DEC-002 retained.
+- AGENTS.md aligned (4fc73a5aebd3ee46ca60cdc3aec18867f1265d4a); CONTRIBUTING.md aligned (3c78ff8944c3d62508431aa611b45f9e975fff22).
+- Read-back verification: all 44 canonical rule lines exactly match the approved proposal in sequence; seven template sections and eight unchecked review checklist items present; decision register and root documentation references verified. DEC-001 and DEC-002 canonical policy blob SHAs unchanged from Checkpoint 5.
+- Template design implements the approved sections and adds explicit unchecked review items for required checks and material findings, without adding new policy. GitHub UI automatic template population has not been tested; file publication is verified, integration into main pending. No test PR created in accordance with the single final PR requirement.
+- AC-003 satisfied; STEP-005.3 completed. AC-001 and AC-002 remain satisfied. Overall STEP-005 remains in progress.
+- Documentary validation only. No technical plugin development, VM configuration, CI/CD implementation, repository settings changes, issues, PR creation, tag, release or merge. RISK-001–007 remain Open; RISK-008 Resolved for tested scenarios only; IDEA-001 Deferred / Non-blocking. VM synchronization remains deferred; no environment readiness inferred.
+- Global Execution Plan recovery and STEP-004A post-merge reconciliation remain pending. Final cross-document reconciliation remains assigned to STEP-005.6–005.7.
+- Next: STEP-005.4 — Versioning & Release Strategy, not started; present closure to maintainer first.
