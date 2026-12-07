@@ -48,6 +48,12 @@ NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, cen
 - Document breaking changes, compatibility, and installation or upgrade requirements.
 - Do not publish a release until its scope and validation have been reviewed and approved by the maintainer.
 
+## Project continuity (DEC-001)
+
+- Follow [the approved working protocol](docs/project/working-protocol.md). Read the project control and execution tracker before starting an authorized activity.
+- Initialize a task branch and execution record before technical work; publish incremental checkpoints and reconcile evidence before requesting merge.
+- Deliver a handover to Project Control after verified maintainer merge.
+
 ## Working with assistants
 
 - Follow the maintainer's requested scope and proceed incrementally.
