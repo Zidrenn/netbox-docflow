@@ -75,6 +75,10 @@ Include:
 
 Keep pull requests focused. Only the maintainer may authorize merges and releases.
 
+## Versioning and releases
+
+Follow the approved [versioning and release strategy (DEC-004)](docs/project/versioning-release-strategy.md). Development revisions may be tested without publishing a release. Maintain consistent package and plugin version metadata, record notable changes under Unreleased, and declare only validated compatibility. Do not infer version changes or release authorization from commit types. The maintainer retains authority over tagging and publication.
+
 ## Licensing
 
 Contributions are provided under the project's MIT License. Submit only material you have the right to contribute. Do not include employer-owned or third-party proprietary code without authorization.
