@@ -7,7 +7,7 @@ Phase: PHASE-01 — Project Foundation & Governance.
 Coordination: 00 — Project Control.
 Predecessor: STEP-004A — Administrative Reconciliation.
 Governing decision: DEC-001.
-Status: In progress — STEP-005.4.
+Status: In progress — STEP-005.4 completed; STEP-005.5 not started.
 Branch: `docs/repository-release-strategy`.
 
 ## Authorization and scope
@@ -21,7 +21,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | STEP-005.1 | Repository Assessment & Initialization | Completed |
 | STEP-005.2 | Branching Strategy | Completed; DEC-002 approved and formalized |
 | STEP-005.3 | Commit & Pull Request Standards | Completed; DEC-003 approved and formalized |
-| STEP-005.4 | Versioning & Release Strategy | In progress; DEC-004 proposed |
+| STEP-005.4 | Versioning & Release Strategy | Completed; DEC-004 approved and formalized |
 | STEP-005.5 | Release Gates & Definition of Done | Pending |
 | STEP-005.6 | Governance Documentation | Pending |
 | STEP-005.7 | Validation & Pull Request | Pending |
@@ -34,7 +34,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | AC-001 | Dedicated branch created and initial documentation published before execution | Satisfied; initial publication verified |
 | AC-002 | Branching strategy formalized and approved | Satisfied |
 | AC-003 | Commit and Pull Request standards formalized and approved | Satisfied |
-| AC-004 | Versioning and release strategy formalized and approved | Pending |
+| AC-004 | Versioning and release strategy formalized and approved | Satisfied |
 | AC-005 | Detailed Definition of Done approved | Pending |
 | AC-006 | Release gates defined and approved | Pending |
 | AC-007 | STEP-004A post-merge documentation reconciled | Pending |
@@ -379,3 +379,17 @@ Examples: product/tag v0.2.0-alpha.1 -> package 0.2.0a1; beta.1 -> b1; rc.1 -> r
 - VR-057 — Do not embed credentials or confidential data in artifacts, release notes, logs or metadata; use least-privilege publishing credentials when distribution is authorized.
 
 Conceptual release flow: approved scope -> implementation and validation -> release preparation PR -> maintainer squash merge -> integrated revision verification -> explicit authorization to tag -> explicit authorization to publish -> publication verification and closure. An approved tag alone does not authorize distribution. Optional pre-releases follow the same applicable controls. Detailed gate criteria remain deferred to STEP-005.5. No release, tag, merge, metadata implementation, CI/CD implementation or GitHub settings change performed. No new governance policy formalized. RISK-001–007 remain Open; RISK-008 Resolved for tested scenarios only; IDEA-001 Deferred / Non-blocking. VM synchronization remains deferred. Global Execution Plan recovery and STEP-004A administrative reconciliation remain pending. Approval gate: present Option B and VR-001–057 for explicit disposition; do not formalize or start STEP-005.5 before approval and verified closure.
+
+
+## Checkpoint 8 — DEC-004 approval and STEP-005.4 closure
+
+Maintainer approval, 2026-12-07: Option B — Controlled Incremental Releases, VR-001–057 in full. Formalization authorized; preserve DEC-001–003, publish and verify checkpoint, reconcile AC-004 and close STEP-005.4. Present results before STEP-005.5. No release publication, tag creation or merge authorized. This is an English rendering of approval supplied in the dedicated session.
+
+- Canonical strategy: docs/project/versioning-release-strategy.md (b988dd76a59c45ff79c93d2b1a0c763d0323ac91).
+- Decision register (ca8fabfa9eb1b0e3dcb4cb4554d31f61d7eae3b7), AGENTS.md (66fc0e1b3ba671a2cb687a0a4064dfa61ceed8e4), CONTRIBUTING.md (be956d3c6d5c3ebae5edc8777ad33ebffc97bcca), ROADMAP.md (26e5d517cc4b4e0c40d7f23e8f4336ab6c34a294), CHANGELOG.md (678674c6f8d5ed46fc53b70fb77918514c18bf7c), SECURITY.md (93929d0f400ce64ec58cf80dc80f5faf04478a38) aligned.
+- Read-back verification: all 57 canonical rule lines match approved proposal exactly and in sequence; decision register and five root document references verified; DEC-001–003 canonical policy blob SHAs unchanged from Checkpoint 7. Existing six roadmap milestones, Unreleased section, absence of installable release and absence of formally supported versions retained.
+- Documentation architecture: dedicated canonical policy with links from related documents; no new policy beyond approved rules. Version metadata implementation, compatibility testing, package distribution and release automation remain deferred to authorized activities. No release changelog entry, new version or supported combination declared.
+- AC-004 satisfied; STEP-005.4 completed. AC-001–003 remain satisfied. Overall STEP-005 remains in progress.
+- Documentary validation only. No plugin development, VM configuration, CI/CD implementation, repository settings changes, issues, PR creation, tag, release or merge. RISK-001–007 remain Open; RISK-008 Resolved for tested scenarios only; IDEA-001 Deferred / Non-blocking. VM synchronization remains deferred.
+- Global Execution Plan recovery and STEP-004A post-merge reconciliation remain pending. Final cross-document reconciliation remains assigned to STEP-005.6–005.7.
+- Next: STEP-005.5 — Release Gates & Definition of Done, not started; present closure to maintainer first.
