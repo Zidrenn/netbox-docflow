@@ -19,7 +19,7 @@ The maintainer authorized this dedicated session to reconcile initial administra
 | AR-003 | Record Project Control handover receipt and acceptance | Recorded from maintainer-authorized scope |
 | AR-004 | Record maintainer confirmation and reconcile 27 labels | Verified |
 | AR-005 | Verify milestone inventory against roadmap | Verified (maintainer UI evidence) |
-| AR-006 | Verify Project general settings and four views with appropriate evidence | In progress: general settings, Development Board and Backlog verified; two views pending |
+| AR-006 | Verify Project general settings and four views with appropriate evidence | In progress: general settings, Development Board, Backlog and Release Planning verified; Completed view pending |
 | AR-007 | Reconcile tracker and applicable documents; preserve decisions, risks, limitations, dependencies and ideas | Pending |
 | AR-008 | Record non-blocking VM synchronization deferral and two intended environments without assumptions | Recorded |
 | AR-009 | Preserve detailed Definition of Done approval for STEP-005 | Recorded |
@@ -84,3 +84,7 @@ Maintainer UI screenshot reviewed. Development Board is selected with Board layo
 Maintainer UI screenshot reviewed. Backlog is selected with Table layout, Status grouping, filter `status:Backlog,Ready`, and ascending Priority sorting (ascending indicator and P1 before P2 within Backlog). Required fields Title, Status, Priority, Size, Labels and Milestone are visible in the rendered table. Assignees is an additional visible field. Other observed settings: Count field sum, no slicing, Show hierarchy On and Show agent sessions On. These additional observations do not establish new policy. The complete Fields submenu was not expanded.
 
 Seven Backlog issues and one Ready issue (#2) are visible. Priority and Size match the documented initial classification: #2 P1/S, #3 P1/M, #4 P2/S, #5 P2/M, #6 P1/M, #7 P1/L, #8 P1/L, #9 P1/M. All eight show the v0.1.0 milestone. Some label values are truncated, so this is not exhaustive issue-label verification. No configuration changes made. AR-006.3: PASS for approved parameters based on maintainer UI evidence, not independent Projects API inspection. AR-006.4 Release Planning and AR-006.5 Completed remain pending.
+
+## Checkpoint 7 — AR-006.4 Release Planning
+
+Maintainer UI screenshot reviewed on 2026-12-07. Release Planning is selected with Table layout, Milestone grouping, empty filter and ascending Priority sorting. Required fields Title, Status, Priority, Size and Milestone are visible in the rendered table. All eight development issues (#2–#9) are grouped under v0.1.0 — Plugin Foundation, with six P1 and two P2 issues, seven Backlog and one Ready (#2). P1 issues precede P2 issues, and classifications agree with the documented baseline. Additional observed settings: Count field sum, no slicing, Show hierarchy On and Show agent sessions On. These observations do not establish new policy. The complete Fields submenu was not expanded. AR-006.4: PASS for approved parameters based on maintainer UI evidence, not independent Projects API inspection. No configuration changes made. AR-006.5 Completed remains pending.
