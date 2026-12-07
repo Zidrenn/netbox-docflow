@@ -5,7 +5,7 @@
 | 01 Repository configuration | Completed with limitation | GitHub Free; branch protection not enforced. |
 | 02 Git access and local environment | Completed (Git only) | SSH clone and push validated; VM synchronized after PR #1. |
 | 03 Documentation foundation | Completed | PR #1 merged at 8ae99ab. |
-| 04 Project Management | In progress | Issues #2–#9, milestone 1, board and fields configured; workflow tests and final merge pending. |
+| 04 Project Management | Validation complete; pending merge and handover | Issues #2–#9 open in milestone 1; six tests passed; #10–#11 closed and archived; see execution record. |
 | 05 Repository and release strategy | Pending | Dedicated session after Project Control authorization. |
 | 06 CI/CD planning and implementation | Pending | Planning may precede implementation; issue #7 depends on #2–#5. |
 
