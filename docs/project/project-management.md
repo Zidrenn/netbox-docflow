@@ -13,11 +13,11 @@ Priorities: critical, high, medium, low (prefix priority:).
 Areas: core, ipam, ui, configuration, deployment, ci-cd (prefix area:).
 Special statuses: blocked, needs review, needs discussion (prefix status:).
 Preserve duplicate, good first issue, help wanted, invalid, question, wontfix.
-These are the agreed 27-label scheme; only labels applied to the eight issues have been directly verified by connector.
+The agreed 27-label scheme was confirmed by the maintainer in Project Control and independently matched against the complete repository label list during STEP-004A.
 
 Project Priority single-select: P0 — Critical, P1 — High, P2 — Medium, P3 — Low. Keep aligned with priority labels. Size: XS, S, M, L, XL (relative complexity, not duration).
 
-Milestones follow ROADMAP.md: v0.1.0 Plugin Foundation, v0.2.0 IPAM Documentation, v0.3.0 Interconnections & Advanced IPAM, v0.4.0 Customization, v0.5.0 Distribution, v1.0.0 Stable Release. No artificial deadlines. Milestone 1 association verified for issues #2–#9; other milestone definitions not independently verified.
+Milestones follow ROADMAP.md: v0.1.0 Plugin Foundation, v0.2.0 IPAM Documentation, v0.3.0 Interconnections & Advanced IPAM, v0.4.0 Customization, v0.5.0 Distribution, v1.0.0 Stable Release. No artificial deadlines. Milestone 1 association was verified for issues #2–#9 at the predecessor checkpoint. STEP-004A maintainer UI evidence confirms all six open milestones, no deadlines, eight open issues in v0.1.0 and zero issues in the other five; direct milestone inventory API access remains unavailable.
 
 ## Views
 
@@ -26,7 +26,7 @@ Milestones follow ROADMAP.md: v0.1.0 Plugin Foundation, v0.2.0 IPAM Documentatio
 - Release Planning: Table grouped by Milestone; Priority ascending; Title, Status, Priority, Size, Milestone.
 - Completed: Table grouped by Milestone; status:Done; Title, Status, Milestone, Assignees.
 
-Four views evidenced by screenshots; some persistence and general settings remain to verify.
+STEP-004A maintainer screenshots confirm the approved parameters of all four views and general Project settings (private, open, correct name and default repository, expected fields present, five workflows indicated). Full field-selection menus, access membership and individual workflow definitions were not independently inspected. Short description and Project README are empty and optional. See the [administrative reconciliation record](../execution/administrative-reconciliation.md).
 
 ## Initial issue classification
 
@@ -51,7 +51,7 @@ Canceled/duplicate issues must not count as completed work. Correct their status
 
 ## Definition of Done (proposed)
 
-Acceptance criteria fulfilled, code reviewed where applicable, applicable tests passed, documentation and changelog updated where applicable, risks recorded, and relevant PR approved and merged. The detailed checklist remains subject to maintainer confirmation. Do not mark an unverified task complete.
+Acceptance criteria fulfilled, code reviewed where applicable, applicable tests passed, documentation and changelog updated where applicable, risks recorded, and relevant PR approved and merged. The detailed checklist remains subject to maintainer confirmation in STEP-005. Do not mark an unverified task complete.
 
 ## Automation
 
