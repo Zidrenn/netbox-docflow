@@ -7,12 +7,14 @@ NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, cen
 ## Collaboration and Git
 
 - Use English for source code, repository documentation, commits, issues, and pull requests.
-- Never commit directly to main. Use a task-specific branch (feature/, fix/, docs/, or chore/).
+- Never commit directly to main. Use a task-specific branch under the approved [branching strategy (DEC-002)](docs/project/branching-strategy.md).
 - Use Conventional Commits and keep changes focused.
 - Open pull requests describing scope, validation, risks, and remaining work.
 - Do not merge pull requests, publish releases, change repository settings, or make the repository public without explicit maintainer authorization.
 - Branch protection is currently not enforced; respect these rules regardless.
 - Inspect existing files before changing them. Preserve unrelated work and do not overwrite or revert changes without authorization.
+
+- Distinguish development workstations from NetBox test instances. Follow DEC-002 for publishing, selecting and recording tested revisions; never assume environment readiness.
 
 ## Architecture and compatibility
 
