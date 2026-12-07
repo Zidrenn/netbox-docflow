@@ -15,6 +15,8 @@
 
 ## Acceptance Criteria & Validation
 
+<!-- Apply DEC-005 (docs/project/release-gates-definition-of-done.md): identify applicable pre-merge and post-integration criteria, and record evidence or scope-based reasons for non-applicability. -->
+
 <!-- List applicable acceptance criteria and evidence. Use Passed, Failed, Not run or Not applicable, with reasons and evidence. Do not mark unexecuted checks as passed. -->
 
 | Criterion / check | Result | Evidence / reason |
@@ -42,6 +44,8 @@ For documentation-only changes, identify documentary checks instead. Include san
 - Rollback:
 
 ## Risks & Remaining Work
+
+<!-- For permitted non-blocking deferrals record rationale, risk, owner, follow-up trigger or activity and maintainer approval. Do not waive mandatory criteria. -->
 
 <!-- Record limitations, dependencies, deferred obligations, assumptions and unresolved findings. -->
 
