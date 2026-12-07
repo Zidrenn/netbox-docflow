@@ -14,15 +14,15 @@ The maintainer authorized this dedicated session to reconcile initial administra
 
 | ID | Activity / acceptance criterion | Status |
 |---|---|---|
-| AR-001 | Inspect main, governance and overlapping work; initialize branch and execution record | In progress |
-| AR-002 | Verify PRs #1 and #12 and reconcile predecessor closure | Pending |
-| AR-003 | Record Project Control handover receipt and acceptance | Pending |
-| AR-004 | Record maintainer confirmation and reconcile 27 labels | Pending |
-| AR-005 | Verify milestone inventory against roadmap | Pending |
-| AR-006 | Verify Project general settings and four views with appropriate evidence | Pending |
+| AR-001 | Inspect main, governance and overlapping work; initialize branch and execution record | Completed |
+| AR-002 | Verify PRs #1 and #12 and reconcile predecessor closure | Evidence verified; document reconciliation pending |
+| AR-003 | Record Project Control handover receipt and acceptance | Recorded from maintainer-authorized scope |
+| AR-004 | Record maintainer confirmation and reconcile 27 labels | Verified |
+| AR-005 | Verify milestone inventory against roadmap | Awaiting UI evidence |
+| AR-006 | Verify Project general settings and four views with appropriate evidence | Awaiting UI evidence |
 | AR-007 | Reconcile tracker and applicable documents; preserve decisions, risks, limitations, dependencies and ideas | Pending |
-| AR-008 | Record non-blocking VM synchronization deferral and two intended environments without assumptions | Pending |
-| AR-009 | Preserve detailed Definition of Done approval for STEP-005 | Pending |
+| AR-008 | Record non-blocking VM synchronization deferral and two intended environments without assumptions | Recorded |
+| AR-009 | Preserve detailed Definition of Done approval for STEP-005 | Recorded |
 | AR-010 | Validate documentation and submit PR without merge | Pending |
 | AR-011 | Verify maintainer merge and deliver final handover | Pending |
 
@@ -40,3 +40,18 @@ The maintainer authorized this dedicated session to reconcile initial administra
 ## Closure gate
 
 All administrative findings must be reconciled or explicitly dispositioned with evidence and maintainer acceptance where needed. An open PR is not completion. Verify integration after maintainer merge before final handover.
+
+## Checkpoint 2 — Evidence and administrative dispositions
+
+- Initialization commit: 71392fa0024738ab3ce17844f0a36b4a2ab67865.
+- PR #1 merged on 2026-11-27 at 15:45:08 UTC, commit 8ae99ab78f3d834c78a7be47a5aefd5e95926670 (six changed files).
+- PR #12 merged on 2026-12-07 at 11:50 UTC, commit a6a2f389755547f0db52dafc976117c00ce4792f (eleven changed files). Comparison confirms main was one commit ahead and zero behind PR #1 merge at initialization. DEC-001 is integrated. Preserve six historical workflow test passes; no retest required.
+- The maintainer's STEP-004A authorization identifies the inaugural Session Handover as received and accepted by Project Control. Record this as maintainer-supplied administrative evidence, not independent retrieval of the complete handover text.
+- The maintainer confirmed the 27 labels in Project Control. A fresh repository label-list read returned exactly the documented 27 names: six area labels, eight type labels, four priority labels, three status labels and six preserved standard labels. No differences found. No label changes made.
+- Full milestone inventory endpoint was rejected by the connector. Historical milestone 1 association evidence remains valid for its original checkpoint; full current inventory is not verified.
+- Current connector does not expose GitHub Projects general settings or views. Preserve historical screenshots and workflow evidence; request only residual UI evidence.
+- Maintainer reported current VM access unavailable; synchronization deferred, non-blocking for administrative work. Intended development environments: one personal VM and one VM hosted on a workplace server. No configuration, access, runtime compatibility, authorization to use workplace resources, or synchronization state inferred for either environment. Previous PR #1 synchronization is historical only.
+- Detailed Definition of Done approval remains assigned to STEP-005; no new approval implied.
+- No technical implementation, GitHub configuration changes, VM changes or merge performed.
+
+Next: obtain residual milestone and Project UI evidence, reconcile governing documents, validate and submit PR. Do not mark STEP-004A complete before verified maintainer merge.
