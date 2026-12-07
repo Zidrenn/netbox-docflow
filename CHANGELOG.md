@@ -4,6 +4,8 @@ All notable changes to NetBox DocFlow will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+Release preparation and publication follow the [versioning and release strategy (DEC-004)](docs/project/versioning-release-strategy.md).
+
 ## [Unreleased]
 
 ### Added
