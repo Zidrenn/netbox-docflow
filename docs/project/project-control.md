@@ -10,4 +10,4 @@ Verify the activity branch, PR and merge status, acceptance criteria, test evide
 
 ## Current transition
 
-Project Management remains in progress pending workflow tests, final reconciliation and maintainer merge. Initialize the Project Control conversation after the current session handover. Subsequent activities: repository/release strategy, CI planning and foundation implementation in dependency order. CI implementation itself follows its prerequisites in issue #7.
+Project Management validation is complete (six tests passed); maintainer merge and handover verification remain required. See the execution record for residual administrative checks. Initialize the Project Control conversation after the current session handover; reconcile the tracker against verified merge evidence. Subsequent activities: repository/release strategy, CI planning and foundation implementation in dependency order. CI implementation itself follows its prerequisites in issue #7.
