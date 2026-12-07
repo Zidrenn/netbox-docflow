@@ -56,6 +56,8 @@ Use Conventional Commits in English, for example:
 
 ## Testing
 
+Follow the approved [release gates and Definition of Done (DEC-005)](docs/project/release-gates-definition-of-done.md). Select applicable technical or documentary checks, record actual evidence and distinguish Not run from Not applicable. Required checks are not waived by unavailable automation.
+
 New features should include relevant tests; bug fixes should include regression tests where practical. Cover successful operations, invalid inputs, permissions, dry-run behavior, and rollback as applicable. Assess concurrency risks for write workflows.
 
 Run the relevant NetBox system checks and automated tests once the development infrastructure is available. Report actual results and explicitly identify checks that could not be run. Do not claim unsupported compatibility or unverified functionality.
