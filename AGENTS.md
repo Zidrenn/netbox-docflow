@@ -45,10 +45,10 @@ NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, cen
 
 ## Releases
 
-- Use Semantic Versioning and maintain a changelog.
+- Follow the approved [versioning and release strategy (DEC-004)](docs/project/versioning-release-strategy.md), including Semantic Versioning, PEP 440-compatible package metadata and changelog maintenance.
 - Keep package and plugin version metadata consistent.
 - Document breaking changes, compatibility, and installation or upgrade requirements.
-- Do not publish a release until its scope and validation have been reviewed and approved by the maintainer.
+- Do not publish a release until its scope and validation have been reviewed and approved by the maintainer. Merge, tag creation, release publication, distribution and repository visibility require their respective explicit authorizations.
 
 ## Project continuity (DEC-001)
 
