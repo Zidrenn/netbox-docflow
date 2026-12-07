@@ -1,6 +1,6 @@
 # Project Management — Execution Record
 
-Status: In progress. Working branch: `docs/project-management`.
+Status: Validation complete; pending maintainer review, merge and handover. Working branch: `docs/project-management`.
 
 ## Authorization
 
@@ -14,7 +14,7 @@ The maintainer approved DEC-001 in the project conversation and authorized integ
 - Five workflows enabled; maintainer confirmed the two issue-only configuration adjustments. Functional behavior not yet tested.
 - No plugin implementation, merge or release authorized by this activity.
 
-## Remaining work
+## Initial planned work (historical)
 
 Publish governance documentation and DEC-001, preserve IDEA-001, execute workflow tests with maintainer UI evidence, reconcile records, submit PR, obtain maintainer merge, and deliver handover to Project Control.
 
@@ -31,7 +31,7 @@ Publish governance documentation and DEC-001, preserve IDEA-001, execute workflo
 | TEST-003 | PASS | Sub-issue automatically added (isolate auto-add workflow if needed to establish causality) |
 | TEST-004 | PASS | Closing test issue sets Done |
 | TEST-005 | PASS | Reopening sets Backlog |
-| TEST-006 | In progress | Close and archive test items; no active test tasks or release milestone impact |
+| TEST-006 | PASS | Close and archive test items; no active test tasks or release milestone impact |
 
 Do not infer functional success from enabled workflow configuration. Current connector has no direct Project board access. Await maintainer UI evidence before proceeding with test transitions. No production issue altered, no PR opened or merged.
 
@@ -50,3 +50,11 @@ Connector closed test sub-issue #11 as completed. Maintainer board screenshot su
 ## Workflow validation evidence — TEST-005
 
 Following connector reopening of #11, the maintainer supplied a board screenshot showing #11 in Backlog, parent #10 with sub-issue progress 0/1 (0%), nine Backlog items, one Ready item, zero Done items and five enabled workflows. Expected reopening transition verified by UI evidence. Proceed to close temporary test issues #11 and #10 and archive their Project items manually. Preserve issue history and exclude test items from release milestones.
+
+## Workflow validation evidence — TEST-006
+
+On 2026-12-07 the maintainer confirmed both test items were archived. The supplied board screenshot shows seven Backlog items, one Ready item (#2), zero items in the other four statuses, and five active workflows. Connector issue search independently confirms #10 and #11 closed without milestones and all eight development issues (#2–#9) open with milestone 1. Archive status relies on maintainer confirmation, not direct API inspection.
+
+## Final reconciliation
+
+All six planned workflow/cleanup tests passed under the documented UI-assisted procedure. The initial and incremental checkpoints above are historical observations, not current pending tests. No plugin code or release was introduced. Remaining: maintainer review and squash merge, verification of integrated documents, and handover to the new Project Control conversation. General Project settings, full label and milestone inventories and some view settings were not independently inspected; these are residual administrative checks. Detailed Definition of Done remains proposed. Preserve risks and IDEA-001.
