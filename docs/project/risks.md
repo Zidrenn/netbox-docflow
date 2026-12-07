@@ -9,4 +9,6 @@
 | RISK-005 | Historical prototype ownership and source accuracy not confirmed | Use as functional reference; obtain authorization before reuse of employer-owned code. |
 | RISK-006 | NetBox/Python compatibility, runtime and installation not yet validated | Record exact test environment and test during foundation issues. |
 | RISK-007 | Dedicated vulnerability reporting channel not yet established | Establish before public distribution. |
-| RISK-008 | Workflow functional tests not yet executed | Test using isolated temporary issues and preserve evidence. |
+| RISK-008 | Workflow functional tests initially outstanding | Resolved for the tested scenarios: six tests passed; see execution record. Retest after workflow changes. |
+
+Residual administrative verification: full label/milestone inventories, general Project settings and some view settings are not independently verified. Project board evidence is maintainer-supplied.
