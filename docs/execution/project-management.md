@@ -30,8 +30,8 @@ Publish governance documentation and DEC-001, preserve IDEA-001, execute workflo
 | TEST-002 | PASS | Initial Backlog status |
 | TEST-003 | PASS | Sub-issue automatically added (isolate auto-add workflow if needed to establish causality) |
 | TEST-004 | PASS | Closing test issue sets Done |
-| TEST-005 | In progress | Reopening sets Backlog |
-| TEST-006 | Pending | Close and archive test items; no active test tasks or release milestone impact |
+| TEST-005 | PASS | Reopening sets Backlog |
+| TEST-006 | In progress | Close and archive test items; no active test tasks or release milestone impact |
 
 Do not infer functional success from enabled workflow configuration. Current connector has no direct Project board access. Await maintainer UI evidence before proceeding with test transitions. No production issue altered, no PR opened or merged.
 
@@ -46,3 +46,7 @@ Maintainer supplied board screenshot showing #11 in Backlog and #10 with sub-iss
 ## Workflow validation evidence — TEST-004
 
 Connector closed test sub-issue #11 as completed. Maintainer board screenshot subsequently showed one closed test item in Done, parent #10 open with sub-issue progress 1/1 (100%), eight Backlog items, one Ready item and five enabled workflows. This supports the expected automatic closure transition and restoration of the workflow count. Next: reopen #11 and inspect Backlog before cleanup.
+
+## Workflow validation evidence — TEST-005
+
+Following connector reopening of #11, the maintainer supplied a board screenshot showing #11 in Backlog, parent #10 with sub-issue progress 0/1 (0%), nine Backlog items, one Ready item, zero Done items and five enabled workflows. Expected reopening transition verified by UI evidence. Proceed to close temporary test issues #11 and #10 and archive their Project items manually. Preserve issue history and exclude test items from release milestones.
