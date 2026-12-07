@@ -7,7 +7,7 @@ Phase: PHASE-01 — Project Foundation & Governance.
 Coordination: 00 — Project Control.
 Predecessor: STEP-004A — Administrative Reconciliation.
 Governing decision: DEC-001.
-Status: In progress — STEP-005.5.
+Status: In progress — STEP-005.5 completed; STEP-005.6 not started.
 Branch: `docs/repository-release-strategy`.
 
 ## Authorization and scope
@@ -22,7 +22,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | STEP-005.2 | Branching Strategy | Completed; DEC-002 approved and formalized |
 | STEP-005.3 | Commit & Pull Request Standards | Completed; DEC-003 approved and formalized |
 | STEP-005.4 | Versioning & Release Strategy | Completed; DEC-004 approved and formalized |
-| STEP-005.5 | Release Gates & Definition of Done | In progress; DEC-005 proposed |
+| STEP-005.5 | Release Gates & Definition of Done | Completed; DEC-005 approved and formalized |
 | STEP-005.6 | Governance Documentation | Pending |
 | STEP-005.7 | Validation & Pull Request | Pending |
 | STEP-005.8 | Merge Verification & Session Handover | Pending |
@@ -35,8 +35,8 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | AC-002 | Branching strategy formalized and approved | Satisfied |
 | AC-003 | Commit and Pull Request standards formalized and approved | Satisfied |
 | AC-004 | Versioning and release strategy formalized and approved | Satisfied |
-| AC-005 | Detailed Definition of Done approved | Pending |
-| AC-006 | Release gates defined and approved | Pending |
+| AC-005 | Detailed Definition of Done approved | Satisfied |
+| AC-006 | Release gates defined and approved | Satisfied |
 | AC-007 | STEP-004A post-merge documentation reconciled | Pending |
 | AC-008 | Existing risks, limitations, dependencies and future ideas preserved | Baseline inspected; final verification pending |
 | AC-009 | Incremental documentation validated | Pending |
@@ -503,3 +503,17 @@ Gate mapping: Backlog -> Ready (RDY prerequisites) -> In Progress (authorized ex
 Illustrative profiles: governance-only work uses TST-011 and records runtime checks as Not applicable; v0.1.0 foundation requires applicable installation, activation, navigation, permission, compatibility and CI evidence in its approved scope, not unimplemented IPAM tests; future multi-object IPAM workflows require TST-005–007 from first relevant implementation. Issue #9 preparation scope does not authorize publication. Final detailed release gate evaluation is not performed in this governance step.
 
 No policy formalized, template changed, technical implementation, VM configuration, CI/CD, GitHub settings change, PR, tag, release or merge performed. RISK-001–007 remain Open; RISK-008 Resolved for tested scenarios only; IDEA-001 Deferred / Non-blocking. VM synchronization remains deferred. Global Execution Plan recovery and STEP-004A administrative reconciliation remain pending. Approval gate: present Option B and all 73 proposed criteria (RDY-001–010, MRG-001–012, TST-001–012, DOD-001–014, RLG-001–016, GAT-001–009) for explicit disposition; do not formalize or start STEP-005.6 before approval and verified closure.
+
+
+## Checkpoint 10 — DEC-005 approval and STEP-005.5 closure
+
+Maintainer approval, 2026-12-07: Option B — Layered Evidence-Based Gates, RDY-001–010, MRG-001–012, TST-001–012, DOD-001–014, RLG-001–016 and GAT-001–009 in full. Formalization authorized; preserve DEC-001–004, publish and verify checkpoint, reconcile AC-005 and AC-006 and close STEP-005.5. Present results before STEP-005.6. No release publication, tag creation, CI/CD implementation or merge authorized. This is an English rendering of approval supplied in the dedicated session.
+
+- Canonical policy: docs/project/release-gates-definition-of-done.md (f15c0a35e4c85fcf92fe0267349f42e64640bd30).
+- Decision register (c3680c182916198020cd27a200b9d37325e92570), project management guide (d3ff3c3628bef91af3e2c131361921b2ee9fe3b0), AGENTS.md (8c50b16273768fc9f4bc5e232b091c31ec66509b), CONTRIBUTING.md (d721d875a84b5bbf29540b3a4ca6fae29697f3dd), ROADMAP.md (83a338bf7d226b0ac57aad847355c37ee75d13d5), PR template (60be9f906cb36bbccd8f51c9390d043a9bfb841d) aligned.
+- Read-back verification: all 73 canonical rule lines exactly match the approved proposal in sequence; decision register, related references, replacement of provisional DoD and preservation of eight unchecked template review items verified. DEC-001–004 canonical policy blob SHAs unchanged from Checkpoint 9.
+- Documentation architecture: dedicated canonical policy, related references and two explanatory PR template comments applying existing approved criteria; no new policy. No changes to Project statuses or workflows. The readiness example and test applicability matrix are illustrative, not technical evidence.
+- AC-005 and AC-006 satisfied by approval and documentary formalization; STEP-005.5 completed. AC-001–004 remain satisfied. Overall STEP-005 remains in progress.
+- Documentary validation only. No plugin development, VM configuration, CI/CD implementation, repository settings changes, issues, PR creation, tag, release or merge. RISK-001–007 remain Open; RISK-008 Resolved for tested scenarios only; IDEA-001 Deferred / Non-blocking. VM synchronization remains deferred. No actual release gate or technical readiness is asserted.
+- Global Execution Plan recovery and STEP-004A post-merge reconciliation remain pending. Final cross-document reconciliation remains assigned to STEP-005.6–005.7.
+- Next: STEP-005.6 — Governance Documentation, not started; present closure to maintainer first.
