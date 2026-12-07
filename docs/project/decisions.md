@@ -9,3 +9,11 @@ Approval evidence: "Aprovo a DEC-001 — Project Execution, Documentation & Cont
 The twelve approved rules are preserved in [working-protocol.md](working-protocol.md). This decision applies to subsequent activities and is now integrated in main.
 
 Earlier project choices (context, not retroactively assigned decision identifiers): NetBox DocFlow name, MIT license, private personal repository on GitHub Free, main branch, squash merges, native NetBox deployment first, Docker later, English repository documentation and code.
+
+## DEC-002 — Branching Strategy
+
+Status: Approved by maintainer on 2026-12-07; formalized on the STEP-005 working branch, pending integration into main.
+
+Approved disposition: Option B — GitHub Flow, revised proposal, BR-001–046 in full, including separation of Development Workstations and NetBox Test Instances. Future review of the branching model remains possible through explicit governance approval. No transition to Git Flow is authorized.
+
+Canonical rules: [branching-strategy.md](branching-strategy.md). Approval evidence and historical proposals: [STEP-005 execution record](../execution/repository-release-strategy.md).
