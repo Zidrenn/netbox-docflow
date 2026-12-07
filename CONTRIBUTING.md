@@ -32,6 +32,8 @@ Development workstations author and publish code. Authorized non-production NetB
 
 ## Commit messages
 
+Follow the approved [commit and Pull Request standards (DEC-003)](docs/project/commit-pull-request-standards.md). Use meaningful incremental commits, optional scopes and non-closing issue references where applicable.
+
 Use Conventional Commits in English, for example:
 
 - feat: add prefix creation workflow
@@ -59,6 +61,8 @@ New features should include relevant tests; bug fixes should include regression 
 Run the relevant NetBox system checks and automated tests once the development infrastructure is available. Report actual results and explicitly identify checks that could not be run. Do not claim unsupported compatibility or unverified functionality.
 
 ## Pull requests
+
+Use the [Pull Request template](.github/pull_request_template.md) and follow DEC-003 for traceability, evidence, review and issue closure. Automated enforcement is not implied by this policy.
 
 Include:
 
