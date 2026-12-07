@@ -1,6 +1,6 @@
 # Project Execution, Documentation & Continuity Protocol
 
-Status: Approved (DEC-001); integration pending maintainer merge.
+Status: Approved (DEC-001). Adopted for subsequent activities; repository integration is subject to maintainer merge verification in the execution tracker.
 
 ## Rules
 
