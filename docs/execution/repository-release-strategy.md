@@ -7,7 +7,7 @@ Phase: PHASE-01 — Project Foundation & Governance.
 Coordination: 00 — Project Control.
 Predecessor: STEP-004A — Administrative Reconciliation.
 Governing decision: DEC-001.
-Status: In progress — STEP-005.2.
+Status: In progress — STEP-005.2 completed; STEP-005.3 not started.
 Branch: `docs/repository-release-strategy`.
 
 ## Authorization and scope
@@ -19,7 +19,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | Activity | Description | Status |
 |---|---|---|
 | STEP-005.1 | Repository Assessment & Initialization | Completed |
-| STEP-005.2 | Branching Strategy | In progress; DEC-002 proposed |
+| STEP-005.2 | Branching Strategy | Completed; DEC-002 approved and formalized |
 | STEP-005.3 | Commit & Pull Request Standards | Pending |
 | STEP-005.4 | Versioning & Release Strategy | Pending |
 | STEP-005.5 | Release Gates & Definition of Done | Pending |
@@ -32,7 +32,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | ID | Criterion | Status |
 |---|---|---|
 | AC-001 | Dedicated branch created and initial documentation published before execution | Satisfied; initial publication verified |
-| AC-002 | Branching strategy formalized and approved | Pending |
+| AC-002 | Branching strategy formalized and approved | Satisfied |
 | AC-003 | Commit and Pull Request standards formalized and approved | Pending |
 | AC-004 | Versioning and release strategy formalized and approved | Pending |
 | AC-005 | Detailed Definition of Done approved | Pending |
@@ -171,3 +171,18 @@ BR-001–034 remain unchanged, with the existing explicit exception for version 
 Conceptual flow: development workstation (e.g. VS Code and Git) -> commit and push to task branch on GitHub -> authorized NetBox test instance fetches and checks out intended revision -> installs or updates plugin as required -> validates and records results -> fixes are authored and published from development workstation -> reviewed PR and maintainer squash merge. Test instances need not have write access. No fixed number of instances, deployment topology, specific runtime versions or installation method is assumed. The personal and workplace-hosted NetBox VMs remain intended, not verified or configured.
 
 No governance formalization, VM or GitHub settings changes, technical implementation, PR, tag or merge performed. RISK-001–007 remain Open; RISK-008 remains Resolved only for tested scenarios; IDEA-001 remains Deferred / Non-blocking. AC-002 remains pending explicit approval of revised Option B and BR-001–046 and subsequent formalization. Do not start STEP-005.3.
+
+
+## Checkpoint 4 — DEC-002 approval and STEP-005.2 closure
+
+Maintainer approval, 2026-12-07: Option B — GitHub Flow, revised proposal, BR-001–046 in full, including separation of Development Workstations and NetBox Test Instances; preserve possibility of future review. The maintainer authorized formalization, publication, verification and AC-002 closure, and requested results before STEP-005.3. No merge authorized. This is an English rendering of the approval supplied in the dedicated session.
+
+- Canonical approved rules published in docs/project/branching-strategy.md (419f44f2bd7b0bebe73fbdb1587651a3b5f42dbc).
+- Decision register updated (786ae75d29eb9cbe0660b85c7a04fca05774554d); DEC-001 preserved.
+- AGENTS.md aligned (e088a1abde3166f3ba0ab93b7f9887c608605925); CONTRIBUTING.md aligned (45d29d85ef691d82cd8f732a0a652ae6f89b3da7).
+- Read-back validation: all 46 canonical rule lines exactly match the approved combination of BR-001–034 from Checkpoint 2 and BR-035–046 from Checkpoint 3, in order. Decision register and root document links verified.
+- Historical proposals and approval sequence preserved; canonical policy distinguishes approval from pending integration into main. Future Git Flow reconsideration requires a new decision.
+- AC-002 satisfied; STEP-005.2 completed. AC-001 remains satisfied. Overall STEP-005 remains in progress.
+- No technical validation performed: documentation only. No VM configuration, GitHub settings changes, issues, tags, releases or merge. RISK-001–007 remain Open; RISK-008 Resolved for tested scenarios only; IDEA-001 Deferred / Non-blocking. VM synchronization remains deferred; no environment readiness inferred.
+- Global Execution Plan recovery and STEP-004A post-merge reconciliation remain pending. Final cross-document reconciliation remains assigned to STEP-005.6–005.7.
+- Next: STEP-005.3 — Commit & Pull Request Standards, not started; present closure to maintainer first.
