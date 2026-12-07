@@ -1,6 +1,6 @@
 # Project Management — Execution Record
 
-Status: Validation complete; pending maintainer review, merge and handover. Working branch: `docs/project-management`.
+Status: Completed; PR #12 merged and inaugural handover received and accepted by Project Control (maintainer evidence). Working branch: `docs/project-management`.
 
 ## Authorization
 
@@ -58,3 +58,7 @@ On 2026-12-07 the maintainer confirmed both test items were archived. The suppli
 ## Final reconciliation
 
 All six planned workflow/cleanup tests passed under the documented UI-assisted procedure. The initial and incremental checkpoints above are historical observations, not current pending tests. No plugin code or release was introduced. Remaining: maintainer review and squash merge, verification of integrated documents, and handover to the new Project Control conversation. General Project settings, full label and milestone inventories and some view settings were not independently inspected; these are residual administrative checks. Detailed Definition of Done remains proposed. Preserve risks and IDEA-001.
+
+## Post-merge administrative reconciliation — STEP-004A
+
+PR #1 merge 8ae99ab and PR #12 merge a6a2f389 verified in main. The inaugural Session Handover was received and accepted by Project Control per maintainer evidence. The preceding checkpoints and final reconciliation are historical, including their then-pending merge and residual verification statements. See [STEP-004A execution record](administrative-reconciliation.md) for subsequent label, milestone, Project settings and view checks, remaining limitations and VM deferral. No workflow tests repeated. Detailed Definition of Done approval remains assigned to STEP-005.
