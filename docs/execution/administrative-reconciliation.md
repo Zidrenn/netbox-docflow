@@ -19,7 +19,7 @@ The maintainer authorized this dedicated session to reconcile initial administra
 | AR-003 | Record Project Control handover receipt and acceptance | Recorded from maintainer-authorized scope |
 | AR-004 | Record maintainer confirmation and reconcile 27 labels | Verified |
 | AR-005 | Verify milestone inventory against roadmap | Verified (maintainer UI evidence) |
-| AR-006 | Verify Project general settings and four views with appropriate evidence | In progress: general settings, Development Board, Backlog and Release Planning verified; Completed view pending |
+| AR-006 | Verify Project general settings and four views with appropriate evidence | Verified (maintainer UI evidence) |
 | AR-007 | Reconcile tracker and applicable documents; preserve decisions, risks, limitations, dependencies and ideas | Pending |
 | AR-008 | Record non-blocking VM synchronization deferral and two intended environments without assumptions | Recorded |
 | AR-009 | Preserve detailed Definition of Done approval for STEP-005 | Recorded |
@@ -88,3 +88,7 @@ Seven Backlog issues and one Ready issue (#2) are visible. Priority and Size mat
 ## Checkpoint 7 — AR-006.4 Release Planning
 
 Maintainer UI screenshot reviewed on 2026-12-07. Release Planning is selected with Table layout, Milestone grouping, empty filter and ascending Priority sorting. Required fields Title, Status, Priority, Size and Milestone are visible in the rendered table. All eight development issues (#2–#9) are grouped under v0.1.0 — Plugin Foundation, with six P1 and two P2 issues, seven Backlog and one Ready (#2). P1 issues precede P2 issues, and classifications agree with the documented baseline. Additional observed settings: Count field sum, no slicing, Show hierarchy On and Show agent sessions On. These observations do not establish new policy. The complete Fields submenu was not expanded. AR-006.4: PASS for approved parameters based on maintainer UI evidence, not independent Projects API inspection. No configuration changes made. AR-006.5 Completed remains pending.
+
+## Checkpoint 8 — AR-006.5 Completed and AR-006 closure
+
+Maintainer UI screenshot reviewed on 2026-12-07. Completed view selected, Table layout, Milestone grouping, filter `status:Done`, visible Title, Assignees, Status and Milestone columns. Zero items displayed. Additional observations: manual sort, Count field sum, no slicing, hierarchy and agent sessions On. AR-006.5: PASS. All five AR-006 checks passed for the approved visible parameters. No new configuration policy adopted; no settings changed. Historical archive evidence remains maintainer-supplied; an empty Completed view alone is not proof of archival. Direct Projects API limitation remains. Proceed to administrative document reconciliation.
