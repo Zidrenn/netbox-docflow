@@ -28,7 +28,7 @@ Publish governance documentation and DEC-001, preserve IDEA-001, execute workflo
 |---|---|---|
 | TEST-001 | PASS | Issue #10 automatically added to project |
 | TEST-002 | PASS | Initial Backlog status |
-| TEST-003 | Pending | Sub-issue automatically added (isolate auto-add workflow if needed to establish causality) |
+| TEST-003 | PASS | Sub-issue automatically added (isolate auto-add workflow if needed to establish causality) |
 | TEST-004 | Pending | Closing test issue sets Done |
 | TEST-005 | Pending | Reopening sets Backlog |
 | TEST-006 | Pending | Close and archive test items; no active test tasks or release milestone impact |
@@ -38,3 +38,7 @@ Do not infer functional success from enabled workflow configuration. Current con
 ## Workflow validation evidence — TEST-001 and TEST-002
 
 Maintainer supplied a board screenshot showing test issue #10 in Backlog, with eight Backlog items, one Ready item (#2), and zero items in the other four statuses. Under the agreed no-manual-move test procedure, this supports automatic inclusion and initial Backlog assignment. The connector cannot independently inspect Project state. TEST-003 remains pending; isolate the repository-wide auto-add rule to distinguish sub-issue workflow behavior from ordinary issue import. No changes to the eight development issues.
+
+## Workflow validation evidence — TEST-003
+
+Maintainer supplied board screenshot showing #11 in Backlog and #10 with sub-issue progress 0/1, after temporarily disabling ordinary auto-add. Maintainer confirmed workflows were re-enabled afterward; screenshot during isolation displays three active workflows, so the final five-workflow configuration requires a fresh visual check. Sub-issue inclusion passed under the reported isolation procedure. Next test: close #11 and inspect its project status before reopening.
