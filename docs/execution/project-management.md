@@ -17,3 +17,20 @@ The maintainer approved DEC-001 in the project conversation and authorized integ
 ## Remaining work
 
 Publish governance documentation and DEC-001, preserve IDEA-001, execute workflow tests with maintainer UI evidence, reconcile records, submit PR, obtain maintainer merge, and deliver handover to Project Control.
+
+## Incremental checkpoint
+
+- Published seven project governance documents and linked DEC-001 from AGENTS.md and README.md; updated CHANGELOG.md.
+- IDEA-001 preserved as deferred and non-blocking.
+- Created temporary test issue #10, without a milestone. Creation confirmed by connector; project inclusion and Backlog status require UI evidence.
+
+| Test | Status | Expected result |
+|---|---|---|
+| TEST-001 | In progress | Issue #10 automatically added to project |
+| TEST-002 | Pending | Initial Backlog status |
+| TEST-003 | Pending | Sub-issue automatically added (isolate auto-add workflow if needed to establish causality) |
+| TEST-004 | Pending | Closing test issue sets Done |
+| TEST-005 | Pending | Reopening sets Backlog |
+| TEST-006 | Pending | Close and archive test items; no active test tasks or release milestone impact |
+
+Do not infer functional success from enabled workflow configuration. Current connector has no direct Project board access. Await maintainer UI evidence before proceeding with test transitions. No production issue altered, no PR opened or merged.
