@@ -145,3 +145,29 @@ Older-version maintenance and release details remain subject to STEP-005.4; no p
 The intended personal and workplace VMs remain unverified. No VM configuration, settings change, technical implementation, tag, release or merge performed. RISK-001–007 remain Open; RISK-008 remains Resolved only for tested scenarios; IDEA-001 remains Deferred / Non-blocking. No changes to approved governance documents until decision approval. Global Execution Plan authoritative wording recovery and STEP-004A administrative reconciliation remain pending within STEP-005.
 
 Approval gate: request explicit maintainer disposition of DEC-002 Option B and BR-001–042. Do not start STEP-005.3 or mark AC-002 satisfied before approval and verified documentary formalization.
+
+
+## Checkpoint 3 — DEC-002 revision after maintainer feedback
+
+Status: Revised proposal; awaiting explicit approval. The maintainer selected Option B as the most reasonable model but requested clarification and revision before formalization. Git Flow may be reconsidered in the future if justified; no adoption or roadmap commitment implied. Original proposal remains historical in Checkpoint 2.
+
+BR-001–034 remain unchanged, with the existing explicit exception for version dots in release branch names. BR-035–042 retain their identifiers and are superseded in the proposal by the following wording. BR-043–046 are proposed additions, not approved rules.
+
+### Development workstations and NetBox test instances
+
+- BR-035 — GitHub shall remain the authoritative source of tracked code, documentation and history across development workstations and test instances.
+- BR-036 — Branches shall represent authorized work, not individual workstations, NetBox instances, deployment locations or runtime versions.
+- BR-037 — Before switching development workstations, publish meaningful authorized changes and verify the remote checkpoint; before testing unpublished changes on a separate instance, publish the intended revision to the authorized working branch.
+- BR-038 — Before resuming development or updating a test checkout, verify the local working tree, remote, selected branch or exact revision and intended checkpoint. Preserve unexpected local changes and stop on divergence rather than overwriting them.
+- BR-039 — Coordinate concurrent development on shared branches. Multiple test instances may independently consume the same or different authorized revisions without creating environment-specific branches.
+- BR-040 — Never synchronize secrets, private configuration, production data or employer-owned materials through Git without appropriate authorization.
+- BR-041 — Verify access, permissions, configuration and compatibility before relying on any development workstation or NetBox test instance. Workplace resources require appropriate authorization.
+- BR-042 — Deferred VM synchronization shall remain non-blocking for governance activities; the number and location of test instances do not determine the branching model.
+- BR-043 — Development workstations are used to author, review, commit and push changes. NetBox test instances normally consume published revisions to install, update, execute and validate the plugin; do not make routine source changes on test instances.
+- BR-044 — A test instance may consume an authorized working branch before merge or an exact commit or release tag as appropriate. Record the exact tested commit SHA, NetBox and Python versions, relevant installation method and test outcome. Use the same revision when comparing compatibility across instances.
+- BR-045 — Updating a Git checkout alone does not establish that the running plugin was updated. Follow the validated installation or update procedure and perform required service restarts, migrations and static collection as applicable; verify the running revision. Detailed commands and safe rollback procedures are deferred to technical activities.
+- BR-046 — Test only in authorized non-production environments using suitable isolated or sanitized data. Use least-privilege repository credentials; read-only access is preferred for test-only instances. Do not treat successful testing on one instance as proof of compatibility elsewhere.
+
+Conceptual flow: development workstation (e.g. VS Code and Git) -> commit and push to task branch on GitHub -> authorized NetBox test instance fetches and checks out intended revision -> installs or updates plugin as required -> validates and records results -> fixes are authored and published from development workstation -> reviewed PR and maintainer squash merge. Test instances need not have write access. No fixed number of instances, deployment topology, specific runtime versions or installation method is assumed. The personal and workplace-hosted NetBox VMs remain intended, not verified or configured.
+
+No governance formalization, VM or GitHub settings changes, technical implementation, PR, tag or merge performed. RISK-001–007 remain Open; RISK-008 remains Resolved only for tested scenarios; IDEA-001 remains Deferred / Non-blocking. AC-002 remains pending explicit approval of revised Option B and BR-001–046 and subsequent formalization. Do not start STEP-005.3.
