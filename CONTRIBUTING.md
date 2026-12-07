@@ -17,14 +17,18 @@ For features, describe the problem, the proposed workflow, and why it would bene
 
 ## Development workflow
 
+Follow the approved [branching strategy (DEC-002)](docs/project/branching-strategy.md), including branch naming, incremental checkpoints and synchronization.
+
 1. Start from an up-to-date main branch.
-2. Create a task-specific branch, such as feature/ipam-workflow, fix/prefix-validation, docs/installation, or chore/project-foundation.
+2. Create a task-specific branch, such as feature/issue-3-plugin-config or docs/repository-release-strategy; include the related issue number when applicable.
 3. Make focused changes and add or update relevant tests and documentation.
 4. Run available checks and record their results.
 5. Push the branch and open a pull request targeting main.
 6. Address review feedback and wait for maintainer approval before merging.
 
 Never commit directly to main. The project uses squash merging to keep the main branch history focused. External contributors may use a fork when the repository becomes public.
+
+Development workstations author and publish code. Authorized non-production NetBox test instances consume the intended published revision, including working branches before merge. Record the exact tested commit, runtime versions and outcome. Updating a checkout alone does not establish that the running plugin has been updated.
 
 ## Commit messages
 
