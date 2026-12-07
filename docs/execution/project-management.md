@@ -29,8 +29,8 @@ Publish governance documentation and DEC-001, preserve IDEA-001, execute workflo
 | TEST-001 | PASS | Issue #10 automatically added to project |
 | TEST-002 | PASS | Initial Backlog status |
 | TEST-003 | PASS | Sub-issue automatically added (isolate auto-add workflow if needed to establish causality) |
-| TEST-004 | Pending | Closing test issue sets Done |
-| TEST-005 | Pending | Reopening sets Backlog |
+| TEST-004 | PASS | Closing test issue sets Done |
+| TEST-005 | In progress | Reopening sets Backlog |
 | TEST-006 | Pending | Close and archive test items; no active test tasks or release milestone impact |
 
 Do not infer functional success from enabled workflow configuration. Current connector has no direct Project board access. Await maintainer UI evidence before proceeding with test transitions. No production issue altered, no PR opened or merged.
@@ -42,3 +42,7 @@ Maintainer supplied a board screenshot showing test issue #10 in Backlog, with e
 ## Workflow validation evidence — TEST-003
 
 Maintainer supplied board screenshot showing #11 in Backlog and #10 with sub-issue progress 0/1, after temporarily disabling ordinary auto-add. Maintainer confirmed workflows were re-enabled afterward; screenshot during isolation displays three active workflows, so the final five-workflow configuration requires a fresh visual check. Sub-issue inclusion passed under the reported isolation procedure. Next test: close #11 and inspect its project status before reopening.
+
+## Workflow validation evidence — TEST-004
+
+Connector closed test sub-issue #11 as completed. Maintainer board screenshot subsequently showed one closed test item in Done, parent #10 open with sub-issue progress 1/1 (100%), eight Backlog items, one Ready item and five enabled workflows. This supports the expected automatic closure transition and restoration of the workflow count. Next: reopen #11 and inspect Backlog before cleanup.
