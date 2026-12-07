@@ -37,6 +37,8 @@ NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, cen
 
 ## Quality and testing
 
+- Apply the approved [release gates and Definition of Done (DEC-005)](docs/project/release-gates-definition-of-done.md), including scope-proportionate validation, evidence and explicit disposition of deferred obligations. Failed mandatory checks and unresolved material blockers prevent readiness.
+
 - Add regression tests for bug fixes and tests for new behavior as infrastructure becomes available.
 - Cover successful operations, invalid inputs, permission restrictions, dry-run side effects, rollback, and relevant concurrency risks.
 - Run applicable checks before proposing a merge, including NetBox system checks and targeted tests when the environment supports them.
