@@ -47,6 +47,10 @@ The project is in its foundation phase. See [CONTRIBUTING.md](CONTRIBUTING.md) f
 - [Changelog](CHANGELOG.md)
 - [Security policy](SECURITY.md)
 
+## Project governance
+
+See [Project Control](docs/project/project-control.md), [Working Protocol](docs/project/working-protocol.md) and [Project Management](docs/project/project-management.md) for coordination and contribution workflow.
+
 ## License
 
 Distributed under the [MIT License](LICENSE).
