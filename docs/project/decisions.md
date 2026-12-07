@@ -25,3 +25,11 @@ Status: Approved by maintainer on 2026-12-07; formalized on the STEP-005 working
 Approved disposition: Option B — Structured Standards, CP-001–044 in full, including creation of the reusable Pull Request template. DEC-001 and DEC-002 remain unchanged. Automated enforcement remains subject to separate CI/CD authorization.
 
 Canonical rules: [commit-pull-request-standards.md](commit-pull-request-standards.md). Template: [pull_request_template.md](../../.github/pull_request_template.md). Approval evidence and historical proposal: [STEP-005 execution record](../execution/repository-release-strategy.md).
+
+## DEC-004 — Versioning & Release Strategy
+
+Status: Approved by maintainer on 2026-12-07; formalized on the STEP-005 working branch, pending integration into main.
+
+Approved disposition: Option B — Controlled Incremental Releases, VR-001–057 in full. Preserve the existing roadmap, Semantic Versioning and Keep a Changelog conventions, optional pre-releases, Python packaging compatibility, evidence-based support and separate maintainer authorization for release actions. DEC-001–003 remain unchanged. No tags, release publication, distribution, automation or merge authorized by this decision alone.
+
+Canonical rules: [versioning-release-strategy.md](versioning-release-strategy.md). Approval evidence and historical proposal: [STEP-005 execution record](../execution/repository-release-strategy.md).
