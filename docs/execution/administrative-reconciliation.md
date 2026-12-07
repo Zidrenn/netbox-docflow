@@ -18,7 +18,7 @@ The maintainer authorized this dedicated session to reconcile initial administra
 | AR-002 | Verify PRs #1 and #12 and reconcile predecessor closure | Evidence verified; document reconciliation pending |
 | AR-003 | Record Project Control handover receipt and acceptance | Recorded from maintainer-authorized scope |
 | AR-004 | Record maintainer confirmation and reconcile 27 labels | Verified |
-| AR-005 | Verify milestone inventory against roadmap | Awaiting UI evidence |
+| AR-005 | Verify milestone inventory against roadmap | Verified (maintainer UI evidence) |
 | AR-006 | Verify Project general settings and four views with appropriate evidence | Awaiting UI evidence |
 | AR-007 | Reconcile tracker and applicable documents; preserve decisions, risks, limitations, dependencies and ideas | Pending |
 | AR-008 | Record non-blocking VM synchronization deferral and two intended environments without assumptions | Recorded |
@@ -55,3 +55,18 @@ All administrative findings must be reconciled or explicitly dispositioned with 
 - No technical implementation, GitHub configuration changes, VM changes or merge performed.
 
 Next: obtain residual milestone and Project UI evidence, reconcile governing documents, validate and submit PR. Do not mark STEP-004A complete before verified maintainer merge.
+
+## Checkpoint 3 — AR-005 milestone inventory validation
+
+On 2026-12-07 the maintainer supplied a screenshot of the repository Milestones page. Six open milestones and zero closed milestones are visible. All six have no due date and 0% completion.
+
+| Milestone | Open issues | Closed issues | Due date |
+|---|---:|---:|---|
+| v0.1.0 — Plugin Foundation | 8 | 0 | None |
+| v0.2.0 — IPAM Documentation | 0 | 0 | None |
+| v0.3.0 — Interconnections & Advanced IPAM | 0 | 0 | None |
+| v0.4.0 — Customization | 0 | 0 | None |
+| v0.5.0 — Distribution | 0 | 0 | None |
+| v1.0.0 — Stable Release | 0 | 0 | None |
+
+Names, versions, general descriptions, issue counts and absence of deadlines are consistent with the approved roadmap and project management guide. No discrepancies identified. AR-005: PASS, based on maintainer UI evidence, not direct milestone API access. No configuration changed. The connector limitation remains open. Next: AR-006 residual general Project settings and view verification.
