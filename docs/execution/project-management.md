@@ -26,11 +26,15 @@ Publish governance documentation and DEC-001, preserve IDEA-001, execute workflo
 
 | Test | Status | Expected result |
 |---|---|---|
-| TEST-001 | In progress | Issue #10 automatically added to project |
-| TEST-002 | Pending | Initial Backlog status |
+| TEST-001 | PASS | Issue #10 automatically added to project |
+| TEST-002 | PASS | Initial Backlog status |
 | TEST-003 | Pending | Sub-issue automatically added (isolate auto-add workflow if needed to establish causality) |
 | TEST-004 | Pending | Closing test issue sets Done |
 | TEST-005 | Pending | Reopening sets Backlog |
 | TEST-006 | Pending | Close and archive test items; no active test tasks or release milestone impact |
 
 Do not infer functional success from enabled workflow configuration. Current connector has no direct Project board access. Await maintainer UI evidence before proceeding with test transitions. No production issue altered, no PR opened or merged.
+
+## Workflow validation evidence — TEST-001 and TEST-002
+
+Maintainer supplied a board screenshot showing test issue #10 in Backlog, with eight Backlog items, one Ready item (#2), and zero items in the other four statuses. Under the agreed no-manual-move test procedure, this supports automatic inclusion and initial Backlog assignment. The connector cannot independently inspect Project state. TEST-003 remains pending; isolate the repository-wide auto-add rule to distinguish sub-issue workflow behavior from ordinary issue import. No changes to the eight development issues.
