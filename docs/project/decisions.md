@@ -33,3 +33,11 @@ Status: Approved by maintainer on 2026-12-07; formalized on the STEP-005 working
 Approved disposition: Option B — Controlled Incremental Releases, VR-001–057 in full. Preserve the existing roadmap, Semantic Versioning and Keep a Changelog conventions, optional pre-releases, Python packaging compatibility, evidence-based support and separate maintainer authorization for release actions. DEC-001–003 remain unchanged. No tags, release publication, distribution, automation or merge authorized by this decision alone.
 
 Canonical rules: [versioning-release-strategy.md](versioning-release-strategy.md). Approval evidence and historical proposal: [STEP-005 execution record](../execution/repository-release-strategy.md).
+
+## DEC-005 — Release Gates & Definition of Done
+
+Status: Approved by maintainer on 2026-12-07; formalized on the STEP-005 working branch, pending integration into main.
+
+Approved disposition: Option B — Layered Evidence-Based Gates, RDY-001–010, MRG-001–012, TST-001–012, DOD-001–014, RLG-001–016 and GAT-001–009 in full (73 rules). DEC-001–004 remain unchanged. Manual, scope-proportionate evidence gates distinguish readiness, integration, completion and publication. Automated enforcement requires separate authorization.
+
+Canonical rules: [release-gates-definition-of-done.md](release-gates-definition-of-done.md). Approval evidence and historical proposal: [STEP-005 execution record](../execution/repository-release-strategy.md).
