@@ -49,9 +49,9 @@ Five enabled workflows evidenced by screenshots; two issue-only adjustments conf
 
 Canceled/duplicate issues must not count as completed work. Correct their status manually if Item closed moves them to Done. Do not use automatic closing keywords in PRs before all acceptance criteria are met.
 
-## Definition of Done (proposed)
+## Definition of Ready, Merge Readiness and Definition of Done
 
-Acceptance criteria fulfilled, code reviewed where applicable, applicable tests passed, documentation and changelog updated where applicable, risks recorded, and relevant PR approved and merged. The detailed checklist remains subject to maintainer confirmation in STEP-005. Do not mark an unverified task complete.
+Apply the approved [release gates and Definition of Done (DEC-005)](release-gates-definition-of-done.md). Ready requires applicable prerequisites; initialize the execution record before technical implementation, not merely when classifying a backlog item Ready. Review and testing may iterate. Done requires fulfilled applicable acceptance criteria, required validation, human approval, verified integration where required, documentary reconciliation and applicable closure obligations. An open or approved PR is not Done. Release readiness is separate from work item completion. No new Project statuses or workflows are introduced.
 
 ## Automation
 
