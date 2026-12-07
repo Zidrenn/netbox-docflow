@@ -19,7 +19,7 @@ The maintainer authorized this dedicated session to reconcile initial administra
 | AR-003 | Record Project Control handover receipt and acceptance | Recorded from maintainer-authorized scope |
 | AR-004 | Record maintainer confirmation and reconcile 27 labels | Verified |
 | AR-005 | Verify milestone inventory against roadmap | Verified (maintainer UI evidence) |
-| AR-006 | Verify Project general settings and four views with appropriate evidence | Awaiting UI evidence |
+| AR-006 | Verify Project general settings and four views with appropriate evidence | In progress: general settings verified; four views pending |
 | AR-007 | Reconcile tracker and applicable documents; preserve decisions, risks, limitations, dependencies and ideas | Pending |
 | AR-008 | Record non-blocking VM synchronization deferral and two intended environments without assumptions | Recorded |
 | AR-009 | Preserve detailed Definition of Done approval for STEP-005 | Recorded |
@@ -70,3 +70,7 @@ On 2026-12-07 the maintainer supplied a screenshot of the repository Milestones 
 | v1.0.0 — Stable Release | 0 | 0 | None |
 
 Names, versions, general descriptions, issue counts and absence of deadlines are consistent with the approved roadmap and project management guide. No discrepancies identified. AR-005: PASS, based on maintainer UI evidence, not direct milestone API access. No configuration changed. The connector limitation remains open. Next: AR-006 residual general Project settings and view verification.
+
+## Checkpoint 4 — AR-006.1 general Project settings
+
+Maintainer-supplied Project settings screenshot reviewed on 2026-12-07. Observed: project name NetBox DocFlow — Development; default repository Zidrenn/netbox-docflow; private visibility; open project (Close this project action available); workflow indicator 5; Status, Sub-issues progress, Priority and Size fields present. General settings are consistent with the approved project management guide. Field existence and workflow count are verified visually, not their full configuration or behavior. Short description and Project README are empty; neither is an approved acceptance requirement. Optional improvements only, not authorized configuration changes. No settings changed. AR-006.1: PASS for visible general settings. Access membership and individual field/workflow definitions were not independently inspected in this screenshot; preserve previous evidence and limitations. AR-006.2 through AR-006.5: four view checks pending. Connector limitation remains open.
