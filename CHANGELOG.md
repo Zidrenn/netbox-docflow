@@ -15,6 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Changelog to track notable project changes.
 - Initial security policy and vulnerability reporting guidance (`SECURITY.md`).
 
+- Project management documentation, approved DEC-001 continuity protocol, execution tracker, risk register and deferred automation initiative.
+
 No installable plugin release is available yet.
 
 <!--
