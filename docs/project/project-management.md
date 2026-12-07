@@ -45,7 +45,7 @@ Four views evidenced by screenshots; some persistence and general settings remai
 
 Enabled: Auto-add sub-issues to project; Auto-add to project (repository netbox-docflow, filter is:issue is:open); Item added to project (issue only → Backlog); Item closed (issue → Done); Item reopened (issue → Backlog).
 Disabled: Sync with issue status, Auto-archive items, Auto-close issue, Code changes requested, Code review approved, Pull request linked to issue, Pull request merged.
-Five enabled workflows evidenced by screenshots; two issue-only adjustments confirmed by maintainer but not independently re-inspected. Functional testing pending.
+Five enabled workflows evidenced by screenshots; two issue-only adjustments confirmed by maintainer but not independently re-inspected. All six workflow and cleanup tests passed on 2026-12-07 using maintainer UI evidence and connector issue operations; see [execution record](../execution/project-management.md). Test items #10 and #11 were closed without milestones and archived by the maintainer. The final board contains seven Backlog and one Ready development issues, with five active workflows.
 
 Canceled/duplicate issues must not count as completed work. Correct their status manually if Item closed moves them to Done. Do not use automatic closing keywords in PRs before all acceptance criteria are met.
 
