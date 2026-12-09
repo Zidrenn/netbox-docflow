@@ -45,6 +45,8 @@ NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, cen
 - Clearly distinguish implemented behavior, tests actually executed, and unverified assumptions. Never claim tests passed if they were not run.
 - Update user and developer documentation when behavior or configuration changes.
 
+- Follow the [CI/CD Planning Strategy](docs/project/ci-cd-strategy.md) for approved test, quality, security and workflow design. Do not treat planning approval as authorization to implement or enable workflows; Issue #7 depends on Issues #2–5 and separate authorization.
+
 ## Releases
 
 - Follow the approved [versioning and release strategy (DEC-004)](docs/project/versioning-release-strategy.md), including Semantic Versioning, PEP 440-compatible package metadata and changelog maintenance.
