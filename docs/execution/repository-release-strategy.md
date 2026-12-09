@@ -38,8 +38,8 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | AC-005 | Detailed Definition of Done approved | Satisfied |
 | AC-006 | Release gates defined and approved | Satisfied |
 | AC-007 | STEP-004A post-merge documentation reconciled | Satisfied |
-| AC-008 | Existing risks, limitations, dependencies and future ideas preserved | Verified within STEP-005.6; final STEP-005.7 validation pending |
-| AC-009 | Incremental documentation validated | Pending |
+| AC-008 | Existing risks, limitations, dependencies and future ideas preserved | Satisfied |
+| AC-009 | Incremental documentation validated | Satisfied |
 | AC-010 | Pull Request created and merged by the maintainer | Pending |
 | AC-011 | Merge verified and Session Handover delivered to Project Control | Pending |
 
@@ -567,3 +567,29 @@ GOV-005 Complete within originally approved plan scope; GOV-001–009 Complete; 
 ## Checkpoint 16 — STEP-005.7 initialization (2026-12-09)
 
 Maintainer recognized STEP-005.6 closure, approved recovery and AC-007, authorized VAL-001–010 and one final PR only after satisfactory validation. Preserve DEC-001–005, present material findings for approval, reconcile AC-001–009, apply DEC-005 pre-merge gates. No merge, tags, releases or CI/CD implementation authorized. Baseline: Checkpoint 15 0475d530a97c99178c0dba202330d133c1f91c0b; main cf37ef3bc793791d0683c00aae0e946632a45e3b; 50 ahead, zero behind, 19 changed documentation files; no open PRs. Plan: VAL-001 repository; VAL-002 full scope; VAL-003 policy integrity; VAL-004 plan; VAL-005 obligations; VAL-006 checkpoints; VAL-007 AC reconciliation; VAL-008 PR compliance; VAL-009 pre-merge gates; VAL-010 PR creation and verification. Human approval and post-merge criteria remain separate.
+
+
+## Checkpoint 17 — Final documentary validation and PR submission assessment (2026-12-09)
+
+VAL-001 Pass: main cf37ef3bc793791d0683c00aae0e946632a45e3b unchanged, authorized branch verified, zero open PRs, zero behind. VAL-002 Pass: complete tree and compare at 3d840c4aafc1aba8c6fc9009a1a1b98920820e7d; 25 tracked files, 19 changed Markdown files, eight added and eleven modified, no deletions or technical files. All 25 blobs read in two batches and matched tree SHAs; full changed-file patches retrieved and documentary changes reviewed. 86 relative Markdown file-link occurrences checked, zero missing targets; external URLs and anchors not tested. No obvious private-key or GitHub token patterns detected in the read text; this is a limited manual/programmatic documentary review, not a comprehensive secret scanner or proof of ownership. No unauthorized proprietary code or production data observed. Two non-material stale current-state references corrected: root README recovery wording (9091c0e7dec1194ab6925154e12f629673482ca3), tracker STEP-005.7 status (5b5895e9d6fe977512df276b71da7789a89c8259); both read back. Historical pending statements in execution checkpoints remain intact.
+
+VAL-003 Pass: DEC-001 canonical blob unchanged from main, 12 rules; DEC-002–005 exact approved rule lines compared against historical proposals, 46/44/57/73 respectively, total 232; no material changes. VAL-004 Pass: recovered plan exact retrieved source retained with integration note; seven phases, fourteen top-level STEPs, eight substeps and eleven acceptance criteria; intentional future scope gaps retained. VAL-005 Pass: risks and future ideas unchanged from main; eight open foundation issues #2–9 freshly retrieved, dependency statements match tracker. Board status and full milestone configuration remain historical maintainer evidence, not fresh API verification. RISK-001–007 open; RISK-008 resolved for six tested scenarios only; IDEA-001 deferred, non-blocking. PC-013/014 remain deferred, environment readiness not inferred. Maintainer owns follow-up authorization; technical environment validation before reliance, IDEA-001 separately authorized future evaluation, branch protection and vulnerability reporting before public distribution, other existing risk treatments remain as recorded. No new deferral of a mandatory applicable check.
+
+VAL-006 Pass: compare includes 51 commits through Checkpoint 16, exact linear parent chain from main, initial commit 0dc21fe523866dd33dbaa8a5e036aa1770a38c9d, all docs Conventional Commit headers, all 16 checkpoint headings present; two subsequent corrective commits read back. Historical evidence and partial recovery retained. VAL-007 Pass: AC-001–007 reconfirmed, AC-008–009 satisfied in documentary scope; AC-010/011 remain pending maintainer merge and post-merge verification/handover. VAL-008 PR preparation: seven template sections and eight review items preserved; English Conventional Commit title, STEP/DEC traceability, no automatic closing keywords; final submission verification pending. VAL-009 documentary assessment below; VAL-010 pending PR creation and verification. AI assistance materially contributed to proposal drafting, documentation, repository operations and documentary validation; no human final review claimed.
+
+| Criterion | Status before PR creation | Evidence / reason |
+|---|---|---|
+| MRG-001 | Pending | Scope reviewed; verify actual PR base/head after creation. |
+| MRG-002 | Pass | AC-001–009 evidenced; AC-010–011 action-dependent. |
+| MRG-003 | Pass | DEC-001–005 integrity and scope reviewed; no unresolved material finding identified. |
+| MRG-004 | Pass | Documentary checks recorded; recheck final publication. |
+| MRG-005 | Pass | TST-011/012 applicable; no runtime changes. |
+| MRG-006 | Pass | Documents and Unreleased reconciled; no runtime configuration, migration or compatibility changes; rollback through reviewed revert PR if required. |
+| MRG-007 | Pass | Documentary content review and limited credential-pattern check; no sensitive or unauthorized material identified; no exhaustive secret scan claimed. |
+| MRG-008 | Pass | No upstream divergence; two documentary corrections read back; recheck final HEAD. |
+| MRG-009 | Pass | Existing risks, limitations and approved deferred obligations preserved; no failed applicable mandatory documentary check. |
+| MRG-010 | Pending | Submit and verify the single final PR using DEC-003. |
+| MRG-011 | Pending | Maintainer final review and approval required for exact PR revision. |
+| MRG-012 | Pending | Maintainer squash merge only; not authorized for assistant. |
+
+TST-001–010 Not applicable to runtime testing for this documentation-only activity (no code, package, configuration, migration, UI or test environment changes); TST-011 Pass (documentary review), TST-012 Pass (manual checks). No CI execution required for this scope; no CI infrastructure or automated enforcement claimed. RLG-001–016 Not applicable to this governance PR: no release preparation/publication or distribution. DOD final closure remains pending actual merge, verification and handover. GAT-001–009 applied through traceable statuses and evidence, no waiver of required controls; maintainer approval and merge remain Pending, so overall merge readiness is Pending, not Pass. Documentary validation supports submitting PR for review, not merging. No material decision requiring separate approval identified. Final PR approval must be obtained from maintainer; no merge or release authorization inferred.
