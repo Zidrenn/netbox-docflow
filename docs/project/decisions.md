@@ -41,3 +41,11 @@ Status: Approved by maintainer on 2026-12-07; integrated into main through PR #1
 Approved disposition: Option B — Layered Evidence-Based Gates, RDY-001–010, MRG-001–012, TST-001–012, DOD-001–014, RLG-001–016 and GAT-001–009 in full (73 rules). DEC-001–004 remain unchanged. Manual, scope-proportionate evidence gates distinguish readiness, integration, completion and publication. Automated enforcement requires separate authorization.
 
 Canonical rules: [release-gates-definition-of-done.md](release-gates-definition-of-done.md). Approval evidence and historical proposal: [STEP-005 execution record](../execution/repository-release-strategy.md).
+
+## DEC-006 — Proactive Session Continuity
+
+Status: Approved by maintainer in 00 — Project Control on 2026-12-09; documented on STEP-006 working branch, pending integration into main.
+
+Approval evidence (original Portuguese): "Aprovo a DEC-006 — Proactive Session Continuity, incluindo os princípios CONT-001–010 apresentados. Integra esta metodologia na documentação oficial do NetBox DocFlow durante a próxima atividade autorizada, preservando integralmente a DEC-001–005. Aplica a continuidade preventiva, os Intermediate Session Handovers e os checkpoints persistentes a todas as futuras atividades do projeto."
+
+The ten original titles are preserved in [working-protocol.md](working-protocol.md). Explanatory English wording is documentary elaboration of the explicit STEP-006 authorization, not verbatim historical rule bodies. DEC-001–005 normative rules remain intact. See [STEP-006 execution record](../execution/ci-cd-planning.md) for provenance and evidence.
