@@ -19,11 +19,15 @@
 
 DEC-002–005 are approved and integrated into main through PR #14 (32843c319e79fce6c0553af58fde068822e0a22b). Historical approval evidence is preserved in the execution records. Check the Decision Register and execution tracker for disposition.
 
+- [DEC-006 — Proactive Session Continuity](project/working-protocol.md#dec-006--proactive-session-continuity) — approved; documented on STEP-006 branch, integration pending maintainer merge.
+
 ## Execution evidence
 
 - [Project Management](execution/project-management.md)
 - [STEP-004A — Administrative Reconciliation](execution/administrative-reconciliation.md)
 - [STEP-005 — Repository & Release Strategy](execution/repository-release-strategy.md)
+
+- [STEP-006 — CI/CD Planning & Implementation](execution/ci-cd-planning.md)
 
 ## Risks and contributions
 
