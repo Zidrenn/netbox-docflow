@@ -312,3 +312,65 @@ Preserve DEC-001–006, TP-001–015, QP-001–007, RISK-001–007 open, RISK-00
 ## STEP-006-CP-016 — Technical implementation planning authorization (2026-12-09)
 
 Maintainer recognized STEP-006.6 completed and AC-007 satisfied; authorized STEP-006.7 and IMP-001–006 only. Previous HEAD and record blob verified. IMP-001 dependency and baseline assessment; IMP-002 implementation readiness prerequisites; IMP-003 ordered implementation work packages mapped to Issue #7; IMP-004 outstanding technical decisions and ownership; IMP-005 implementation validation and completion gates; IMP-006 documentary validation and disposition. Preserve all decisions, risks, dependencies and obligations, including Issues #2–5. Only material decisions submitted for approval. No implementation, environment configuration, merge or STEP-006.8 authorized.
+
+
+## STEP-006-CP-017 — Future CI implementation plan (2026-12-09)
+
+### IMP-001 — Dependency assessment
+
+Direct GitHub issue reads on 2026-12-09 confirm Issues #2–9 are open and their acceptance criteria remain unchecked. Issue #7 (Establish automated testing and CI) depends explicitly on #2 (package structure), #3 (PluginConfig), #4 (navigation) and #5 (landing page). #3 depends on #2; #4 on #3; #5 on #3/#4. #6 (native installation procedure) independently depends on #2–5; #8 (compatibility and installation) depends on #6/#7; #9 (release preparation) depends on #2–8. Preserve these exact dependencies; #6 is not a new Issue #7 prerequisite, although an appropriate verified native validation procedure is needed for applicable checks. Neither planning completion nor issue state alone establishes technical readiness. Future CI implementation remains within STEP-006, a cross-phase activity, with no new top-level STEP identifier. It is not authorized by this planning approval.
+
+### IMP-002 — Readiness checklist
+
+The following local implementation readiness identifiers are derived from approved governance, not new independent requirements. All remain pending or not yet verified in technical scope.
+
+| ID | Readiness evidence | Status |
+|---|---|---|
+| IR-001 | Issues #2–5 implemented, reviewed, integrated, verified and their applicable acceptance criteria satisfied; exact baseline SHA | Blocked: issues open |
+| IR-002 | Maintainer explicitly authorizes Issue #7 implementation, scope and dedicated task branch/record; inspect current repository and overlapping work | Pending |
+| IR-003 | At least one authorized usable native NetBox test instance and suitable development workstation; verify access, isolation, workplace authorization if applicable and exact runtime/service versions | Unverified |
+| IR-004 | Confirm actual package layout, pyproject/build backend, dependency constraints, NetBox plugin APIs and approved test scenarios against foundation baseline | Pending #2–5 |
+| IR-005 | Approve compatible tool versions, test harness and runner/service setup; inspect provenance and licenses, pin dependencies/actions where appropriate | Pending |
+| IR-006 | Verify GitHub Actions availability/settings, permissions, effective no-spend controls, remaining shared allowance and artifact limits; authorize any setting change separately | Unverified |
+| IR-007 | Confirm synthetic fixtures, isolated test data/services and permission expectations; no production access or credentials | Pending |
+| IR-008 | Reconcile DEC-001–006, TP-001–015, QP-001–007, WF-001–003/WJ-001–009, risks and obligations; initialize persistent checkpoint before executable changes | Pending implementation authorization |
+
+Do not require both intended native instances to be configured to begin every technical task; validate actual environment prerequisites proportionately under BR-041–046/RDY-005. PC-013/014 remain deferred, RISK-006 unresolved. Declare support only for tested combinations. If any mandatory applicable prerequisite is unmet, record Blocked/Pending and obtain disposition rather than proceeding on assumptions.
+
+### IMP-003 — Ordered future work packages
+
+Local planning identifiers IW-001–008 map to Issue #7 acceptance criteria (AC labels below are descriptive references to its existing checklist, not replacement issue text). A future separately authorized task branch and execution record will be initialized from the then-current main; do not reuse this documentation branch after integration.
+
+| ID | Work package | Dependencies / Issue #7 mapping |
+|---|---|---|
+| IW-001 | Reassess readiness IR-001–008; initialize implementation branch and record; inspect exact foundation baseline | All applicable readiness gates |
+| IW-002 | Select and document compatible Python test harness, lint/security/build tools and version constraints; establish reproducible local check procedure | IW-001; select/document tooling |
+| IW-003 | Implement foundation package/build/install/import, PluginConfig, routes/navigation/landing page and applicable authentication/permission tests with synthetic data | IW-002; package/plugin smoke and route/permission coverage; TP-001–006 |
+| IW-004 | Implement check-only formatting/lint, dependency audit, secret detection and package integrity checks; validate representative findings and failure behavior without real secrets | IW-002; tooling and safe PR checks; QP-001–007 |
+| IW-005 | Implement authorized WF-001 PR validation stages WJ-001–009 with correct applicability, isolated execution, least privilege and evidence reporting | IW-003/004; PR checks |
+| IW-006 | Implement authorized WF-002 integrated revision validation, exact revision evidence and failure reporting; preserve human merge authority | IW-005; approved workflow design; integrated revision check after authorized merge |
+| IW-007 | Execute applicable local, PR and native tests; verify check failure, skip/cancel/stale evidence handling, quota/storage behavior, permissions and sanitized logs; fix findings and re-run | IW-003–006; actual evidence for Issue #7 |
+| IW-008 | Review documentation/changelog, reconcile acceptance criteria and DEC-005 gates, submit reviewed PR, obtain maintainer merge, verify integrated revision/checks and branch cleanup, reconcile Issue #7 and handover | IW-007; post-merge evidence cannot be required before merge |
+
+IW-003/004 may proceed independently after tooling approval; validation must precede readiness. IW-006 integrated execution evidence is action-dependent after merge; before merge validate design/configuration and applicable PR checks, then verify actual integrated run afterward. WF-003 release-candidate preparation remains future separately authorized scope, not an Issue #7 implementation requirement. #6 native installation and #8 broader compatibility remain separate activities; #9 release preparation follows #2–8. Future IPAM dry-run/transaction/concurrency checks TP-009–012 apply when corresponding features exist, not waived or prematurely implemented. No Docker deployment support, PyPI publication, tags or automatic releases.
+
+### IMP-004 — Outstanding decisions
+
+| ID | Decision / evidence needed | Resolution point |
+|---|---|---|
+| IDP-001 | Actual NetBox/Python/Django/database/cache service versions and supported baseline | #2 and readiness review |
+| IDP-002 | Test framework/bootstrap, fixtures and expected permission model | #3–5 evidence and IW-002/003 |
+| IDP-003 | Final tool versions, rule sets, exclusions, dependency resolution and package build backend | #2 and IW-002/004; material choices approved by maintainer |
+| IDP-004 | Hosted runner image/service topology, job separation, matrix, timeout, cache and retention settings | IW-001/005; based on measured usage and verified compatibility |
+| IDP-005 | Actual Actions settings, account allowance and enforceable spending safeguards | Before workflow enablement, maintainer verification/authorization |
+| IDP-006 | Native environment access and lifecycle procedure, compatibility expansion and release candidate preparation timing | Relevant authorized #2–6/#8/#9 activities |
+
+No selection or configuration made now. Maintainer owns scope, material technology choices, budget authorization, settings, merge and release actions. Future implementation executor owns technical evidence, documentation and escalation; workplace access requires appropriate authorization. No new risk closure or risk identifier assigned.
+
+### IMP-005 — Implementation completion evidence
+
+Issue #7 original acceptance criteria remain authoritative: (1) compatible test/lint tooling selected and documented; (2) package/plugin smoke tests plus route and permission coverage as applicable; (3) actual PR checks with limitations documented and no secrets exposed. Map these respectively to IW-002/004, IW-003/007, IW-005/007. Also reconcile approved WF-002 integrated validation, applicable DEC-005 documentary/technical and post-integration gates, exact commit and runtime evidence, mandatory check outcomes and residual risks. Demonstrate success and controlled failure of applicable checks; distinguish Pass/Fail/Not run/Not applicable/Pending; no unsupported claim of enforced branch protection or complete vulnerability detection. Require maintainer review and merge, post-merge verification and handover. Issue #7 closure requires applicable criteria satisfied and explicit maintainer authorization; no automatic closing keyword or closure now. Technical STEP-006 completion cannot be claimed from planning PR alone.
+
+### IMP-006 — Disposition
+
+IMP-001–005 assessed and documented, IMP-006 documentary validation subject to independent checkpoint readback. AC-008 evidence prepared. No new material decision required: implementation order and readiness criteria operationalize existing approved requirements; outstanding technical choices are expressly deferred to their authorized resolution points. Preserve all decisions, risks, dependencies, limitations and obligations, including RISK-001–007 open, RISK-008 previously tested scenarios only, IDEA-001 deferred, PC-013/014 deferred, automatic PR template loading and both intended environments unverified. All Issues #2–9 remain open. No issue edits, executable files, environment configuration, tool installation, setting changes, expenditure, tags/releases, merge or STEP-006.8 performed. Next transition requires explicit maintainer authorization.
