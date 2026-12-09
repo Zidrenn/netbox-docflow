@@ -45,6 +45,8 @@ NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, cen
 - Clearly distinguish implemented behavior, tests actually executed, and unverified assumptions. Never claim tests passed if they were not run.
 - Update user and developer documentation when behavior or configuration changes.
 
+- Follow the [CI/CD Planning Strategy](docs/project/ci-cd-strategy.md) for approved test, quality, security and workflow design. Do not treat planning approval as authorization to implement or enable workflows; Issue #7 depends on Issues #2–5 and separate authorization.
+
 ## Releases
 
 - Follow the approved [versioning and release strategy (DEC-004)](docs/project/versioning-release-strategy.md), including Semantic Versioning, PEP 440-compatible package metadata and changelog maintenance.
@@ -57,6 +59,10 @@ NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, cen
 - Follow [the approved working protocol](docs/project/working-protocol.md). Read the project control and execution tracker before starting an authorized activity.
 - Initialize a task branch and execution record before technical work; publish incremental checkpoints and reconcile evidence before requesting merge.
 - Deliver a handover to Project Control after verified maintainer merge.
+
+## Proactive session continuity (DEC-006)
+
+- Apply CONT-001–010 in the [working protocol](docs/project/working-protocol.md). Prepare intermediate handovers before continuity degrades beyond practical recovery; publish and verify a checkpoint, preserve authorization and outstanding work, and resume the same branch and record. A session transition is not activity closure.
 
 ## Working with assistants
 

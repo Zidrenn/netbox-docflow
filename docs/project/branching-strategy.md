@@ -1,7 +1,7 @@
 # Branching Strategy
 
 Decision: DEC-002 — Option B (GitHub Flow).
-Status: Approved by maintainer on 2026-12-07; published on the STEP-005 working branch, pending integration into main.
+Status: Approved by maintainer on 2026-12-07; integrated into main through PR #14 (32843c319e79fce6c0553af58fde068822e0a22b).
 Governing protocol: [DEC-001](working-protocol.md).
 
 GitHub Flow uses one permanent integration branch and temporary task branches. Integrated main does not imply a published release. Git Flow may be reconsidered through a future explicit governance decision if project needs justify it; no migration is approved.

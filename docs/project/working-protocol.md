@@ -36,3 +36,26 @@ Before the PR, reconcile all records and explain any deviation. After maintainer
 - Outstanding activities
 - Pull request and merge status
 - Recommended next steps
+
+## DEC-006 — Proactive Session Continuity
+
+Status: Approved in Project Control on 2026-12-09; documented on STEP-006 working branch, pending integration into main. Supplements DEC-001 without replacing its twelve rules. DEC-002–005 remain unchanged in normative content.
+
+### Approved titles and operational elaboration
+
+The original proposal contained the following ten identifiers and titles, approved by the maintainer. The explanatory English text below is documentary elaboration of the explicit STEP-006 authorization, not verbatim recovered historical rule bodies. No independent new authority or numeric context threshold is introduced.
+
+- CONT-001 — Proactive Session Monitoring: assess continuity throughout execution, including increasing complexity and difficulty preserving context.
+- CONT-002 — Early Continuity Warning: identify deterioration early and prepare a transition before the conversation reaches its limit; do not claim a precise remaining-context measurement.
+- CONT-003 — Intermediate Session Handover: consolidate completed work and prepare a handover when continuity becomes difficult, without treating session transition as activity closure.
+- CONT-004 — Persistent Repository Checkpoint: update official documentation, publish a meaningful checkpoint on the working branch and verify the remote revision before transition.
+- CONT-005 — Authorization Preservation: carry forward the exact authorized scope, approval gates, constraints and prohibitions; a successor session grants no new authority.
+- CONT-006 — Decision and Evidence Preservation: preserve approved decisions, requirements, evidence, provenance, validation results and limitations in the record and handover.
+- CONT-007 — Outstanding Work Preservation: identify remaining tasks, open findings, risks, dependencies, deferred obligations and the exact resumption point.
+- CONT-008 — Working Branch Continuity: retain the same activity, branch and execution record; do not create an additional branch or PR merely to change conversations.
+- CONT-009 — Successor Session Initialization: supply complete successor instructions, verify the existing branch, record and checkpoint, then resume the authorized activity from that revision without unnecessarily repeating completed work.
+- CONT-010 — Final Activity Closure: distinguish an intermediate handover from final closure; reconcile applicable acceptance criteria, maintainer merge, post-merge verification and final Project Control handover under DEC-001–005. Planning-only completion does not imply technical implementation completion.
+
+### Application to session transitions
+
+Use the activity title followed by incrementing session suffixes, e.g. STEP-006 - CI/CD Planning & Implementation, STEP-006/2 - CI/CD Planning & Implementation, STEP-006/3 - CI/CD Planning & Implementation. Continue incrementally as required. An intermediate handover records project/activity, branch, exact verified commit, authorization, completed and remaining work, decisions, evidence, requirements, risks, limitations, obligations and successor initialization instructions. If checkpoint publication or verification fails, disclose the blocker and do not claim a verified checkpoint. Keep the final activity handover distinct.

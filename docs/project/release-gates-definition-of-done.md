@@ -1,7 +1,7 @@
 # Release Gates & Definition of Done
 
 Decision: DEC-005 — Option B (Layered Evidence-Based Gates).
-Status: Approved by maintainer on 2026-12-07; published on the STEP-005 working branch, pending integration into main.
+Status: Approved by maintainer on 2026-12-07; integrated into main through PR #14 (32843c319e79fce6c0553af58fde068822e0a22b).
 Governing policies: [DEC-001](working-protocol.md), [DEC-002](branching-strategy.md), [DEC-003](commit-pull-request-standards.md), [DEC-004](versioning-release-strategy.md).
 
 

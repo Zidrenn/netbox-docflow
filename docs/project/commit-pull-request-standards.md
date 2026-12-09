@@ -1,7 +1,7 @@
 # Commit & Pull Request Standards
 
 Decision: DEC-003 — Option B (Structured Standards).
-Status: Approved by maintainer on 2026-12-07; published on the STEP-005 working branch, pending integration into main.
+Status: Approved by maintainer on 2026-12-07; integrated into main through PR #14 (32843c319e79fce6c0553af58fde068822e0a22b).
 Governing policies: [DEC-001](working-protocol.md) and [DEC-002](branching-strategy.md).
 
 
