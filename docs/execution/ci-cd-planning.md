@@ -1,0 +1,57 @@
+# STEP-006 — CI/CD Planning & Implementation
+
+## Authorization and scope
+
+Date: 2026-12-09. Project Control: PC-CHECKPOINT-006. Phase: PHASE-01. Maintainer authorization: planning, assessment, non-executable workflow design and documentation only. Apply DEC-001–006; DEC-006 is approved in Project Control and pending repository integration. Technical implementation remains deferred until Issues #2–5 are satisfied and separately authorized. Issue #7 remains open.
+
+Working branch: `docs/ci-cd-planning`. Base: `32843c319e79fce6c0553af58fde068822e0a22b`.
+
+## Execution plan
+
+| Substep | Scope | Status |
+|---|---|---|
+| STEP-006.1 | Repository Assessment & Initialization | Initial record published; verification and maintainer acceptance of criteria pending |
+| STEP-006.2 | Administrative Carryover & DEC-006 Integration | Pending |
+| STEP-006.3 | CI/CD Requirements & Constraints | Pending |
+| STEP-006.4 | Testing Strategy | Pending |
+| STEP-006.5 | Code Quality & Security Strategy | Pending |
+| STEP-006.6 | CI/CD Workflow Design | Pending |
+| STEP-006.7 | Technical Implementation Planning | Pending |
+| STEP-006.8 | Governance Documentation & Validation | Pending |
+| STEP-006.9 | Pull Request & Session Handover | Pending |
+
+## Proposed planning acceptance criteria
+
+Identifiers are local to STEP-006; all are proposed, not approved. Historical criteria of STEP-005 remain unchanged.
+
+| ID | Criterion | Initial disposition |
+|---|---|---|
+| AC-001 | Verify repository baseline, predecessor evidence and overlapping work; create authorized branch and publish/read back initial execution record | Pending final readback |
+| AC-002 | Reconcile STEP-005 post-merge status, AC-010–011, DEC-002–005 integration, and handover; preserve historical evidence | Pending |
+| AC-003 | Integrate approved DEC-006 and CONT-001–010 with explicit provenance; preserve DEC-001–005 rules and checkpoints | Pending |
+| AC-004 | Document traceable CI/CD requirements, mandatory versus optional checks, plan constraints, costs, risks and prerequisites using official sources | Pending |
+| AC-005 | Approve testing strategy including unit, integration, regression, installation, permissions, integrity, dry-run, rollback, compatibility and evidence requirements | Pending |
+| AC-006 | Approve code quality and security strategy, tooling assessment, dependency/secret/package checks and review/enforcement boundaries | Pending |
+| AC-007 | Approve non-executable workflow design covering triggers, dependencies, failure handling, permissions, cache, artifacts, reproducibility and release authorization | Pending |
+| AC-008 | Document future Issue #7 implementation sequence, Issues #2–5 dependency gate, environment prerequisites and outstanding decisions | Pending |
+| AC-009 | Reconcile governance documentation, references, approved wording, risks, deferred obligations and documentary validation under DEC-005; no unauthorized technical changes | Pending |
+| AC-010 | Submit a single documentation-only PR with non-closing Issue #7 reference, evidence and maintainer review; maintainer performs merge | Pending |
+| AC-011 | Verify integrated revision, expected files, branch cleanup and issue disposition; deliver final handover to Project Control | Pending |
+
+Final status after satisfaction: Planning Completed / Implementation Pending. No implication of runtime readiness or completion of Issue #7. Criteria involving merge or post-merge verification cannot be satisfied in advance.
+
+## Initial checkpoint — STEP-006.1
+
+Checkpoint label: STEP-006-CP-001 (proposed local convention). Direct GitHub reads confirmed main HEAD equals the authorized base; only main existed before branch creation; zero open PRs; 25 tracked files (recursive tree excluding directories). PR #14 merged, head `78dfef517ab7cc4ce83910abd806545d8261833f`, merge SHA equals base, 56 commits and 19 changed files. Maintainer/Project Control supplied 19/19 integrated files, 25/25 verified tracked files, zero discrepancies, 11/11 predecessor acceptance criteria and accepted handover; these are preserved as supplied evidence rather than claimed fresh per-file integration comparisons. DEC-001–005 total 232 approved rules per predecessor record.
+
+Consulted root instructions, README, roadmap, contribution and security policies, changelog, documentation index, PR template, all twelve project documents and three existing execution records. Long records reviewed for relevant sections and identifiers; exhaustive revalidation is not claimed. Current main documents still contain pre-merge status wording for STEP-005 and DEC-002–005; AC-010–011 pending in historical execution record. This is expected administrative carryover assigned to STEP-006.2, not a conflict or reopening. Global Execution Plan remains historical and unmodified. No plugin package or executable workflow path in baseline tree. Branch creation returned success; initial record commit and readback to be independently verified.
+
+Issues #2–9 open. Issue #7 expressly depends on #2 (package), #3 (PluginConfig), #4 (navigation), #5 (landing page); implementation blocked by these dependencies. Planning may precede foundation implementation. No separate STEP identifier introduced. Repository plan/Actions capabilities and current settings require later assessment; no settings changed.
+
+## Preserved obligations
+
+RISK-001–007 open; RISK-008 resolved only for six previously tested scenarios. IDEA-001 deferred/non-blocking. PC-013 VM synchronization and PC-014 multi-environment registration deferred. Automatic PR template loading untested; runtime compatibility and both intended development environments unverified. Preserve separate development workstations and NetBox test instances. Preserve all seven phases and fourteen historical top-level STEP identifiers. No risk closure or new deferral authorized.
+
+## Continuity and constraints
+
+Apply approved CONT-001–010 proactively, with persistent verified checkpoints and intermediate handover on the same branch and record when needed; no extra PR or branch for session changes. Original approval wording to be recovered and distinguished from documentary elaboration in STEP-006.2. Do not start plugin development, configure VMs, create/enable executable workflows, change settings, incur costs, create tags/releases, close Issue #7, commit to main, merge, or advance to STEP-007. Material decisions require individual maintainer approval. Official documentation and commits in English. Next gate: verify initial record and obtain maintainer approval of proposed planning criteria before STEP-006.2.
