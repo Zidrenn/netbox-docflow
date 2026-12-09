@@ -49,7 +49,7 @@ The project is in its foundation phase. See [CONTRIBUTING.md](CONTRIBUTING.md) f
 
 ## Project governance
 
-See [Governance documentation](docs/README.md) for Project Control, approved policies, execution records, risks and the partially recovered Global Execution Plan.
+See [Governance documentation](docs/README.md) for Project Control, approved policies, execution records, risks and the recovered approved Global Execution Plan.
 
 ## License
 
