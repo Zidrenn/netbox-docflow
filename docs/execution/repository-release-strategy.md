@@ -7,7 +7,7 @@ Phase: PHASE-01 — Project Foundation & Governance.
 Coordination: 00 — Project Control.
 Predecessor: STEP-004A — Administrative Reconciliation.
 Governing decision: DEC-001.
-Status: In progress — STEP-005.7.
+Status: In progress — STEP-005.7 completed; awaiting maintainer review and merge before STEP-005.8.
 Branch: `docs/repository-release-strategy`.
 
 ## Authorization and scope
@@ -24,7 +24,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | STEP-005.4 | Versioning & Release Strategy | Completed; DEC-004 approved and formalized |
 | STEP-005.5 | Release Gates & Definition of Done | Completed; DEC-005 approved and formalized |
 | STEP-005.6 | Governance Documentation | Completed |
-| STEP-005.7 | Validation & Pull Request | In progress |
+| STEP-005.7 | Validation & Pull Request | Completed; PR #14 open for maintainer review |
 | STEP-005.8 | Merge Verification & Session Handover | Pending |
 
 ## Acceptance criteria
@@ -40,7 +40,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | AC-007 | STEP-004A post-merge documentation reconciled | Satisfied |
 | AC-008 | Existing risks, limitations, dependencies and future ideas preserved | Satisfied |
 | AC-009 | Incremental documentation validated | Satisfied |
-| AC-010 | Pull Request created and merged by the maintainer | Pending |
+| AC-010 | Pull Request created and merged by the maintainer | Pending; PR #14 created, maintainer merge outstanding |
 | AC-011 | Merge verified and Session Handover delivered to Project Control | Pending |
 
 ## Initial checkpoint — STEP-005.1
@@ -593,3 +593,8 @@ VAL-006 Pass: compare includes 51 commits through Checkpoint 16, exact linear pa
 | MRG-012 | Pending | Maintainer squash merge only; not authorized for assistant. |
 
 TST-001–010 Not applicable to runtime testing for this documentation-only activity (no code, package, configuration, migration, UI or test environment changes); TST-011 Pass (documentary review), TST-012 Pass (manual checks). No CI execution required for this scope; no CI infrastructure or automated enforcement claimed. RLG-001–016 Not applicable to this governance PR: no release preparation/publication or distribution. DOD final closure remains pending actual merge, verification and handover. GAT-001–009 applied through traceable statuses and evidence, no waiver of required controls; maintainer approval and merge remain Pending, so overall merge readiness is Pending, not Pass. Documentary validation supports submitting PR for review, not merging. No material decision requiring separate approval identified. Final PR approval must be obtained from maintainer; no merge or release authorization inferred.
+
+
+## Checkpoint 18 — VAL-010 PR submission and STEP-005.7 closure (2026-12-09)
+
+PR #14 (https://github.com/Zidrenn/netbox-docflow/pull/14), title docs: formalize repository and release governance, created at 2026-12-09T11:53:43Z. Open, non-draft, unmerged; head 9441cd066f1b2cd566744767b9f614be0267186d, base main cf37ef3bc793791d0683c00aae0e946632a45e3b, 19 changed files. Independent read confirmed mergeable=true, mergeable_state=clean at that revision (not approval). PR body follows seven sections and eight checklist items; maintainer approval unchecked. VAL-001–010 completed in authorized documentary and submission scope; MRG-001 and MRG-010 satisfied by verified PR creation, MRG-011 and MRG-012 remain Pending. This administrative checkpoint records submission; final head and PR metadata must be reverified after publication before requesting human review. AC-001–009 satisfied; AC-010 remains partially fulfilled and AC-011 pending. STEP-005 remains in progress. No merge, tag, release, CI/CD implementation or new decision authorized or performed. Next: maintainer review and squash merge, then separately authorized STEP-005.8 verification and handover.
