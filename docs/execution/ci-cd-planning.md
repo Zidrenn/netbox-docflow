@@ -79,3 +79,53 @@ ADM-008: AC-002 and AC-003 satisfied in documentary working-branch scope; ADM-00
 ## STEP-006-CP-005 — Requirements assessment authorization (2026-12-09)
 
 Maintainer recognized STEP-006.2 complete and AC-002–003 satisfied; authorized STEP-006.3 and REQ-001–008 only. Previous checkpoint verified. REQ-001 baseline and issue dependencies; REQ-002 governance traceability; REQ-003 mandatory versus optional checks; REQ-004 GitHub plan and automation capability; REQ-005 cost scenarios; REQ-006 security and operational constraints; REQ-007 prerequisites and risks; REQ-008 validation and disposition. No implementation, merge or STEP-006.4 authorized. Material decisions require maintainer approval.
+
+
+## STEP-006-CP-006 — Requirements and constraints assessment (2026-12-09)
+
+### REQ-001 — Verified baseline
+
+GitHub repository metadata: private personal repository, main default, squash merge allowed, merge commit/rebase/auto-merge disabled, connector push/pull permitted but admin/maintain unavailable. Main remains 32843c319e79fce6c0553af58fde068822e0a22b; branch metadata protected=false. Actions runs endpoint reports zero runs; workflow inventory endpoint rejected by connector, so enabled state and repository Actions policies are unverified. Baseline tree and documentary changes contain no executable workflows. GitHub Free is the existing approved plan assumption, not independently verified billing entitlement. Issue #7 remains open, requires compatible test/lint tooling, package/plugin smoke tests, applicable route/permission coverage and PR checks; depends on #2–5 (open at initialization). Foundation scope excludes IPAM workflows, Docker support and PyPI publication.
+
+### REQ-002–003 — Traceability and check classification
+
+The following requirement labels are local assessment references, not new approved governance decisions. Mandatory means mandatory when applicable under DEC-005, not necessarily an enforced GitHub status check. Implementation mechanisms remain proposals until authorized.
+
+| Requirement | Classification and scope | Existing authority |
+|---|---|---|
+| CI-R01 Authorized scope, review and exact revision evidence | Mandatory for every relevant PR; documentary profile for docs-only | RDY-001–010, MRG-001–006, CP-020–027, TST-001/011 |
+| CI-R02 Package build/install, activation, NetBox system check | Mandatory where applicable; foundation baseline | TST-002/008, Issue #7, VR-052 |
+| CI-R03 Behavior, invalid input, boundaries, regression | Mandatory as applicable; targeted tests for changes | TST-004, AGENTS.md |
+| CI-R04 Routes, navigation, templates, authentication and permissions | Mandatory as applicable; foundation smoke and negative authorization cases | TST-003/005, Issue #7 |
+| CI-R05 Dry-run, confirmation, atomicity, rollback, native constraints and concurrency | Mandatory for relevant future writes; not applicable to foundation-only scope without writes; never waive future obligations | TST-006/007, AGENTS.md, ROADMAP.md |
+| CI-R06 Compatibility, configuration, migration, installation, upgrade and removal evidence | Mandatory as applicable; exact tested combinations only | BR-041–046, TST-008–010, VR-030–036, RLG-007 |
+| CI-R07 Compatible test and lint tooling, repeatable PR checks | Mandatory deliverable of Issue #7; specific tools, thresholds and enforcement mechanism pending | Issue #7, MRG-004/009, TST-012 |
+| CI-R08 Dependency/security review, no secrets or unauthorized material, isolated data | Mandatory outcomes; scanner choice and severity policy pending | BR-040/046, MRG-007, TST-010, RLG-008/009, VR-050/051/057, SECURITY.md |
+| CI-R09 Human review, failed applicable mandatory checks prevent readiness, repeat checks after changes | Mandatory regardless of platform enforcement | MRG-008–012, CP-031–037, GAT-001–009 |
+| CI-R10 Integrated revision validation, version consistency, artifact provenance and integrity, independent release authorization | Mandatory for applicable release gates; not automatic publication | RLG-003–016, VR-037–039/054–057 |
+| CI-R11 Extra coverage percentages, broad matrices, performance benchmarks, SBOM automation, dashboards, scheduled checks | Optional improvements unless later approved or required by applicable risk/feature; no fixed threshold chosen | RDY-004/005, GAT-006, DEC-005 |
+| CI-R12 Persistent evidence and continuity, exact disposition of checks | Mandatory; preserve not-run versus not-applicable distinctions | DEC-001/006, CP-024/025, GAT-001–008 |
+
+### REQ-004 — Platform assessment
+
+Official GitHub documentation consulted 2026-12-09:
+- https://docs.github.com/en/actions/concepts/billing-and-usage — Actions available for modern Free plans including private repositories, subject to settings and allowances.
+- https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches — private protected branches require Pro/Team/Enterprise; current main is unprotected. Checks can report outcomes but cannot enforce required merge checks on this plan. Manual DEC-005 gates remain mandatory.
+- https://docs.github.com/en/code-security/getting-started/github-security-features — dependency graph, basic Dependabot alerts/updates and advisory database are candidates; repository settings/manifest support not verified. Native private code scanning, secret scanning/push protection and dependency review are not included in this personal Free plan; private artifact attestations require Enterprise Cloud. Do not equate lack of premium features with lack of security requirements; assess compatible free/local alternatives in STEP-006.5. No paid upgrade or visibility change proposed.
+- https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository — settings and permissions must be verified before implementation, not modified now.
+
+### REQ-005 — Cost feasibility (illustrative, not measured)
+
+Canonical billing pages retrieved 2026-12-09: https://docs.github.com/en/billing/concepts/product-billing/github-actions and https://docs.github.com/en/billing/reference/product-usage-included. Current canonical documentation expresses Free allowance as USD 12 included monthly compute, shared with eligible account usage; standard Linux example USD 0.006/min, equivalent to 2,000 minutes if exclusively used for those runners. Some indexed older copies still express 2,000 minutes directly; use current canonical monetary allowance, not a guaranteed dedicated minutes quota. Artifact allowance 500 MB shared with Packages, cache 10 GB per repository separate; storage accrues hourly. Public standard hosted and self-hosted runner usage free from Actions compute charges per documentation, but self-hosting has infrastructure, maintenance and security costs and is not authorized. No change of visibility or runner selection made.
+
+Illustrative scenarios (sum of job minutes, including reruns; assume standard Linux rate, no other consumption, storage within allowance): light 30 runs x 5 min = 150 min / USD 0.90; moderate 60 x 10 = 600 min / USD 3.60; heavier 120 x 15 = 1,800 min / USD 10.80; stress 150 x 20 = 3,000 min / USD 18, USD 6 beyond full allowance. Actual duration, PR volume, shared consumption, cache/artifact usage and rates unverified. Zero incremental expenditure remains existing constraint; no guarantee of zero bill without confirming remaining allowances, spending controls and account configuration. Before implementation, maintainer must verify billing/usage and effective stop-spending controls or explicitly authorize an alternative no-cost validation method. No budget configuration or financial commitment made.
+
+### REQ-006–007 — Operational constraints and prerequisites
+
+GitHub secure use reference https://docs.github.com/en/actions/reference/security/secure-use recommends least privilege and immutable action revision references. Candidate design controls: read-only repository token where sufficient, reviewed SHA-pinned dependencies, isolated ephemeral hosted execution, synthetic data only, no production or workplace credentials, sanitized logs/artifacts, bounded retention and job timeouts, avoid privileged processing of untrusted PR code. Detailed tool and workflow decisions reserved for STEP-006.5–006.6. No self-hosted runner on either intended VM assumed or configured. Workstations author and publish; test instances consume authorized exact revisions and validate actual running plugin. A hosted smoke test does not replace native installation validation.
+
+NetBox official references https://netbox.readthedocs.io/en/stable/plugins/development/ and https://netbox.readthedocs.io/en/stable/plugins/installation/ support package-based plugin registration and installation/activation; stable documentation is not proof of target runtime compatibility. Determine exact NetBox/Python and required service versions, dependency constraints, package metadata, test isolation and permission fixtures after foundation prerequisites. No target versions selected. Issue #2–5 completion, authorized test environment readiness, compatible tooling, Actions policies, budget controls and separate implementation authorization are prerequisites. Preserve PC-013/014 deferred, RISK-001–007 open, RISK-008 limited to tested scenarios, IDEA-001 deferred, automatic PR template loading untested. RISK-001 manual gate remains; RISK-006 runtime compatibility remains; additional assessment observations (shared quota exhaustion, unavailable premium checks, dependency supply chain and runner isolation) are candidate design constraints, not new approved risk IDs or closures. No need for new material decision yet: assess tools and mechanisms in their assigned substeps, not select them now.
+
+### REQ-008 — Disposition
+
+REQ-001–007 assessed in documentary scope; AC-004 evidence prepared. Source findings distinguish capabilities from enabled state, illustrative costs from actual consumption and mandatory outcomes from optional automation. No implementation or tests executed; runtime tests not applicable to this assessment, future required tests remain not run. No new tool/technology selection, paid service, setting change, release, merge, issue closure or STEP-006.4 execution. REQ-008 documentary closure subject to readback and maintainer transition; no new material decision required. Working record remains authoritative for detailed assessment.
