@@ -25,6 +25,8 @@ Release preparation and publication follow the [versioning and release strategy 
 - DEC-006 proactive session continuity policy, including intermediate handovers and persistent checkpoints; documented on STEP-006 working branch.
 - Post-merge administrative reconciliation of STEP-005.
 
+- Consolidated CI/CD planning strategy, testing and quality/security profiles, non-executable workflow design and future implementation readiness plan; technical implementation pending.
+
 No installable plugin release is available yet.
 
 <!--
