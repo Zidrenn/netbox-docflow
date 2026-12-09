@@ -4,7 +4,7 @@
 
 - [Project Control](project/project-control.md)
 - [Execution Tracker](project/execution-tracker.md)
-- [Global Execution Plan — partial historical recovery](project/global-execution-plan.md)
+- [Global Execution Plan — historical recovery](project/global-execution-plan.md)
 - [Project Management](project/project-management.md)
 - [Product roadmap](../ROADMAP.md)
 
