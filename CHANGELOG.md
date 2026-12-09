@@ -22,6 +22,9 @@ Release preparation and publication follow the [versioning and release strategy 
 - Approved branching, commit and Pull Request, versioning and release, and evidence-based quality gate policies (DEC-002–005), including a reusable Pull Request template; integrated through PR #14.
 - Administrative reconciliation of STEP-004A and integration of the recovered approved Global Execution Plan.
 
+- DEC-006 proactive session continuity policy, including intermediate handovers and persistent checkpoints; documented on STEP-006 working branch.
+- Post-merge administrative reconciliation of STEP-005.
+
 No installable plugin release is available yet.
 
 <!--
