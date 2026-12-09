@@ -55,3 +55,11 @@ RISK-001–007 open; RISK-008 resolved only for six previously tested scenarios.
 ## Continuity and constraints
 
 Apply approved CONT-001–010 proactively, with persistent verified checkpoints and intermediate handover on the same branch and record when needed; no extra PR or branch for session changes. Original approval wording to be recovered and distinguished from documentary elaboration in STEP-006.2. Do not start plugin development, configure VMs, create/enable executable workflows, change settings, incur costs, create tags/releases, close Issue #7, commit to main, merge, or advance to STEP-007. Material decisions require individual maintainer approval. Official documentation and commits in English. Next gate: verify initial record and obtain maintainer approval of proposed planning criteria before STEP-006.2.
+
+## STEP-006-CP-002 — Authorization and historical recovery (2026-12-09)
+
+Maintainer approved AC-001–011, operational decomposition and STEP-006-CP-XXX naming; recognized STEP-006.1 completed and AC-001 satisfied; authorized ADM-001–008 only. Initial remote HEAD 16bf7b862a702ae440624852407c91d149fa2e6c and record blob 2d65ac9ee6223f82066e6687bef04d0ae492b056 independently read back, 11 criteria present. STEP-006.2 in progress. Maintainer requested concise practical approval summaries while retaining full repository evidence.
+
+ADM-001: verify baseline and predecessor evidence; ADM-002: reconcile predecessor execution and AC-010–011; ADM-003: reconcile integration metadata; ADM-004: recover DEC-006 provenance; ADM-005: formalize continuity principles; ADM-006: reconcile indexes and coordination records; ADM-007: validate preservation and consistency; ADM-008: checkpoint and report disposition. These are operational subdivisions of authorized scope.
+
+Historical recovery: Project Control proposal contained CONT-001–010 titles only; approval on 2026-12-09 explicitly required integration, preservation of DEC-001–005, preventive continuity, intermediate handovers and persistent checkpoints. Detailed operational directions supplied in STEP-006 authorization are authoritative for implementation; any English explanatory wording is documentary elaboration, not recovered verbatim historical rule text. No separate historical rule bodies recovered. Do not import Project Erica rule identifiers or represent them as DocFlow approvals.
