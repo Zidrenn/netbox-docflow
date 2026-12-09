@@ -58,6 +58,10 @@ NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, cen
 - Initialize a task branch and execution record before technical work; publish incremental checkpoints and reconcile evidence before requesting merge.
 - Deliver a handover to Project Control after verified maintainer merge.
 
+## Proactive session continuity (DEC-006)
+
+- Apply CONT-001–010 in the [working protocol](docs/project/working-protocol.md). Prepare intermediate handovers before continuity degrades beyond practical recovery; publish and verify a checkpoint, preserve authorization and outstanding work, and resume the same branch and record. A session transition is not activity closure.
+
 ## Working with assistants
 
 - Follow the maintainer's requested scope and proceed incrementally.
