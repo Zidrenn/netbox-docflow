@@ -7,7 +7,7 @@ Phase: PHASE-01 — Project Foundation & Governance.
 Coordination: 00 — Project Control.
 Predecessor: STEP-004A — Administrative Reconciliation.
 Governing decision: DEC-001.
-Status: In progress — STEP-005.6.
+Status: In progress — STEP-005.6 partially complete; GOV-005 recovery outstanding.
 Branch: `docs/repository-release-strategy`.
 
 ## Authorization and scope
@@ -23,7 +23,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | STEP-005.3 | Commit & Pull Request Standards | Completed; DEC-003 approved and formalized |
 | STEP-005.4 | Versioning & Release Strategy | Completed; DEC-004 approved and formalized |
 | STEP-005.5 | Release Gates & Definition of Done | Completed; DEC-005 approved and formalized |
-| STEP-005.6 | Governance Documentation | In progress |
+| STEP-005.6 | Governance Documentation | Partial; GOV-005 outstanding |
 | STEP-005.7 | Validation & Pull Request | Pending |
 | STEP-005.8 | Merge Verification & Session Handover | Pending |
 
@@ -37,8 +37,8 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | AC-004 | Versioning and release strategy formalized and approved | Satisfied |
 | AC-005 | Detailed Definition of Done approved | Satisfied |
 | AC-006 | Release gates defined and approved | Satisfied |
-| AC-007 | STEP-004A post-merge documentation reconciled | Pending |
-| AC-008 | Existing risks, limitations, dependencies and future ideas preserved | Baseline inspected; final verification pending |
+| AC-007 | STEP-004A post-merge documentation reconciled | Satisfied |
+| AC-008 | Existing risks, limitations, dependencies and future ideas preserved | Verified within STEP-005.6; final STEP-005.7 validation pending |
 | AC-009 | Incremental documentation validated | Pending |
 | AC-010 | Pull Request created and merged by the maintainer | Pending |
 | AC-011 | Merge verified and Session Handover delivered to Project Control | Pending |
@@ -542,3 +542,12 @@ DEC-001: 12 numbered rules, unchanged blob 23455a9b427f5fae2e0f27836bcf4534aa433
 - Project Control (b79e6b19a6248644828fd1ee0e7064c73519de26) and Execution Tracker (d804822ebd89a0d80b3b97dd2c74c766e7d03cb6) reconciled; STEP-004A Completed, STEP-005 In progress. Historical issue dependencies retained; no new board inspection implied. NetBox test instances distinguished from development workstations.
 - Root README navigation (f7bebf5bead7002cd79247d0ed8be71ca5495be5), Unreleased changelog (9c201304a49a2f7847e5e073e3c8f5cb2de669fc), documentation index (26ef48c6573677161ea9c7d0a54910db50a22da0). No version or release created.
 - GOV-004 and GOV-006–009 changes published; read-back and link verification follow. GOV-003 cross-document review remains in progress. Existing risk and future idea registers unchanged. No material policy change authorized or made.
+
+
+## Checkpoint 14 — GOV-010 validation and partial disposition (2026-12-09)
+
+At Checkpoint 13 c9b4785ae7d914e9de358fc28e23d3400c53472d, recursive tree is complete: 25 tracked files, 23 Markdown, LICENSE and .gitignore. All 23 Markdown blobs read at that exact revision in two batches and matched tree SHA; 87 relative Markdown link occurrences checked against tree paths, zero missing targets (file paths only; external URLs and anchors not tested). Risk and idea register blobs unchanged (549f6eda7f992905cc4326a332646ed6f9099949 and 971e8cdcc621d714d97ad539064d0222cd8144cd). DEC-001–005 integrity verified at Checkpoint 12; final tree comparison required at publication.
+
+GOV-001 Complete (inventory); GOV-002 Complete (232 approved rules preserved); GOV-003 Complete within recovered scope (canonical policy comparison and related references, current versus historical state reconciled; original plan gap remains GOV-005); GOV-004 Complete (PR #13 and predecessor closure); GOV-005 Partial (seven recovered phases, original activity table missing); GOV-006 Complete within recovered scope (tracker and control reconciled); GOV-007 Complete (risks, limitations, dependencies and deferred ideas preserved); GOV-008 Complete for relative file links (87 occurrences, zero missing); GOV-009 Complete (Unreleased and current project status); GOV-010 Partial checkpoint published, pending final read-back and disposition of GOV-005. AC-007 satisfied in documentary scope. AC-008 preservation verified at this checkpoint, final acceptance reconciliation remains STEP-005.7. AC-009–011 pending. No new material policy change made. Do not start STEP-005.7 or create PR without maintainer disposition of GOV-005 and authorization. No release, tag, CI/CD, merge, issue, VM or repository settings changes performed.
+
+Outstanding: obtain authoritative original Global Execution Plan from 00 — Project Control or explicit maintainer disposition of partial recovery; reconcile and validate before closing STEP-005.6. Historical phase count is not current progress. No full plan recovery claimed.
