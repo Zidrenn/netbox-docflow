@@ -7,7 +7,7 @@ Phase: PHASE-01 — Project Foundation & Governance.
 Coordination: 00 — Project Control.
 Predecessor: STEP-004A — Administrative Reconciliation.
 Governing decision: DEC-001.
-Status: In progress — STEP-005.6 partially complete; GOV-005 recovery outstanding.
+Status: In progress — STEP-005.6 completed; STEP-005.7 not started.
 Branch: `docs/repository-release-strategy`.
 
 ## Authorization and scope
@@ -23,7 +23,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | STEP-005.3 | Commit & Pull Request Standards | Completed; DEC-003 approved and formalized |
 | STEP-005.4 | Versioning & Release Strategy | Completed; DEC-004 approved and formalized |
 | STEP-005.5 | Release Gates & Definition of Done | Completed; DEC-005 approved and formalized |
-| STEP-005.6 | Governance Documentation | Partial; GOV-005 outstanding |
+| STEP-005.6 | Governance Documentation | Completed |
 | STEP-005.7 | Validation & Pull Request | Pending |
 | STEP-005.8 | Merge Verification & Session Handover | Pending |
 
@@ -551,3 +551,14 @@ At Checkpoint 13 c9b4785ae7d914e9de358fc28e23d3400c53472d, recursive tree is com
 GOV-001 Complete (inventory); GOV-002 Complete (232 approved rules preserved); GOV-003 Complete within recovered scope (canonical policy comparison and related references, current versus historical state reconciled; original plan gap remains GOV-005); GOV-004 Complete (PR #13 and predecessor closure); GOV-005 Partial (seven recovered phases, original activity table missing); GOV-006 Complete within recovered scope (tracker and control reconciled); GOV-007 Complete (risks, limitations, dependencies and deferred ideas preserved); GOV-008 Complete for relative file links (87 occurrences, zero missing); GOV-009 Complete (Unreleased and current project status); GOV-010 Partial checkpoint published, pending final read-back and disposition of GOV-005. AC-007 satisfied in documentary scope. AC-008 preservation verified at this checkpoint, final acceptance reconciliation remains STEP-005.7. AC-009–011 pending. No new material policy change made. Do not start STEP-005.7 or create PR without maintainer disposition of GOV-005 and authorization. No release, tag, CI/CD, merge, issue, VM or repository settings changes performed.
 
 Outstanding: obtain authoritative original Global Execution Plan from 00 — Project Control or explicit maintainer disposition of partial recovery; reconcile and validate before closing STEP-005.6. Historical phase count is not current progress. No full plan recovery claimed.
+
+
+## Checkpoint 15 — GOV-005 recovery and GOV-010 closure (2026-12-09)
+
+The maintainer supplied Global-Execution-Plan-Historical-Recovery(1).md from 00 — Project Control. Its complete retrieved text (sections 1–10, 373 rendered lines) is preserved in docs/project/global-execution-plan.md, followed by a separate integration note. The earlier partial recovery remains in Git history. Source provenance distinguishes original labels, translations, summaries and reconstructions; no verbatim standalone historical plan or fresh repository verification is claimed by the source.
+
+Recovery resolves all seven phase identifiers and fourteen originally defined top-level STEP identifiers (STEP-001–013 plus STEP-004A), eight STEP-005 substeps, eleven acceptance criteria, PC-001–014 historical dispositions and the first-release dependency sequence. PHASE-03–07 activity-level identifiers were intentionally not assigned in the original plan; exhaustive acceptance checklists for other activities were not defined there. These are original scope boundaries, not outstanding missing recovery. STEP-006 planning precedes STEP-007–010; its later CI implementation (issue #7, prerequisites #2–#5) is not a new numbered STEP. PC-013 and PC-014 remain deferred. Historical 5/7 phase progress is distinguished from current tracker state; STEP-005 remains in progress.
+
+Publication: plan 0f2d5558700e4ec0f3f1e9abec72b8f4bf7e81a1; Project Control dc4db06e1c50691d88f5c3652e1f86fcf3c49a39; tracker 8c9d5c0711578d39cca277c6cd985faa5c4e2149; index 2e82ea5bf396e3723114e308020493ce46b34566; changelog 0713727aed0dab974d706f682b6d0c7c727d0f3b. Read-back verifies exact retrieved source text, all 11 AC wordings, all eight substep titles, fourteen tracker identifiers, deferred obligations and updated references. No material changes to approved decisions or new activity authorization.
+
+GOV-005 Complete within originally approved plan scope; GOV-001–009 Complete; GOV-010 closure subject to final checkpoint read-back and link/integrity verification. STEP-005.6 completed in documentary scope upon verified checkpoint. AC-007 remains satisfied; AC-008 pre-validated, AC-009–011 pending final STEP-005.7–005.8 validation and integration. Preserve all prior risks and limitations. No PR, tag, release, CI/CD implementation or merge. STEP-005.7 not started.
