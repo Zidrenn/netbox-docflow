@@ -7,10 +7,10 @@
 | STEP-003 Documentation Foundation | Completed | PR #1 merged at 8ae99ab. |
 | STEP-004 Project Management | Completed | PR #12 merged at a6a2f389; inaugural handover received and accepted by Project Control (maintainer evidence). Six tests passed; #10–#11 closed and archived; see execution record. |
 | STEP-004A Administrative Reconciliation | Completed | PR #13 merged at cf37ef3b; eight documents verified, handover accepted at PC-CHECKPOINT-004. See [execution record](../execution/administrative-reconciliation.md); 27 labels, six milestones, general settings and four views reconciled. |
-| STEP-005 Repository & Release Strategy | In progress | Authorized; STEP-005.1–005.6 completed on working branch, DEC-002–005 approved; STEP-005.7 completed; PR #14 open for maintainer review. Maintainer merge and STEP-005.8 verification/handover pending. See [execution record](../execution/repository-release-strategy.md). |
-| STEP-006 CI/CD Planning & Implementation | Pending | Planning may precede implementation; issue #7 depends on #2–#5. |
+| STEP-005 Repository & Release Strategy | Completed | PR #14 merged at 32843c3; AC-001–011 satisfied and handover accepted by Project Control. See execution record and STEP-006.2 reconciliation. |
+| STEP-006 CI/CD Planning & Implementation | Planning in progress / Implementation pending | PC-CHECKPOINT-006; planning only on docs/ci-cd-planning; Issue #7 depends on #2–#5. See [execution record](../execution/ci-cd-planning.md). |
 
-The [Global Execution Plan](global-execution-plan.md) records the historical approval at PC-CHECKPOINT-004. All fourteen originally defined top-level STEP identifiers are recovered. PHASE-01 remains in progress (five of seven activities complete); STEP-006 planning precedes foundation implementation, and its CI implementation follows issues #2–#5. No separate STEP identifier was assigned to either part of STEP-006. PHASE-02–07 remain pending; detailed STEPs for PHASE-03–07 are intentionally deferred.
+The [Global Execution Plan](global-execution-plan.md) records the historical approval at PC-CHECKPOINT-004. All fourteen originally defined top-level STEP identifiers are recovered. PHASE-01 remains in progress (six of seven activities complete; STEP-006 planning in progress, implementation pending); STEP-006 planning precedes foundation implementation, and its CI implementation follows issues #2–#5. No separate STEP identifier was assigned to either part of STEP-006. PHASE-02–07 remain pending; detailed STEPs for PHASE-03–07 are intentionally deferred.
 
 ## v0.1.0 implementation
 
