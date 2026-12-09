@@ -53,6 +53,8 @@ Additional documentation workflows may be introduced as independent modules base
 
 ## Release gates
 
+Follow the approved [versioning and release strategy (DEC-004)](docs/project/versioning-release-strategy.md). Milestones are planned scope, not published releases; development and optional pre-release validation do not imply release authorization. Apply the approved [release gates and Definition of Done (DEC-005)](docs/project/release-gates-definition-of-done.md), including final integrated revision validation, separate authorization and post-publication verification.
+
 Each milestone should have a reviewed pull request, documented validation results, an updated changelog, and an explicit compatibility statement where applicable. No release is published without maintainer approval. Security and data-integrity requirements apply from the first relevant feature, not only at v1.0.0.
 
 Track implementation tasks in GitHub Issues and milestones as they are established. Do not treat unchecked or untested roadmap items as available functionality.

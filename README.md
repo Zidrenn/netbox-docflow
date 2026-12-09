@@ -49,7 +49,7 @@ The project is in its foundation phase. See [CONTRIBUTING.md](CONTRIBUTING.md) f
 
 ## Project governance
 
-See [Project Control](docs/project/project-control.md), [Working Protocol](docs/project/working-protocol.md) and [Project Management](docs/project/project-management.md) for coordination and contribution workflow.
+See [Governance documentation](docs/README.md) for Project Control, approved policies, execution records, risks and the recovered approved Global Execution Plan.
 
 ## License
 

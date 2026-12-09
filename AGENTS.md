@@ -7,12 +7,14 @@ NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, cen
 ## Collaboration and Git
 
 - Use English for source code, repository documentation, commits, issues, and pull requests.
-- Never commit directly to main. Use a task-specific branch (feature/, fix/, docs/, or chore/).
-- Use Conventional Commits and keep changes focused.
-- Open pull requests describing scope, validation, risks, and remaining work.
+- Never commit directly to main. Use a task-specific branch under the approved [branching strategy (DEC-002)](docs/project/branching-strategy.md).
+- Follow the approved [commit and Pull Request standards (DEC-003)](docs/project/commit-pull-request-standards.md), including Conventional Commits, focused changes, evidence and traceability.
+- Open pull requests using the [Pull Request template](.github/pull_request_template.md), describing scope, validation, risks, and remaining work. Use non-closing issue references by default.
 - Do not merge pull requests, publish releases, change repository settings, or make the repository public without explicit maintainer authorization.
 - Branch protection is currently not enforced; respect these rules regardless.
 - Inspect existing files before changing them. Preserve unrelated work and do not overwrite or revert changes without authorization.
+
+- Distinguish development workstations from NetBox test instances. Follow DEC-002 for publishing, selecting and recording tested revisions; never assume environment readiness.
 
 ## Architecture and compatibility
 
@@ -35,6 +37,8 @@ NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, cen
 
 ## Quality and testing
 
+- Apply the approved [release gates and Definition of Done (DEC-005)](docs/project/release-gates-definition-of-done.md), including scope-proportionate validation, evidence and explicit disposition of deferred obligations. Failed mandatory checks and unresolved material blockers prevent readiness.
+
 - Add regression tests for bug fixes and tests for new behavior as infrastructure becomes available.
 - Cover successful operations, invalid inputs, permission restrictions, dry-run side effects, rollback, and relevant concurrency risks.
 - Run applicable checks before proposing a merge, including NetBox system checks and targeted tests when the environment supports them.
@@ -43,10 +47,10 @@ NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, cen
 
 ## Releases
 
-- Use Semantic Versioning and maintain a changelog.
+- Follow the approved [versioning and release strategy (DEC-004)](docs/project/versioning-release-strategy.md), including Semantic Versioning, PEP 440-compatible package metadata and changelog maintenance.
 - Keep package and plugin version metadata consistent.
 - Document breaking changes, compatibility, and installation or upgrade requirements.
-- Do not publish a release until its scope and validation have been reviewed and approved by the maintainer.
+- Do not publish a release until its scope and validation have been reviewed and approved by the maintainer. Merge, tag creation, release publication, distribution and repository visibility require their respective explicit authorizations.
 
 ## Project continuity (DEC-001)
 

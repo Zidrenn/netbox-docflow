@@ -17,8 +17,10 @@ For features, describe the problem, the proposed workflow, and why it would bene
 
 ## Development workflow
 
+Follow the approved [branching strategy (DEC-002)](docs/project/branching-strategy.md), including branch naming, incremental checkpoints and synchronization.
+
 1. Start from an up-to-date main branch.
-2. Create a task-specific branch, such as feature/ipam-workflow, fix/prefix-validation, docs/installation, or chore/project-foundation.
+2. Create a task-specific branch, such as feature/issue-3-plugin-config or docs/repository-release-strategy; include the related issue number when applicable.
 3. Make focused changes and add or update relevant tests and documentation.
 4. Run available checks and record their results.
 5. Push the branch and open a pull request targeting main.
@@ -26,7 +28,11 @@ For features, describe the problem, the proposed workflow, and why it would bene
 
 Never commit directly to main. The project uses squash merging to keep the main branch history focused. External contributors may use a fork when the repository becomes public.
 
+Development workstations author and publish code. Authorized non-production NetBox test instances consume the intended published revision, including working branches before merge. Record the exact tested commit, runtime versions and outcome. Updating a checkout alone does not establish that the running plugin has been updated.
+
 ## Commit messages
+
+Follow the approved [commit and Pull Request standards (DEC-003)](docs/project/commit-pull-request-standards.md). Use meaningful incremental commits, optional scopes and non-closing issue references where applicable.
 
 Use Conventional Commits in English, for example:
 
@@ -50,11 +56,15 @@ Use Conventional Commits in English, for example:
 
 ## Testing
 
+Follow the approved [release gates and Definition of Done (DEC-005)](docs/project/release-gates-definition-of-done.md). Select applicable technical or documentary checks, record actual evidence and distinguish Not run from Not applicable. Required checks are not waived by unavailable automation.
+
 New features should include relevant tests; bug fixes should include regression tests where practical. Cover successful operations, invalid inputs, permissions, dry-run behavior, and rollback as applicable. Assess concurrency risks for write workflows.
 
 Run the relevant NetBox system checks and automated tests once the development infrastructure is available. Report actual results and explicitly identify checks that could not be run. Do not claim unsupported compatibility or unverified functionality.
 
 ## Pull requests
+
+Use the [Pull Request template](.github/pull_request_template.md) and follow DEC-003 for traceability, evidence, review and issue closure. Automated enforcement is not implied by this policy.
 
 Include:
 
@@ -66,6 +76,10 @@ Include:
 - Screenshots for relevant UI changes, using synthetic or sanitized data.
 
 Keep pull requests focused. Only the maintainer may authorize merges and releases.
+
+## Versioning and releases
+
+Follow the approved [versioning and release strategy (DEC-004)](docs/project/versioning-release-strategy.md). Development revisions may be tested without publishing a release. Maintain consistent package and plugin version metadata, record notable changes under Unreleased, and declare only validated compatibility. Do not infer version changes or release authorization from commit types. The maintainer retains authority over tagging and publication.
 
 ## Licensing
 

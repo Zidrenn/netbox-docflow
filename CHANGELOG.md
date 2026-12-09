@@ -4,6 +4,8 @@ All notable changes to NetBox DocFlow will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+Release preparation and publication follow the [versioning and release strategy (DEC-004)](docs/project/versioning-release-strategy.md).
+
 ## [Unreleased]
 
 ### Added
@@ -16,6 +18,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Initial security policy and vulnerability reporting guidance (`SECURITY.md`).
 
 - Project management documentation, approved DEC-001 continuity protocol, execution tracker, risk register and deferred automation initiative.
+
+- Approved branching, commit and Pull Request, versioning and release, and evidence-based quality gate policies (DEC-002–005), including a reusable Pull Request template; pending integration of STEP-005.
+- Administrative reconciliation of STEP-004A and integration of the recovered approved Global Execution Plan.
 
 No installable plugin release is available yet.
 

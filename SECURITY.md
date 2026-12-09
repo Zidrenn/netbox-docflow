@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-NetBox DocFlow is in early development. No installable release is currently available, and no version is formally supported yet. This section will be updated when releases and their support policies are established.
+NetBox DocFlow is in early development. No installable release is currently available, and no version is formally supported yet. This section will be updated when releases and their support policies are established, in accordance with the [versioning and release strategy (DEC-004)](docs/project/versioning-release-strategy.md). No parallel maintenance, fixed support duration or remediation SLA is implied.
 
 ## Reporting a vulnerability
 
