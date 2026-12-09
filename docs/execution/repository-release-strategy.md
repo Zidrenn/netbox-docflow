@@ -7,7 +7,7 @@ Phase: PHASE-01 — Project Foundation & Governance.
 Coordination: 00 — Project Control.
 Predecessor: STEP-004A — Administrative Reconciliation.
 Governing decision: DEC-001.
-Status: In progress — STEP-005.6 completed; STEP-005.7 not started.
+Status: In progress — STEP-005.7.
 Branch: `docs/repository-release-strategy`.
 
 ## Authorization and scope
@@ -24,7 +24,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | STEP-005.4 | Versioning & Release Strategy | Completed; DEC-004 approved and formalized |
 | STEP-005.5 | Release Gates & Definition of Done | Completed; DEC-005 approved and formalized |
 | STEP-005.6 | Governance Documentation | Completed |
-| STEP-005.7 | Validation & Pull Request | Pending |
+| STEP-005.7 | Validation & Pull Request | In progress |
 | STEP-005.8 | Merge Verification & Session Handover | Pending |
 
 ## Acceptance criteria
@@ -562,3 +562,8 @@ Recovery resolves all seven phase identifiers and fourteen originally defined to
 Publication: plan 0f2d5558700e4ec0f3f1e9abec72b8f4bf7e81a1; Project Control dc4db06e1c50691d88f5c3652e1f86fcf3c49a39; tracker 8c9d5c0711578d39cca277c6cd985faa5c4e2149; index 2e82ea5bf396e3723114e308020493ce46b34566; changelog 0713727aed0dab974d706f682b6d0c7c727d0f3b. Read-back verifies exact retrieved source text, all 11 AC wordings, all eight substep titles, fourteen tracker identifiers, deferred obligations and updated references. No material changes to approved decisions or new activity authorization.
 
 GOV-005 Complete within originally approved plan scope; GOV-001–009 Complete; GOV-010 closure subject to final checkpoint read-back and link/integrity verification. STEP-005.6 completed in documentary scope upon verified checkpoint. AC-007 remains satisfied; AC-008 pre-validated, AC-009–011 pending final STEP-005.7–005.8 validation and integration. Preserve all prior risks and limitations. No PR, tag, release, CI/CD implementation or merge. STEP-005.7 not started.
+
+
+## Checkpoint 16 — STEP-005.7 initialization (2026-12-09)
+
+Maintainer recognized STEP-005.6 closure, approved recovery and AC-007, authorized VAL-001–010 and one final PR only after satisfactory validation. Preserve DEC-001–005, present material findings for approval, reconcile AC-001–009, apply DEC-005 pre-merge gates. No merge, tags, releases or CI/CD implementation authorized. Baseline: Checkpoint 15 0475d530a97c99178c0dba202330d133c1f91c0b; main cf37ef3bc793791d0683c00aae0e946632a45e3b; 50 ahead, zero behind, 19 changed documentation files; no open PRs. Plan: VAL-001 repository; VAL-002 full scope; VAL-003 policy integrity; VAL-004 plan; VAL-005 obligations; VAL-006 checkpoints; VAL-007 AC reconciliation; VAL-008 PR compliance; VAL-009 pre-merge gates; VAL-010 PR creation and verification. Human approval and post-merge criteria remain separate.
