@@ -21,6 +21,8 @@ DEC-002–005 are approved and integrated into main through PR #14 (32843c319e79
 
 - [DEC-006 — Proactive Session Continuity](project/working-protocol.md#dec-006--proactive-session-continuity) — approved; documented on STEP-006 branch, integration pending maintainer merge.
 
+- [CI/CD Planning Strategy](project/ci-cd-strategy.md) — approved planning scope; technical implementation pending.
+
 ## Execution evidence
 
 - [Project Management](execution/project-management.md)
