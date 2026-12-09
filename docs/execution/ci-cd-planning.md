@@ -133,3 +133,57 @@ REQ-001–007 assessed in documentary scope; AC-004 evidence prepared. Source fi
 ## STEP-006-CP-007 — Testing strategy authorization (2026-12-09)
 
 Maintainer recognized STEP-006.3 complete and AC-004 satisfied; authorized STEP-006.4 and TST-PLAN-001–008 only. Previous HEAD verified. Preserve DEC-001–006, risks and obligations; no implementation, merge or STEP-006.5. Operational subdivisions: 001 scope and baseline; 002 test levels and candidate harness; 003 foundation scenarios; 004 permission and data integrity scenarios; 005 compatibility and environments; 006 evidence and acceptance gates; 007 strategy proposal and material decisions; 008 validation and checkpoint. Prior cost clarification: USD 12 is monthly included compute allowance, not a subscription fee or cash credit; at USD 0.006/min, 800 standard Linux job minutes represent USD 4.80 of eligible usage, subject to shared account allowance and storage costs. Reconfirmed official GitHub billing documentation on 2026-12-09. No expenditure authorized.
+
+
+## STEP-006-CP-008 — Testing strategy proposal (2026-12-09)
+
+### TST-PLAN-001–002 — Scope and test levels
+
+Trace to CI-R01–09/12, TST-001–012, BR-040–046, VR-030–036 and Issue #7. The initial v0.1.0 foundation covers Python package, PluginConfig, navigation, landing page, native installation and repeatable PR validation. Future IPAM write workflows are not implemented or assumed available. The following layered strategy is proposed for maintainer approval (AC-005); no test framework is selected definitively.
+
+| Level | Purpose | Candidate execution |
+|---|---|---|
+| Unit | Pure logic, configuration validation and boundaries without external services where feasible | Python unittest or pytest; choose after package/runtime discovery |
+| Integration | Real NetBox/Django registration, URL resolution, templates, database and permissions | Native Django test runner/TestCase or pytest-django with compatible NetBox bootstrap |
+| Smoke | Build/install package, load plugin, system check, landing page and navigation | Isolated CI runtime where supported; repeat relevant checks on native instance |
+| Regression | Reproduce defects and protect previously validated behavior | Add targeted tests at appropriate level, retain them in future runs |
+| Installation/lifecycle | Native install, activation, restart, upgrade/removal/rollback as applicable | Authorized isolated NetBox test instance; exact installed revision verified |
+| Compatibility | Validate explicitly declared runtime combinations | Controlled version matrix only after target versions discovered |
+
+Django native testing is a strong candidate because NetBox is a Django application; pytest and pytest-django are alternatives, not selected dependencies. Django TestCase is suitable for many ORM scenarios; TransactionTestCase or equivalent real transaction-boundary testing is needed where commit/rollback or concurrent visibility is material. Never infer transactional correctness from a test wrapper that itself rolls back. Mock only external boundaries or isolated unit dependencies; do not mock away the actual integration behavior under test. No arbitrary coverage percentage mandated. Official references consulted 2026-12-09: https://netbox.readthedocs.io/en/stable/plugins/development/ ; https://netbox.readthedocs.io/en/stable/development/getting-started/ ; https://docs.djangoproject.com/en/5.2/topics/testing/tools/ ; https://netbox.readthedocs.io/en/stable/plugins/installation/ . Django 5.2 source illustrates test APIs; it is not a selected or verified target version. Match documentation to actual NetBox runtime before implementation.
+
+### TST-PLAN-003–004 — Scenario inventory
+
+Local planning identifiers, not executed tests or new approved requirements. Applicability follows actual scope and existing governance.
+
+| ID | Scenario and expected evidence | Phase / trace |
+|---|---|---|
+| TP-001 | Package builds, metadata consistent, expected package data included, install/import from clean environment | Foundation; #2/#7, TST-002/008 |
+| TP-002 | PluginConfig registered, configuration loads, system checks succeed | Foundation; #3/#7, TST-002 |
+| TP-003 | Navigation and named routes resolve; landing page renders using native conventions; no unsupported feature claims | Foundation; #4/#5/#7, TST-003 |
+| TP-004 | Anonymous and unauthorized users cannot bypass applicable authorization via direct URLs; permitted users obtain intended access; navigation visibility consistent with actual policy | Foundation; #4/#5/#7, TST-005 |
+| TP-005 | Valid and invalid configuration/input behavior and boundaries as applicable; no unexpected exceptions | Foundation/ongoing; TST-004/008 |
+| TP-006 | Regression reproduces known defect before fix where feasible, verifies fix and retains test | Ongoing; TST-004 |
+| TP-007 | Native install/enable/restart and running revision confirmed; removal/recovery checked according to approved procedure | #6/#8, TST-002/008, BR-045 |
+| TP-008 | Repeat checks for each declared NetBox/Python/deployment combination; record actual versions and results | #8/release, TST-009, VR-030–036 |
+| TP-009 | Future writes: dry-run changes no persistent data, including related objects and relevant side effects; confirmation required and stale plans revalidated | Future applicable write scope; TST-006 |
+| TP-010 | Future writes: validate permissions on every affected object/action, invalid input and direct auxiliary endpoint access; denied operations leave state unchanged | Future applicable write scope; TST-005–007 |
+| TP-011 | Future writes: force failure mid-operation and verify atomic rollback; reuse existing objects without silent changes; verify native uniqueness and duplicate handling | Future applicable write scope; TST-006/007 |
+| TP-012 | Future writes: test relevant simultaneous operations, transaction visibility and conflicts using isolated connections and realistic backend; no unsupported concurrency claim | Future applicable write scope; TST-007 |
+| TP-013 | Upgrade/removal and migration recovery where relevant, explicit irreversible operations and backup/restore requirements | Applicable lifecycle scope; TST-008, VR-035 |
+| TP-014 | Documentary-only diff: accuracy, links, identifiers, provenance, scope and unchanged approved wording | Documentary PR; TST-011 |
+| TP-015 | Final integrated release revision revalidated, artifact content/integrity and install evidence tied to exact commit | Release scope; RLG-003–010 |
+
+TP-009–012 are deferred in implementation scope until relevant functionality exists, not waived. No production data, employer materials, shared production database or real credentials in tests. Synthetic fixtures, isolated test databases and separate service configuration required. Verify actual permission model before defining expected HTTP status codes or permission names. No claims of tested scenarios.
+
+### TST-PLAN-005 — Environment and compatibility strategy
+
+Three distinct roles: development workstation authors/publishes; isolated automated runner validates repeatable checks against exact revision; authorized native NetBox test instance validates installation, activation, real runtime and lifecycle. The two intended test instances are unverified and neither is configured here. Workplace authorization required. Do not equate runner success with native runtime success or claim two environments are required for every PR; validate every declared supported combination before support claim. Start with one verified native target as baseline candidate, expand matrix only after evidence and approval. Discover NetBox, Python, Django, PostgreSQL, Redis and relevant OS/deployment versions from actual environment and upstream requirements, not latest-version assumptions. No Docker deployment support introduced; isolated CI service containers, if later proposed, are test infrastructure only and do not imply plugin Docker support.
+
+### TST-PLAN-006 — Evidence and gates
+
+For each scenario record ID, related issue/requirement, exact commit SHA, environment/runtime/service versions, test method, actual command or manual procedure, expected/actual result, status, sanitized evidence reference and reviewer where applicable. Status Pass/Fail/Not run/Not applicable/Pending under GAT-001–009. Not applicable requires scope reason; unavailable applicable test is Not run, not Pass. Failed or missing mandatory applicable evidence blocks readiness; permitted non-blocking deferral requires explicit documented disposition and approval, never waives mandatory controls. Re-run affected tests after material changes and validate integrated release revision separately. PR automation reports evidence; maintainer retains merge authority. No automatic release/tag or Issue #7 closure.
+
+### TST-PLAN-007–008 — Proposed material decision and disposition
+
+Propose layered testing with automated repeatable unit/integration/smoke/regression validation and separate native installation/lifecycle validation, evidence-based compatibility matrix, mandatory applicable permission/data-integrity checks, no fixed coverage quota. This is a strategy approval, not approval of a specific runner, framework, version, infrastructure or cost. TST-PLAN-001–007 assessment and proposal completed; TST-PLAN-008 documentary verification pending readback and maintainer strategy approval. AC-005 pending approval. Preserve all prior decisions, risks and obligations, including RISK-001–007 open, RISK-008 previously tested scenarios only, IDEA-001 deferred, PC-013/014 deferred, automatic PR template loading and environments unverified. No executable files, tests, VM changes, workflows, merge or STEP-006.5. Initial CP-007 immediate equality readback returned false; subsequent independent read confirmed expected HEAD and full appended authorization text; no assumption of byte equality from that initial response. Continue using exact verified checkpoint.
