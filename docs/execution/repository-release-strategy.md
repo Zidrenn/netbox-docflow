@@ -7,7 +7,7 @@ Phase: PHASE-01 — Project Foundation & Governance.
 Coordination: 00 — Project Control.
 Predecessor: STEP-004A — Administrative Reconciliation.
 Governing decision: DEC-001.
-Status: In progress — STEP-005.5 completed; STEP-005.6 not started.
+Status: In progress — STEP-005.6.
 Branch: `docs/repository-release-strategy`.
 
 ## Authorization and scope
@@ -23,7 +23,7 @@ The maintainer approved the Global Execution Plan in Project Control, recognized
 | STEP-005.3 | Commit & Pull Request Standards | Completed; DEC-003 approved and formalized |
 | STEP-005.4 | Versioning & Release Strategy | Completed; DEC-004 approved and formalized |
 | STEP-005.5 | Release Gates & Definition of Done | Completed; DEC-005 approved and formalized |
-| STEP-005.6 | Governance Documentation | Pending |
+| STEP-005.6 | Governance Documentation | In progress |
 | STEP-005.7 | Validation & Pull Request | Pending |
 | STEP-005.8 | Merge Verification & Session Handover | Pending |
 
@@ -517,3 +517,12 @@ Maintainer approval, 2026-12-07: Option B — Layered Evidence-Based Gates, RDY-
 - Documentary validation only. No plugin development, VM configuration, CI/CD implementation, repository settings changes, issues, PR creation, tag, release or merge. RISK-001–007 remain Open; RISK-008 Resolved for tested scenarios only; IDEA-001 Deferred / Non-blocking. VM synchronization remains deferred. No actual release gate or technical readiness is asserted.
 - Global Execution Plan recovery and STEP-004A post-merge reconciliation remain pending. Final cross-document reconciliation remains assigned to STEP-005.6–005.7.
 - Next: STEP-005.6 — Governance Documentation, not started; present closure to maintainer first.
+
+
+## Checkpoint 11 — STEP-005.6 initialization (2026-12-09)
+
+Maintainer recognized STEP-005.5 and AC-005–006, authorized GOV-001–010, recovery of the approved Global Execution Plan without invention, STEP-004A reconciliation, incremental checkpoints and preservation of DEC-001–005 and all obligations. Material changes require approval. No final PR, release, tag, CI/CD or merge authorized.
+
+Baseline verified: HEAD 959ce3ae813449cee5cecd9af7d98b68179d85e8, main cf37ef3bc793791d0683c00aae0e946632a45e3b, 33 ahead / 0 behind, 13 changed files. PR #13 independently confirmed merged at 2026-12-07 15:01:22 UTC. Initial inspection confirms stale current-state statements in project-control, execution-tracker and administrative-reconciliation. Preserve historical checkpoints.
+
+Plan: GOV-001 inventory; GOV-002 DEC integrity; GOV-003 consistency; GOV-004 predecessor reconciliation; GOV-005 approved Global Execution Plan recovery; GOV-006 tracker/control; GOV-007 risks and deferred obligations; GOV-008 references/navigation; GOV-009 changelog/status; GOV-010 checkpoint validation. Partial conversational recovery establishes PHASE-01–07 names and planned versions, historical PHASE-01 5/7 completed and other phases pending, but not yet the complete original activity identifiers or wording. Do not invent missing information or represent a partial recovery as complete. No new governance decision proposed.
