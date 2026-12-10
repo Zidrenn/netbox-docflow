@@ -39,7 +39,7 @@ Before the PR, reconcile all records and explain any deviation. After maintainer
 
 ## DEC-006 — Proactive Session Continuity
 
-Status: Approved in Project Control on 2026-12-09; documented on STEP-006 working branch, pending integration into main. Supplements DEC-001 without replacing its twelve rules. DEC-002–005 remain unchanged in normative content.
+Status: Approved in Project Control on 2026-12-09; integrated into main through PR #15 (5b67ed6878d172a0c4d4023c170532921e554f7c), 2026-12-09. Supplements DEC-001 without replacing its twelve rules. DEC-002–005 remain unchanged in normative content.
 
 ### Approved titles and operational elaboration
 
