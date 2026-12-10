@@ -59,3 +59,7 @@ The original proposal contained the following ten identifiers and titles, approv
 ### Application to session transitions
 
 Use the activity title followed by incrementing session suffixes, e.g. STEP-006 - CI/CD Planning & Implementation, STEP-006/2 - CI/CD Planning & Implementation, STEP-006/3 - CI/CD Planning & Implementation. Continue incrementally as required. An intermediate handover records project/activity, branch, exact verified commit, authorization, completed and remaining work, decisions, evidence, requirements, risks, limitations, obligations and successor initialization instructions. If checkpoint publication or verification fails, disclose the blocker and do not claim a verified checkpoint. Keep the final activity handover distinct.
+
+## Official NetBox development alignment (DEC-007)
+
+Apply PKG-017 from [Decision Register](decisions.md) across all subsequent plugin activities: consult official version-specific NetBox guidance, use documented supported extension interfaces, preserve core integrity, and escalate material conflicts before implementation. This supplements DEC-001–006 without changing their rules. Approval and integration status are recorded in DEC-007.
