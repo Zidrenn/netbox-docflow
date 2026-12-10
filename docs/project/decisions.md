@@ -44,7 +44,7 @@ Canonical rules: [release-gates-definition-of-done.md](release-gates-definition-
 
 ## DEC-006 — Proactive Session Continuity
 
-Status: Approved by maintainer in 00 — Project Control on 2026-12-09; documented on STEP-006 working branch, pending integration into main.
+Status: Approved by maintainer in 00 — Project Control on 2026-12-09; integrated into main through PR #15 (5b67ed6878d172a0c4d4023c170532921e554f7c), 2026-12-09.
 
 Approval evidence (original Portuguese): "Aprovo a DEC-006 — Proactive Session Continuity, incluindo os princípios CONT-001–010 apresentados. Integra esta metodologia na documentação oficial do NetBox DocFlow durante a próxima atividade autorizada, preservando integralmente a DEC-001–005. Aplica a continuidade preventiva, os Intermediate Session Handovers e os checkpoints persistentes a todas as futuras atividades do projeto."
 
