@@ -1,0 +1,93 @@
+# STEP-007 — Python Package Structure
+
+## Authorization and baseline
+
+- Project: NetBox DocFlow; repository: Zidrenn/netbox-docflow.
+- Phase: PHASE-02 — Plugin Foundation; milestone: v0.1.0; related issue: #2 (non-closing reference).
+- Authorization: PC-CHECKPOINT-008, 2026-12-10; dedicated session STEP-007.
+- Governing decisions: DEC-001–006 (242 rules/principles); preserve the 68 STEP-006 planning elements.
+- Baseline main: 5b67ed6878d172a0c4d4023c170532921e554f7c.
+- Working branch: `feature/issue-2-python-package-structure`.
+- Predecessor: STEP-006 Planning Completed / Implementation Pending; PR #15 merged at the baseline SHA, verified directly. Project Control accepted its handover. Historical final reviewed revision 75016e770826f20d276700d6b5a7b500f75b1824, STEP-006-CP-021, merge timestamp 2026-12-09 14:49:59 UTC, 14/14 changed files and 27/27 tracked files verified, zero discrepancies, branch deletion verified, AC-001–011 satisfied in planning scope: these detailed closure facts are supplied by the accepted handover, not independently retested here. Issue #7 remains open.
+- Maintainer authorization (original): "Reconheço o encerramento da componente de planeamento do STEP-006 e a integração da DEC-006. Autorizo o início do STEP-007 — Python Package Structure numa conversa dedicada, conforme o âmbito proposto, aplicando integralmente a DEC-001–006. Autorizo a reconciliação documental pós-merge do STEP-006 e a avaliação da prontidão técnica dos ambientes. Preserva todas as decisões, riscos, limitações e obrigações diferidas. Não avances para o STEP-008 nem implementes CI/CD."
+- Initialization approval (original): "Aprovo a resolução de FIND-001 através da branch `feature/issue-2-python-package-structure`. Preserva integralmente a BR-014. Aprovo o plano STEP-007.1–9 e os critérios AC-001–013. Conclui a revisão documental, verifica a inexistência de conflitos, inicializa a branch autorizada e publica e verifica o checkpoint inicial do STEP-007.1. Preserva todas as decisões, riscos e obrigações. Não avances para o STEP-007.2 nem inicies implementação técnica."
+
+## Scope and constraints
+
+Establish the minimal installable independent Python package for the planned v0.1.0 foundation, including approved packaging metadata, required package data, build and installation evidence, documentation and changelog. Reconcile STEP-006 administrative carryover in STEP-007.2; assess actual environment readiness in STEP-007.3. Material technical and architecture decisions require maintainer approval before implementation. No definitive backend, layout, dependencies, tool versions or compatibility range selected. Native installation is the initial target; Docker and PyPI publication excluded. No NetBox PluginConfig, navigation, landing page, database models, IPAM workflows or future functional modules; no modification of NetBox core, executable CI/CD, workflow enablement, settings changes, expenditure, package publication, release, tag, direct main commit, merge or STEP-008. No workplace resource use without authorization. No material infrastructure changes without explicit approval. Preserve historical Global Execution Plan (all seven phases and fourteen original top-level STEP identifiers). No new top-level STEP.
+
+## Issue #2 source requirements
+
+Issue #2 is open, milestone 1, high priority/core feature, no comments, no declared issue dependencies. The following local reference identifiers map the original acceptance criteria without modifying the issue:
+
+| Reference | Original criterion | STEP criteria |
+|---|---|---|
+| ISS-AC-001 | Inspect the native test instance and record actual NetBox and Python versions. | AC-003 |
+| ISS-AC-002 | Add pyproject.toml and the netbox_docflow package with consistent initial version metadata. | AC-004–006 |
+| ISS-AC-003 | Include package data as required for templates and static assets. | AC-007 |
+| ISS-AC-004 | Verify package build and installation in the NetBox virtual environment without modifying NetBox core. | AC-008–009 |
+| ISS-AC-005 | Document results and update the changelog. | AC-011 |
+
+A generic isolated Python environment alone does not satisfy ISS-AC-004. At least one suitable authorized native test instance is required before closure. Both intended instances need not be simultaneously available unless applicable validation establishes that requirement.
+
+## Approved execution plan
+
+| Activity | Scope | Initial disposition |
+|---|---|---|
+| STEP-007.1 | Repository Assessment & Initialization: inspect documentation, predecessor, issue, readiness, overlap; initialize branch and execution record; approve plan and criteria; publish and verify checkpoint. | In progress until remote readback |
+| STEP-007.2 | Administrative Carryover: reconcile PR #15, accepted handover, AC-010–011, DEC-006 integration metadata, tracker and Project Control; retain history and implementation pending. | Pending authorization |
+| STEP-007.3 | Development Environment & Technical Readiness: inventory workstations, Git/Python/editor/tooling, authentication and synchronization, distinguish test instances, verify permissions and actual versions; assess PC-013/014 and blockers. | Pending |
+| STEP-007.4 | Python Packaging Requirements & Technical Decisions: consult current official Python/NetBox documentation; evaluate pyproject, build backend, naming, version metadata, dependencies, Python compatibility, Build/Twine; preserve SemVer/PEP 440; approve material choices. | Pending |
+| STEP-007.5 | Package Architecture & Directory Structure: evaluate source layouts, package boundaries, modules, test and documentation/configuration placement; avoid premature abstractions; approve architecture before implementation. | Pending |
+| STEP-007.6 | Python Package Implementation: implement only approved minimal package, metadata and packaging configuration; incremental documentation and verified checkpoints. | Pending |
+| STEP-007.7 | Package Validation & Testing: build, inspect artifacts, isolated/native installation, applicable quality/security checks, exact commands, versions, revision and results; distinguish package validation from NetBox runtime support. | Pending |
+| STEP-007.8 | Documentation & Acceptance Criteria Reconciliation: reconcile architecture, criteria, traceability, changelog, risks and pre-merge gates; submit material findings. | Pending |
+| STEP-007.9 | Pull Request & Session Handover: one focused PR using approved template; maintainer review/merge; independently verify integrated revision and branch cleanup, reconcile issue and deliver handover. | Pending |
+
+## Approved acceptance criteria
+
+| ID | Criterion | STEP | Status at publication |
+|---|---|---|---|
+| AC-001 | Repository assessment, authorized branch and verified initial execution checkpoint. | 007.1 | Pending remote readback |
+| AC-002 | STEP-006 post-merge administrative reconciliation completed. | 007.2 | Pending |
+| AC-003 | Development environment and native NetBox test instance readiness verified. | 007.3 | Pending |
+| AC-004 | Python packaging requirements evaluated and material technical decisions approved. | 007.4 | Pending |
+| AC-005 | Package architecture and directory structure approved. | 007.5 | Pending |
+| AC-006 | Minimal Python package and packaging configuration implemented with consistent version metadata. | 007.6 | Pending |
+| AC-007 | Required package data configuration implemented and validated. | 007.6–7 | Pending |
+| AC-008 | Package build and distribution artifact validation successfully executed. | 007.7 | Pending |
+| AC-009 | Package installation verified in an authorized native NetBox virtual environment without modifying NetBox core. | 007.7 | Pending |
+| AC-010 | Applicable quality, security and technical checks executed and evidenced. | 007.7 | Pending |
+| AC-011 | Documentation, changelog, traceability and pre-merge gates reconciled. | 007.8 | Pending |
+| AC-012 | Single Pull Request submitted in accordance with DEC-001–006. | 007.9 | Pending |
+| AC-013 | Maintainer merge, integrated revision, branch cleanup, Issue #2 disposition and final Session Handover verified. | 007.9 | Pending |
+
+## Documentary assessment and findings
+
+Consulted 21 named files on main: AGENTS.md, README.md, ROADMAP.md, CONTRIBUTING.md, SECURITY.md, CHANGELOG.md, docs/README.md, docs/project/global-execution-plan.md, project-control.md, execution-tracker.md, working-protocol.md, decisions.md, risks.md, future-ideas.md, branching-strategy.md, commit-pull-request-standards.md, versioning-release-strategy.md, release-gates-definition-of-done.md, ci-cd-strategy.md, docs/execution/ci-cd-planning.md and .github/pull_request_template.md (project filenames relative to docs/project/). Long historical records reviewed for relevant sections; not an exhaustive independent revalidation of all historical rule bodies, links or anchors. An initial bulk connector request exceeded its call limit; recovered documents through smaller requests. No missing named document identified.
+
+FIND-001 — Resolved by explicit maintainer approval: use feature/issue-2-python-package-structure instead of original handover name; BR-014 unchanged. No exception.
+FIND-002 — Open administrative carryover: stale pre-merge wording in working protocol, decisions, documentation index, tracker, Project Control, CI/CD strategy, predecessor record and changelog. Merge directly verified; reconcile status in STEP-007.2 only, retaining historical checkpoints and normative content.
+
+## Readiness and validation disposition
+
+RDY-001/002 Pass: authorized scope, measurable approved criteria. RDY-003/004/005 Pending for technical execution: dependencies, environment-specific risks/permissions and validation availability to be verified in STEP-007.3; known risks and non-production requirements retained. RDY-006: main HEAD confirmed unchanged immediately before branch creation; branch search returned main only, open PR search returned zero, write permission confirmed; no material overlap identified in available results. Branch search exposes cursor MQ; no exhaustive tree or pagination verification claimed at this checkpoint. RDY-007 Pending publication/readback. RDY-008–010 apply: administrative/planning work may proceed only as authorized; do not start implementation on unmet prerequisites; reassess readiness. No technical checks executed. Apply MRG-001–012, TST-001–012, DOD-001–014, GAT-001–009 proportionately at subsequent gates; release gates do not authorize releases. Use Pass/Fail/Not run/Not applicable/Pending; no waiver of mandatory evidence. Record exact tested revision, environment, commands, results, sanitized evidence, scope-based applicability and human approvals. Preserve manual gates until separately authorized automation.
+
+## Preserved baseline and outstanding obligations
+
+DEC-001 (12 rules), DEC-002 BR-001–046, DEC-003 CP-001–044, DEC-004 VR-001–057, DEC-005 (73 rules), DEC-006 CONT-001–010 (242 total). CI-R01–12, TP-001–015, QP-001–007, WF-001–003, WJ-001–009, IR-001–008, IW-001–008, IDP-001–006 (68 elements). Preferred candidates Ruff, pip-audit, Gitleaks CLI, Build, Twine and compatible Python/NetBox test framework; optional Bandit/mypy. No definitive selection or versions. Zero incremental expenditure. CI implementation remains cross-phase STEP-006, Issue #7 depends on #2–5 and separate authorization; no issue closure. Preserve downstream issue dependencies and historical plan.
+
+- RISK-001 branch protection enforcement, RISK-002 Projects connector limitations, RISK-003 incorrect Done status, RISK-004 priority synchronization, RISK-005 historical prototype provenance, RISK-006 runtime compatibility, RISK-007 vulnerability reporting channel: Open.
+- RISK-008 resolved only for previously tested scenarios; retest after workflow changes.
+- IDEA-001 deferred/non-blocking; PC-013 VM synchronization and PC-014 multi-environment registration deferred. Both intended personal/workplace native test instances remain unverified; distinguish development workstations from test instances. Preserve authorization, least privilege and sanitized data; no employer-owned code reuse without permission.
+- Automatic PR template loading, runtime compatibility, both environments, Actions allowance/spending controls remain unverified; technical security scans Not run; external links and anchors not exhaustively validated. No new risk closure or waiver.
+- DEC-006 proactive continuity: publish and verify meaningful checkpoints, preserve scope, evidence and approvals, prepare intermediate handover before context degradation, retain same branch/record, no precise context measurement; no transition constitutes completion.
+- AI assistance materially contributed to document review, execution record and repository operations. English repository content, Portuguese working discussion.
+
+## STEP-007-CP-000 — Preliminary assessment (2026-12-10)
+
+Conversation-only preliminary checkpoint; baseline and issue inspected; FIND-001 and criteria approval pending at that time. No branch or remote record at CP-000.
+
+## STEP-007-CP-001 — Approved initialization (2026-12-10)
+
+Maintainer resolved FIND-001 and approved plan and AC-001–013. Named documentation consulted, predecessor merge and main baseline verified, Issue #2 reviewed, Issue #7 confirmed open, no open PRs or material overlap identified. Branch creation returned success from exact baseline. This checkpoint publishes the initial record; remote commit and content readback must be verified before AC-001 is reported satisfied. No other files intentionally changed; no technical implementation or administrative carryover begun. Next authorized transition requires maintainer authorization for STEP-007.2. 
