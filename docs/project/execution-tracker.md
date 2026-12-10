@@ -34,3 +34,7 @@ The maintainer intends to use a personal NetBox test VM and a NetBox test VM hos
 ## Current foundation execution — PC-CHECKPOINT-008 (2026-12-10)
 
 The preceding v0.1.0 table describes historical initial statuses. STEP-007 is authorized and in progress on `feature/issue-2-python-package-structure`; Issue #2 remains open. STEP-007.1 and AC-001 verified at fa5f31025f45f6eecf6b94538058b9d0951793d8 and recognized by the maintainer. STEP-007.2 is the authorized administrative reconciliation; see [execution record](../execution/python-package-structure.md). No technical implementation or later STEP authorized by this update. STEP-006 technical implementation remains pending.
+
+## STEP-007 readiness and packaging decisions (2026-12-10)
+
+STEP-007.1–3 completed in authorized scope; AC-001–003 satisfied, workplace environment assessed, personal environment deferred. STEP-007.4 packaging decisions PKG-001–016 approved; PKG-017 official NetBox alignment required by maintainer. AC-004 closure subject to verified CP-017. STEP-007.5–9 and AC-005–013 pending. No package implementation, CI/CD, PR or merge; Issue #2 and #7 remain open. See [execution record](../execution/python-package-structure.md) and [DEC-007](decisions.md).
