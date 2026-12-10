@@ -38,3 +38,7 @@ The preceding v0.1.0 table describes historical initial statuses. STEP-007 is au
 ## STEP-007 readiness and packaging decisions (2026-12-10)
 
 STEP-007.1–3 completed in authorized scope; AC-001–003 satisfied, workplace environment assessed, personal environment deferred. STEP-007.4 packaging decisions PKG-001–016 approved; PKG-017 official NetBox alignment required by maintainer. AC-004 closure subject to verified CP-017. STEP-007.5–9 and AC-005–013 pending. No package implementation, CI/CD, PR or merge; Issue #2 and #7 remain open. See [execution record](../execution/python-package-structure.md) and [DEC-007](decisions.md).
+
+## STEP-007 package architecture approval (2026-12-10)
+
+STEP-007.4 completed, AC-004 verified and recognized by maintainer. STEP-007.5 Flat Layout and ARC-001–010 approved and recorded as DEC-008; AC-005 closure subject to verified CP-019. STEP-007.6–9 and AC-006–013 pending separate authorization. No code implemented, CI/CD, PR or merge; Issue #2 and #7 remain open. See [execution record](../execution/python-package-structure.md) and [Decision Register](decisions.md).
