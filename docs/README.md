@@ -19,7 +19,7 @@
 
 DEC-002–005 are approved and integrated into main through PR #14 (32843c319e79fce6c0553af58fde068822e0a22b). Historical approval evidence is preserved in the execution records. Check the Decision Register and execution tracker for disposition.
 
-- [DEC-006 — Proactive Session Continuity](project/working-protocol.md#dec-006--proactive-session-continuity) — approved; documented on STEP-006 branch, integration pending maintainer merge.
+- [DEC-006 — Proactive Session Continuity](project/working-protocol.md#dec-006--proactive-session-continuity) — approved and integrated through PR #15 (5b67ed6878d172a0c4d4023c170532921e554f7c).
 
 - [CI/CD Planning Strategy](project/ci-cd-strategy.md) — approved planning scope; technical implementation pending.
 
