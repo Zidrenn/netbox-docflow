@@ -13,7 +13,10 @@ class PackageTests(unittest.TestCase):
         metadata = distribution("netbox-docflow").metadata
         self.assertEqual(metadata["Name"], "netbox-docflow")
         self.assertRegex(metadata["Version"], r"^\d+\.\d+\.\d+(?:[a-zA-Z0-9.+-]*)$")
-        self.assertEqual(metadata["Requires-Python"], ">=3.12,<3.13")
+        self.assertEqual(
+            {constraint.strip() for constraint in metadata["Requires-Python"].split(",")},
+            {">=3.12", "<3.13"},
+        )
         self.assertEqual(metadata["License-Expression"], "MIT")
         self.assertFalse(metadata.get_all("Requires-Dist", []))
 
