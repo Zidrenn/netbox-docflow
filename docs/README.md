@@ -43,3 +43,8 @@ DEC-002–005 are approved and integrated into main through PR #14 (32843c319e79
 - [Project README](../README.md)
 
 Historical records document conditions at their respective checkpoints. Current status is governed by verified later evidence; no release or technical readiness is implied by documentation approval.
+
+## Foundation execution
+
+- [STEP-007 — Python Package Structure](execution/python-package-structure.md) — completed through PR #16; DEC-007–010 integrated.
+- [STEP-008 — NetBox Plugin Configuration](execution/plugin-configuration.md) — in progress under PC-CHECKPOINT-010.
