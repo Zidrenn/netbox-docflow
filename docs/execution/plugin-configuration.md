@@ -3,7 +3,7 @@
 Authorization: PC-CHECKPOINT-010, 2026-12-11. Issue #3; milestone v0.1.0.
 Branch: `feature/issue-3-plugin-configuration`.
 Base: `3ed9b6a2102d8deb20805b4a39231f12659db754`.
-Status: In progress — STEP-008.2 completed (VM deployment synchronization pending).
+Status: In progress — STEP-008.3 completed (VM deployment synchronization pending).
 
 ## Scope and plan
 
@@ -25,7 +25,7 @@ Excluded: navigation, landing page, IPAM, speculative modules, CI/CD, release, t
 |---|---|---|
 | AC-001 | Initialize branch, record and predecessor reconciliation | Satisfied (Project board verification deferred) |
 | AC-002 | Verify and synchronize environments safely | Satisfied for development readiness; VM synchronization scheduled for deployment |
-| AC-003 | Official guidance and historical conceptual reference assessed; material design choices approved | Pending |
+| AC-003 | Official guidance and historical conceptual reference assessed; material design choices approved | Satisfied |
 | AC-004 | Plugin identity, version, defaults and justified version declarations implemented; targeted checks | Pending |
 | AC-005 | Exact authorized revision deployed; plugin enabled; NetBox system check passes | Pending |
 | AC-006 | Plugin recognized and visible in installed plugins; services and browser verified | Pending |
@@ -55,3 +55,7 @@ Updated project control, execution tracker, decision register and documentation 
 Maintainer terminal evidence, 2026-12-11: Windows Python 3.12.16, uv 0.13.13, active local .venv; SSH authentication as Zidrenn. Initial port 22 timeout recovered; TCP 22 and 443 connectivity succeeded. Git directory deletion warnings during switch and fetch were bypassed by declining retries; possible OneDrive interference remains unconfirmed. Subsequent fetch, fast-forward main to 3ed9b6a and tracking checkout of feature/issue-3-plugin-configuration at bfc9188 succeeded; clean working tree, previous local branch preserved. No tooling reinstall or SSH configuration change.
 
 Workplace VM read-only inspection: checkout /opt/netbox-plugins/netbox-docflow at 48695d9 on predecessor branch, clean tree, HTTPS origin; netbox and netbox-rq both active. Remote tracking status reflects cached references only. Existing editable installation preserved. No server changes performed. Defer VM synchronization to STEP-008.5 when functional revision is available, subject to operational authorization; do not treat deployment synchronization as executed. AC-002 satisfied for development readiness under the planned staged synchronization approach; deployment revision verification remains mandatory under AC-005. Next: STEP-008.3 official NetBox 4.4 guidance and historical prototype inspection before design.
+
+## STEP-008-CP-004 — PluginConfig design approval
+
+Maintainer approved the proposed design on 2026-12-11 ("aprovo"): NetBoxDocFlowConfig in netbox_docflow/__init__.py, name netbox_docflow, verbose_name NetBox DocFlow, description matching package metadata, base_url docflow, min_version and max_version 4.4.9, empty required_settings and default_settings, version derived from installed distribution via importlib.metadata.version, config alias. No author/email, new dependencies, navigation or views. Version bounds are initial target restrictions, not validated compatibility until runtime checks. Official NetBox 4.4 plugin development guidance consulted: https://netboxlabs.com/docs/netbox/v4.4/plugins/development/ ; direct upstream source retrieval unsuccessful. Historical reports Relatorio_Plugin_NetBox_Estado_Atual_Reconciliado.docx (sections 1–3, 12–17) and Relatorio_Plugin_NetBox_Interligacoes_Validacao_Atualizado.docx (sections 1–2, 6–8) retrieved from Library, revision 2026-10-20. Reuse concepts of independent registration, PLUGINS activation and extensible native interface; reconciled report does not verify original __init__.py, Docker deployment remains historical, no historical code imported. Later menu, landing page, native forms, dry run and atomic persistence remain outside this scope. Standalone tests must inspect installed metadata and package files without importing NetBox-dependent package; actual plugin loading validated in native runtime, not simulated as integration evidence. AC-003 satisfied; no code or server changes yet. Next: STEP-008.4 on Windows, synchronize checkpoint before editing.
