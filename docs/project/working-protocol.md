@@ -63,3 +63,7 @@ Use the activity title followed by incrementing session suffixes, e.g. STEP-006 
 ## Official NetBox development alignment (DEC-007)
 
 Apply PKG-017 from [Decision Register](decisions.md) across all subsequent plugin activities: consult official version-specific NetBox guidance, use documented supported extension interfaces, preserve core integrity, and escalate material conflicts before implementation. This supplements DEC-001–006 without changing their rules. Approval and integration status are recorded in DEC-007.
+
+## Proportional engineering (DEC-009)
+
+Apply the [approved decision](decisions.md#dec-009--proportional-engineering--pragmatic-execution) to subsequent work: prioritize functional progress and essential evidence, explain the concrete benefit of additional commands/tools, and defer complementary checks when justified by maturity and risk. Record deferred obligations and revisit triggers rather than silently waive them. Retain existing governance, official NetBox alignment, security requirements and authorization gates.
