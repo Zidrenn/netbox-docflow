@@ -3,7 +3,7 @@
 Authorization: PC-CHECKPOINT-010, 2026-12-11. Issue #3; milestone v0.1.0.
 Branch: `feature/issue-3-plugin-configuration`.
 Base: `3ed9b6a2102d8deb20805b4a39231f12659db754`.
-Status: In progress — initialization.
+Status: In progress — STEP-008.1 completed.
 
 ## Scope and plan
 
@@ -23,7 +23,7 @@ Excluded: navigation, landing page, IPAM, speculative modules, CI/CD, release, t
 
 | ID | Requirement | Status |
 |---|---|---|
-| AC-001 | Initialize branch, record and predecessor reconciliation | In progress |
+| AC-001 | Initialize branch, record and predecessor reconciliation | Satisfied (Project board verification deferred) |
 | AC-002 | Verify and synchronize environments safely | Pending |
 | AC-003 | Official guidance and historical conceptual reference assessed; material design choices approved | Pending |
 | AC-004 | Plugin identity, version, defaults and justified version declarations implemented; targeted checks | Pending |
@@ -45,3 +45,7 @@ Historical prototype documents (2026-10-20 revisions) must be retrieved and insp
 Preserve RISK-001–007 open, RISK-008 limited resolution, IDEA-001 and PC-013/014 deferred, personal environment, workplace tooling/OneDrive limitations, actual asset validation, native wheel and final artifact validation before release, deferred Ruff/pip-audit/Gitleaks and dependency vulnerability review, unverified full-history scan coverage and PyPI name, CI implementation and Issue #7, spending controls, PR template auto-loading, GitHub Project reconciliation and Windows/VM synchronization. Existing risk register and governance remain authoritative. No production readiness claim.
 
 Next: finish administrative reconciliation on this branch before technical work. No server changes authorized by initialization.
+
+## STEP-008-CP-002 — Administrative carryover
+
+Updated project control, execution tracker, decision register and documentation index on the feature branch; preserved historical labels and appended authoritative reconciliation. Main and Issue #2 closure independently checked. Project board item status unavailable through current connector; verify manually later. Historical prototype inspection remains mandatory before STEP-008.3 design; no historical code imported. AC-001 satisfied within accessible scope; no technical code or server changes. Next: STEP-008.2 environment inspection and safe synchronization.
