@@ -3,7 +3,7 @@
 Authorization: PC-CHECKPOINT-010, 2026-12-11. Issue #3; milestone v0.1.0.
 Branch: `feature/issue-3-plugin-configuration`.
 Base: `3ed9b6a2102d8deb20805b4a39231f12659db754`.
-Status: In progress — STEP-008.1 completed.
+Status: In progress — STEP-008.2 completed (VM deployment synchronization pending).
 
 ## Scope and plan
 
@@ -24,7 +24,7 @@ Excluded: navigation, landing page, IPAM, speculative modules, CI/CD, release, t
 | ID | Requirement | Status |
 |---|---|---|
 | AC-001 | Initialize branch, record and predecessor reconciliation | Satisfied (Project board verification deferred) |
-| AC-002 | Verify and synchronize environments safely | Pending |
+| AC-002 | Verify and synchronize environments safely | Satisfied for development readiness; VM synchronization scheduled for deployment |
 | AC-003 | Official guidance and historical conceptual reference assessed; material design choices approved | Pending |
 | AC-004 | Plugin identity, version, defaults and justified version declarations implemented; targeted checks | Pending |
 | AC-005 | Exact authorized revision deployed; plugin enabled; NetBox system check passes | Pending |
@@ -49,3 +49,9 @@ Next: finish administrative reconciliation on this branch before technical work.
 ## STEP-008-CP-002 — Administrative carryover
 
 Updated project control, execution tracker, decision register and documentation index on the feature branch; preserved historical labels and appended authoritative reconciliation. Main and Issue #2 closure independently checked. Project board item status unavailable through current connector; verify manually later. Historical prototype inspection remains mandatory before STEP-008.3 design; no historical code imported. AC-001 satisfied within accessible scope; no technical code or server changes. Next: STEP-008.2 environment inspection and safe synchronization.
+
+## STEP-008-CP-003 — Development environment readiness
+
+Maintainer terminal evidence, 2026-12-11: Windows Python 3.12.16, uv 0.13.13, active local .venv; SSH authentication as Zidrenn. Initial port 22 timeout recovered; TCP 22 and 443 connectivity succeeded. Git directory deletion warnings during switch and fetch were bypassed by declining retries; possible OneDrive interference remains unconfirmed. Subsequent fetch, fast-forward main to 3ed9b6a and tracking checkout of feature/issue-3-plugin-configuration at bfc9188 succeeded; clean working tree, previous local branch preserved. No tooling reinstall or SSH configuration change.
+
+Workplace VM read-only inspection: checkout /opt/netbox-plugins/netbox-docflow at 48695d9 on predecessor branch, clean tree, HTTPS origin; netbox and netbox-rq both active. Remote tracking status reflects cached references only. Existing editable installation preserved. No server changes performed. Defer VM synchronization to STEP-008.5 when functional revision is available, subject to operational authorization; do not treat deployment synchronization as executed. AC-002 satisfied for development readiness under the planned staged synchronization approach; deployment revision verification remains mandatory under AC-005. Next: STEP-008.3 official NetBox 4.4 guidance and historical prototype inspection before design.
