@@ -3,7 +3,7 @@
 Authorization: PC-CHECKPOINT-010, 2026-12-11. Issue #3; milestone v0.1.0.
 Branch: `feature/issue-3-plugin-configuration`.
 Base: `3ed9b6a2102d8deb20805b4a39231f12659db754`.
-Status: In progress — STEP-008.4 completed (native deployment and activation pending).
+Status: In progress — STEP-008.5 runtime validation passed; backup evidence pending confirmation.
 
 ## Scope and plan
 
@@ -27,8 +27,8 @@ Excluded: navigation, landing page, IPAM, speculative modules, CI/CD, release, t
 | AC-002 | Verify and synchronize environments safely | Satisfied for development readiness; VM synchronization scheduled for deployment |
 | AC-003 | Official guidance and historical conceptual reference assessed; material design choices approved | Satisfied |
 | AC-004 | Plugin identity, version, defaults and justified version declarations implemented; targeted checks | Satisfied for implementation and standalone checks; runtime verification pending |
-| AC-005 | Exact authorized revision deployed; plugin enabled; NetBox system check passes | Pending |
-| AC-006 | Plugin recognized and visible in installed plugins; services and browser verified | Pending |
+| AC-005 | Exact authorized revision deployed; plugin enabled; NetBox system check passes | Satisfied |
+| AC-006 | Plugin recognized and visible in installed plugins; services and browser verified | Satisfied |
 | AC-007 | Documentation, issue criteria and proportional pre-merge gates reconciled | Pending |
 | AC-008 | PR, maintainer merge, integrated revision, branch cleanup, issue disposition and handover verified | Pending |
 
@@ -67,3 +67,9 @@ Functional revision `2fda780ec6cff2d18aa5a5b8029f7e3354558f89`, published by mai
 Windows intermittent SSH port 22 timeout reproduced for one resolved destination while other destinations authenticated successfully; root cause unverified. Official SSH-over-443 endpoint authenticated using existing key and matching known host fingerprint. Maintainer configured repository-local origin and SSH identity, verified ls-remote, fetch and push. No global SSH changes; host key entry added for alternate endpoint. OneDrive interference remains suspected, not proven; copy mode is command-local workaround. No internal network details or credentials recorded. No server modifications performed.
 
 AC-004 satisfied for implementation and standalone checks. Next: STEP-008.5, inspect actual native configuration and plan authorized deployment/activation, preserve previous checkout and configuration for rollback, verify exact functional revision, NetBox system check, plugin recognition and service/browser health. No navigation, views, migrations or static resources introduced by this implementation. Runtime evidence remains pending under AC-005/006; maintainer operational authorization required before server changes.
+
+## STEP-008-CP-006 — Native activation and validation
+
+Maintainer authorized STEP-008.5 and performed native deployment on 2026-12-11. Terminal evidence: existing editable distribution netbox-docflow 0.1.0 points to the dedicated plugin checkout; fetched via HTTPS and switched to authorized feature branch at exact revision 49577886dda696b915d7f02eab4bbca823737299 (functional ancestor 2fda780ec6cff2d18aa5a5b8029f7e3354558f89), clean tree, PluginConfig source confirmed. Previous local branch preserved. Existing plugin retained. Native manage.py check reported 'System check identified no issues (0 silenced).' Both netbox and netbox-rq restarted and reported active. Maintainer browser screenshot confirms NetBox DocFlow listed as local and active, installed version 0.1.0; previously installed plugin remains active. Author, certification and latest version absent as expected. Screenshot not committed to avoid workplace information disclosure. No navigation or landing page expected at this stage. No additional reinstall, migration or static collection reported.
+
+AC-005 and AC-006 satisfied by supplied runtime evidence for NetBox 4.4.9 / Python 3.12.16 only. Backup creation and exact configuration edit were instructed but not independently confirmed by terminal output; confirm backup existence before final closure. No broad compatibility or release readiness claim. Next: STEP-008.6 final documentation and proportionate validation; preserve deferred obligations. No merge or STEP-009 authorization implied.
