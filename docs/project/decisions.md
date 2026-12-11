@@ -44,8 +44,68 @@ Canonical rules: [release-gates-definition-of-done.md](release-gates-definition-
 
 ## DEC-006 — Proactive Session Continuity
 
-Status: Approved by maintainer in 00 — Project Control on 2026-12-09; documented on STEP-006 working branch, pending integration into main.
+Status: Approved by maintainer in 00 — Project Control on 2026-12-09; integrated into main through PR #15 (5b67ed6878d172a0c4d4023c170532921e554f7c), 2026-12-09.
 
 Approval evidence (original Portuguese): "Aprovo a DEC-006 — Proactive Session Continuity, incluindo os princípios CONT-001–010 apresentados. Integra esta metodologia na documentação oficial do NetBox DocFlow durante a próxima atividade autorizada, preservando integralmente a DEC-001–005. Aplica a continuidade preventiva, os Intermediate Session Handovers e os checkpoints persistentes a todas as futuras atividades do projeto."
 
 The ten original titles are preserved in [working-protocol.md](working-protocol.md). Explanatory English wording is documentary elaboration of the explicit STEP-006 authorization, not verbatim historical rule bodies. DEC-001–005 normative rules remain intact. See [STEP-006 execution record](../execution/ci-cd-planning.md) for provenance and evidence.
+
+## DEC-007 — Python Packaging & Official NetBox Development Alignment
+
+Status: Approved by maintainer on 2026-12-10; documented on STEP-007 working branch, pending integration into main. DEC-001–006 remain unchanged.
+
+### Approved packaging decisions
+
+| ID | Approved disposition |
+|---|---|
+| PKG-001 | Standard pyproject.toml; no legacy setup.py unless justified. |
+| PKG-002 | setuptools.build_meta; setuptools >=77 for SPDX metadata; exact tool versions to be validated before build. |
+| PKG-003 | Distribution name netbox-docflow; PyPI availability not verified or reserved. |
+| PKG-004 | Import package netbox_docflow. |
+| PKG-005 | Initial metadata version 0.1.0; single static version in pyproject.toml, installed metadata via importlib.metadata where needed; no release implied. |
+| PKG-006 | SemVer and PEP 440 mappings under DEC-004. |
+| PKG-007 | requires-python >=3.12,<3.13 initially; expand only with evidence and approval. |
+| PKG-008 | NetBox 4.4.9 initial reference, not a validated support range; PluginConfig constraints later. |
+| PKG-009 | No direct runtime dependencies for minimal package; no automatic NetBox/Django installation or upgrade; separate build/development tools. |
+| PKG-010 | MIT SPDX expression and existing license file included. |
+| PKG-011 | PyPA build with isolated build environment. |
+| PKG-012 | Twine check --strict, archive inspection, metadata/import checks; no upload. |
+| PKG-013 | Wheel and sdist. |
+| PKG-014 | Editable installation for later development, subject to permissions/path accessibility; not acceptance evidence by itself. |
+| PKG-015 | Install exact built wheel into authorized native NetBox venv, record hashes/revision, verify metadata/import and pip check against baseline; plan rollback; no core modification or plugin activation in STEP-007. |
+| PKG-016 | Explicit package data for templates/static assets; inspect archives; layout and patterns reserved for STEP-007.5; no premature functional assets. |
+
+### Mandatory official NetBox alignment
+
+PKG-017 — The plugin must always follow official NetBox recommendations, as expressly required by the maintainer. Apply the version-specific official plugin development and installation documentation before each relevant design, implementation and validation activity. Use documented, supported extension interfaces; do not rely on undocumented internal APIs or modify NetBox core. Where official guidance is silent on Python packaging, use applicable PyPA standards; where guidance is outdated, ambiguous, or conflicts with an approved decision, record the discrepancy and seek explicit maintainer disposition before implementation rather than silently deviating. Check future target versions independently and document source version, evidence, and compatibility limits. This operational elaboration implements the maintainer's stated requirement; no claim of official certification or endorsement. The NetBox 4.4 documentation still illustrates legacy setup.py develop, whereas current official NetBox installation guidance documents pip install --editable . and PyPA recommends pyproject.toml; the approved modern equivalent preserves the editable-install intent without assuming that all current NetBox APIs apply to 4.4.9.
+
+References: [NetBox 4.4 plugin development](https://netboxlabs.com/docs/netbox/v4.4/plugins/development/), [NetBox 4.4 installation](https://netboxlabs.com/docs/netbox/v4.4/plugins/installation/), [current official installation guidance](https://netbox.readthedocs.io/en/stable/plugins/installation/), [PyPA tool recommendations](https://packaging.python.org/en/latest/guides/tool-recommendations/), [PyPA pyproject.toml guide](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/). Consulted 2026-12-10. See [STEP-007 execution record](../execution/python-package-structure.md) for original approval and evidence.
+
+## DEC-008 — Package Architecture & Directory Structure
+
+Status: Approved by maintainer on 2026-12-10; documented on STEP-007 working branch, pending integration into main. DEC-001–007 remain unchanged. Identifier assigned for traceability of the explicit architecture approval.
+
+- ARC-001: flat layout, top-level netbox_docflow/ regular Python package with __init__.py; no src/ layer or namespace packages.
+- ARC-002: root pyproject.toml is canonical metadata/build configuration; explicit setuptools package discovery restricted to netbox_docflow and its subpackages, excluding tests/docs; no legacy setup.py or duplicated metadata.
+- ARC-003: minimal __init__.py, no Django/NetBox import side effects or PluginConfig in STEP-007; use installed distribution metadata for version if needed per PKG-005.
+- ARC-004: reserve netbox_docflow/templates/netbox_docflow/ and netbox_docflow/static/netbox_docflow/ for actual resources; explicit recursive package-data patterns scoped to these namespaces, verify both wheel and sdist; no empty placeholder directories or premature functional assets committed. Because absent assets cannot prove package-data inclusion, propose a disposable synthetic HTML/CSS fixture in an isolated temporary copy in STEP-007.7, build and inspect both archives, then discard fixture; separately inspect clean artifact from exact committed revision. Fixture artifact must never be deployed or published; report actual production asset validation pending until assets exist. If evidence insufficient for AC-007, keep pending and escalate rather than waive.
+- ARC-005: root tests/test_package.py for minimal standalone metadata/import checks using standard library unittest unless subsequent approved requirements justify additional framework; create tests during authorized implementation/validation only. Validate installed artifact from outside checkout, not merely source imports. No NetBox functional tests yet.
+- ARC-006: preserve README.md, LICENSE, CHANGELOG.md, AGENTS.md, CONTRIBUTING.md, SECURITY.md, ROADMAP.md, docs/ and .github/; documentation and changelog updated in their authorized stages. No configuration duplication or generated artifacts committed.
+- ARC-007: STEP-008 owns PluginConfig in __init__.py; STEP-009 owns navigation.py; STEP-010 owns landing page views.py, urls.py and namespaced template; create only when authorized. Models, migrations, api/, forms, tables, filters, jobs and other modules deferred until actual requirements and authorization; no speculative scaffolding.
+- ARC-008: local .venv, build/, dist/, *.egg-info and caches remain ignored; no secrets, real data or host-specific configuration in package; no core modifications.
+- ARC-009: separate editable development workflow from mandatory wheel acceptance; build tools isolated from native NetBox runtime; installation permissions, rollback and exact artifact identity validated later under PKG-015.
+- ARC-010: official version-specific NetBox guidance governs each future module; architecture evolves incrementally under DEC-007; changes to material decisions require approval.
+
+Approved implementation paths for subsequent separately authorized STEP-007.6: pyproject.toml, netbox_docflow/__init__.py, tests/test_package.py. Resource directories reserved until actual resources exist. Approval does not authorize implementation, CI/CD, PR, merge or release. See [STEP-007 execution record](../execution/python-package-structure.md), CP-018 and CP-019, for provenance and approval evidence.
+
+## DEC-009 — Proportional Engineering & Pragmatic Execution
+
+Status: Approved by maintainer on 2026-12-11 in STEP-007/2; pending integration into main. Approval: "certo, podes avançar", in response to the explicit DEC-009 and simplified STEP-007 proposal.
+
+Engineering processes, tools, testing and documentation must be proportional to project maturity, change risk and concrete value. Preserve incremental documentation, Project Control, handovers, branches, PRs, architectural decisions, essential testing and official NetBox alignment. Explain the practical benefit before requesting additional tools or tests. Introduce complementary checks when justified; concentrate extensive audits before releases, and implement CI/CD only when functional code benefits from automation, subject to separate authorization. Do not waive applicable security, release gates, risks or deferred obligations; document scope, rationale and revisit triggers for deferred checks. For STEP-007, preserve VAL-001–006, simplify VAL-007 while retaining public-history secret review, retain native package installation and acceptance reconciliation, then documentation and PR/handover subject to existing authorization gates. Ruff and pip-audit execution deferred at this minimal-package stage; reconsider when functional code or runtime dependencies are introduced respectively, and before release as applicable. Existing DEC-001–008 remain in force except for this expressly approved proportional scheduling of checks. No CI/CD, activation, merge or release authorization is implied.
+
+## DEC-010 — Git-based editable development workflow
+
+Status: Approved by maintainer on 2026-12-11 in STEP-007/2; pending integration into main. Approval: "entao esquece o wheel e vamos usar o git", in response to the explicit proposal to replace native wheel installation with Git and editable installation and defer native wheel validation to release preparation.
+
+For authorized NetBox development/test VMs, consume the approved Git branch/revision via fast-forward-only updates in a dedicated plugin checkout, separate from NetBox core, and install the package in editable mode in the NetBox virtual environment. Verify checkout identity, service-account access, dependencies, installation/import and rollback. Reinstall when metadata or dependencies require it; reload services or perform migrations/static asset operations only when needed and separately authorized. Do not modify NetBox core or activate the plugin during STEP-007. PKG-015 and ARC-009 are superseded only regarding mandatory native wheel installation in STEP-007; AC-009 is now assessed using editable installation. Existing wheel/sdist validation evidence and AC-008 requirements remain preserved; native wheel validation is deferred to release preparation, not passed or waived. No SCP transfer required. Before commands affecting a machine, explain purpose, impact, privileges, expected result and rollback where applicable; obtain approval before modifying the test server. Preserve all remaining decisions, obligations and authorization gates.

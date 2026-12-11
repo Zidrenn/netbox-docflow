@@ -39,7 +39,7 @@ Before the PR, reconcile all records and explain any deviation. After maintainer
 
 ## DEC-006 — Proactive Session Continuity
 
-Status: Approved in Project Control on 2026-12-09; documented on STEP-006 working branch, pending integration into main. Supplements DEC-001 without replacing its twelve rules. DEC-002–005 remain unchanged in normative content.
+Status: Approved in Project Control on 2026-12-09; integrated into main through PR #15 (5b67ed6878d172a0c4d4023c170532921e554f7c), 2026-12-09. Supplements DEC-001 without replacing its twelve rules. DEC-002–005 remain unchanged in normative content.
 
 ### Approved titles and operational elaboration
 
@@ -59,3 +59,11 @@ The original proposal contained the following ten identifiers and titles, approv
 ### Application to session transitions
 
 Use the activity title followed by incrementing session suffixes, e.g. STEP-006 - CI/CD Planning & Implementation, STEP-006/2 - CI/CD Planning & Implementation, STEP-006/3 - CI/CD Planning & Implementation. Continue incrementally as required. An intermediate handover records project/activity, branch, exact verified commit, authorization, completed and remaining work, decisions, evidence, requirements, risks, limitations, obligations and successor initialization instructions. If checkpoint publication or verification fails, disclose the blocker and do not claim a verified checkpoint. Keep the final activity handover distinct.
+
+## Official NetBox development alignment (DEC-007)
+
+Apply PKG-017 from [Decision Register](decisions.md) across all subsequent plugin activities: consult official version-specific NetBox guidance, use documented supported extension interfaces, preserve core integrity, and escalate material conflicts before implementation. This supplements DEC-001–006 without changing their rules. Approval and integration status are recorded in DEC-007.
+
+## Proportional engineering (DEC-009)
+
+Apply the [approved decision](decisions.md#dec-009--proportional-engineering--pragmatic-execution) to subsequent work: prioritize functional progress and essential evidence, explain the concrete benefit of additional commands/tools, and defer complementary checks when justified by maturity and risk. Record deferred obligations and revisit triggers rather than silently waive them. Retain existing governance, official NetBox alignment, security requirements and authorization gates.

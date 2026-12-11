@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netbox-docflow"
+version = "0.1.0"
+description = "Network documentation workflows for NetBox."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Zidrenn/netbox-docflow"
+Issues = "https://github.com/Zidrenn/netbox-docflow/issues"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["netbox_docflow", "netbox_docflow.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+netbox_docflow = [
+    "templates/netbox_docflow/*",
+    "templates/netbox_docflow/**/*",
+    "static/netbox_docflow/*",
+    "static/netbox_docflow/**/*",
+]

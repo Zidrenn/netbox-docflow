@@ -1,6 +1,6 @@
 # CI/CD Planning Strategy
 
-Status: Approved planning strategies consolidated during STEP-006.8; integration into main pending maintainer merge. Technical implementation pending Issue #7 prerequisites and separate authorization.
+Status: Approved planning strategies consolidated during STEP-006.8; integrated into main through PR #15 (5b67ed6878d172a0c4d4023c170532921e554f7c), 2026-12-09. Technical implementation pending Issue #7 prerequisites and separate authorization.
 
 ## Authority and scope
 
@@ -34,6 +34,6 @@ IR-001–008, IW-001–008 and IDP-001–006 (CP-017) define readiness, ordered 
 
 ## Evidence and status
 
-Planning approvals: CP-009 (testing), CP-012 (quality/security), CP-015 (workflow design); CP-017 implementation plan, recognized by maintainer at CP-018. Detailed traceability, sources, scenarios, job dependencies, risks, limitations and decision provenance remain in the execution record. RISK-001–007 open; RISK-008 resolved only for previously tested scenarios; IDEA-001 and PC-013/014 deferred; automatic PR template loading, runtime and both intended environments unverified. No technical tests executed during planning. Planning closure requires reviewed documentation PR, maintainer merge and verified handover. Issue #7 remains open; technical STEP-006 completion is pending.
+Planning approvals: CP-009 (testing), CP-012 (quality/security), CP-015 (workflow design); CP-017 implementation plan, recognized by maintainer at CP-018. Detailed traceability, sources, scenarios, job dependencies, risks, limitations and decision provenance remain in the execution record. RISK-001–007 open; RISK-008 resolved only for previously tested scenarios; IDEA-001 and PC-013/014 deferred; automatic PR template loading, runtime and both intended environments unverified. No technical tests executed during planning. Planning closure verified through PR #15, maintainer merge and Project Control acceptance at PC-CHECKPOINT-008; planning AC-001–011 satisfied. See the predecessor execution record for post-merge evidence. Issue #7 remains open; technical STEP-006 completion is pending.
 
 [Execution tracker](execution-tracker.md) · [Global Execution Plan](global-execution-plan.md) · [Risk register](risks.md)

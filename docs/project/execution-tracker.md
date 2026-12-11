@@ -8,9 +8,9 @@
 | STEP-004 Project Management | Completed | PR #12 merged at a6a2f389; inaugural handover received and accepted by Project Control (maintainer evidence). Six tests passed; #10–#11 closed and archived; see execution record. |
 | STEP-004A Administrative Reconciliation | Completed | PR #13 merged at cf37ef3b; eight documents verified, handover accepted at PC-CHECKPOINT-004. See [execution record](../execution/administrative-reconciliation.md); 27 labels, six milestones, general settings and four views reconciled. |
 | STEP-005 Repository & Release Strategy | Completed | PR #14 merged at 32843c3; AC-001–011 satisfied and handover accepted by Project Control. See execution record and STEP-006.2 reconciliation. |
-| STEP-006 CI/CD Planning & Implementation | Planning in progress / Implementation pending | PC-CHECKPOINT-006; STEP-006.1–006.8 completed on docs/ci-cd-planning; final documentary validation completed; planning closure requires maintainer PR review/merge and verified handover. Issue #7 depends on #2–#5. See [CI/CD planning strategy](ci-cd-strategy.md). See [execution record](../execution/ci-cd-planning.md). |
+| STEP-006 CI/CD Planning & Implementation | Planning Completed / Implementation Pending | PR #15 merged at 5b67ed6; planning AC-001–011 satisfied; handover accepted at PC-CHECKPOINT-008. Issue #7 depends on #2–#5. See [CI/CD planning strategy](ci-cd-strategy.md). See [execution record](../execution/ci-cd-planning.md). |
 
-The [Global Execution Plan](global-execution-plan.md) records the historical approval at PC-CHECKPOINT-004. All fourteen originally defined top-level STEP identifiers are recovered. PHASE-01 remains in progress (six of seven activities complete; STEP-006 planning in progress, implementation pending); STEP-006 planning precedes foundation implementation, and its CI implementation follows issues #2–#5. No separate STEP identifier was assigned to either part of STEP-006. PHASE-02–07 remain pending; detailed STEPs for PHASE-03–07 are intentionally deferred.
+The [Global Execution Plan](global-execution-plan.md) records the historical approval at PC-CHECKPOINT-004. All fourteen originally defined top-level STEP identifiers are recovered. PHASE-01 governance and planning completed (six activities completed, STEP-006 planning completed; cross-phase technical implementation pending); STEP-006 planning precedes foundation implementation, and its CI implementation follows issues #2–#5. No separate STEP identifier was assigned to either part of STEP-006. PHASE-02 is in progress under PC-CHECKPOINT-008; PHASE-03–07 remain pending; detailed STEPs for PHASE-03–07 are intentionally deferred.
 
 ## v0.1.0 implementation
 
@@ -30,3 +30,19 @@ At the initial checkpoint, all eight issues were open and associated with milest
 ## Development environments
 
 The maintainer intends to use a personal NetBox test VM and a NetBox test VM hosted on a workplace server. Under DEC-002, development workstations author and publish code; test instances consume authorized revisions. Current access, configuration, permissions, compatibility and synchronization are unverified. PC-013 synchronization and PC-014 multi-environment registration remain deferred; synchronization is non-blocking for administrative reconciliation; validate both environments before relying on them for technical work.
+
+## Current foundation execution — PC-CHECKPOINT-008 (2026-12-10)
+
+The preceding v0.1.0 table describes historical initial statuses. STEP-007 is authorized and in progress on `feature/issue-2-python-package-structure`; Issue #2 remains open. STEP-007.1 and AC-001 verified at fa5f31025f45f6eecf6b94538058b9d0951793d8 and recognized by the maintainer. STEP-007.2 is the authorized administrative reconciliation; see [execution record](../execution/python-package-structure.md). No technical implementation or later STEP authorized by this update. STEP-006 technical implementation remains pending.
+
+## STEP-007 readiness and packaging decisions (2026-12-10)
+
+STEP-007.1–3 completed in authorized scope; AC-001–003 satisfied, workplace environment assessed, personal environment deferred. STEP-007.4 packaging decisions PKG-001–016 approved; PKG-017 official NetBox alignment required by maintainer. AC-004 closure subject to verified CP-017. STEP-007.5–9 and AC-005–013 pending. No package implementation, CI/CD, PR or merge; Issue #2 and #7 remain open. See [execution record](../execution/python-package-structure.md) and [DEC-007](decisions.md).
+
+## STEP-007 package architecture approval (2026-12-10)
+
+STEP-007.4 completed, AC-004 verified and recognized by maintainer. STEP-007.5 Flat Layout and ARC-001–010 approved and recorded as DEC-008; AC-005 closure subject to verified CP-019. STEP-007.6–9 and AC-006–013 pending separate authorization. No code implemented, CI/CD, PR or merge; Issue #2 and #7 remain open. See [execution record](../execution/python-package-structure.md) and [Decision Register](decisions.md).
+
+## STEP-007 package validation and documentation (2026-12-11)
+
+STEP-007.1–7 completed in approved scopes (CP-031). AC-001–010 satisfied with recorded limitations: synthetic package-data checks, clean artifact validation, native editable package installation and proportional quality/security review. DEC-007–010 recorded on the working branch. STEP-007.8 documentation reconciliation performed; AC-011 subject to verified CP-032. Issue #2 remains open pending PR, maintainer merge and final verification; AC-012–013 and STEP-007.9 pending authorization. NetBox 4.4.9 / Python 3.12.16 test instance validated at package level only. Plugin activation, native wheel validation before release, deferred security checks, personal environment and CI implementation remain pending. See [execution record](../execution/python-package-structure.md). Historical initial statuses above are retained as history; no release or STEP-008 authorization implied.

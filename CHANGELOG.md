@@ -22,12 +22,23 @@ Release preparation and publication follow the [versioning and release strategy 
 - Approved branching, commit and Pull Request, versioning and release, and evidence-based quality gate policies (DEC-002–005), including a reusable Pull Request template; integrated through PR #14.
 - Administrative reconciliation of STEP-004A and integration of the recovered approved Global Execution Plan.
 
-- DEC-006 proactive session continuity policy, including intermediate handovers and persistent checkpoints; documented on STEP-006 working branch.
+- DEC-006 proactive session continuity policy, including intermediate handovers and persistent checkpoints; integrated through PR #15 (5b67ed6878d172a0c4d4023c170532921e554f7c).
 - Post-merge administrative reconciliation of STEP-005.
 
 - Consolidated CI/CD planning strategy, testing and quality/security profiles, non-executable workflow design and future implementation readiness plan; technical implementation pending.
 
-No installable plugin release is available yet.
+- Minimal Python package foundation with `pyproject.toml`, namespaced package-data configuration and standalone metadata/import tests.
+- Development installation and Git-based editable update guidance.
+
+### Changed
+
+- Approved proportional engineering and Git-based editable development policies (DEC-009/010); native wheel validation deferred to release preparation.
+
+### Security
+
+- Recorded native GitHub secret protection and maintainer-confirmed push protection; initial full-history scan completion and complementary audits remain pending.
+
+No installable plugin release is available yet. Package metadata version 0.1.0 is unreleased; plugin activation and functional compatibility remain unverified.
 
 <!--
 Release maintenance:
