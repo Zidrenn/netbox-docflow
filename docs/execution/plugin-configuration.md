@@ -3,7 +3,7 @@
 Authorization: PC-CHECKPOINT-010, 2026-12-11. Issue #3; milestone v0.1.0.
 Branch: `feature/issue-3-plugin-configuration`.
 Base: `3ed9b6a2102d8deb20805b4a39231f12659db754`.
-Status: In progress — STEP-008.3 completed (VM deployment synchronization pending).
+Status: In progress — STEP-008.4 completed (native deployment and activation pending).
 
 ## Scope and plan
 
@@ -26,7 +26,7 @@ Excluded: navigation, landing page, IPAM, speculative modules, CI/CD, release, t
 | AC-001 | Initialize branch, record and predecessor reconciliation | Satisfied (Project board verification deferred) |
 | AC-002 | Verify and synchronize environments safely | Satisfied for development readiness; VM synchronization scheduled for deployment |
 | AC-003 | Official guidance and historical conceptual reference assessed; material design choices approved | Satisfied |
-| AC-004 | Plugin identity, version, defaults and justified version declarations implemented; targeted checks | Pending |
+| AC-004 | Plugin identity, version, defaults and justified version declarations implemented; targeted checks | Satisfied for implementation and standalone checks; runtime verification pending |
 | AC-005 | Exact authorized revision deployed; plugin enabled; NetBox system check passes | Pending |
 | AC-006 | Plugin recognized and visible in installed plugins; services and browser verified | Pending |
 | AC-007 | Documentation, issue criteria and proportional pre-merge gates reconciled | Pending |
@@ -59,3 +59,11 @@ Workplace VM read-only inspection: checkout /opt/netbox-plugins/netbox-docflow a
 ## STEP-008-CP-004 — PluginConfig design approval
 
 Maintainer approved the proposed design on 2026-12-11 ("aprovo"): NetBoxDocFlowConfig in netbox_docflow/__init__.py, name netbox_docflow, verbose_name NetBox DocFlow, description matching package metadata, base_url docflow, min_version and max_version 4.4.9, empty required_settings and default_settings, version derived from installed distribution via importlib.metadata.version, config alias. No author/email, new dependencies, navigation or views. Version bounds are initial target restrictions, not validated compatibility until runtime checks. Official NetBox 4.4 plugin development guidance consulted: https://netboxlabs.com/docs/netbox/v4.4/plugins/development/ ; direct upstream source retrieval unsuccessful. Historical reports Relatorio_Plugin_NetBox_Estado_Atual_Reconciliado.docx (sections 1–3, 12–17) and Relatorio_Plugin_NetBox_Interligacoes_Validacao_Atualizado.docx (sections 1–2, 6–8) retrieved from Library, revision 2026-10-20. Reuse concepts of independent registration, PLUGINS activation and extensible native interface; reconciled report does not verify original __init__.py, Docker deployment remains historical, no historical code imported. Later menu, landing page, native forms, dry run and atomic persistence remain outside this scope. Standalone tests must inspect installed metadata and package files without importing NetBox-dependent package; actual plugin loading validated in native runtime, not simulated as integration evidence. AC-003 satisfied; no code or server changes yet. Next: STEP-008.4 on Windows, synchronize checkpoint before editing.
+
+## STEP-008-CP-005 — PluginConfig implementation
+
+Functional revision `2fda780ec6cff2d18aa5a5b8029f7e3354558f89`, published by maintainer and independently reviewed on GitHub: only netbox_docflow/__init__.py and tests/test_package.py changed. Configuration matches approved CP-004; standalone tests inspect installed distribution metadata, packaged source presence and compilation without importing NetBox. Minor leading blank lines are non-blocking. Maintainer terminal evidence: py_compile and git diff checks passed; normal local package build/install succeeded with uv pip install --reinstall --no-deps --link-mode copy . after default hardlink error 396 during isolated build dependency installation. Two standalone tests passed; uv pip check passed (28 packages). No claim of native compatibility or security audit. Ruff deferred pending proportionate review, dependency/security obligations retained. Working tree clean after commit/push.
+
+Windows intermittent SSH port 22 timeout reproduced for one resolved destination while other destinations authenticated successfully; root cause unverified. Official SSH-over-443 endpoint authenticated using existing key and matching known host fingerprint. Maintainer configured repository-local origin and SSH identity, verified ls-remote, fetch and push. No global SSH changes; host key entry added for alternate endpoint. OneDrive interference remains suspected, not proven; copy mode is command-local workaround. No internal network details or credentials recorded. No server modifications performed.
+
+AC-004 satisfied for implementation and standalone checks. Next: STEP-008.5, inspect actual native configuration and plan authorized deployment/activation, preserve previous checkout and configuration for rollback, verify exact functional revision, NetBox system check, plugin recognition and service/browser health. No navigation, views, migrations or static resources introduced by this implementation. Runtime evidence remains pending under AC-005/006; maintainer operational authorization required before server changes.
