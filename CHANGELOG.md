@@ -27,7 +27,18 @@ Release preparation and publication follow the [versioning and release strategy 
 
 - Consolidated CI/CD planning strategy, testing and quality/security profiles, non-executable workflow design and future implementation readiness plan; technical implementation pending.
 
-No installable plugin release is available yet.
+- Minimal Python package foundation with `pyproject.toml`, namespaced package-data configuration and standalone metadata/import tests.
+- Development installation and Git-based editable update guidance.
+
+### Changed
+
+- Approved proportional engineering and Git-based editable development policies (DEC-009/010); native wheel validation deferred to release preparation.
+
+### Security
+
+- Recorded native GitHub secret protection and maintainer-confirmed push protection; initial full-history scan completion and complementary audits remain pending.
+
+No installable plugin release is available yet. Package metadata version 0.1.0 is unreleased; plugin activation and functional compatibility remain unverified.
 
 <!--
 Release maintenance:
