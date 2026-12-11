@@ -1,0 +1,47 @@
+# STEP-008 — NetBox Plugin Configuration
+
+Authorization: PC-CHECKPOINT-010, 2026-12-11. Issue #3; milestone v0.1.0.
+Branch: `feature/issue-3-plugin-configuration`.
+Base: `3ed9b6a2102d8deb20805b4a39231f12659db754`.
+Status: In progress — initialization.
+
+## Scope and plan
+
+Register and activate DocFlow using the native NetBox 4.4.9 plugin API. Apply DEC-001–010, PKG-017 and proportional engineering.
+
+1. Initialize and reconcile predecessor records.
+2. Safely synchronize development environments.
+3. Consult official 4.4 guidance and relevant historical prototype documents; design PluginConfig.
+4. Implement minimal configuration and targeted tests.
+5. Obtain operational authorization, deploy through Git/editable installation, activate and validate.
+6. Reconcile documentation and acceptance evidence.
+7. Submit one PR; maintainer merges; verify integration and deliver handover.
+
+Excluded: navigation, landing page, IPAM, speculative modules, CI/CD, release, tags, publication, core changes and unauthorized server modifications.
+
+## Acceptance checklist
+
+| ID | Requirement | Status |
+|---|---|---|
+| AC-001 | Initialize branch, record and predecessor reconciliation | In progress |
+| AC-002 | Verify and synchronize environments safely | Pending |
+| AC-003 | Official guidance and historical conceptual reference assessed; material design choices approved | Pending |
+| AC-004 | Plugin identity, version, defaults and justified version declarations implemented; targeted checks | Pending |
+| AC-005 | Exact authorized revision deployed; plugin enabled; NetBox system check passes | Pending |
+| AC-006 | Plugin recognized and visible in installed plugins; services and browser verified | Pending |
+| AC-007 | Documentation, issue criteria and proportional pre-merge gates reconciled | Pending |
+| AC-008 | PR, maintainer merge, integrated revision, branch cleanup, issue disposition and handover verified | Pending |
+
+## STEP-008-CP-001 — Initialization
+
+GitHub inspection verified main at the integrated PR #16 revision above, Issue #2 closed/completed with five checked criteria, Issue #3 open, only main found and no open PRs before branch creation. AGENTS.md, project control, tracker, decisions and relevant governance consulted. Project Control handover supplies STEP-007 AC-001–013 satisfaction, final CP-033, reviewed revision 8b7cb6f7a54d5d813751df7305daa9f9efd54f29, merge time 2026-12-11 14:44:30 UTC, 13/13 integrated files verified and accepted handover. Historical proposal PC-CHECKPOINT-007 and feature/python-package-structure differ from actual authorization PC-CHECKPOINT-008 and feature/issue-2-python-package-structure; preserve history and append corrections. DEC-007–010 present in main; stale integration labels and tracker require reconciliation. GitHub Project item status not yet verified.
+
+## Baseline and outstanding obligations
+
+Windows development: existing Git/SSH, uv, Python 3.12.16 and venv; actual checkout pending verification. Workplace test: NetBox 4.4.9, Python 3.12.16, existing editable installation; package-only validation from STEP-007, activation not performed. Verify current revision before deployment. No compatibility claim beyond actual evidence.
+
+Historical prototype documents (2026-10-20 revisions) must be retrieved and inspected before relevant design: reconciled current-state report and interconnections/validation report. Conceptual reuse only; no unauthorized employer code or data. Original NetBox 4.6 context and unverified PluginConfig are not current compatibility evidence.
+
+Preserve RISK-001–007 open, RISK-008 limited resolution, IDEA-001 and PC-013/014 deferred, personal environment, workplace tooling/OneDrive limitations, actual asset validation, native wheel and final artifact validation before release, deferred Ruff/pip-audit/Gitleaks and dependency vulnerability review, unverified full-history scan coverage and PyPI name, CI implementation and Issue #7, spending controls, PR template auto-loading, GitHub Project reconciliation and Windows/VM synchronization. Existing risk register and governance remain authoritative. No production readiness claim.
+
+Next: finish administrative reconciliation on this branch before technical work. No server changes authorized by initialization.
