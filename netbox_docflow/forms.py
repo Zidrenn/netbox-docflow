@@ -1,20 +1,64 @@
-"""Non-persistent interface for the first documentation increment."""
+"""Native prefix fields for a non-persistent input preview."""
 
 from django import forms
-from ipam.choices import PrefixStatusChoices
+from ipam.forms import PrefixForm
+from utilities.forms import restrict_form_fields
 
 
-class NetworkDocumentationPreviewForm(forms.Form):
-    """Visual feedback only; no model binding or persistence."""
+class NetworkDocumentationPreviewForm(PrefixForm):
+    """Reuse NetBox fields without offering any persistence path."""
 
-    prefix = forms.CharField(
-        label="Prefix",
-        widget=forms.TextInput(attrs={"placeholder": "192.0.2.0/24"}),
-    )
-    status = forms.ChoiceField(
-        choices=PrefixStatusChoices,
-        initial=PrefixStatusChoices.STATUS_ACTIVE,
-    )
-    description = forms.CharField(required=False, max_length=200)
-    is_pool = forms.BooleanField(required=False, label="Is a pool")
-    mark_utilized = forms.BooleanField(required=False, label="Mark utilized")
+    def __init__(self, *, user, submitted=None):
+        initial = {}
+        # Scope type must be a permitted native scope type before ScopedForm
+        # resolves its model. Never resolve an arbitrary submitted content type.
+        if submitted is not None:
+            raw_scope = submitted.get("scope_type", "")
+            if raw_scope.isascii() and raw_scope.isdecimal() and len(raw_scope) <= 10:
+                scope_type = self.base_fields["scope_type"].queryset.filter(
+                    pk=int(raw_scope), app_label="dcim"
+                ).first()
+                if scope_type:
+                    initial["scope_type"] = scope_type.pk
+
+        super().__init__(initial=initial)
+        self.fields.pop("vlan", None)
+        restrict_form_fields(self, user)
+
+        for name, field in self.fields.items():
+            if name != "scope_type" and hasattr(field, "queryset"):
+                if not hasattr(field.queryset, "restrict"):
+                    field.queryset = field.queryset.none()
+            # This preview must not offer related-object creation.
+            if hasattr(field, "quick_add"):
+                field.quick_add = False
+            if hasattr(field.widget, "quick_add_context"):
+                field.widget.quick_add_context = None
+
+        # Use a non-writing POST for scope refresh instead of putting inputs
+        # (including custom fields) in the URL.
+        widget = self.fields["scope_type"].widget
+        widget.attrs.pop("hx-get", None)
+        widget.attrs["hx-post"] = "."
+        widget.attrs["hx-include"] = "#form_fields"
+        widget.attrs["hx-target"] = "#form_fields"
+
+        if submitted is not None:
+            for name, field in self.fields.items():
+                if name == "scope_type" or field.disabled or name not in submitted and not isinstance(field, forms.BooleanField):
+                    continue
+                value = field.widget.value_from_datadict(submitted, {}, name)
+                # Keep only permitted object selections in the redisplay.
+                if hasattr(field, "queryset"):
+                    try:
+                        value = field.clean(value)
+                    except (forms.ValidationError, ValueError, TypeError):
+                        continue
+                    if isinstance(field, forms.ModelMultipleChoiceField):
+                        value = [field.prepare_value(obj) for obj in value]
+                    elif value is not None:
+                        value = field.prepare_value(value)
+                self.initial[name] = value
+
+    def save(self, *args, **kwargs):
+        raise NotImplementedError("This interface cannot persist objects.")
