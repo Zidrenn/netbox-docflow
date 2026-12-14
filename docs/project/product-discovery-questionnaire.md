@@ -739,3 +739,23 @@ Assistant recommendation: B, preserving the historical separation and avoiding a
 Maintainer response: “B”.
 
 Status: Explicit selection of B. Prefix and new VLAN tags are selected independently, subject to native applicability, permissions and validation. No automatic inheritance or synchronization. Existing VLAN tag associations remain unchanged. Optional copying is not an approved initial requirement. Preserve PD-Q014–015 and PAC-001–011. Exact technical integration remains pending. No architecture or implementation approved.
+
+
+#### PD-Q039.5 — VLAN name and description
+
+- A — Independent manual entry, respecting native validation.
+- B — Manual name and editable description initially suggested from the Prefix.
+- C — Configured automatic naming and description conventions.
+- D — Generic manual defaults with optional configurable automation, proposed during clarification.
+
+Maintainer response: “então vamos fazer assim, vamos com a opcao A.”
+
+Status: Explicit initial selection of A. New VLAN names and descriptions are entered manually and independently, without imposed uppercase conversion, separators or organization-specific conventions. Existing native validation remains mandatory. Existing VLANs remain unchanged. No automatic naming or description implementation approved.
+
+#### Complementary product direction — Validation & Restrictions
+
+Maintainer clarification: “Contrario ao que eu disse no passado mais tarde (e secalhar não assim tao tarde), vamos incorporar um menu onde facilmente as pessoas vao construir as restriçoes secalhar para tudo do netbox (começando devagar)
+
+A minha susgestão é termos uma versão incortada (tal como decidimos) do plugin a funcionar e depois vermos isto das restrições... Imagina ir se fazendo um bocado de plugin para documentar, um bocado de plugin para restringir, outra vez documentar, etc sucessivamente (pelo meio talvez permissoes)”.
+
+Status: Explicit product direction to consider an accessible restriction-management interface after a reduced-scope working documentation increment, then progressively alternate documentation and restriction capabilities, with permission enhancements where justified. Potential eventual coverage beyond IPAM is aspirational and requires separately approved scope; it does not expand the current discovery or implementation authorization. Native-first assessment of validation and restriction mechanisms remains mandatory, preserving PD-Q007, PD-Q012 and PD-Q038. Distinguish input validation, generation/transformation, authorization and policy administration. Determine whether native mechanisms can be safely managed through supported interfaces, their enforcement scope (DocFlow versus native NetBox/API), privileges, version compatibility and risks before proposing implementation. No arbitrary code execution, core modification, global enforcement mechanism, definitive menu, new data model, release schedule or architecture approved. Mandatory native authorization and PAC-001–011 are not deferred by the incremental sequencing. Preserve the direction for later technical feasibility, development planning and DEC-011 formalization; current activity remains conceptual IPAM discovery. Proposed descriptive label: Validation & Restrictions (not a final product name).
