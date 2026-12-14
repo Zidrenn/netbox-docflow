@@ -12,3 +12,7 @@
 | RISK-008 | Workflow functional tests initially outstanding | Resolved for the tested scenarios: six tests passed; see execution record. Retest after workflow changes. |
 
 STEP-004A reconciled the full label inventory directly and the milestone inventory, general Project settings and four views using maintainer UI evidence. Direct milestone/Projects API inspection remains unavailable; RISK-002 remains open. Full field selection menus, access membership and individual workflow definitions were not independently inspected. Preserve historical workflow and archive evidence. Current VM synchronization is deferred; the two intended development environments are unverified. RISK-006 remains open. No risk closure is implied by these administrative checks.
+
+## STEP-008 evidence update (2026-12-14)
+
+RISK-006 remains open but is reduced in scope by successful native registration and activation on NetBox 4.4.9 / Python 3.12.16 using the approved editable development workflow. Other versions, deployment combinations, personal environment and release artifacts remain unverified. RISK-001–005 and RISK-007 remain open; RISK-008 retains its limited resolution. Windows intermittent SSH connectivity was worked around using the official SSH-over-443 endpoint; cloud-file/hardlink issues were worked around using uv copy mode. Underlying causes unconfirmed; review if recurrence impedes development. See [STEP-008 execution record](../execution/plugin-configuration.md).
