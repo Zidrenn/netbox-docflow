@@ -67,3 +67,7 @@ The milestone sequence above is the existing planning baseline, not a publicatio
 ## Functional discovery direction (2026-12-14)
 
 PD-Q041 limits the first working increment to Network Documentation and Interconnection Documentation. Obtain practical feedback before additional tools; subsequently explore accessible native-first restriction management and alternate incremental documentation and validation improvements. Mandatory authorization and existing release gates remain. The historical milestone sequence above is not revised by this direction; DEC-011, exact sequencing, release scope and Global Execution Plan revision require separate approval.
+
+## Technical planning update (2026-12-14)
+
+The approved first implementation plan prioritizes Network Documentation before Interconnection Documentation, with native-only initial authorization and later IDEA-002/003 assessment. See [technical feasibility](docs/execution/technical-feasibility-development-planning.md). This records feature-level planning only: the historical milestone sequence, issue dependencies, release scope and Global Execution Plan remain unchanged pending DEC-011 and separate approval.
