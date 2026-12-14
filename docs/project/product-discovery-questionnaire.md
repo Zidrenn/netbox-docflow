@@ -1,6 +1,6 @@
 # Product Discovery Questionnaire
 
-Status: Consolidated conceptual discovery record — integration and final handover pending; tentative preferences remain tentative.
+Status: Consolidated conceptual discovery record — integrated through PR #19; tentative preferences remain tentative. See execution record for final closure evidence.
 Activity: [Product Discovery & Development Direction](../execution/product-discovery.md).
 Authorization: PC-CHECKPOINT-014. Date opened: 2026-12-14.
 
