@@ -1,0 +1,23 @@
+# Network Documentation — First Functional Increment
+
+Status: In progress — authorized implementation.
+Authorization: PC-CHECKPOINT-020, 2026-12-14; coordination: 00 — Project Control.
+Issue: #23; branch: `feature/issue-23-network-documentation`; base: `a6913b3f870a64cca4751004b6e2d844428447ec`.
+
+## ND-CP-001 — Initialization
+
+Main revision verified against the handover. Branch search returned main (pagination cursor present; complete inventory not yet established); open PR search returned none. Open Issues #5–9 retain their scope and obligations. Issue #23 and its dedicated branch created. No milestone assigned pending plan reconciliation. Canonical source: [TFD approved plan](technical-feasibility-development-planning.md), TFD-CP-003/004 and closure. Preserve DEC-001–010/012, PD-Q001–041, staged PAC-001–011, IDEA-001–003 and all risks. DEC-011 formalization, revised plan and reusable handover protocol authorized within this activity; material changes require maintainer disposition.
+
+## Implementation and acceptance
+
+1. Verify workstation and native test instance; obtain operational authorization before server changes.
+2. Independent native navigation, route and non-writing form; early maintainer feedback.
+3. Prefix-only end-to-end implementation and synthetic demonstration after safeguards and write authorization.
+4. Optional VLAN association, exact-scope group selection, compatible reuse and integrated group creation.
+5. Validation, documentary reconciliation and maintainer-reviewed PR/merge/closure under DEC-012.
+
+ND-AC-001–007 retain their complete canonical definitions in TFD-CP-004; all pending. Native-only permissions; no permission anchor/migrations, unrelated tools, CI workflows, public release, core modification or agent merge. Actual writes remain disabled until applicable safeguards are verified. No runtime tests or environment changes yet.
+
+Existing source inspection: plugin configuration targets NetBox 4.4.9, Python package requires 3.12; navigation exposes Overview, authenticated TemplateView and home route. No new runtime dependency planned. Further test inventory and version-specific API verification required.
+
+Next: finish essential initialization, reconcile DEC-011/plan and reusable handover, verify environments, implement non-writing form.
