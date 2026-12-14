@@ -99,3 +99,7 @@ Maintainer accepted the historical visual inspection limitation under CLS-010 (�
 Historical Prototype & Functional Discovery was accepted by Project Control at PC-CHECKPOINT-017 with the expressly accepted raw/visual inspection limitation; PR #21 integrated at `273fd60a107ef585b5b566c52b55ca0c75dd119e`; persistent closure evidence: https://github.com/Zidrenn/netbox-docflow/pull/21#issuecomment-7704892780. This cites accepted predecessor closure, not renewed administrative work.
 
 TFD-001–006 assessed and implementation plan/ND-AC-001–007 approved by maintainer. TFD-AC-001–006 satisfied within documentary scope subject to final pre-merge verification; TFD-AC-007 pending maintainer merge, post-integration verification and handover. Native-only initial authorization, no plugin permission model; IDEA-002 deferred in part, native safeguards mandatory. See [execution record](../execution/technical-feasibility-development-planning.md). No runtime tests, implementation, new issue, CI, release or change to Issues #5–9. DEC-011 and substantive Global Execution Plan revision require separate authorization; no successor activity started.
+
+## Network Documentation — PC-CHECKPOINT-020
+
+In progress, Issue #23. Predecessor closure recognized by maintainer. DEC-011 formalization and plan revision approved; see current Global Execution Plan. ND-AC-001–007 pending functional evidence. Existing Issues #5–9 remain open. See [execution record](../execution/network-documentation.md).
