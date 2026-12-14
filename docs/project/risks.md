@@ -20,3 +20,8 @@ RISK-006 remains open but is reduced in scope by successful native registration 
 ## Product discovery closure update (2026-12-14)
 
 RISK-006 remains open, further reduced by STEP-009 native navigation, authenticated non-admin access and anonymous login redirect at 51b2b37c2b4c52751e03602748a2c1205163cb1b on NetBox 4.4.9 / Python 3.12.16. This is not a permission matrix or broader compatibility validation. RISK-001–007 remain open; RISK-008 retains its limited resolution. RISK-002 still prevents direct Project board inspection; maintainer confirmed Issue #4 Done on 2026-12-14, resolving this activity's board verification requirement without closing the general risk. Historical prototype concurrency, ownership/source uncertainty and current product technical feasibility remain unverified; assess in authorized discovery and implementation. No risk waived.
+
+
+## Historical functional discovery update (2026-12-14)
+
+RISK-005 remains open: both historical reports were reviewed through all 45 pages of extracted text, but raw bytes/page images were inaccessible; historical deployment/source accuracy and ownership remain unverified. RISK-006 remains open within previously recorded limits. Native duplicate/VRF constraints, custom fields, authorization, concurrency, rollback and supported restriction administration require later technical validation. No existing risk closed or waived. See [functional discovery](../execution/historical-prototype-functional-discovery.md).
