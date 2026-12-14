@@ -93,3 +93,7 @@ IPAM is the sole current functional focus. The founding workflow is coordinated 
 ## Initial functional increment (2026-12-14)
 
 The approved initial portfolio comprises Network Documentation and Interconnection Documentation only. Prioritize a working testable increment before expanding IPAM; subsequently explore native-first Validation & Restrictions and progressively alternate documentation and restriction capabilities. This is product direction, not implemented functionality or a public release commitment. See [functional discovery](docs/execution/historical-prototype-functional-discovery.md).
+
+## First implementation plan (2026-12-14)
+
+Network Documentation is the first planned working feature: native interface, prefix-only path, then optional VLAN and VLAN Group integration with native permissions and atomic writes. Plugin-specific permission grants are deferred; native authorization and data integrity remain mandatory. See [approved plan](docs/execution/technical-feasibility-development-planning.md). No functional IPAM workflow is implemented, no release available and no implementation authorization implied by this documentary approval.
