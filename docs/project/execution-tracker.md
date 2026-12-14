@@ -58,3 +58,7 @@ STEP-008.1–6 completed within authorized scope, subject to final checkpoint ve
 ## Current foundation execution — PC-CHECKPOINT-012 (2026-12-14)
 
 STEP-008 completed (PR #17, 531f812; AC-001–008 satisfied per accepted handover; Issue #3 closed/completed verified). STEP-009 / Issue #4 authorized and in progress on `feature/issue-4-navigation-menu`; [execution record](../execution/navigation-menu.md). Native registration validated only at previously tested revision on NetBox 4.4.9 / Python 3.12.16. Windows synchronization pending, VM synchronization deferred to authorized deployment, GitHub Project item status unverified. STEP-010 onward and CI implementation remain pending. Historical entries retained.
+
+## STEP-009 native navigation and pre-merge status (2026-12-14)
+
+STEP-009.1–3 complete in recorded scope. AC-001–005 satisfied within recorded limitations; AC-006 pending final review, PR, maintainer merge, integration verification and handover. Issue #4 technical criteria 3/3 satisfied, issue remains open. Native navigation and authentication validated at 51b2b37c2b4c52751e03602748a2c1205163cb1b on NetBox 4.4.9 / Python 3.12.16. Windows and VM synchronized to recorded activity revisions, not necessarily final branch head. GitHub Project reconciliation remains pending. IDEA-002 reserved for future discovery questionnaire; no roadmap change. STEP-010 and CI implementation not authorized. See execution record.
