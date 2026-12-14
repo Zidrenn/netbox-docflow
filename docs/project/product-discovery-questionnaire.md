@@ -160,3 +160,21 @@ Status: I is a tentative long-term possibility; IPAM is the sole current functio
 ## Questionnaire checkpoint — PD-CP-008
 
 PD-Q001–008 answered. Continue discovery with concrete IPAM use cases, informed by the historical prototype analysis. Preserve earlier answers and outstanding discovery obligations.
+
+### PD-Q009 — Publication strategy
+
+Question: When should the first public DocFlow release take place?
+
+- A — Foundation Release: publish the basic plugin structure without functional IPAM workflows, as originally planned.
+- B — First Functional Release: publish once at least one complete IPAM functionality is tested and documented.
+- C — IPAM Product Release: publish when a collection of IPAM functionalities offers sufficient maturity and practical utility.
+
+Assistant recommendation: C, with incremental internal development and validation.
+
+Maintainer response: “C”.
+
+Status: Explicit selection of C as the preferred publication strategy. First public release should provide a sufficiently useful and mature collection of IPAM functionality, tested and documented. Exact release scope, version and readiness remain to be determined and approved. No arbitrary publication date, tag, release or distribution is authorized. Existing quality, security, compatibility, installation and release obligations remain intact. The roadmap and Global Execution Plan amendments remain subject to explicit approval through the DEC-011 process; existing issues and dependencies are not modified by this response.
+
+## Questionnaire checkpoint — PD-CP-009
+
+PD-Q001–009 answered. Continue discovery with concrete IPAM use cases and the maintainer's own functional ideas. Preserve all prior answers and outstanding discovery obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
