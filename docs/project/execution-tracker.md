@@ -62,3 +62,20 @@ STEP-008 completed (PR #17, 531f812; AC-001–008 satisfied per accepted handove
 ## STEP-009 native navigation and pre-merge status (2026-12-14)
 
 STEP-009.1–3 complete in recorded scope. AC-001–005 satisfied within recorded limitations; AC-006 pending final review, PR, maintainer merge, integration verification and handover. Issue #4 technical criteria 3/3 satisfied, issue remains open. Native navigation and authentication validated at 51b2b37c2b4c52751e03602748a2c1205163cb1b on NetBox 4.4.9 / Python 3.12.16. Windows and VM synchronized to recorded activity revisions, not necessarily final branch head. GitHub Project reconciliation remains pending. IDEA-002 reserved for future discovery questionnaire; no roadmap change. STEP-010 and CI implementation not authorized. See execution record.
+
+## Current product discovery transition (2026-12-14)
+
+| Activity | Current status | Evidence / next action |
+|---|---|---|
+| STEP-009 | Completed within recorded limitations | PR #18 merged at 0d08f6b; PC-CHECKPOINT-013 accepted; Issue #4 closed/completed, 3/3 criteria checked, feature branch deleted. AC-001–006 satisfied per handover. |
+| STEP-010 / #5 | Suspended as independent activity | PC-CHECKPOINT-014; landing page obligation retained; issue remains open. |
+| STEP-011 / #6 | Pending | Native installation obligations retained. |
+| STEP-006 technical / #7 | Pending | Planning completed; implementation, safeguards and existing dependencies retained. |
+| STEP-012 / #8 | Pending | Compatibility and installation validation retained. |
+| STEP-013 / #9 | Pending | Release preparation obligations retained; first public release direction is IPAM product maturity, exact plan pending approval. |
+| Product Vision & Conceptual Discovery | Pre-merge documentary closure | PD-Q001–025, PAC-001–011, DEC-012 approved; [execution record](../execution/product-discovery.md). |
+| Historical Prototype & Functional Discovery | Pending authorization | Finish complementary report reading and full conceptual analysis; refine IPAM requirements. |
+| Technical Feasibility & Development Planning | Pending authorization | Official NetBox assessment, permissions, compatibility, backlog and priorities. |
+| DEC-011 & Global Execution Plan Revision | Pending authorization / approval | Preserve historical plan and all dependencies; propose revised disposition. |
+
+Prior statuses are historical. The discovery split is maintainer-approved; no subsequent implementation or release authorized. GitHub Project board status remains unverified (RISK-002); actual rollback and integrated environment synchronization remain technical obligations, not completed. Final closure of current activity requires maintainer merge and DEC-012 reconciliation.
