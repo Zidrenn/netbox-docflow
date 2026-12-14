@@ -65,3 +65,27 @@ Evidence classification: documented implementation is distinct from historical r
 Conceptual candidates: preserve native coordinated workflows, optional VLAN association, dynamic custom fields, non-destructive reuse and atomicity; improve duplicate rules, group discovery, descriptions and validation; replace hardcoded conventions and original permission approach with approved generic configuration and PAC; reassess workflow boundaries and UX; do not adopt historical deployment coupling or source code. These are assistant recommendations, not new maintainer-approved requirements.
 
 HPF-AC-001 partial: text coverage complete, visual/raw access blocked. HPF-AC-002/003 analysis documented within accessible evidence; final acceptance subject to limitation disposition and review. HPF-AC-004/005/007 pending; HPF-AC-006 ongoing. Continue questionnaire only within approved scope, preserve all previous responses and outstanding obligations. No technical implementation or definitive architecture.
+
+
+## HPF-CP-003 — Functional discovery consolidation
+
+Maintainer approved ending the questionnaire at PD-Q041 and proceeding to closure (2026-12-14, “avança”). PD-Q001–025 and PAC-001–011 preserved; PD-Q026–041 are recorded in [the canonical questionnaire](../project/product-discovery-questionnaire.md). No further conceptual questions required for the initial increment.
+
+| Functional area | Approved initial direction | Traceability |
+|---|---|---|
+| Portfolio | Two tools only: Network Documentation and Interconnection Documentation; independent direct menu access; no redundant native tools | PD-Q026–028, 040–041 |
+| Objects and scopes | Native Prefix, optional VLAN and VLAN Group, existing VRF; Region, Site Group, Site, Location; unscoped ordinary network; no descendant expansion | PD-Q028–029 |
+| CIDR and duplicates | Reject host bits; same CIDR/VRF/scope ordinary creation blocked; different scope warn and confirm, different VRF normal, native constraints prevail; compatible interconnection reuse only | PD-Q030–032 |
+| Fields | Applicable native attributes and dynamic native custom fields per object, independent values; no imposed conventions | PD-Q033–034, 039 |
+| VLAN and groups | Detect by VID within explicitly selected exact-scope group; manual group selection even if one; authorized integrated group creation; reuse without changes | PD-Q035–038 |
+| New VLAN attributes | Initially suggest Role/Tenant and compatible Status, editable; independent tags/custom fields; manual name/description; other field details deferred | PD-Q039.1–7 |
+| Interconnections | Multiple distinct typed destinations; compatible reuse and missing object creation; mandatory simulation, confirmation, atomic execution; no persistent dedicated link model | PD-Q031, 040 |
+| Safety and authorization | Native-first, PAC-001–011, risk-based simulation, revalidation, non-destructive reuse and atomic multi-object operations | PD-Q007, 012–015, PAC-001–011 |
+
+Future candidates, not initial commitments: independent bulk IPAM operations, IP addresses/ranges, VRF creation, configurable field visibility and conventions, optional group automation, and progressive Validation & Restrictions management, potentially extending beyond IPAM only after separate authorization. Evaluate supported native enforcement and administration first; distinguish validation from generation and permissions. Alternate functional documentation and restriction increments after obtaining working documentation tools, with permission enhancements where justified; mandatory security cannot be deferred. First usable increment is not a public release. Maintainer explicitly prioritizes seeing and using working functionality over speculative conceptual detail.
+
+Outstanding technical questions: version-specific official NetBox interfaces and native constraints (including duplicate/VRF policy and scope representation); permissions and native audit integration; custom field applicability, validation and uniqueness; simulation/revalidation and concurrency/rollback; deployment/test strategy; exact UI and field-level behavior; restriction management supported interfaces and enforcement scope. These are future authorized work, not new architecture decisions. Preserve all earlier obligations and candidate distinctions.
+
+## Pre-closure assessment
+
+HPF-001–003 executed within recorded limitations; HPF-004 consolidated above. HPF-AC-002/003 satisfied for accessible documentary evidence, subject to source coverage limitation; HPF-AC-004 satisfied by approved questionnaire closure; HPF-AC-005 satisfied by consolidation; HPF-AC-006 documentary reconciliation in progress. HPF-AC-001 remains partial: all 45 pages of extracted text reviewed, raw Word/page images unavailable; no claim of complete visual inspection. CLS-010 requires explicit maintainer acceptance of this limitation or successful additional inspection before final closure. HPF-AC-007 pending full pre-merge reconciliation, maintainer merge, post-integration verification and handover. No implementation, definitive architecture, release or successor authorization. Proposed next activity is tightly scoped Technical Feasibility & Development Planning followed by DEC-011 and plan revision; Project Control must authorize separately.
