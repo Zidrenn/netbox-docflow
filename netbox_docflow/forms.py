@@ -3,12 +3,13 @@
 from django import forms
 from ipam.forms import PrefixForm
 from utilities.forms import restrict_form_fields
+from .validation import strict_cidr
 
 
 class NetworkDocumentationPreviewForm(PrefixForm):
     """Reuse NetBox fields without offering any persistence path."""
 
-    def __init__(self, *, user, submitted=None):
+    def __init__(self, *, user, submitted=None, validate=False):
         initial = {}
         # Scope type must be a permitted native scope type before ScopedForm
         # resolves its model. Never resolve an arbitrary submitted content type.
@@ -21,7 +22,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                 if scope_type:
                     initial["scope_type"] = scope_type.pk
 
-        super().__init__(initial=initial)
+        super().__init__(data=submitted if validate else None, initial=initial)
         self.fields.pop("vlan", None)
         restrict_form_fields(self, user)
 
@@ -43,7 +44,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         widget.attrs["hx-include"] = "#form_fields"
         widget.attrs["hx-target"] = "#form_fields"
 
-        if submitted is not None:
+        if submitted is not None and not validate:
             for name, field in self.fields.items():
                 if name == "scope_type" or field.disabled or name not in submitted and not isinstance(field, forms.BooleanField):
                     continue
@@ -59,6 +60,21 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                     elif value is not None:
                         value = field.prepare_value(value)
                 self.initial[name] = value
+
+    def clean_prefix(self):
+        try:
+            strict_cidr(self.data.get("prefix", ""))
+        except ValueError as exc:
+            raise forms.ValidationError(str(exc)) from exc
+        return self.cleaned_data["prefix"]
+
+    def clean(self):
+        result = super().clean()
+        if self.data.get("scope") and not result.get("scope_type"):
+            self.add_error("scope_type", "Select a valid scope type.")
+        if self.data.get("scope") and self.fields["scope"].disabled:
+            self.add_error("scope_type", "Select a valid scope type.")
+        return result
 
     def save(self, *args, **kwargs):
         raise NotImplementedError("This interface cannot persist objects.")
