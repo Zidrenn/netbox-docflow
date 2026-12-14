@@ -207,3 +207,21 @@ Status: Explicit selection of B. The maintainer additionally establishes a gener
 ## Questionnaire checkpoint — PD-CP-011
 
 PD-Q001–011 answered. Both ordinary network and interconnection documentation are within the intended initial workflow scope. General-purpose, installation-independent product direction explicitly identified. Next: explore configurable organization-specific conventions and generic defaults. Full complementary historical report reading and STEP-009 administrative reconciliation remain pending. Preserve all prior responses and obligations.
+
+### PD-Q012 — Customization & configuration
+
+Question: How should DocFlow accommodate organization-specific conventions?
+
+- A — Generic behavior without automatic conventions.
+- B — Generic behavior with optional administrator-configurable conventions.
+- C — Advanced policy and configuration profiles with different behavior by scope or user group.
+
+Assistant recommendation: B, leaving C as a future possibility. Illustrative VLAN naming and description templates were presented, not approved as specific settings or UI designs.
+
+Maintainer response: “concordo B, quem sabe mais tarde a C”.
+
+Status: Explicit selection of B; C remains a possible future enhancement, not a current requirement or committed backlog item. Generic behavior should not depend on organization-specific conventions; optional administrator configuration may accommodate differing organizational requirements. Exact configuration mechanisms, defaults, permissions and templates remain subject to feature-level discovery and approval. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-012
+
+PD-Q001–012 answered. Continue with high-level operational safety and permission discovery. Preserve earlier responses and all outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
