@@ -501,3 +501,298 @@ PAC-001–011 conceptual consolidation approved. PD-Q001–025 preserved, with P
 ## Approved activity split — closure disposition
 
 Maintainer approval: “aprovo” in response to DEC-012 and the proposed independently closable discovery activities. PD-Q001–025 and approved PAC-001–011 form the current Product Vision & Conceptual Discovery record. All original answers, tentative preferences and superseded PD-Q013 response are preserved. See [product vision](product-vision.md) for concise synthesis and [execution record](../execution/product-discovery.md) for closure status. Historical report completion, detailed functional discovery, official technical feasibility, development priorities, DEC-011 and Global Execution Plan revision remain future separately authorized scopes. No implementation authorized.
+
+
+## PD-02 — IPAM Functional Discovery
+
+Activity: Historical Prototype & Functional Discovery, authorized at PC-CHECKPOINT-016. Historical analysis recorded at HPF-CP-002. Preserve PD-Q001–025, superseded PD-Q013 response and approved PAC-001–011.
+
+### PD-Q026 — Organization of IPAM functionality
+
+- A — Centralized documentation tool covering different operations.
+- B — Independent tools dedicated to individual operation types.
+- C — Combined approach: integrated documentation workflows and independent tools where they provide concrete value beyond native NetBox operations.
+
+Assistant recommendation: C. Illustrative examples included ordinary network documentation, interconnection documentation, and bulk VLAN creation without prefixes.
+
+Maintainer response: “c”.
+
+Status: Explicit selection of C. Combine integrated workflows with independent tools where justified by practical value; avoid unnecessary duplication of native NetBox functionality. Example tool names, navigation groups and bulk VLAN functionality are illustrative candidates, not individually approved requirements. No definitive architecture or UI structure approved. Preserve functionality-level authorization, native permissions and existing safety principles.
+
+
+### PD-Q027 — Network and interconnection workflow separation
+
+- A — Single tool with a mode selector within the form.
+- B — Separate directly accessible tools for ordinary network and interconnection documentation.
+- C — Shared entry point with an intermediate operation selection page and separate forms.
+
+Assistant recommendation: B. Following a maintainer clarification request, the distinction between B and C was explained as direct versus intermediate navigation, not a mandatory difference in architecture or permission capabilities.
+
+Maintainer response: “ah entao B”.
+
+Status: Explicit selection of B. Provide independently accessible ordinary network and interconnection documentation functionality, without requiring an intermediate operation selection page. Preserve functionality-level authorization under PAC-001–011. Final names, visual organization, form design, and shared implementation remain open. No technical architecture or implementation approved.
+
+
+### PD-Q028 — Network documentation functional scope
+
+- A — Initial basic network documentation: Prefix, optional VLAN and VLAN Group when needed, existing VRF selection, native attributes and dynamic custom fields.
+- B — A plus optional IP Address creation.
+- C — B plus optional IP Range and VRF creation.
+
+Assistant initially recommended B, then revised the recommendation to C with incremental development after discussing practical value, complexity and potential native quick-add integration for VRFs.
+
+Maintainer response: “pois eu acho que o ideal no futuro é a C, porém, numa primeira fase eu não vejo mal nenhum em termos a A... o plugin vai se construindo”.
+
+Status: Explicit initial selection of A, with C as a future functional direction. IP Address and IP Range creation are future candidates; VRF creation and potential native quick-add integration require further assessment. No commitment to first-public-release inclusion, delivery dates or implementation sequence beyond the initial scope direction. Preserve existing VRF selection, native attributes, optional VLAN association, permissions, non-destructive reuse and operational safety. Avoid speculative scaffolding and unnecessary complexity. Detailed field behavior remains open. No architecture or technical implementation approved.
+
+
+### PD-Q029 — Supported scopes
+
+- A — Sites only.
+- B — Sites and unscoped networks.
+- C — All applicable native scopes, subject to supported NetBox version capabilities: Region, Site Group, Site, Location and no scope.
+
+Assistant recommendation: C, for installation independence and versatility without introducing additional object types into the workflow.
+
+Maintainer response: “C”.
+
+Status: Explicit selection of C for the initial ordinary network documentation functionality. Support applicable native Prefix scopes, including absence of scope. Selecting a parent scope does not automatically expand creation to descendants. Preserve native authorization, object restrictions and version-specific compatibility validation. Interconnection-specific destination rules remain subject to separate functional discovery. No architecture or technical implementation approved.
+
+
+### PD-Q030 — Prefix input validation
+
+- A — Strict validation: reject input containing host bits and require manual correction.
+- B — Automatic normalization to the corresponding network address without separate correction confirmation.
+- C — Suggest the corresponding network address and allow explicit acceptance.
+
+Assistant recommendation: C. Example: 10.20.30.15/24 corresponds to 10.20.30.0/24.
+
+Maintainer response: “A”.
+
+Status: Explicit selection of A. Reject prefix input containing host bits rather than silently normalizing or offering automatic correction. Assistant-proposed complementary behavior: clearly explain the error and indicate the correct network address where possible. Retain proposed IPv4/IPv6 support, explicit masks, valid explicit /32 and /128, native model constraints and mandatory server-side validation, subject to feature-level confirmation and version-specific technical assessment. Duplicate and overlap policy remains open. This resolves the historical host-bit handling discrepancy at the functional direction level without claiming that the prototype's final runtime behavior was verified. No architecture or implementation approved.
+
+
+### PD-Q031 — Exact prefix duplicates
+
+- A — Block any existing identical CIDR in the same VRF, irrespective of scope.
+- B — Permit with warning and explicit confirmation where native constraints allow.
+- C — Follow native uniqueness constraints only, without additional warnings.
+- D — Contextual validation: block duplicate creation for the same CIDR, VRF and scope; allow identical CIDR/VRF in a different scope with warning and confirmation, subject to native constraints; different VRFs are not duplicates for this rule.
+
+Assistant initially recommended B, then D after considering legitimate expansion and accidental same-scope duplication.
+
+Maintainer response: “também acho que será a D. mas agora a questão imagina que se está a fazer a expansao da interligação... vamos ter o aviso e quando confirmo ele vai criar no novo site e de novo nos sites que já têm aquele prefixo?”
+
+Status: D selected in principle. Clarification requested for expansion involving existing and new destinations. Assistant proposes distinguishing prohibited duplicate creation from non-destructive reuse of compatible existing prefixes in a coordinated interconnection operation, creating only missing objects and leaving existing objects unchanged. This clarification, compatibility rules, handling of inconsistent existing objects and expansion workflow remain pending maintainer confirmation. Preserve PD-Q014, PD-Q015, PAC-001–011, native uniqueness constraints and mandatory multi-object simulation. No architecture or implementation approved.
+
+
+#### PD-Q031 — Expansion clarification and approval
+
+Maintainer confirmation: “okok... D então”, following the proposed consolidated contextual duplicate policy and expansion behavior.
+
+Current disposition: D approved, including non-destructive reuse of compatible existing prefixes in interconnection expansion and creation only of missing objects. Same CIDR/VRF/scope must not generate a second prefix in ordinary creation. Identical CIDR/VRF in another scope requires warning and explicit confirmation where native constraints permit. Different VRFs are not duplicates under this rule. In expansion, incompatible existing objects block the operation; no existing attributes or associations are silently modified. Native uniqueness constraints remain authoritative. Mandatory multi-object preview, permission checks, revalidation and atomicity remain applicable. Detailed compatibility criteria, ambiguous matches and hierarchical scopes remain to be refined. No dedicated expansion tool, architecture or implementation is approved.
+
+
+### PD-Q032 — Prefix hierarchy and overlap
+
+- A — Follow native NetBox validation without additional contextual information.
+- B — Permit valid parent/child prefix relationships and present contextual information about existing containing or contained prefixes.
+- C — Require additional warning and explicit confirmation whenever such an overlap exists.
+
+Assistant recommendation: B. Prefix containment is a normal IPAM relationship, not inherently an error.
+
+Maintainer response: “B”.
+
+Status: Explicit selection of B. Present permission-filtered contextual information about parent and child prefixes in the same routing table without requiring additional confirmation solely because a containment relationship exists. Preserve native validation, PD-Q031 exact-duplicate rules, PAC-001–011, risk-based simulation and existing write confirmation obligations. Do not disclose inaccessible objects. Exact presentation and technical implementation remain open.
+
+
+### PD-Q033 — Native prefix attributes
+
+- A — Reduced set of essential native attributes.
+- B — All applicable native prefix creation attributes.
+- C — All applicable native attributes with administrator-configurable field visibility, preserving required fields, dependencies and native validation.
+
+Assistant recommendation: B initially, with C as a possible future enhancement. Illustrative attributes include prefix, scope, VRF, status, role, tenant, description, tags, pool and utilization settings. The exact inventory depends on supported NetBox versions.
+
+Maintainer response: “podemos ficar pela B agora, mas sem dúvida o caminho é a C”.
+
+Status: Explicit initial selection of B, with C as the intended future direction. Provide all applicable native prefix creation attributes rather than requiring users to complete documentation through a separate native form. Future administrator-configurable visibility must preserve required fields, dependencies, native permissions and validation; exact behavior and configuration mechanisms remain to be assessed. No commitment to first-public-release inclusion of configurable visibility. Dynamic custom fields are addressed separately. Preserve incremental delivery, installation independence and PAC-001–011. No architecture or implementation approved.
+
+
+### PD-Q034 — Dynamic custom fields
+
+- A — No custom field integration; complete custom fields through native NetBox separately.
+- B — Dynamically discover applicable custom fields and respect native types, allowed values, required status, defaults, validation, uniqueness, visibility and editability; installations without custom fields remain functional.
+- C — B plus optional administrator-configurable visibility, subject to native rules.
+
+Assistant recommendation: B initially, with C as a possible future enhancement. Proposed cross-object principle for Prefix, VLAN and VLAN Group whenever applicable and editable custom fields exist.
+
+Maintainer response: “**B inicialmente, C futuramente** (talvez)”.
+
+Status: Explicit initial selection of B. C is a tentative future possibility, not a firm evolution commitment or release requirement. Dynamic custom field integration is the initial functional direction for supported objects wherever applicable. Preserve native restrictions, permissions and validation; no hardcoded organizational field names or automatic creation of custom field definitions. Exact model applicability, type coverage, schema changes, multi-destination uniqueness and technical feasibility require further discovery and testing. No architecture or implementation approved.
+
+
+### PD-Q035 — VLAN association
+
+- A — Automatic detection by VLAN ID within the applicable VLAN Group: reuse an existing compatible VLAN or prepare creation when absent.
+- B — Explicit selection of no VLAN, existing VLAN or new VLAN.
+- C — Combined approach allowing direct existing VLAN selection and automatic find-or-create.
+
+Assistant initially recommended C, then recommended A for initial simplicity after the maintainer expressed reservations about C.
+
+Maintainer responses: “não sei... eu acho que quero a A porque estou com receios da C”; final confirmation: “por agora A”.
+
+Status: Explicit initial selection of A. VLAN association is optional. Resolve VLAN identity unambiguously within the applicable group and scope; do not reuse merely by VID across unrelated groups. Reuse compatible existing VLANs without changes; prepare creation when absent, subject to authorization, native constraints and applicable simulation/confirmation. Direct selection and combined approach remain possible future enhancements, not committed requirements. Group selection, compatibility criteria, attributes and exact interface remain open. Preserve PD-Q014–015 and PAC-001–011. No architecture or implementation approved.
+
+
+### PD-Q036 — VLAN Group scope selection
+
+- A — Exact scope only: discover VLAN Groups directly associated with the selected scope.
+- B — Exact scope and compatible ancestor scopes.
+- C — All natively compatible VLAN Groups, subject to effective authorization.
+
+Assistant recommendation: B, to accommodate organizations using shared groups at ancestor scopes.
+
+Maintainer response: “A”.
+
+Status: Explicit selection of A. Restrict VLAN Group discovery to the exact selected scope; do not automatically search ancestor or descendant scopes. For unscoped network documentation, use unscoped VLAN Groups. This preserves the historical exact-scope approach and prioritizes predictable behavior, with the acknowledged limitation that shared groups from other scopes are excluded. Native constraints, effective permissions, PD-Q029 and PD-Q035 remain applicable. Group selection among multiple matches, missing-group creation, naming and compatibility validation remain open. No architecture or implementation approved.
+
+
+### PD-Q037 — VLAN Group selection behavior
+
+- A — Always require explicit manual selection of an existing VLAN Group, including when only one eligible group exists.
+- B — Automatically select the sole eligible group; require manual selection when multiple groups exist.
+- C — B plus administrator-configurable preferred groups per scope.
+
+Assistant recommendation: B, preserving the historical selection behavior. All alternatives allow proposing explicit creation when no suitable group exists, subject to effective authorization.
+
+Maintainer response: “A, mais tarde pode ser algo que sofra melhoria”.
+
+Status: Explicit initial selection of A. Require manual selection even when only one eligible existing VLAN Group is available. If no suitable group exists, offer explicitly authorized creation, subject to native permissions and constraints; no silent creation. Automatic selection and configurable preferences remain possible future improvements, not committed requirements. Preserve exact-scope discovery under PD-Q036, optional VLAN association under PD-Q035, native authorization and PAC-001–011. Group creation attributes, naming and detailed behavior remain open. No architecture or implementation approved.
+
+
+### PD-Q038 — Creation of missing VLAN Groups
+
+- A — Explicitly authorized creation using predetermined generated naming conventions.
+- B — Integrated manual creation with user-defined applicable attributes and scope inherited from the documentation operation.
+- C — B plus administrator-configurable naming conventions and defaults.
+
+Assistant recommendation: B initially, with C as a possible future enhancement. Group creation should remain within the atomic documentation operation.
+
+Maintainer response: “B. Percebo o que queres dizer com futuro C mas o netbox tem nele formas de condicionar textos e afins... no nosso caso deverá ser esse o caminho que vamos tomar. Pode ser um possivel upgrade no plugin porque nem toda a gente saberá usar a forma nativa do netbox”.
+
+Status: Explicit initial selection of B. Provide integrated manual group creation, with applicable user-defined native attributes and inherited exact scope. Require explicit authorization and preserve atomicity, native validation, permissions, dynamic custom field direction and non-destructive reuse. Maintainer explicitly directs a native-first approach to text constraints and related validation/convention mechanisms. Assess actual version-specific native capabilities before proposing plugin-specific convention or validation systems. A future DocFlow enhancement simplifying the use or configuration of native mechanisms remains a possibility, not a committed feature; add custom mechanisms only where justified by a demonstrated native gap. Preserve PD-Q007, PD-Q012, PD-Q014–015, PD-Q034–037 and PAC-001–011. No specific native mechanism, configuration design, architecture or implementation approved.
+
+
+### PD-Q039 — VLAN attributes (attribute-level discovery)
+
+The initial alternatives of mandatory inheritance, independent attributes and optional copying were refined into individual attribute decisions after the maintainer raised the distinction between shared native Role entities and independently defined Prefix/VLAN status choices. Version-specific technical verification remains pending.
+
+#### PD-Q039.1 — Role
+
+- A — Mandatory shared Role.
+- B — Independent Role selection.
+- C — Initially inherit the Prefix Role, allowing the user to change or remove the value.
+- D — Explicit optional inheritance control.
+
+Assistant recommendation: C.
+
+Maintainer response: “c”.
+
+Status: Explicit selection of C. For new VLAN creation, initially populate the VLAN Role with the same native Role reference as the Prefix, subject to applicable permissions and native validation; permit independent editing or removal. No new Role is implicitly created, no permanent synchronization established, and existing VLANs remain unchanged. Exact behavior after manual override and subsequent Prefix edits remains to be refined during feature design. Preserve PD-Q014 and PAC-001–011. Version-specific feasibility pending. No architecture or implementation approved.
+
+
+#### PD-Q039.2 — Status
+
+- A — Mandatory inheritance; block VLAN creation if the Prefix status is incompatible.
+- B — Independent status selection.
+- C — Initially suggest the Prefix status when valid for the VLAN, permitting independent editing; otherwise require manual selection.
+
+Assistant recommendation: C. Prefix and VLAN have independently defined status choices, potentially customized by the installation. Do not hardcode the illustrative default status lists or invent mappings between incompatible values.
+
+Maintainer response: “estou indeciso entre a b e a c mas pronto fica a c”.
+
+Status: Explicit selection of C, with recorded hesitation between B and C. For new VLANs, suggest the Prefix status only when the corresponding native value is valid for VLAN creation; permit independent editing. Otherwise require manual selection of a valid VLAN status. No arbitrary conversion, permanent synchronization or modification of existing VLANs. Respect native permissions, configured choices and validation. If implementation complexity is disproportionate, reconsider B only with maintainer approval. Version-specific technical feasibility and behavior after manual override remain pending. No architecture or implementation approved.
+
+
+#### PD-Q039.3 — Tenant
+
+- A — Mandatory shared Tenant.
+- B — Independent Tenant selection.
+- C — Initially suggest the Prefix Tenant, allowing independent alteration or removal.
+
+Assistant recommendation: C, following the shared native entity approach used for Role. Discussed dedicated customer networks, shared VLAN infrastructure and installations that do not use tenancy.
+
+Maintainer stated that they have no practical experience documenting tenants and, following the conceptual explanation, confirmed: “ok c”.
+
+Status: Explicit selection of C. For new VLANs, initially suggest the Prefix Tenant, allowing independent alteration or removal, subject to native permissions, applicability and validation. Installations without tenancy usage must remain functional with empty optional Tenant fields. Do not modify existing VLANs or establish permanent synchronization. Include tenancy scenarios in later functional validation given the maintainer's stated lack of practical experience. Version-specific technical feasibility and manual override behavior remain pending. No architecture or implementation approved.
+
+
+#### PD-Q039.4 — Tags
+
+- A — Mandatory identical applicable tags.
+- B — Independent tag selection for Prefix and VLAN.
+- C — Initially suggest applicable Prefix tags, allowing additions and removals.
+
+Assistant recommendation: B, preserving the historical separation and avoiding assumptions that tags have equivalent meaning across object types.
+
+Maintainer response: “B”.
+
+Status: Explicit selection of B. Prefix and new VLAN tags are selected independently, subject to native applicability, permissions and validation. No automatic inheritance or synchronization. Existing VLAN tag associations remain unchanged. Optional copying is not an approved initial requirement. Preserve PD-Q014–015 and PAC-001–011. Exact technical integration remains pending. No architecture or implementation approved.
+
+
+#### PD-Q039.5 — VLAN name and description
+
+- A — Independent manual entry, respecting native validation.
+- B — Manual name and editable description initially suggested from the Prefix.
+- C — Configured automatic naming and description conventions.
+- D — Generic manual defaults with optional configurable automation, proposed during clarification.
+
+Maintainer response: “então vamos fazer assim, vamos com a opcao A.”
+
+Status: Explicit initial selection of A. New VLAN names and descriptions are entered manually and independently, without imposed uppercase conversion, separators or organization-specific conventions. Existing native validation remains mandatory. Existing VLANs remain unchanged. No automatic naming or description implementation approved.
+
+#### Complementary product direction — Validation & Restrictions
+
+Maintainer clarification: “Contrario ao que eu disse no passado mais tarde (e secalhar não assim tao tarde), vamos incorporar um menu onde facilmente as pessoas vao construir as restriçoes secalhar para tudo do netbox (começando devagar)
+
+A minha susgestão é termos uma versão incortada (tal como decidimos) do plugin a funcionar e depois vermos isto das restrições... Imagina ir se fazendo um bocado de plugin para documentar, um bocado de plugin para restringir, outra vez documentar, etc sucessivamente (pelo meio talvez permissoes)”.
+
+Status: Explicit product direction to consider an accessible restriction-management interface after a reduced-scope working documentation increment, then progressively alternate documentation and restriction capabilities, with permission enhancements where justified. Potential eventual coverage beyond IPAM is aspirational and requires separately approved scope; it does not expand the current discovery or implementation authorization. Native-first assessment of validation and restriction mechanisms remains mandatory, preserving PD-Q007, PD-Q012 and PD-Q038. Distinguish input validation, generation/transformation, authorization and policy administration. Determine whether native mechanisms can be safely managed through supported interfaces, their enforcement scope (DocFlow versus native NetBox/API), privileges, version compatibility and risks before proposing implementation. No arbitrary code execution, core modification, global enforcement mechanism, definitive menu, new data model, release schedule or architecture approved. Mandatory native authorization and PAC-001–011 are not deferred by the incremental sequencing. Preserve the direction for later technical feasibility, development planning and DEC-011 formalization; current activity remains conceptual IPAM discovery. Proposed descriptive label: Validation & Restrictions (not a final product name).
+
+
+#### PD-Q039.6–7 — Proportional discovery and disposition
+
+Maintainer observation: “até porque nada me garante que o custom field foi criado e colocado nos dois objetos... mas eu acho que ja estamos a ir muito longe para algo que será pequeno inicialmente”.
+
+Maintainer approval of the assistant's proposed simplification: “isso, avança”.
+
+Status: Close the detailed VLAN attribute discussion for this discovery phase. Preserve PD-Q039.1–5 without modification. For custom fields, retain PD-Q034: dynamic discovery of applicable native fields per object, with independent values and native validation; no cross-object inheritance mechanism is required initially. Remaining native VLAN attributes and detailed field behavior will be refined during feature-level design, subject to native-first principles and maintainer approval where material. PD-Q039.7 is deferred, not independently answered or approved. No technical implementation authorized.
+
+#### HPF questionnaire continuation — proportional scope
+
+Maintainer approved reducing discovery granularity under DEC-009. Focus remaining questions on essential ordinary network documentation scope, interconnection-specific requirements, concrete additional IPAM tools and initial Validation & Restrictions direction. Preserve previously approved functional rules, native authorization, data integrity, simulation, atomicity and all outstanding obligations. Defer detailed layouts, per-field behavior, edge cases and implementation-specific choices to authorized feature-level design and testing. Do not treat deferred decisions as approved. Validation & Restrictions discussion is conceptual direction only; no scope expansion beyond the currently authorized IPAM activity, and no global enforcement design, definitive architecture or implementation. Subsequent technical feasibility and development planning require separate authorization.
+
+
+### PD-Q040 — Initial interconnection documentation scope
+
+Assistant proposal: retain the original coordinated native IPAM workflow with approved improvements: document the same prefix across multiple distinct destinations; create or reuse VLANs and VLAN Groups as applicable; support mixed native scope types; expand existing interconnections through non-destructive reuse and creation of missing objects only; require simulation, explicit confirmation, revalidation and atomic execution. Do not introduce dedicated persistent interconnection models, topology maps or additional persistent relationships in the initial scope.
+
+Maintainer response: “concordo”.
+
+Status: Approved initial functional scope. Preserve PD-Q011, PD-Q013–015, PD-Q026–039 and PAC-001–011. Respect native uniqueness, exact-scope group discovery, manual group selection, compatible reuse, permissions and native validation. Interconnections require multiple distinct scoped destinations, with no automatic expansion to descendants; historical no-scope exclusion and detailed destination validation remain subject to feature-level confirmation. No architecture, implementation, release schedule or broader product scope approved.
+
+
+### PD-Q041 — Initial IPAM tool portfolio and development direction
+
+- A — Start with Network Documentation and Interconnection Documentation only; obtain working, tested functionality before expanding the portfolio, then explore Validation & Restrictions.
+- B — Add bulk VLAN creation to the initial portfolio.
+- C — Discover additional independent bulk IPAM tools immediately.
+
+Assistant recommendation: A.
+
+Maintainer response: “pode ser a A
+
+olha eu concordo é ver alguma coisa, está tudo muito conceptual e para mim fica muito dificil elaborar e aumentar o plugin com algo que eu nao estou a ver... eu quero começar a construir e irmos aumentado o plugin”.
+
+Status: Explicit selection of A. Limit the initial functional increment to the two approved documentation workflows. Prioritize visible, working increments, practical feedback and progressive expansion over further speculative conceptual elaboration. Additional IPAM tools remain candidates, not initial commitments. Preserve the previously approved Validation & Restrictions direction for subsequent incremental development and permission enhancements as justified. First functional increment is not a public release commitment. Assistant proposes closing remaining conceptual discovery proportionately, consolidating approved requirements and deferring nonessential detail until feature-level design. Preserve DEC-001–010, DEC-012, PAC-001–011, existing quality and release obligations and pending DEC-011 formalization. Implementation and Technical Feasibility & Development Planning still require separate Project Control authorization.

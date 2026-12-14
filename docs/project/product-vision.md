@@ -34,3 +34,8 @@ PAC-001–011 are approved conceptually in the questionnaire. Combined functiona
 ## Remaining discovery and governance
 
 The maintainer approved independently closable scopes: (1) Product Vision & Conceptual Discovery, (2) Historical Prototype & Functional Discovery, (3) Technical Feasibility & Development Planning, (4) DEC-011 & Global Execution Plan Revision. Later scopes require Project Control authorization. Historical report completion and analysis, detailed IPAM requirements, technical feasibility, compatibility/distribution, backlog and priorities remain outstanding. DEC-011 normative approval and revised plan approval are pending. STEP-010 is suspended as a standalone activity, not completed; Issues #5–9 and associated obligations remain unchanged. No implementation or release authorization is implied.
+
+
+## Historical functional discovery refinement (2026-12-14)
+
+PD-Q026–041 define the initial two IPAM documentation workflows; see [consolidation](../execution/historical-prototype-functional-discovery.md). The maintainer prioritizes working increments and practical feedback. Validation & Restrictions is an expressly requested complementary future direction following a working documentation increment, progressively alternating improvements; potential wider NetBox coverage is aspirational, not an expansion of current authorization. Native-first, generic defaults and PAC-001–011 remain mandatory. Detailed field behavior and architecture are deferred; no implementation or release approved.

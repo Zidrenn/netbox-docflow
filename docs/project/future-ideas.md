@@ -17,3 +17,8 @@ Include a dedicated permissions section in the proposed future Product Discovery
 ### IDEA-002 status update (2026-12-14)
 
 Conceptual discovery completed and approved: PAC-001–011 in the [questionnaire](product-discovery-questionnaire.md). Technical feasibility, exact native permission integration, auditing, and practical authorization tests remain pending; IDEA-002 is not implemented or closed as a technical obligation. Future action-level permissions, approval workflows, dedicated operation history and advanced policy profiles are optional possibilities, not committed backlog requirements. IDEA-001 remains deferred.
+
+
+## IDEA-003 — Validation & Restrictions
+
+Status: Maintainer-requested complementary product direction, pending separately authorized technical assessment after initial working documentation increment. See PD-Q039.5 and PD-Q041. Explore an accessible menu for managing native-first validation/restriction mechanisms, initially narrowly scoped, potentially extending across NetBox in later approved increments. Assess supported administration interfaces, enforcement scope, permissions, security and version compatibility. Alternate documentation and restriction improvements according to practical needs. No definitive architecture, global enforcement, implementation or release commitment. IDEA-001 and IDEA-002 obligations unchanged.

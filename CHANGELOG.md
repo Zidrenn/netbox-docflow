@@ -38,6 +38,8 @@ Release preparation and publication follow the [versioning and release strategy 
 
 ### Changed
 
+- Consolidated historical functional discovery and PD-Q026–041: two initial IPAM workflows, practical incremental development and future native-first restriction management; no functional code added.
+
 - Consolidated initial product discovery (PD-Q001–025) and approved conceptual permission principles PAC-001–011; technical assessment and implementation remain pending.
 - Approved DEC-012 self-contained activity closure and reconciled STEP-009 integration evidence. Product discovery divided into independently closable scopes; DEC-011 and revised roadmap remain pending approval.
 

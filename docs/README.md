@@ -57,3 +57,7 @@ Historical records document conditions at their respective checkpoints. Current 
 - [Product Discovery Questionnaire](project/product-discovery-questionnaire.md) — PD-Q001–025 and approved PAC-001–011.
 - [Product Vision & Conceptual Discovery execution record](execution/product-discovery.md) — conceptual scope completed and integrated through PR #19; see execution record for closure evidence.
 - [DEC-012 — Self-Contained Activity Closure](project/working-protocol.md#dec-012--self-contained-activity-closure) — approved and integrated through PR #19. DEC-011 and substantive Global Execution Plan revision remain pending approval.
+
+
+- [Historical Prototype & Functional Discovery](execution/historical-prototype-functional-discovery.md) — PD-Q026–041 and initial functional consolidation; pre-closure status and limitations recorded there.
+- [Validation & Restrictions direction](project/future-ideas.md#idea-003--validation--restrictions) — future assessment, not implemented.

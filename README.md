@@ -88,3 +88,8 @@ NetBox DocFlow is an independent community project and is not an official NetBox
 ## Current product direction
 
 IPAM is the sole current functional focus. The founding workflow is coordinated documentation of ordinary networks and multi-destination interconnections, including native prefixes, VLANs and VLAN Groups. The maintainer's first-public-release direction is a useful, mature IPAM product; detailed scope, version and roadmap revision remain pending approval. See [Product Vision](docs/project/product-vision.md). No compatibility beyond tested evidence or functional implementation is claimed.
+
+
+## Initial functional increment (2026-12-14)
+
+The approved initial portfolio comprises Network Documentation and Interconnection Documentation only. Prioritize a working testable increment before expanding IPAM; subsequently explore native-first Validation & Restrictions and progressively alternate documentation and restriction capabilities. This is product direction, not implemented functionality or a public release commitment. See [functional discovery](docs/execution/historical-prototype-functional-discovery.md).

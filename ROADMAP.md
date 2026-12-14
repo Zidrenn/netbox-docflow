@@ -62,3 +62,8 @@ Track implementation tasks in GitHub Issues and milestones as they are establish
 ## Product discovery transition (2026-12-14)
 
 The milestone sequence above is the existing planning baseline, not a publication commitment. The maintainer selected an IPAM-first product release direction (PD-Q008–009): first public release should provide a sufficiently useful and mature collection of IPAM workflows, rather than a foundation-only release. Exact scope, version, milestones and issue dependency disposition require explicit approval of DEC-011 and the revised Global Execution Plan. STEP-010 is suspended as a standalone activity, not completed; all installation, CI, compatibility, security and release obligations are retained. See [product vision](docs/project/product-vision.md). No dates or releases authorized.
+
+
+## Functional discovery direction (2026-12-14)
+
+PD-Q041 limits the first working increment to Network Documentation and Interconnection Documentation. Obtain practical feedback before additional tools; subsequently explore accessible native-first restriction management and alternate incremental documentation and validation improvements. Mandatory authorization and existing release gates remain. The historical milestone sequence above is not revised by this direction; DEC-011, exact sequencing, release scope and Global Execution Plan revision require separate approval.
