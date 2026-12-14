@@ -11,6 +11,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
 
     def __init__(self, *, user, submitted=None, validate=False):
         initial = {}
+        self.invalid_scope_type = False
         # Scope type must be a permitted native scope type before ScopedForm
         # resolves its model. Never resolve an arbitrary submitted content type.
         if submitted is not None:
@@ -21,6 +22,10 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                 ).first()
                 if scope_type:
                     initial["scope_type"] = scope_type.pk
+            if raw_scope and "scope_type" not in initial:
+                self.invalid_scope_type = True
+                submitted = submitted.copy()
+                submitted["scope_type"] = ""
 
         super().__init__(data=submitted if validate else None, initial=initial)
         self.fields.pop("vlan", None)
@@ -69,12 +74,14 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         return self.cleaned_data["prefix"]
 
     def clean(self):
-        result = super().clean()
-        if self.data.get("scope") and not result.get("scope_type"):
+        super().clean()
+        if self.invalid_scope_type or (
+            self.data.get("scope") and (
+                not self.cleaned_data.get("scope_type") or self.fields["scope"].disabled
+            )
+        ):
             self.add_error("scope_type", "Select a valid scope type.")
-        if self.data.get("scope") and self.fields["scope"].disabled:
-            self.add_error("scope_type", "Select a valid scope type.")
-        return result
+        return self.cleaned_data
 
     def save(self, *args, **kwargs):
         raise NotImplementedError("This interface cannot persist objects.")
