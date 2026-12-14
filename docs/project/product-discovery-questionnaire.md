@@ -501,3 +501,21 @@ PAC-001–011 conceptual consolidation approved. PD-Q001–025 preserved, with P
 ## Approved activity split — closure disposition
 
 Maintainer approval: “aprovo” in response to DEC-012 and the proposed independently closable discovery activities. PD-Q001–025 and approved PAC-001–011 form the current Product Vision & Conceptual Discovery record. All original answers, tentative preferences and superseded PD-Q013 response are preserved. See [product vision](product-vision.md) for concise synthesis and [execution record](../execution/product-discovery.md) for closure status. Historical report completion, detailed functional discovery, official technical feasibility, development priorities, DEC-011 and Global Execution Plan revision remain future separately authorized scopes. No implementation authorized.
+
+
+## PD-02 — IPAM Functional Discovery
+
+Activity: Historical Prototype & Functional Discovery, authorized at PC-CHECKPOINT-016. Historical analysis recorded at HPF-CP-002. Preserve PD-Q001–025, superseded PD-Q013 response and approved PAC-001–011.
+
+### PD-Q026 — Organization of IPAM functionality
+
+- A — Centralized documentation tool covering different operations.
+- B — Independent tools dedicated to individual operation types.
+- C — Combined approach: integrated documentation workflows and independent tools where they provide concrete value beyond native NetBox operations.
+
+Assistant recommendation: C. Illustrative examples included ordinary network documentation, interconnection documentation, and bulk VLAN creation without prefixes.
+
+Maintainer response: “c”.
+
+Status: Explicit selection of C. Combine integrated workflows with independent tools where justified by practical value; avoid unnecessary duplication of native NetBox functionality. Example tool names, navigation groups and bulk VLAN functionality are illustrative candidates, not individually approved requirements. No definitive architecture or UI structure approved. Preserve functionality-level authorization, native permissions and existing safety principles.
+
