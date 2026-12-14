@@ -83,3 +83,8 @@ Prior statuses are historical. The discovery split is maintainer-approved; no su
 ### Post-integration reconciliation — Product Vision & Conceptual Discovery
 
 PR #19 merged 2026-12-14 12:24:44 UTC at `cd578308ef084e2f8a55b01b4610a8bf163d4a17`; all 18 integrated file blob SHAs match reviewed head `c2eac2002d4c6681776d6e2a215a17784ef878ef`, and `docs/product-discovery` was deleted (connector verified). Issue #4 closed/completed; maintainer confirmed Done in GitHub Project on 2026-12-14. Issues #5–9 verified open; no disposition changed. RISK-002 remains a connector limitation, not an outstanding administrative check for #4. PVD-AC-001–004 satisfied within documentary scope. PVD-AC-005 final verification and handover are recorded in the supplemental closure PR and its post-merge evidence under CLS-008. No successor administrative reconciliation required.
+
+
+## Historical Prototype & Functional Discovery — pre-closure (2026-12-14)
+
+PC-CHECKPOINT-016 supersedes the earlier pending-authorization row. HPF-001–004 executed within recorded limitations; PD-Q026–041 consolidated; HPF-005 in progress. HPF-AC-001 partial (45 pages extracted text reviewed; visual/raw access blocked); HPF-AC-002–005 satisfied within documentary scope; HPF-AC-006 reconciliation ongoing; HPF-AC-007 pending merge, verification and handover. Initial two-tool scope and subsequent restrictions direction approved conceptually. No issue disposition or technical obligation changed. See [execution record](../execution/historical-prototype-functional-discovery.md).
