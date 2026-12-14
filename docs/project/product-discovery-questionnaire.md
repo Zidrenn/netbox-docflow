@@ -273,3 +273,21 @@ Status: Explicit selection of A. Existing objects shall be reused without modifi
 ## Questionnaire checkpoint — PD-CP-015
 
 PD-Q001–014 answered, with PD-Q013 revised to D. Continue with operational integrity and IDEA-002 permissions discovery. Preserve previous responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q015 — Transaction & failure handling
+
+Question: How should DocFlow react if an error occurs during a multi-destination documentation operation?
+
+- A — All or Nothing: roll back all changes made by the operation.
+- B — Partial Completion: preserve successful changes and report failed destinations.
+- C — Configurable Behavior: allow the user to choose atomic or partial execution.
+
+Assistant recommendation: A, particularly for interconnections, to prevent incomplete documentation.
+
+Maintainer response: “A”.
+
+Status: Explicit selection of A. Multi-object documentation write operations shall be atomic: failure must roll back changes made by the operation, preserving pre-existing objects. Assistant-proposed complementary behavior: clearly report the failure cause subject to authorization and information disclosure constraints. Transaction boundaries, rollback mechanisms, concurrency controls and failure testing remain subject to feature-level design and validation. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-016
+
+PD-Q001–015 answered, with PD-Q013 revised to D. Continue with IDEA-002 Permissions & Access Control discovery. Preserve previous responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
