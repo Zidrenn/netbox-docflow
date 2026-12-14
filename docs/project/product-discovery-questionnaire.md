@@ -630,3 +630,16 @@ Assistant recommendation: B initially, with C as a possible future enhancement. 
 Maintainer response: “**B inicialmente, C futuramente** (talvez)”.
 
 Status: Explicit initial selection of B. C is a tentative future possibility, not a firm evolution commitment or release requirement. Dynamic custom field integration is the initial functional direction for supported objects wherever applicable. Preserve native restrictions, permissions and validation; no hardcoded organizational field names or automatic creation of custom field definitions. Exact model applicability, type coverage, schema changes, multi-destination uniqueness and technical feasibility require further discovery and testing. No architecture or implementation approved.
+
+
+### PD-Q035 — VLAN association
+
+- A — Automatic detection by VLAN ID within the applicable VLAN Group: reuse an existing compatible VLAN or prepare creation when absent.
+- B — Explicit selection of no VLAN, existing VLAN or new VLAN.
+- C — Combined approach allowing direct existing VLAN selection and automatic find-or-create.
+
+Assistant initially recommended C, then recommended A for initial simplicity after the maintainer expressed reservations about C.
+
+Maintainer responses: “não sei... eu acho que quero a A porque estou com receios da C”; final confirmation: “por agora A”.
+
+Status: Explicit initial selection of A. VLAN association is optional. Resolve VLAN identity unambiguously within the applicable group and scope; do not reuse merely by VID across unrelated groups. Reuse compatible existing VLANs without changes; prepare creation when absent, subject to authorization, native constraints and applicable simulation/confirmation. Direct selection and combined approach remain possible future enhancements, not committed requirements. Group selection, compatibility criteria, attributes and exact interface remain open. Preserve PD-Q014–015 and PAC-001–011. No architecture or implementation approved.
