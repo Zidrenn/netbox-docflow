@@ -3,7 +3,7 @@
 Authorization: PC-CHECKPOINT-010, 2026-12-11. Issue #3; milestone v0.1.0.
 Branch: `feature/issue-3-plugin-configuration`.
 Base: `3ed9b6a2102d8deb20805b4a39231f12659db754`.
-Status: In progress — STEP-008.5 runtime validation passed; backup evidence pending confirmation.
+Status: In progress — STEP-008.6 completed; pending PR and maintainer integration.
 
 ## Scope and plan
 
@@ -24,12 +24,12 @@ Excluded: navigation, landing page, IPAM, speculative modules, CI/CD, release, t
 | ID | Requirement | Status |
 |---|---|---|
 | AC-001 | Initialize branch, record and predecessor reconciliation | Satisfied (Project board verification deferred) |
-| AC-002 | Verify and synchronize environments safely | Satisfied for development readiness; VM synchronization scheduled for deployment |
+| AC-002 | Verify and synchronize environments safely | Satisfied; VM deployment synchronization verified in CP-006 |
 | AC-003 | Official guidance and historical conceptual reference assessed; material design choices approved | Satisfied |
-| AC-004 | Plugin identity, version, defaults and justified version declarations implemented; targeted checks | Satisfied for implementation and standalone checks; runtime verification pending |
+| AC-004 | Plugin identity, version, defaults and justified version declarations implemented; targeted checks | Satisfied; standalone and native registration checks passed |
 | AC-005 | Exact authorized revision deployed; plugin enabled; NetBox system check passes | Satisfied |
 | AC-006 | Plugin recognized and visible in installed plugins; services and browser verified | Satisfied |
-| AC-007 | Documentation, issue criteria and proportional pre-merge gates reconciled | Pending |
+| AC-007 | Documentation, issue criteria and proportional pre-merge gates reconciled | Satisfied (pre-merge evidence; human review pending) |
 | AC-008 | PR, maintainer merge, integrated revision, branch cleanup, issue disposition and handover verified | Pending |
 
 ## STEP-008-CP-001 — Initialization
@@ -73,3 +73,9 @@ AC-004 satisfied for implementation and standalone checks. Next: STEP-008.5, ins
 Maintainer authorized STEP-008.5 and performed native deployment on 2026-12-11. Terminal evidence: existing editable distribution netbox-docflow 0.1.0 points to the dedicated plugin checkout; fetched via HTTPS and switched to authorized feature branch at exact revision 49577886dda696b915d7f02eab4bbca823737299 (functional ancestor 2fda780ec6cff2d18aa5a5b8029f7e3354558f89), clean tree, PluginConfig source confirmed. Previous local branch preserved. Existing plugin retained. Native manage.py check reported 'System check identified no issues (0 silenced).' Both netbox and netbox-rq restarted and reported active. Maintainer browser screenshot confirms NetBox DocFlow listed as local and active, installed version 0.1.0; previously installed plugin remains active. Author, certification and latest version absent as expected. Screenshot not committed to avoid workplace information disclosure. No navigation or landing page expected at this stage. No additional reinstall, migration or static collection reported.
 
 AC-005 and AC-006 satisfied by supplied runtime evidence for NetBox 4.4.9 / Python 3.12.16 only. Backup creation and exact configuration edit were instructed but not independently confirmed by terminal output; confirm backup existence before final closure. No broad compatibility or release readiness claim. Next: STEP-008.6 final documentation and proportionate validation; preserve deferred obligations. No merge or STEP-009 authorization implied.
+
+## STEP-008-CP-007 — Final validation (2026-12-14)
+
+Maintainer terminal evidence confirms pre-activation configuration backup exists with original ownership, permissions and size; current PLUGINS retains the preceding plugin and includes netbox_docflow. Backup restoration itself was not executed; no new server change. README, Unreleased changelog, execution tracker and risk register updated. Issue #3 technical criteria 3/3 satisfied: identity/version/defaults (CP-004/005), restricted version declaration verified in the target runtime (CP-006), native activation/system check (CP-006/007). Issue remains open pending integration.
+
+DEC-005 pre-merge review: MRG-002–006 and TST-001/002/008/009/010/012 supported by recorded source, standalone and native activation evidence; TST-008 rollback documented, not exercised; native dependency check from predecessor only, no changed dependencies. TST-003/005–007 not applicable to registration-only scope (no new routes, permissions or write workflows); TST-004 covers expected registration, no unsupported-version negative runtime test performed. TST-011 documentary consistency reviewed. MRG-001/007/008: compare against main shows no divergence and scoped files; review of implementation and documentary changes found no sensitive or unauthorized code introduced; full-history security scan not claimed. MRG-009: existing approved deferrals retained under DEC-009/010, including native wheel, complementary security tooling, broader compatibility and personal environment; revisit at release preparation or when functional scope/risk requires, maintainer owns follow-up. Project board verification remains unavailable. MRG-010–012 and DOD post-integration obligations remain pending PR, human review and maintainer squash merge. No release gate evaluated as passed. Runtime tests not repeated for subsequent documentation-only changes. Minor leading blank lines retained; no functional effect. AI assisted design, documentation and review; maintainer performed local code edits and runtime checks. AC-007 satisfied; AC-008 pending. Next: single PR, maintainer review/merge, verification and handover. No STEP-009 authorization.
