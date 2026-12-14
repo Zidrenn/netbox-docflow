@@ -116,6 +116,6 @@ As of PC-CHECKPOINT-010 (2026-12-11), DEC-007–010 are integrated into main thr
 
 ## DEC-012 — Self-Contained Activity Closure
 
-Status: Approved by maintainer on 2026-12-14 in Product Discovery & Development Direction (response “aprovo” to the DEC-012 proposal, CLS-001–010, and division of discovery into independently closable activities). Integration pending maintainer merge.
+Status: Approved by maintainer on 2026-12-14 in Product Discovery & Development Direction (response “aprovo” to the DEC-012 proposal, CLS-001–010, and division of discovery into independently closable activities). Integrated through PR #19 on 2026-12-14 at `cd578308ef084e2f8a55b01b4610a8bf163d4a17`.
 
 Canonical principles: [working protocol](working-protocol.md#dec-012--self-contained-activity-closure). Each activity owns pre-merge and post-merge reconciliation; final handover follows completed reconciliation or explicitly accepted limitations. Supplemental documentary PRs are allowed only when materially necessary, as a limited exception to CP-020's single focused PR convention; all review, squash merge and authorization requirements remain. DEC-001 rules 8–10, CP-037 and DOD-004/007–009/012 are elaborated, not waived. DEC-006 remains unchanged for genuine intermediate handovers. DEC-001–010 otherwise remain intact. DEC-011 strategic direction approved at PC-CHECKPOINT-014, normative wording and Global Execution Plan revision still pending. No implementation or release authorization.

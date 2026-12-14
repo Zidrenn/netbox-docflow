@@ -3,7 +3,7 @@
 Authorization: PC-CHECKPOINT-012, 2026-12-14. Issue #4; milestone v0.1.0.
 Branch: `feature/issue-4-navigation-menu`.
 Base: `531f812a6b182d557d2b12a9937538df990c16f7`.
-Status: In progress — STEP-009.1–3 complete; STEP-009.4 pre-merge review complete, PR and maintainer integration pending.
+Status: Completed — PR #18 integrated; Issue #4 closed/completed; PC-CHECKPOINT-013 handover accepted. Post-merge reconciliation recorded below.
 
 ## Scope and plan
 
@@ -79,4 +79,4 @@ DEC-005 pre-merge disposition: MRG-001–008 supported by scoped diff, acceptanc
 
 ## Post-merge reconciliation — PC-CHECKPOINT-013 (2026-12-14)
 
-PR #18 merged at `0d08f6bf2597d6eedbe988942919208c962ce52d` on 2026-12-14 10:48:57 UTC; Issue #4 closed/completed, 3/3 criteria checked, remote feature branch deleted (connector verified during product discovery closure). Accepted Project Control handover reports 13/13 integrated files without content discrepancies against reviewed head bf8f3a19af9d4796fb4a4b66f9ca0cd6eba8d027 and AC-001–006 satisfied. Native tested revision remains 51b2b37c2b4c52751e03602748a2c1205163cb1b on NetBox 4.4.9 / Python 3.12.16; no new runtime tests performed. Project board status unverified due to connector limitation; actual rollback, environment synchronization and wider compatibility remain pending. IDEA-002 conceptual discovery subsequently approved as PAC-001–011; implementation and technical assessment pending. STEP-010 suspended as independent activity, not completed. Prior pre-merge status is historical.
+PR #18 merged at `0d08f6bf2597d6eedbe988942919208c962ce52d` on 2026-12-14 10:48:57 UTC; Issue #4 closed/completed, 3/3 criteria checked, remote feature branch deleted (connector verified during product discovery closure). Accepted Project Control handover reports 13/13 integrated files without content discrepancies against reviewed head bf8f3a19af9d4796fb4a4b66f9ca0cd6eba8d027 and AC-001–006 satisfied. Native tested revision remains 51b2b37c2b4c52751e03602748a2c1205163cb1b on NetBox 4.4.9 / Python 3.12.16; no new runtime tests performed. Issue #4 Project board Done confirmed by maintainer on 2026-12-14; connector limitation remains. Actual rollback, environment synchronization and wider compatibility remain pending. IDEA-002 conceptual discovery subsequently approved as PAC-001–011; implementation and technical assessment pending. STEP-010 suspended as independent activity, not completed. Prior pre-merge status is historical.

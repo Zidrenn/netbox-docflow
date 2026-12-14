@@ -73,9 +73,13 @@ STEP-009.1–3 complete in recorded scope. AC-001–005 satisfied within recorde
 | STEP-006 technical / #7 | Pending | Planning completed; implementation, safeguards and existing dependencies retained. |
 | STEP-012 / #8 | Pending | Compatibility and installation validation retained. |
 | STEP-013 / #9 | Pending | Release preparation obligations retained; first public release direction is IPAM product maturity, exact plan pending approval. |
-| Product Vision & Conceptual Discovery | Pre-merge documentary closure | PD-Q001–025, PAC-001–011, DEC-012 approved; [execution record](../execution/product-discovery.md). |
+| Product Vision & Conceptual Discovery | Completed conceptual scope; integrated | PD-Q001–025, PAC-001–011, DEC-012 approved; [execution record](../execution/product-discovery.md). |
 | Historical Prototype & Functional Discovery | Pending authorization | Finish complementary report reading and full conceptual analysis; refine IPAM requirements. |
 | Technical Feasibility & Development Planning | Pending authorization | Official NetBox assessment, permissions, compatibility, backlog and priorities. |
 | DEC-011 & Global Execution Plan Revision | Pending authorization / approval | Preserve historical plan and all dependencies; propose revised disposition. |
 
-Prior statuses are historical. The discovery split is maintainer-approved; no subsequent implementation or release authorized. GitHub Project board status remains unverified (RISK-002); actual rollback and integrated environment synchronization remain technical obligations, not completed. Final closure of current activity requires maintainer merge and DEC-012 reconciliation.
+Prior statuses are historical. The discovery split is maintainer-approved; no subsequent implementation or release authorized. Issue #4 GitHub Project Done confirmed by maintainer; RISK-002 remains open as a connector limitation. Actual rollback and integrated environment synchronization remain technical obligations, not completed. Final closure evidence: see execution record and supplemental closure PR; Project Control acceptance is separate.
+
+### Post-integration reconciliation — Product Vision & Conceptual Discovery
+
+PR #19 merged 2026-12-14 12:24:44 UTC at `cd578308ef084e2f8a55b01b4610a8bf163d4a17`; all 18 integrated file blob SHAs match reviewed head `c2eac2002d4c6681776d6e2a215a17784ef878ef`, and `docs/product-discovery` was deleted (connector verified). Issue #4 closed/completed; maintainer confirmed Done in GitHub Project on 2026-12-14. Issues #5–9 verified open; no disposition changed. RISK-002 remains a connector limitation, not an outstanding administrative check for #4. PVD-AC-001–004 satisfied within documentary scope. PVD-AC-005 final verification and handover are recorded in the supplemental closure PR and its post-merge evidence under CLS-008. No successor administrative reconciliation required.

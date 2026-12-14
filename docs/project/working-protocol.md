@@ -70,7 +70,7 @@ Apply the [approved decision](decisions.md#dec-009--proportional-engineering--pr
 
 ## DEC-012 — Self-Contained Activity Closure
 
-Status: Approved by maintainer on 2026-12-14 in Product Discovery & Development Direction; integration subject to maintainer merge. Supplements DEC-001–010; DEC-011 remains pending formal approval.
+Status: Approved by maintainer on 2026-12-14 in Product Discovery & Development Direction; integrated through PR #19 at `cd578308ef084e2f8a55b01b4610a8bf163d4a17`. Supplements DEC-001–010; DEC-011 remains pending formal approval.
 
 - CLS-001 — Each activity owns its documentary reconciliation and closure.
 - CLS-002 — Identify all affected documents before closure.
