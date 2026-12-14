@@ -225,3 +225,22 @@ Status: Explicit selection of B; C remains a possible future enhancement, not a 
 ## Questionnaire checkpoint — PD-CP-012
 
 PD-Q001–012 answered. Continue with high-level operational safety and permission discovery. Preserve earlier responses and all outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q013 — Simulation & execution
+
+Question: Should simulation be optional or mandatory before write operations?
+
+- A — Direct execution after validation.
+- B — Simulation available but optional.
+- C — Mandatory simulation before every write operation.
+- D — Mandatory or optional simulation depending on complexity and risk.
+
+Assistant recommendation: D, particularly favoring mandatory simulation for multi-object workflows.
+
+Maintainer response: “eu acho que será a B, deverá ser sempre opcional”.
+
+Status: Explicit selection of B; simulation should always be optional, including multi-object workflows. Server-side validation, effective permission checks and existing explicit write confirmation requirements are not waived. Material reconciliation required: AGENTS.md currently requires dry-run planning and explicit confirmation for multi-object writes. Distinguish mandatory internal planning/revalidation from an optional user-facing dry-run; submit any necessary amendment to the existing documented safety policy for explicit maintainer approval before implementation. The assistant proposes retaining explicit execution confirmation; exact UI and confirmation mechanism remain open. No existing governance rule is silently superseded and no implementation is authorized.
+
+## Questionnaire checkpoint — PD-CP-013
+
+PD-Q001–013 answered. Continue with existing-object handling and operational integrity before detailed IDEA-002 discovery. Preserve previous answers and outstanding obligations, including full complementary report reading and STEP-009 administrative reconciliation. Track the simulation policy reconciliation for final product and governance review.
