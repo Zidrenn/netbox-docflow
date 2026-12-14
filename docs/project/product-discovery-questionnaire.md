@@ -453,3 +453,21 @@ Status: Explicit selection of B. Support delegated DocFlow configuration adminis
 ## Questionnaire checkpoint — PD-CP-025
 
 PD-Q001–024 answered, with PD-Q013 revised to D. Continue IDEA-002 with safe permission defaults and consolidation. Preserve all prior responses and outstanding obligations, including full complementary historical report reading, official NetBox capability assessment and STEP-009 administrative reconciliation.
+
+### PD-Q025 — Default permissions (IDEA-002)
+
+Question: What access should existing NetBox users receive when DocFlow is first installed?
+
+- A — Automatic access based on existing native permissions.
+- B — Deny by default, except superusers; administrators explicitly grant DocFlow permissions.
+- C — Automatic access to low-risk functionality, explicit authorization for the remainder.
+
+Assistant recommendation: B, preventing unexpected automation access after installation or upgrades.
+
+Maintainer response: “b”.
+
+Status: Explicit selection of B. Default to no access for ordinary users until applicable DocFlow permissions are explicitly granted, preserving native NetBox authorization and superuser semantics. Assistant-proposed extension: apply the same safe default to newly introduced functionality during upgrades. Existing native permissions must remain unchanged. Exact implementation and superuser behavior remain subject to official version-specific NetBox capability assessment. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-026
+
+PD-Q001–025 answered, with PD-Q013 revised to D. Safe permission defaults selected. Proceed to conceptual consolidation of IDEA-002, distinguishing maintainer choices, assistant proposals and outstanding technical validation. Preserve all prior responses and outstanding obligations, including full complementary historical report reading, official NetBox capability assessment and STEP-009 administrative reconciliation.
