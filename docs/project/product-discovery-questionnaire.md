@@ -346,3 +346,21 @@ Status: Explicit selection of C. Hide unauthorized functionality and hide the en
 ## Questionnaire checkpoint — PD-CP-019
 
 PD-Q001–018 answered, with PD-Q013 revised to D. Dynamic menu visibility selected. Continue IDEA-002 with simulation and execution authorization, native object-level restrictions and operational safety. Preserve prior responses and all outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q019 — Simulation permissions (IDEA-002)
+
+Question: Should users without creation permissions be allowed to simulate a documentation write operation?
+
+- A — Simulation requires the permissions necessary for actual execution.
+- B — Simulation permitted with functionality access and relevant native read permissions, without creation permissions.
+- C — Separate DocFlow permissions for simulation and execution.
+
+Assistant recommendation: B.
+
+Maintainer response: “se tem permissao de consulta nao tem de para criar... se nao tem para criar acho que nem faz sentido ver que exista a ferramenta”.
+
+Status: Maintainer rejects read-only access to creation tools. Current disposition corresponds to A, with an additional visibility requirement: users without the relevant native creation authorization should not see the creation tool. Simulation is a pre-execution validation mechanism, not a standalone read-only capability. Do not introduce separate simulation permissions. Both functionality-level DocFlow authorization and relevant native permissions remain required. Exact visibility predicates for conditional creation permissions and object-constrained permissions require further discovery; validate permissions for actual selected objects and destinations on the server. No technical implementation approved. This does not imply hiding future dedicated read-only tools from authorized users.
+
+## Questionnaire checkpoint — PD-CP-020
+
+PD-Q001–019 answered, with PD-Q013 revised to D. Continue IDEA-002 with conditional native permissions and object-level restrictions. Preserve previous responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
