@@ -70,3 +70,7 @@ NetBox DocFlow is an independent MIT-licensed NetBox plugin for simplifying, cen
 - Explain consequential design decisions and disclose blockers, limitations, and deviations.
 - Ask before destructive changes, new external dependencies with significant impact, or major changes to agreed architecture.
 - Prefer small, reviewable changes and leave the repository in a coherent state.
+
+## Self-contained activity closure (DEC-012)
+
+Apply CLS-001–010 in the [working protocol](docs/project/working-protocol.md#dec-012--self-contained-activity-closure). Reconcile all affected canonical documents before requesting merge, then verify and record merge-dependent facts in the originating activity. Submit a supplemental documentary PR only if materially necessary; never commit directly to main. Deliver final handover only after reconciliation or explicit maintainer acceptance of limitations. Do not assign predecessor administrative cleanup to successor activities. Preserve DEC-006 for intermediate handovers.

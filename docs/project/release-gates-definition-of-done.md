@@ -105,3 +105,7 @@ Illustrative profiles: governance-only work uses TST-011 and records runtime che
 Use the existing [project management guide](project-management.md) and [PR template](../../.github/pull_request_template.md). Criteria are applied proportionately to authorized scope; documentary verification does not establish runtime compatibility. The interactive readiness checklist presented during discussion was illustrative, not evidence of actual technical readiness. No automated enforcement, release, tag or merge is authorized by this decision alone.
 
 Approval provenance and historical proposal: [execution record](../execution/repository-release-strategy.md).
+
+## DEC-012 closure application
+
+DOD-004, DOD-007–009 and DOD-012 must be reconciled by the originating activity before final handover under [CLS-001–010](working-protocol.md#dec-012--self-contained-activity-closure). Pre-merge records must distinguish conditional integration status from completed work. Post-merge evidence belongs to the same activity; explicit maintainer acceptance is required for any unresolved closure limitation. Existing technical and release gates are unchanged.

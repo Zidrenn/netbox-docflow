@@ -16,3 +16,7 @@ STEP-004A reconciled the full label inventory directly and the milestone invento
 ## STEP-008 evidence update (2026-12-14)
 
 RISK-006 remains open but is reduced in scope by successful native registration and activation on NetBox 4.4.9 / Python 3.12.16 using the approved editable development workflow. Other versions, deployment combinations, personal environment and release artifacts remain unverified. RISK-001–005 and RISK-007 remain open; RISK-008 retains its limited resolution. Windows intermittent SSH connectivity was worked around using the official SSH-over-443 endpoint; cloud-file/hardlink issues were worked around using uv copy mode. Underlying causes unconfirmed; review if recurrence impedes development. See [STEP-008 execution record](../execution/plugin-configuration.md).
+
+## Product discovery closure update (2026-12-14)
+
+RISK-006 remains open, further reduced by STEP-009 native navigation, authenticated non-admin access and anonymous login redirect at 51b2b37c2b4c52751e03602748a2c1205163cb1b on NetBox 4.4.9 / Python 3.12.16. This is not a permission matrix or broader compatibility validation. RISK-001–007 remain open; RISK-008 retains its limited resolution. RISK-002 still prevents direct Project board reconciliation; seek maintainer UI confirmation before closure or explicit acceptance of the limitation under DEC-012. Historical prototype concurrency, ownership/source uncertainty and current product technical feasibility remain unverified; assess in authorized discovery and implementation. No risk waived.

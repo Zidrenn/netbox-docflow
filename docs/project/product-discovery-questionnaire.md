@@ -1,0 +1,503 @@
+# Product Discovery Questionnaire
+
+Status: Consolidated conceptual discovery record — integration and final handover pending; tentative preferences remain tentative.
+Activity: [Product Discovery & Development Direction](../execution/product-discovery.md).
+Authorization: PC-CHECKPOINT-014. Date opened: 2026-12-14.
+
+## Method
+
+Record each question, alternatives, maintainer response, interpretation and status incrementally. Distinguish tentative preferences, explicit choices, assistant proposals and approved requirements. Material conclusions require explicit approval; earlier answers may be reconsidered. English translations summarize the Portuguese discussion; original short responses are retained for provenance. No feature or architecture authorization is implied.
+
+## PD-01 — Product Vision, Target Users & Use Cases
+
+### PD-Q001 — Product identity
+
+Question: What should NetBox DocFlow become over the next one or two years?
+
+- A — Network Documentation Toolkit: independent tools simplifying specific operations.
+- B — Network Documentation Workspace: centralized end-to-end documentation processes involving multiple NetBox objects.
+- C — Modular Documentation & Workflow Platform: combine individual tools and potentially integrated workflows, allowing independent modules to evolve.
+
+Assistant recommendation: C, for incremental delivery and extensibility.
+
+Maintainer response: “talvez a C” (perhaps C).
+
+Status: Preliminary preference for C; not a final product decision. Module names, boundaries and shared services shown in the discussion were illustrative, not approved.
+
+### PD-Q002 — Product philosophy
+
+Question: How far should DocFlow extend beyond native NetBox functionality?
+
+- A — Simplification: facilitate existing NetBox operations, centralize forms and reduce steps.
+- B — Simplification and new capabilities: additionally introduce non-native capabilities, potentially with plugin-owned data models when justified.
+- C — No predetermined functional limitation: any capability adding value to network management and documentation while preserving NetBox integrity and integration.
+
+Assistant recommendation: B, potentially evolving toward C.
+
+Maintainer response: “a minha ideia será na resposta A” (my idea is option A).
+
+Status: Explicit choice of A for current product philosophy. The assistant recommendation is not adopted. Interpretation: the modular platform preference is compatible with a focus on simplifying native operations; no independent new capability or plugin-owned data model is approved by this answer. Do not infer a permanent prohibition on all plugin-owned configuration or technical metadata; clarify when relevant.
+
+## Current questionnaire checkpoint — PD-CP-002
+
+PD-Q001 and PD-Q002 answered; no material consolidated product decision finalized. Maintainer explicitly requested persistent Git documentation of questionnaire answers. Continue with PD-01, clarifying intended users and practical use cases. Historical analysis and execution reconciliation remain pending as recorded in the execution record.
+
+### PD-Q003 — Target users
+
+Question: Who is NetBox DocFlow intended for?
+
+- A — Network technicians and engineers.
+- B — Network, systems and infrastructure teams.
+- C — Any NetBox user, regardless of technical domain.
+- D — Users with different experience levels, including limited NetBox experience.
+
+Assistant recommendation: C, with initial functionality particularly relevant to network teams.
+
+Maintainer response: “B/C”.
+
+Status: Explicit combined preference for B and C. Assistant interpretation: network, systems and infrastructure teams are the primary audience, with other NetBox users as a potential secondary audience. This distinction is proposed, not separately approved. Effective access should depend on permissions rather than professional domain; detailed authorization remains subject to IDEA-002 discovery. No assumption about novice-user support is made.
+
+## Questionnaire checkpoint — PD-CP-003
+
+PD-Q001–003 answered. Continue PD-01 with primary use cases and practical pain points. Earlier responses and outstanding discovery obligations remain unchanged.
+
+### PD-Q004 — Primary purpose
+
+Question: Which problems should DocFlow primarily address?
+
+- A — Reduce the time required to document infrastructure.
+- B — Reduce repetitive tasks and manual operations.
+- C — Ensure documentation consistency and standardization.
+- D — Reduce human error and data inconsistencies.
+- E — Simplify operations involving multiple NetBox objects.
+- F — Facilitate organization-specific conventions and policies.
+
+Assistant recommendation: B, C and E as differentiators, with time and error reduction as potential benefits.
+
+Maintainer response: “A, B, C e E”.
+
+Status: Explicit selection of A, B, C and E as primary objectives, without a specified ranking. D and F were not selected as primary objectives; this does not exclude them or waive existing data integrity and configuration obligations. No new functionality or architecture is approved by this response.
+
+## Questionnaire checkpoint — PD-CP-004
+
+PD-Q001–004 answered. Continue PD-01 with practical use cases. Earlier responses and outstanding discovery obligations remain unchanged.
+
+### PD-Q005 — Workflow philosophy
+
+Question: How should users interact with DocFlow tools?
+
+- A — Single-page form.
+- B — Step-by-step wizard.
+- C — Hybrid approach, selected according to workflow complexity.
+
+Assistant recommendation: C, favoring A where practical.
+
+Maintainer response: “a C pode ser interessante, porém, acho que isto vamos descobrindo à medida que formos fazendo e falando”.
+
+Status: Tentative preference for C, explicitly subject to ongoing discovery and discussion during development. No mandatory interaction pattern or final UI design is approved. Assistant interpretation: prefer simplicity and native NetBox conventions, assess each workflow individually and avoid premature UI decisions.
+
+## Questionnaire checkpoint — PD-CP-005
+
+PD-Q001–005 answered. Continue PD-01, focusing on product boundaries and practical use cases rather than premature implementation details. Preserve all earlier responses and pending discovery obligations.
+
+### PD-Q006 — Product boundaries
+
+Question: Should DocFlow focus exclusively on documentation within NetBox, or potentially interact with external network infrastructure?
+
+- A — Documentation and NetBox object management only.
+- B — Documentation and read-only external information collection.
+- C — Documentation, information collection and infrastructure changes.
+- D — Documentation as the initial focus, leaving future external integrations open.
+
+Assistant recommendation: A or D, recognizing the security, responsibility and complexity differences between documentation automation and infrastructure automation.
+
+Maintainer response: “ok pode ser a D, por agora não tenho qualquer outra visão a não ser exclusivamente a documentação mas quem sabe...”
+
+Status: Explicit selection of D, clarified by the maintainer. The current product vision is exclusively documentation-oriented. Future external integrations are neither planned requirements nor permanently excluded; any such proposal requires separate assessment and authorization. No external collection, infrastructure changes or speculative integration architecture is approved. The latter is an assistant interpretation consistent with proportional engineering.
+
+## Questionnaire checkpoint — PD-CP-006
+
+PD-Q001–006 answered. Continue PD-01 with practical use cases and initial functional priorities, without prematurely fixing implementation details. Preserve previous answers and all pending discovery obligations.
+
+### PD-Q007 — Native NetBox experience
+
+Question: To what extent should DocFlow preserve the native NetBox visual and functional experience?
+
+- A — Fully follow native NetBox appearance and components.
+- B — Prefer native components and introduce custom elements when they add value.
+- C — Develop an independent visual identity integrated into NetBox.
+
+Assistant recommendation: B.
+
+Maintainer response: “estou com sentimentos mistos entre a A e B, porque de facto eu quero que o user sinta que esta no mesmo sitio, contudo, sim pode haver certos pormenores que o netbox ainda nao faca ou nao tenha... fiquemos pela B mas nunca esquecendo que o foco é seguir sempre a A”.
+
+Status: Explicit selection of B with A as the primary guiding principle. Users should feel they remain within NetBox. Custom elements are permissible where native capabilities are insufficient, not as the default. Assistant-proposed formulation: Native First, Custom When Necessary. Prefer native components, maintain visual and functional consistency, justify custom elements by concrete needs, avoid purely cosmetic divergence, and preserve the existing prohibition on modifying NetBox core. No specific component, layout or technical implementation is approved.
+
+## Questionnaire checkpoint — PD-CP-007
+
+PD-Q001–007 answered. Continue with practical use cases and functional priorities. Preserve earlier answers and outstanding discovery obligations.
+
+### PD-Q008 — Functional scope
+
+Question: Which NetBox areas should be considered for future DocFlow functionality?
+
+- A — IPAM.
+- B — DCIM.
+- C — Connectivity.
+- D — Virtualization.
+- E — Wireless.
+- F — VPN.
+- G — Tenancy.
+- H — Cross-domain operations.
+- I — All areas, without predetermined functional restrictions.
+
+Assistant recommendation: I, starting with IPAM.
+
+Maintainer response: “é possivel que a resposta de facto seja a I, porém, aos dias de hoje apenas tenho objetivo e ideias para o ipam... depois de ter o ipam num estado que acho pronto a ser publicado quem sabe faça mais coisas em outras areas”.
+
+Status: I is a tentative long-term possibility; IPAM is the sole current functional focus and development priority. Other domains are possible future areas, not approved requirements or committed backlog items. The maintainer intends to mature IPAM to a state considered suitable for publication before potentially expanding into other areas. Assistant interpretation: avoid speculative modules, scaffolding or unnecessary complexity while preserving reasonable extensibility. The exact publication scope and release readiness remain subject to maintainer approval and existing release gates; no assumption that all possible IPAM features must be implemented before publication.
+
+## Questionnaire checkpoint — PD-CP-008
+
+PD-Q001–008 answered. Continue discovery with concrete IPAM use cases, informed by the historical prototype analysis. Preserve earlier answers and outstanding discovery obligations.
+
+### PD-Q009 — Publication strategy
+
+Question: When should the first public DocFlow release take place?
+
+- A — Foundation Release: publish the basic plugin structure without functional IPAM workflows, as originally planned.
+- B — First Functional Release: publish once at least one complete IPAM functionality is tested and documented.
+- C — IPAM Product Release: publish when a collection of IPAM functionalities offers sufficient maturity and practical utility.
+
+Assistant recommendation: C, with incremental internal development and validation.
+
+Maintainer response: “C”.
+
+Status: Explicit selection of C as the preferred publication strategy. First public release should provide a sufficiently useful and mature collection of IPAM functionality, tested and documented. Exact release scope, version and readiness remain to be determined and approved. No arbitrary publication date, tag, release or distribution is authorized. Existing quality, security, compatibility, installation and release obligations remain intact. The roadmap and Global Execution Plan amendments remain subject to explicit approval through the DEC-011 process; existing issues and dependencies are not modified by this response.
+
+## Questionnaire checkpoint — PD-CP-009
+
+PD-Q001–009 answered. Continue discovery with concrete IPAM use cases and the maintainer's own functional ideas. Preserve all prior answers and outstanding discovery obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q010 — IPAM functional vision
+
+Question: What IPAM functionality would the maintainer like DocFlow to provide? Open-ended discovery, without predefined options.
+
+Maintainer response: The original motivation is documenting interconnections between multiple sites. Today the same prefix is created separately for each site, together with the associated VLAN and, when absent, its VLAN Group. Repeating this process for ten sites illustrates the manual workload. Other documentation ideas may emerge later, but this is the current functional objective.
+
+Status: Explicit initial use case and motivation. Prioritize exploration of coordinated native Prefix, VLAN and VLAN Group creation and association for multi-site interconnection documentation. The assistant identifies this as the founding use case and proposes reducing repetitive manual work through an integrated workflow. Illustrative scenario: ten sites requiring all three objects each could involve thirty individual object creations, while DocFlow aims to coordinate these through one workflow; actual object counts depend on existing objects and final requirements. No technical implementation, duplicate-prefix policy, scope expansion, UI design, or additional feature is approved by this response. Preserve native data integrity and permission requirements. Further IPAM ideas are open for future discovery, not mandatory speculative backlog items.
+
+## Questionnaire checkpoint — PD-CP-010
+
+PD-Q001–010 answered. Founding IPAM use case identified. Next: distinguish ordinary single-destination network documentation from multi-destination interconnection documentation and explore their relationship, subject to complete historical report analysis. Full complementary report reading and STEP-009 administrative reconciliation remain pending. Preserve all prior responses, governance and release obligations.
+
+### PD-Q011 — Network documentation workflow
+
+Question: Should DocFlow provide an interconnection-only tool or a network documentation tool covering both ordinary networks and interconnections?
+
+- A — Interconnection documentation only.
+- B — Network documentation covering both ordinary single-destination networks and multi-destination interconnections.
+
+Assistant recommendation: B, because much of the underlying workflow is useful in both scenarios.
+
+Maintainer response: “B, o plugin deverá seguir um caminho de versatibilidade tanto no que ele faz tanto em qual netbox está instalado... não deverá suprir apenas as necessidades do meu netbox mas sim ser geral para um desconhecido instalar no seu netbox”.
+
+Status: Explicit selection of B. The maintainer additionally establishes a general-purpose product direction: versatility in functionality and across NetBox installations, rather than meeting only the needs of the maintainer's own instance. Assistant-proposed principle: Installation Independence. Avoid hardcoded organization-specific naming conventions, object identifiers, custom fields and deployment assumptions; adapt to supported native models, configuration and permissions. Portability is an objective, not a claim of compatibility with untested NetBox versions or deployment methods. Detailed configuration, scope handling, custom-field support and compatibility requirements remain to be explored. Preserve DEC-007, existing compatibility obligations and release gates. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-011
+
+PD-Q001–011 answered. Both ordinary network and interconnection documentation are within the intended initial workflow scope. General-purpose, installation-independent product direction explicitly identified. Next: explore configurable organization-specific conventions and generic defaults. Full complementary historical report reading and STEP-009 administrative reconciliation remain pending. Preserve all prior responses and obligations.
+
+### PD-Q012 — Customization & configuration
+
+Question: How should DocFlow accommodate organization-specific conventions?
+
+- A — Generic behavior without automatic conventions.
+- B — Generic behavior with optional administrator-configurable conventions.
+- C — Advanced policy and configuration profiles with different behavior by scope or user group.
+
+Assistant recommendation: B, leaving C as a future possibility. Illustrative VLAN naming and description templates were presented, not approved as specific settings or UI designs.
+
+Maintainer response: “concordo B, quem sabe mais tarde a C”.
+
+Status: Explicit selection of B; C remains a possible future enhancement, not a current requirement or committed backlog item. Generic behavior should not depend on organization-specific conventions; optional administrator configuration may accommodate differing organizational requirements. Exact configuration mechanisms, defaults, permissions and templates remain subject to feature-level discovery and approval. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-012
+
+PD-Q001–012 answered. Continue with high-level operational safety and permission discovery. Preserve earlier responses and all outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q013 — Simulation & execution
+
+Question: Should simulation be optional or mandatory before write operations?
+
+- A — Direct execution after validation.
+- B — Simulation available but optional.
+- C — Mandatory simulation before every write operation.
+- D — Mandatory or optional simulation depending on complexity and risk.
+
+Assistant recommendation: D, particularly favoring mandatory simulation for multi-object workflows.
+
+Maintainer response: “eu acho que será a B, deverá ser sempre opcional”.
+
+Status: Explicit selection of B; simulation should always be optional, including multi-object workflows. Server-side validation, effective permission checks and existing explicit write confirmation requirements are not waived. Material reconciliation required: AGENTS.md currently requires dry-run planning and explicit confirmation for multi-object writes. Distinguish mandatory internal planning/revalidation from an optional user-facing dry-run; submit any necessary amendment to the existing documented safety policy for explicit maintainer approval before implementation. The assistant proposes retaining explicit execution confirmation; exact UI and confirmation mechanism remain open. No existing governance rule is silently superseded and no implementation is authorized.
+
+## Questionnaire checkpoint — PD-CP-013
+
+PD-Q001–013 answered. Continue with existing-object handling and operational integrity before detailed IDEA-002 discovery. Preserve previous answers and outstanding obligations, including full complementary report reading and STEP-009 administrative reconciliation. Track the simulation policy reconciliation for final product and governance review.
+
+### PD-Q013 — Maintainer revision (superseding response)
+
+Maintainer correction: “alias desculpa, concordo contigo D Simulação obrigatória ou opcional, dependendo da complexidade e do risco da operação.”
+
+Current disposition: Option D supersedes the earlier selection of B. Simulation is mandatory or optional according to operation complexity and risk. The earlier answer remains historical evidence and is no longer the current preference. Assistant-proposed interpretation: optional for simple low-risk operations; mandatory for multi-object writes and operations presenting greater risk to existing data. Exact classification remains subject to feature-level discovery and approval. Mandatory server-side validation, permission checks, internal planning, revalidation and explicit write confirmation remain preserved. The previously identified conflict with the existing multi-object dry-run policy is removed at the product-direction level; no amendment to relax that policy is required on the basis of PD-Q013. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-014
+
+PD-Q013 revised from B to D by the maintainer. PD-Q014 (Existing Object Handling) remains unanswered; resume there. Preserve all prior responses, historical evidence and outstanding obligations.
+
+### PD-Q014 — Existing object handling
+
+Question: How should DocFlow handle existing NetBox objects during documentation creation workflows?
+
+- A — Reuse existing objects without modifying them.
+- B — Automatically update existing objects with supplied attributes.
+- C — Allow users to choose between reuse and update.
+- D — Block the operation when differences are detected.
+
+Assistant recommendation: A, with warnings for differences and blocking only for actual incompatibilities.
+
+Maintainer response: “A”.
+
+Status: Explicit selection of A. Existing objects shall be reused without modification in creation workflows. Assistant-proposed complementary behavior: warn about differing attributes and block incompatible reuse; exact incompatibility criteria and warning behavior remain subject to feature-level discovery. Dedicated modification workflows may be considered later but are not approved requirements. Preserve native permissions, validation, data integrity and the risk-based simulation preference recorded in the revised PD-Q013. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-015
+
+PD-Q001–014 answered, with PD-Q013 revised to D. Continue with operational integrity and IDEA-002 permissions discovery. Preserve previous responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q015 — Transaction & failure handling
+
+Question: How should DocFlow react if an error occurs during a multi-destination documentation operation?
+
+- A — All or Nothing: roll back all changes made by the operation.
+- B — Partial Completion: preserve successful changes and report failed destinations.
+- C — Configurable Behavior: allow the user to choose atomic or partial execution.
+
+Assistant recommendation: A, particularly for interconnections, to prevent incomplete documentation.
+
+Maintainer response: “A”.
+
+Status: Explicit selection of A. Multi-object documentation write operations shall be atomic: failure must roll back changes made by the operation, preserving pre-existing objects. Assistant-proposed complementary behavior: clearly report the failure cause subject to authorization and information disclosure constraints. Transaction boundaries, rollback mechanisms, concurrency controls and failure testing remain subject to feature-level design and validation. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-016
+
+PD-Q001–015 answered, with PD-Q013 revised to D. Continue with IDEA-002 Permissions & Access Control discovery. Preserve previous responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q016 — Permission model (IDEA-002)
+
+Question: How should access to DocFlow functionality be controlled?
+
+- A — Native NetBox permissions only.
+- B — DocFlow-specific functionality permissions while retaining mandatory native object checks.
+- C — Combined model integrating functionality-specific authorization with native NetBox permissions, requiring both for the relevant operation.
+
+Assistant recommendation: C. A user may legitimately be permitted to create prefixes manually in NetBox while being denied access to automated multi-site interconnection creation through DocFlow.
+
+Maintainer response: “a minha visao seria a A mas até gostei da tua argumentacao \"crie prefixos manualmente através do NetBox, mas não tenha acesso à criação de interligações em massa\" por isso C”.
+
+Status: Explicit selection of C. DocFlow functionality authorization must complement, never bypass, native NetBox authorization. Both applicable authorization layers must permit an operation; denial at either layer blocks the operation through DocFlow. Assistant-proposed direction: prefer official native permission mechanisms for implementing plugin-specific controls. Exact permission granularity, visibility, object restrictions, simulation authorization and technical feasibility remain open for IDEA-002 discovery. No permission schema or implementation approved.
+
+## Questionnaire checkpoint — PD-CP-017
+
+PD-Q001–016 answered, with PD-Q013 revised to D. Combined permission model selected. Continue IDEA-002 with access granularity and visibility. Preserve prior responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q017 — Permission granularity (IDEA-002)
+
+Question: At what level should DocFlow-specific access permissions be controlled?
+
+- A — Plugin level.
+- B — Module level.
+- C — Functionality level.
+- D — Action level.
+
+Assistant recommendation: C, with D only when justified.
+
+Maintainer response: “C, e sim não quero que isto se torne algo demasiado complexo porque a base de permissoes devera ser as nativas do netbox”.
+
+Status: Explicit selection of C. Native NetBox permissions shall remain the foundation of authorization; DocFlow-specific permissions control access to individual functionality without unnecessarily duplicating native object/action permissions. Avoid excessive administrative complexity. Action-level plugin permissions are not an initial requirement and may be reconsidered if a concrete need arises. Assistant-proposed formulation: Native Permissions First. Exact permission definitions, menu visibility, object restrictions and official technical feasibility remain subject to discovery. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-018
+
+PD-Q001–017 answered, with PD-Q013 revised to D. Functionality-level plugin authorization selected, grounded in native permissions. Continue IDEA-002 with plugin and menu visibility. Preserve prior responses and all outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q018 — Plugin & menu visibility (IDEA-002)
+
+Question: How should DocFlow navigation be presented to users with different permissions?
+
+- A — Show all functionality, with unauthorized entries inaccessible.
+- B — Show authorized functionality only.
+- C — Fully dynamic visibility: show authorized functionality only and hide the entire DocFlow menu when no functionality is accessible.
+
+Assistant recommendation: C, avoiding a separate general plugin access permission and deriving visibility from effective permissions.
+
+Maintainer response: “C”.
+
+Status: Explicit selection of C. Hide unauthorized functionality and hide the entire DocFlow navigation menu when no functionality is accessible. Assistant-proposed complementary behavior: hide empty navigation groups and avoid a redundant global plugin access permission. Menu visibility never replaces server-side authorization, including direct URL and auxiliary endpoint access. Overview visibility, exact effective-access criteria and implementation feasibility remain subject to official NetBox capability assessment. Preserve the combined native-first, functionality-level authorization model selected in PD-Q016–017. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-019
+
+PD-Q001–018 answered, with PD-Q013 revised to D. Dynamic menu visibility selected. Continue IDEA-002 with simulation and execution authorization, native object-level restrictions and operational safety. Preserve prior responses and all outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q019 — Simulation permissions (IDEA-002)
+
+Question: Should users without creation permissions be allowed to simulate a documentation write operation?
+
+- A — Simulation requires the permissions necessary for actual execution.
+- B — Simulation permitted with functionality access and relevant native read permissions, without creation permissions.
+- C — Separate DocFlow permissions for simulation and execution.
+
+Assistant recommendation: B.
+
+Maintainer response: “se tem permissao de consulta nao tem de para criar... se nao tem para criar acho que nem faz sentido ver que exista a ferramenta”.
+
+Status: Maintainer rejects read-only access to creation tools. Current disposition corresponds to A, with an additional visibility requirement: users without the relevant native creation authorization should not see the creation tool. Simulation is a pre-execution validation mechanism, not a standalone read-only capability. Do not introduce separate simulation permissions. Both functionality-level DocFlow authorization and relevant native permissions remain required. Exact visibility predicates for conditional creation permissions and object-constrained permissions require further discovery; validate permissions for actual selected objects and destinations on the server. No technical implementation approved. This does not imply hiding future dedicated read-only tools from authorized users.
+
+## Questionnaire checkpoint — PD-CP-020
+
+PD-Q001–019 answered, with PD-Q013 revised to D. Continue IDEA-002 with conditional native permissions and object-level restrictions. Preserve previous responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q020 — Conditional permissions (IDEA-002)
+
+Question: Should a creation tool be hidden if the user lacks a permission that is only necessary in some workflow scenarios, such as creating a missing VLAN Group?
+
+- A — Hide the tool unless all potentially required permissions are granted.
+- B — Make the tool available while restricting operations to the user's effective permissions.
+
+Assistant recommendation: B, distinguishing essential access permissions from conditional operation permissions.
+
+Maintainer response: “B”.
+
+Status: Explicit selection of B. Missing conditional permissions must not independently prevent access to a tool when an authorized execution path exists. For example, a user authorized to create prefixes and VLANs but not VLAN Groups may reuse an accessible compatible existing group, but must not create one. Essential permissions govern tool access; conditional permissions govern the actual operation. Simulation and execution must validate all applicable permissions for the selected operation, preserving PD-Q019. Unauthorized actions must be prevented server-side, irrespective of UI visibility. Exact permission predicates and UI treatment remain subject to feature-level design and official NetBox capability assessment. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-021
+
+PD-Q001–020 answered, with PD-Q013 revised to D. Continue IDEA-002 with native object-level and scope-based restrictions. Preserve prior responses and all outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q021 — Object-level & scope-based permissions (IDEA-002)
+
+Question: How should destination selection respect native object-level and scope-based restrictions?
+
+- A — Display all readable destinations and validate creation permissions later.
+- B — Display only destinations where the intended operation is authorized.
+- C — Display readable destinations but disable those where the operation is unauthorized.
+
+Assistant recommendation: B wherever authorization can be determined in advance through native NetBox mechanisms.
+
+Maintainer response: “b”.
+
+Status: Explicit selection of B. Filter destinations according to effective native read and operation permissions whenever determinable in advance. Where authorization depends on additional form attributes, evaluate those conditions before simulation or execution and enforce server-side authorization before persistence. Do not disclose unreadable objects or introduce a parallel scope restriction system. Exact filtering mechanisms and technical feasibility remain subject to official version-specific NetBox assessment. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-022
+
+PD-Q001–021 answered, with PD-Q013 revised to D. Continue IDEA-002 with approval workflows and auditing. Preserve prior responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q022 — Approval workflows (IDEA-002)
+
+Question: Should DocFlow include operation approval mechanisms?
+
+- A — No approval workflows; native NetBox and DocFlow permissions are sufficient.
+- B — Optional administrator-configurable approval for selected functionality.
+- C — Advanced request, approval, rejection and pending-operation management.
+
+Assistant recommendation: A, leaving B and C as potential future options to avoid unnecessary state management and authorization complexity.
+
+Maintainer response: “a”.
+
+Status: Explicit selection of A. No additional approval workflow is required for the initial product scope. Users with all applicable permissions may execute authorized operations, subject to validation, simulation and confirmation requirements. Future approval workflows may be reconsidered if justified by a concrete need; no implementation or backlog commitment is implied. Preserve existing project governance approval requirements, which are distinct from end-user operation approvals.
+
+## Questionnaire checkpoint — PD-CP-023
+
+PD-Q001–022 answered, with PD-Q013 revised to D. Continue IDEA-002 with auditing and traceability. Preserve prior responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q023 — Auditing & traceability (IDEA-002)
+
+Question: How should operations performed through DocFlow be audited?
+
+- A — Use native NetBox auditing and Change Log mechanisms exclusively.
+- B — Complement native mechanisms with DocFlow operation history.
+- C — Develop a dedicated comprehensive auditing system.
+
+Assistant recommendation: A initially, with B as a possible future enhancement.
+
+Maintainer response: “concordo. A e quem sabe mais tarde a B”.
+
+Status: Explicit selection of A for initial scope; B remains a future possibility, not a committed requirement. Prefer native auditing and traceability. Verify official version-specific mechanisms and actual change logging for plugin-generated writes, including actor attribution, during design and validation. Native auditing coverage is not yet verified. No dedicated operation-history implementation is authorized. Preserve existing security and audit obligations.
+
+## Questionnaire checkpoint — PD-CP-024
+
+PD-Q001–023 answered, with PD-Q013 revised to D. Continue IDEA-002 with administrative configuration access and consolidation of authorization principles. Preserve prior responses and outstanding obligations, including full complementary historical report reading, official NetBox capability assessment and STEP-009 administrative reconciliation.
+
+### PD-Q024 — Administration & configuration access (IDEA-002)
+
+Question: Who should be authorized to manage DocFlow configuration?
+
+- A — NetBox superusers exclusively.
+- B — Users with a dedicated DocFlow administration permission managed through native NetBox authorization.
+- C — Independent administrative permissions for each module or configuration area.
+
+Assistant recommendation: B, allowing delegated administration without unnecessary superuser privileges or excessive permission granularity.
+
+Maintainer response: “B”.
+
+Status: Explicit selection of B. Support delegated DocFlow configuration administration through a dedicated permission integrated with native NetBox authorization. Module-specific administrative permissions are not an initial requirement. Administrative access does not imply authorization to perform unrelated native object operations or bypass existing restrictions. Exact configuration storage, permission definitions, enforcement and configuration change auditing remain subject to official version-specific NetBox capability assessment and feature-level design. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-025
+
+PD-Q001–024 answered, with PD-Q013 revised to D. Continue IDEA-002 with safe permission defaults and consolidation. Preserve all prior responses and outstanding obligations, including full complementary historical report reading, official NetBox capability assessment and STEP-009 administrative reconciliation.
+
+### PD-Q025 — Default permissions (IDEA-002)
+
+Question: What access should existing NetBox users receive when DocFlow is first installed?
+
+- A — Automatic access based on existing native permissions.
+- B — Deny by default, except superusers; administrators explicitly grant DocFlow permissions.
+- C — Automatic access to low-risk functionality, explicit authorization for the remainder.
+
+Assistant recommendation: B, preventing unexpected automation access after installation or upgrades.
+
+Maintainer response: “b”.
+
+Status: Explicit selection of B. Default to no access for ordinary users until applicable DocFlow permissions are explicitly granted, preserving native NetBox authorization and superuser semantics. Assistant-proposed extension: apply the same safe default to newly introduced functionality during upgrades. Existing native permissions must remain unchanged. Exact implementation and superuser behavior remain subject to official version-specific NetBox capability assessment. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-026
+
+PD-Q001–025 answered, with PD-Q013 revised to D. Safe permission defaults selected. Proceed to conceptual consolidation of IDEA-002, distinguishing maintainer choices, assistant proposals and outstanding technical validation. Preserve all prior responses and outstanding obligations, including full complementary historical report reading, official NetBox capability assessment and STEP-009 administrative reconciliation.
+
+## IDEA-002 — Approved conceptual consolidation
+
+Maintainer approval: “sim”, in response to the proposed consolidation of PAC-001–011 and closure of the conceptual permissions discussion.
+
+| ID | Principle | Approved direction | Source |
+|---|---|---|---|
+| PAC-001 | Permission model | Require both applicable DocFlow functionality authorization and native NetBox authorization. | PD-Q016 |
+| PAC-002 | Permission foundation | Native permissions remain authoritative; avoid duplication. | PD-Q016–017 |
+| PAC-003 | Granularity | Functionality-level DocFlow permissions; no initial action-level proliferation. | PD-Q017 |
+| PAC-004 | Navigation visibility | Show authorized functionality only; hide empty groups and the entire menu when no functionality is accessible. | PD-Q018 |
+| PAC-005 | Simulation authorization | Require applicable execution permissions; no independent read-only creation-tool simulation. | PD-Q019 |
+| PAC-006 | Conditional permissions | Distinguish essential access permissions from operation-dependent native permissions. | PD-Q020 |
+| PAC-007 | Object restrictions | Filter by effective native permissions when determinable; revalidate actual attributes and objects on the server. | PD-Q021 |
+| PAC-008 | Approval workflows | No end-user approval workflow in initial scope. | PD-Q022 |
+| PAC-009 | Auditing | Use native NetBox auditing initially; verify actual coverage and actor attribution. | PD-Q023 |
+| PAC-010 | Administration | Delegate configuration administration through native permission management. | PD-Q024 |
+| PAC-011 | Default access | Deny by default for ordinary users; explicit grants and native superuser semantics. | PD-Q025 |
+
+Server-side enforcement applies to every route, auxiliary endpoint, simulation and execution; UI visibility never substitutes for authorization. Do not reveal inaccessible objects. Apply native permissions for read, create, modify and delete as relevant to separately authorized functionality; no modification or deletion tool is approved by this consolidation. The risk-based simulation and atomicity decisions remain intact. Potential future action-level permissions, operation history, advanced configuration and approval workflows are not current commitments.
+
+Conceptual discovery approved; technical feasibility and exact permission schema are pending version-specific official NetBox assessment and later practical validation. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-027
+
+PAC-001–011 conceptual consolidation approved. PD-Q001–025 preserved, with PD-Q013 revised to D. Next: complete complementary historical report reading and conceptual analysis, then refine IPAM functionality. Preserve technical feasibility assessment, STEP-009 administrative reconciliation, DEC-011 and Global Execution Plan approval gates and all remaining obligations.
+
+## Approved activity split — closure disposition
+
+Maintainer approval: “aprovo” in response to DEC-012 and the proposed independently closable discovery activities. PD-Q001–025 and approved PAC-001–011 form the current Product Vision & Conceptual Discovery record. All original answers, tentative preferences and superseded PD-Q013 response are preserved. See [product vision](product-vision.md) for concise synthesis and [execution record](../execution/product-discovery.md) for closure status. Historical report completion, detailed functional discovery, official technical feasibility, development priorities, DEC-011 and Global Execution Plan revision remain future separately authorized scopes. No implementation authorized.

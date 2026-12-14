@@ -58,3 +58,7 @@ Follow the approved [versioning and release strategy (DEC-004)](docs/project/ver
 Each milestone should have a reviewed pull request, documented validation results, an updated changelog, and an explicit compatibility statement where applicable. No release is published without maintainer approval. Security and data-integrity requirements apply from the first relevant feature, not only at v1.0.0.
 
 Track implementation tasks in GitHub Issues and milestones as they are established. Do not treat unchecked or untested roadmap items as available functionality.
+
+## Product discovery transition (2026-12-14)
+
+The milestone sequence above is the existing planning baseline, not a publication commitment. The maintainer selected an IPAM-first product release direction (PD-Q008–009): first public release should provide a sufficiently useful and mature collection of IPAM workflows, rather than a foundation-only release. Exact scope, version, milestones and issue dependency disposition require explicit approval of DEC-011 and the revised Global Execution Plan. STEP-010 is suspended as a standalone activity, not completed; all installation, CI, compatibility, security and release obligations are retained. See [product vision](docs/project/product-vision.md). No dates or releases authorized.
