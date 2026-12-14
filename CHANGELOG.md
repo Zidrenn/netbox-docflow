@@ -38,6 +38,9 @@ Release preparation and publication follow the [versioning and release strategy 
 
 ### Changed
 
+- Consolidated initial product discovery (PD-Q001–025) and approved conceptual permission principles PAC-001–011; technical assessment and implementation remain pending.
+- Approved DEC-012 self-contained activity closure and reconciled STEP-009 integration evidence. Product discovery divided into independently closable scopes; DEC-011 and revised roadmap remain pending approval.
+
 - Adapted standalone package tests to inspect installed source without importing NetBox-dependent code; added coverage for navigation modules and the installed HTML template.
 - Approved proportional engineering and Git-based editable development policies (DEC-009/010); native wheel validation deferred to release preparation.
 
