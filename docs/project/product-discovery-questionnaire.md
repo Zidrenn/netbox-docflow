@@ -713,3 +713,16 @@ Assistant recommendation: C. Prefix and VLAN have independently defined status c
 Maintainer response: “estou indeciso entre a b e a c mas pronto fica a c”.
 
 Status: Explicit selection of C, with recorded hesitation between B and C. For new VLANs, suggest the Prefix status only when the corresponding native value is valid for VLAN creation; permit independent editing. Otherwise require manual selection of a valid VLAN status. No arbitrary conversion, permanent synchronization or modification of existing VLANs. Respect native permissions, configured choices and validation. If implementation complexity is disproportionate, reconsider B only with maintainer approval. Version-specific technical feasibility and behavior after manual override remain pending. No architecture or implementation approved.
+
+
+#### PD-Q039.3 — Tenant
+
+- A — Mandatory shared Tenant.
+- B — Independent Tenant selection.
+- C — Initially suggest the Prefix Tenant, allowing independent alteration or removal.
+
+Assistant recommendation: C, following the shared native entity approach used for Role. Discussed dedicated customer networks, shared VLAN infrastructure and installations that do not use tenancy.
+
+Maintainer stated that they have no practical experience documenting tenants and, following the conceptual explanation, confirmed: “ok c”.
+
+Status: Explicit selection of C. For new VLANs, initially suggest the Prefix Tenant, allowing independent alteration or removal, subject to native permissions, applicability and validation. Installations without tenancy usage must remain functional with empty optional Tenant fields. Do not modify existing VLANs or establish permanent synchronization. Include tenancy scenarios in later functional validation given the maintainer's stated lack of practical experience. Version-specific technical feasibility and manual override behavior remain pending. No architecture or implementation approved.
