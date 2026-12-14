@@ -417,3 +417,21 @@ Status: Explicit selection of A. No additional approval workflow is required for
 ## Questionnaire checkpoint — PD-CP-023
 
 PD-Q001–022 answered, with PD-Q013 revised to D. Continue IDEA-002 with auditing and traceability. Preserve prior responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q023 — Auditing & traceability (IDEA-002)
+
+Question: How should operations performed through DocFlow be audited?
+
+- A — Use native NetBox auditing and Change Log mechanisms exclusively.
+- B — Complement native mechanisms with DocFlow operation history.
+- C — Develop a dedicated comprehensive auditing system.
+
+Assistant recommendation: A initially, with B as a possible future enhancement.
+
+Maintainer response: “concordo. A e quem sabe mais tarde a B”.
+
+Status: Explicit selection of A for initial scope; B remains a future possibility, not a committed requirement. Prefer native auditing and traceability. Verify official version-specific mechanisms and actual change logging for plugin-generated writes, including actor attribution, during design and validation. Native auditing coverage is not yet verified. No dedicated operation-history implementation is authorized. Preserve existing security and audit obligations.
+
+## Questionnaire checkpoint — PD-CP-024
+
+PD-Q001–023 answered, with PD-Q013 revised to D. Continue IDEA-002 with administrative configuration access and consolidation of authorization principles. Preserve prior responses and outstanding obligations, including full complementary historical report reading, official NetBox capability assessment and STEP-009 administrative reconciliation.
