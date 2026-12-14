@@ -781,3 +781,18 @@ Assistant proposal: retain the original coordinated native IPAM workflow with ap
 Maintainer response: “concordo”.
 
 Status: Approved initial functional scope. Preserve PD-Q011, PD-Q013–015, PD-Q026–039 and PAC-001–011. Respect native uniqueness, exact-scope group discovery, manual group selection, compatible reuse, permissions and native validation. Interconnections require multiple distinct scoped destinations, with no automatic expansion to descendants; historical no-scope exclusion and detailed destination validation remain subject to feature-level confirmation. No architecture, implementation, release schedule or broader product scope approved.
+
+
+### PD-Q041 — Initial IPAM tool portfolio and development direction
+
+- A — Start with Network Documentation and Interconnection Documentation only; obtain working, tested functionality before expanding the portfolio, then explore Validation & Restrictions.
+- B — Add bulk VLAN creation to the initial portfolio.
+- C — Discover additional independent bulk IPAM tools immediately.
+
+Assistant recommendation: A.
+
+Maintainer response: “pode ser a A
+
+olha eu concordo é ver alguma coisa, está tudo muito conceptual e para mim fica muito dificil elaborar e aumentar o plugin com algo que eu nao estou a ver... eu quero começar a construir e irmos aumentado o plugin”.
+
+Status: Explicit selection of A. Limit the initial functional increment to the two approved documentation workflows. Prioritize visible, working increments, practical feedback and progressive expansion over further speculative conceptual elaboration. Additional IPAM tools remain candidates, not initial commitments. Preserve the previously approved Validation & Restrictions direction for subsequent incremental development and permission enhancements as justified. First functional increment is not a public release commitment. Assistant proposes closing remaining conceptual discovery proportionately, consolidating approved requirements and deferring nonessential detail until feature-level design. Preserve DEC-001–010, DEC-012, PAC-001–011, existing quality and release obligations and pending DEC-011 formalization. Implementation and Technical Feasibility & Development Planning still require separate Project Control authorization.
