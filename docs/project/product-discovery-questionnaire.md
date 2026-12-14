@@ -364,3 +364,20 @@ Status: Maintainer rejects read-only access to creation tools. Current dispositi
 ## Questionnaire checkpoint — PD-CP-020
 
 PD-Q001–019 answered, with PD-Q013 revised to D. Continue IDEA-002 with conditional native permissions and object-level restrictions. Preserve previous responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q020 — Conditional permissions (IDEA-002)
+
+Question: Should a creation tool be hidden if the user lacks a permission that is only necessary in some workflow scenarios, such as creating a missing VLAN Group?
+
+- A — Hide the tool unless all potentially required permissions are granted.
+- B — Make the tool available while restricting operations to the user's effective permissions.
+
+Assistant recommendation: B, distinguishing essential access permissions from conditional operation permissions.
+
+Maintainer response: “B”.
+
+Status: Explicit selection of B. Missing conditional permissions must not independently prevent access to a tool when an authorized execution path exists. For example, a user authorized to create prefixes and VLANs but not VLAN Groups may reuse an accessible compatible existing group, but must not create one. Essential permissions govern tool access; conditional permissions govern the actual operation. Simulation and execution must validate all applicable permissions for the selected operation, preserving PD-Q019. Unauthorized actions must be prevented server-side, irrespective of UI visibility. Exact permission predicates and UI treatment remain subject to feature-level design and official NetBox capability assessment. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-021
+
+PD-Q001–020 answered, with PD-Q013 revised to D. Continue IDEA-002 with native object-level and scope-based restrictions. Preserve prior responses and all outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
