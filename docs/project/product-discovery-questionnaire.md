@@ -435,3 +435,21 @@ Status: Explicit selection of A for initial scope; B remains a future possibilit
 ## Questionnaire checkpoint — PD-CP-024
 
 PD-Q001–023 answered, with PD-Q013 revised to D. Continue IDEA-002 with administrative configuration access and consolidation of authorization principles. Preserve prior responses and outstanding obligations, including full complementary historical report reading, official NetBox capability assessment and STEP-009 administrative reconciliation.
+
+### PD-Q024 — Administration & configuration access (IDEA-002)
+
+Question: Who should be authorized to manage DocFlow configuration?
+
+- A — NetBox superusers exclusively.
+- B — Users with a dedicated DocFlow administration permission managed through native NetBox authorization.
+- C — Independent administrative permissions for each module or configuration area.
+
+Assistant recommendation: B, allowing delegated administration without unnecessary superuser privileges or excessive permission granularity.
+
+Maintainer response: “B”.
+
+Status: Explicit selection of B. Support delegated DocFlow configuration administration through a dedicated permission integrated with native NetBox authorization. Module-specific administrative permissions are not an initial requirement. Administrative access does not imply authorization to perform unrelated native object operations or bypass existing restrictions. Exact configuration storage, permission definitions, enforcement and configuration change auditing remain subject to official version-specific NetBox capability assessment and feature-level design. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-025
+
+PD-Q001–024 answered, with PD-Q013 revised to D. Continue IDEA-002 with safe permission defaults and consolidation. Preserve all prior responses and outstanding obligations, including full complementary historical report reading, official NetBox capability assessment and STEP-009 administrative reconciliation.
