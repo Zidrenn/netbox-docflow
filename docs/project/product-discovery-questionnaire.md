@@ -617,3 +617,16 @@ Assistant recommendation: B initially, with C as a possible future enhancement. 
 Maintainer response: “podemos ficar pela B agora, mas sem dúvida o caminho é a C”.
 
 Status: Explicit initial selection of B, with C as the intended future direction. Provide all applicable native prefix creation attributes rather than requiring users to complete documentation through a separate native form. Future administrator-configurable visibility must preserve required fields, dependencies, native permissions and validation; exact behavior and configuration mechanisms remain to be assessed. No commitment to first-public-release inclusion of configurable visibility. Dynamic custom fields are addressed separately. Preserve incremental delivery, installation independence and PAC-001–011. No architecture or implementation approved.
+
+
+### PD-Q034 — Dynamic custom fields
+
+- A — No custom field integration; complete custom fields through native NetBox separately.
+- B — Dynamically discover applicable custom fields and respect native types, allowed values, required status, defaults, validation, uniqueness, visibility and editability; installations without custom fields remain functional.
+- C — B plus optional administrator-configurable visibility, subject to native rules.
+
+Assistant recommendation: B initially, with C as a possible future enhancement. Proposed cross-object principle for Prefix, VLAN and VLAN Group whenever applicable and editable custom fields exist.
+
+Maintainer response: “**B inicialmente, C futuramente** (talvez)”.
+
+Status: Explicit initial selection of B. C is a tentative future possibility, not a firm evolution commitment or release requirement. Dynamic custom field integration is the initial functional direction for supported objects wherever applicable. Preserve native restrictions, permissions and validation; no hardcoded organizational field names or automatic creation of custom field definitions. Exact model applicability, type coverage, schema changes, multi-destination uniqueness and technical feasibility require further discovery and testing. No architecture or implementation approved.
