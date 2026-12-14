@@ -88,3 +88,8 @@ PR #19 merged 2026-12-14 12:24:44 UTC at `cd578308ef084e2f8a55b01b4610a8bf163d4a
 ## Historical Prototype & Functional Discovery — pre-closure (2026-12-14)
 
 PC-CHECKPOINT-016 supersedes the earlier pending-authorization row. HPF-001–004 executed within recorded limitations; PD-Q026–041 consolidated; HPF-005 in progress. HPF-AC-001 partial (45 pages extracted text reviewed; visual/raw access blocked); HPF-AC-002–005 satisfied within documentary scope; HPF-AC-006 reconciliation ongoing; HPF-AC-007 pending merge, verification and handover. Initial two-tool scope and subsequent restrictions direction approved conceptually. No issue disposition or technical obligation changed. See [execution record](../execution/historical-prototype-functional-discovery.md).
+
+
+### Final pre-merge disposition
+
+Maintainer accepted the historical visual inspection limitation under CLS-010 (“aceito”, 2026-12-14). HPF-AC-001 satisfied with accepted limitation; HPF-AC-002–006 satisfied within documentary scope. HPF-AC-007 remains pending review, merge, integration verification and handover. See HPF-CP-004 in the execution record.
