@@ -123,3 +123,9 @@ Canonical principles: [working protocol](working-protocol.md#dec-012--self-conta
 ## Approved feature-level technical disposition (2026-12-14)
 
 Under PC-CHECKPOINT-018, the maintainer selected native-only initial authorization and approved the minimum architecture and first Network Documentation plan with ND-AC-001–007. See [TFD-CP-003/004 and closure record](../execution/technical-feasibility-development-planning.md). This stages plugin-specific PAC requirements while preserving their long-term direction and mandatory native safeguards. No new DEC identifier assigned; DEC-001–010/012 remain unchanged and DEC-011 is not formalized. No implementation authorized by this record.
+
+## DEC-011 — Continuous Product Development
+
+Status: Strategic direction approved at PC-CHECKPOINT-014; formalization authorized at PC-CHECKPOINT-020 and consolidated proposal approved by maintainer ("concordo", 2026-12-14). Effective on this activity branch, pending integration.
+
+Develop incrementally around useful product functionality, with a dynamic backlog and maintainer-directed priorities. Use independent feature lifecycles, practical feedback and continuous discovery, proportional engineering (DEC-009), evidence-based release readiness and central Project Control coordination. Retain all security, quality, compatibility, installation and governance obligations. The revised [Global Execution Plan](global-execution-plan.md#current-execution-plan--dec-011) governs sequencing without erasing historical approvals. No release, CI implementation or unrelated feature is authorized by this decision. DEC-012 governs closure; DEC-006 governs intermediate continuity.
