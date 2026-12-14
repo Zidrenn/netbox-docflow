@@ -291,3 +291,21 @@ Status: Explicit selection of A. Multi-object documentation write operations sha
 ## Questionnaire checkpoint — PD-CP-016
 
 PD-Q001–015 answered, with PD-Q013 revised to D. Continue with IDEA-002 Permissions & Access Control discovery. Preserve previous responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q016 — Permission model (IDEA-002)
+
+Question: How should access to DocFlow functionality be controlled?
+
+- A — Native NetBox permissions only.
+- B — DocFlow-specific functionality permissions while retaining mandatory native object checks.
+- C — Combined model integrating functionality-specific authorization with native NetBox permissions, requiring both for the relevant operation.
+
+Assistant recommendation: C. A user may legitimately be permitted to create prefixes manually in NetBox while being denied access to automated multi-site interconnection creation through DocFlow.
+
+Maintainer response: “a minha visao seria a A mas até gostei da tua argumentacao \"crie prefixos manualmente através do NetBox, mas não tenha acesso à criação de interligações em massa\" por isso C”.
+
+Status: Explicit selection of C. DocFlow functionality authorization must complement, never bypass, native NetBox authorization. Both applicable authorization layers must permit an operation; denial at either layer blocks the operation through DocFlow. Assistant-proposed direction: prefer official native permission mechanisms for implementing plugin-specific controls. Exact permission granularity, visibility, object restrictions, simulation authorization and technical feasibility remain open for IDEA-002 discovery. No permission schema or implementation approved.
+
+## Questionnaire checkpoint — PD-CP-017
+
+PD-Q001–016 answered, with PD-Q013 revised to D. Combined permission model selected. Continue IDEA-002 with access granularity and visibility. Preserve prior responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
