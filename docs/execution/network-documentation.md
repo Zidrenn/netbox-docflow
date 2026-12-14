@@ -21,3 +21,7 @@ ND-AC-001–007 retain their complete canonical definitions in TFD-CP-004; all p
 Existing source inspection: plugin configuration targets NetBox 4.4.9, Python package requires 3.12; navigation exposes Overview, authenticated TemplateView and home route. No new runtime dependency planned. Further test inventory and version-specific API verification required.
 
 Next: finish essential initialization, reconcile DEC-011/plan and reusable handover, verify environments, implement non-writing form.
+
+## ND-CP-002 — Approved direction and workstation readiness
+
+Maintainer approved consolidated DEC-011 and historical activity dispositions ("concordo", 2026-12-14). Workstation evidence: clean tree, correct SSH origin, uv 0.13.13 and Python 3.12.16. Fetch and branch switch succeeded; HEAD fd7ee830dab36ab9336173f5550668fcbf59e855, tracking origin/feature/issue-23-network-documentation, clean tree. Windows directory deletion warnings during prune did not prevent successful ref updates or checkout; root cause unverified. No destructive remediation needed. Native server readiness and operational authorization pending. Branch enumeration connector pagination remains limited; no open PR or overlapping issue found in search. No runtime tests or writes performed.
