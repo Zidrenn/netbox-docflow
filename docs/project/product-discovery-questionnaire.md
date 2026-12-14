@@ -118,3 +118,21 @@ Status: Explicit selection of D, clarified by the maintainer. The current produc
 ## Questionnaire checkpoint — PD-CP-006
 
 PD-Q001–006 answered. Continue PD-01 with practical use cases and initial functional priorities, without prematurely fixing implementation details. Preserve previous answers and all pending discovery obligations.
+
+### PD-Q007 — Native NetBox experience
+
+Question: To what extent should DocFlow preserve the native NetBox visual and functional experience?
+
+- A — Fully follow native NetBox appearance and components.
+- B — Prefer native components and introduce custom elements when they add value.
+- C — Develop an independent visual identity integrated into NetBox.
+
+Assistant recommendation: B.
+
+Maintainer response: “estou com sentimentos mistos entre a A e B, porque de facto eu quero que o user sinta que esta no mesmo sitio, contudo, sim pode haver certos pormenores que o netbox ainda nao faca ou nao tenha... fiquemos pela B mas nunca esquecendo que o foco é seguir sempre a A”.
+
+Status: Explicit selection of B with A as the primary guiding principle. Users should feel they remain within NetBox. Custom elements are permissible where native capabilities are insufficient, not as the default. Assistant-proposed formulation: Native First, Custom When Necessary. Prefer native components, maintain visual and functional consistency, justify custom elements by concrete needs, avoid purely cosmetic divergence, and preserve the existing prohibition on modifying NetBox core. No specific component, layout or technical implementation is approved.
+
+## Questionnaire checkpoint — PD-CP-007
+
+PD-Q001–007 answered. Continue with practical use cases and functional priorities. Preserve earlier answers and outstanding discovery obligations.
