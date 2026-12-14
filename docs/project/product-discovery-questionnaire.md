@@ -60,3 +60,24 @@ Status: Explicit combined preference for B and C. Assistant interpretation: netw
 ## Questionnaire checkpoint — PD-CP-003
 
 PD-Q001–003 answered. Continue PD-01 with primary use cases and practical pain points. Earlier responses and outstanding discovery obligations remain unchanged.
+
+### PD-Q004 — Primary purpose
+
+Question: Which problems should DocFlow primarily address?
+
+- A — Reduce the time required to document infrastructure.
+- B — Reduce repetitive tasks and manual operations.
+- C — Ensure documentation consistency and standardization.
+- D — Reduce human error and data inconsistencies.
+- E — Simplify operations involving multiple NetBox objects.
+- F — Facilitate organization-specific conventions and policies.
+
+Assistant recommendation: B, C and E as differentiators, with time and error reduction as potential benefits.
+
+Maintainer response: “A, B, C e E”.
+
+Status: Explicit selection of A, B, C and E as primary objectives, without a specified ranking. D and F were not selected as primary objectives; this does not exclude them or waive existing data integrity and configuration obligations. No new functionality or architecture is approved by this response.
+
+## Questionnaire checkpoint — PD-CP-004
+
+PD-Q001–004 answered. Continue PD-01 with practical use cases. Earlier responses and outstanding discovery obligations remain unchanged.
