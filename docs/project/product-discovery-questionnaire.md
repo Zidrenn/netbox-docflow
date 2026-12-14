@@ -656,3 +656,16 @@ Assistant recommendation: B, to accommodate organizations using shared groups at
 Maintainer response: “A”.
 
 Status: Explicit selection of A. Restrict VLAN Group discovery to the exact selected scope; do not automatically search ancestor or descendant scopes. For unscoped network documentation, use unscoped VLAN Groups. This preserves the historical exact-scope approach and prioritizes predictable behavior, with the acknowledged limitation that shared groups from other scopes are excluded. Native constraints, effective permissions, PD-Q029 and PD-Q035 remain applicable. Group selection among multiple matches, missing-group creation, naming and compatibility validation remain open. No architecture or implementation approved.
+
+
+### PD-Q037 — VLAN Group selection behavior
+
+- A — Always require explicit manual selection of an existing VLAN Group, including when only one eligible group exists.
+- B — Automatically select the sole eligible group; require manual selection when multiple groups exist.
+- C — B plus administrator-configurable preferred groups per scope.
+
+Assistant recommendation: B, preserving the historical selection behavior. All alternatives allow proposing explicit creation when no suitable group exists, subject to effective authorization.
+
+Maintainer response: “A, mais tarde pode ser algo que sofra melhoria”.
+
+Status: Explicit initial selection of A. Require manual selection even when only one eligible existing VLAN Group is available. If no suitable group exists, offer explicitly authorized creation, subject to native permissions and constraints; no silent creation. Automatic selection and configurable preferences remain possible future improvements, not committed requirements. Preserve exact-scope discovery under PD-Q036, optional VLAN association under PD-Q035, native authorization and PAC-001–011. Group creation attributes, naming and detailed behavior remain open. No architecture or implementation approved.
