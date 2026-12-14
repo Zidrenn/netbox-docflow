@@ -3,7 +3,7 @@
 Authorization: PC-CHECKPOINT-012, 2026-12-14. Issue #4; milestone v0.1.0.
 Branch: `feature/issue-4-navigation-menu`.
 Base: `531f812a6b182d557d2b12a9937538df990c16f7`.
-Status: In progress — STEP-009.1–2 completed within implementation scope; native validation pending.
+Status: In progress — STEP-009.1–3 completed within recorded scope; closure pending.
 
 ## Scope and plan
 
@@ -23,8 +23,8 @@ Excluded: definitive landing page, IPAM workflows, speculative modules, CI/CD, I
 | AC-001 | Initialize branch, record and administrative reconciliation | Satisfied within accessible scope; Project board verification outstanding |
 | AC-002 | Safely synchronize development workstation | Satisfied |
 | AC-003 | Native navigation, routing and provisional page using target API | Satisfied for implementation and standalone checks; native behavior pending AC-005 |
-| AC-004 | Appropriate authentication and permissions | Pending |
-| AC-005 | Native functional validation on NetBox 4.4.9 and browser evidence | Pending |
+| AC-004 | Appropriate authentication and permissions | Satisfied for provisional page |
+| AC-005 | Native functional validation on NetBox 4.4.9 and browser evidence | Satisfied |
 | AC-006 | Documentation, PR, integration and final handover | Pending |
 
 Issue #4 retains all three original criteria: navigation and routing using target API; visibility and route resolution for intended users; authentication and permissions.
@@ -66,3 +66,7 @@ Official NetBox 4.4 navigation, views and templates guidance consulted: https://
 Maintainer published functional revision cdd5278253f2d23e868a76c217d2bf08410470db. GitHub independently confirmed branch head and reviewed all five changed files (92 insertions, 11 deletions): navigation.py, urls.py, views.py, namespaced home.html and tests/test_package.py. Implementation matches CP-004 direction: native grouped menu, named root route, authenticated view and informational template, no business data or writes. CP-004 is the reported preceding revision (push evidence 8b6594b..cdd5278). No configuration, dependency, migration or static asset changes.
 
 Windows terminal evidence: activation script blocked by PowerShell execution policy; bare python resolved to Microsoft Store alias. Direct .venv Python 3.12.16 used instead, with no policy changes. compileall reported no errors. uv built and installed the package with --link-mode copy; warning about missing RECORD during uninstall of prior distribution, subsequent installation succeeded and RECORD existence confirmed. Residual files cannot be ruled out; no clean-environment claim. Three standalone tests passed (0.033s), including actual installed template presence and all four Python modules; uv pip check passed (28 packages). Staged diff whitespace check passed, expected five files committed and pushed, clean working tree and matching tracking ref. No fresh native runtime, authentication, template rendering or route resolution tests performed. AI-assisted implementation and review, maintainer authored local files and executed checks. Actual template distribution verified in local installed package, final clean release artifact/native wheel validation remains deferred. AC-003 satisfied within implementation scope; AC-004/005 pending native checks. STEP-009.2 complete within recorded scope. Next: STEP-009.3 read-only server readiness inspection, followed by explicit operational authorization before checkout changes or service restart. Preserve IDEA-002 for future questionnaire and handover.
+
+## STEP-009-CP-006 — Native functional validation
+
+Maintainer explicitly authorized synchronization to 51b2b37c2b4c52751e03602748a2c1205163cb1b, system check and service restart, preserving rollback and prohibiting configuration/database changes. Pre-deployment terminal evidence: clean checkout at 49577886dda696b915d7f02eab4bbca823737299 on predecessor local branch; HTTPS origin; both services active. Preserve that branch and exact revision for rollback. Post-deployment terminal evidence confirms HEAD 51b2b37c2b4c52751e03602748a2c1205163cb1b on authorized tracking branch, clean tree, netbox and netbox-rq active, manage.py check: System check identified no issues (0 silenced). Runtime baseline NetBox 4.4.9 / Python 3.12.16 from predecessor evidence; functional ancestor cdd5278253f2d23e868a76c217d2bf08410470db. Maintainer browser confirmation: normal access, DocFlow menu visible, General/Overview visible, navigation without errors, Welcome to DocFlow rendered, remaining menus operational. Existing authenticated non-administrative user confirmed expected access; anonymous direct /plugins/docflow/ access confirmed expected login redirection. No user creation requested. No direct terminal transcript of restart, template readability command or deployment fetch/switch supplied; final revision, service health and rendering confirmed. No configuration/database changes or reinstall reported; rollback not exercised. No broad permission matrix, wider compatibility or release readiness claimed. AC-004 and AC-005 satisfied for this provisional informational page. Issue #4 technical criteria 3/3 satisfied; issue remains open pending closure. STEP-009.3 complete. IDEA-002 permissions and access control discovery must be included in final handover and future questionnaire; no final product permission policy approved. Next: STEP-009.4 documentation and pre-merge validation, single PR, maintainer merge and verified handover. All prior limitations and obligations retained.
