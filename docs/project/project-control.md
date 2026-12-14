@@ -46,3 +46,8 @@ PR #19 merged 2026-12-14 12:24:44 UTC at `cd578308ef084e2f8a55b01b4610a8bf163d4a
 ## Historical Prototype & Functional Discovery — PC-CHECKPOINT-016 (2026-12-14)
 
 Authorized by Project Control; questionnaire closed at PD-Q041 with maintainer approval. Initial portfolio: Network Documentation and Interconnection Documentation, practical incremental development, then native-first Validation & Restrictions exploration. See [execution record](../execution/historical-prototype-functional-discovery.md). Pre-merge reconciliation underway; HPF-AC-001 partial due to unavailable raw/visual source access; explicit limitation acceptance or additional inspection required. No final acceptance, merge or successor authorization implied. Technical Feasibility & Development Planning and DEC-011 revision remain pending separate authorization.
+
+
+### Final pre-merge disposition
+
+Historical visual inspection limitation expressly accepted by maintainer under CLS-010 on 2026-12-14. HPF-AC-001–006 satisfied within recorded documentary scope; HPF-AC-007 pending review, maintainer merge, post-integration verification and handover. No new Project Control acceptance or successor authorization is implied.
