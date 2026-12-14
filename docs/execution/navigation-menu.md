@@ -3,7 +3,7 @@
 Authorization: PC-CHECKPOINT-012, 2026-12-14. Issue #4; milestone v0.1.0.
 Branch: `feature/issue-4-navigation-menu`.
 Base: `531f812a6b182d557d2b12a9937538df990c16f7`.
-Status: In progress — STEP-009.1.
+Status: In progress — STEP-009.1 completed; STEP-009.2 next.
 
 ## Scope and plan
 
@@ -21,7 +21,7 @@ Excluded: definitive landing page, IPAM workflows, speculative modules, CI/CD, I
 | ID | Requirement | Status |
 |---|---|---|
 | AC-001 | Initialize branch, record and administrative reconciliation | Satisfied within accessible scope; Project board verification outstanding |
-| AC-002 | Safely synchronize development workstation | Pending |
+| AC-002 | Safely synchronize development workstation | Satisfied |
 | AC-003 | Native navigation, routing and provisional page using target API | Pending |
 | AC-004 | Appropriate authentication and permissions | Pending |
 | AC-005 | Native functional validation on NetBox 4.4.9 and browser evidence | Pending |
@@ -50,3 +50,7 @@ Next: finish administrative reconciliation and verify Windows synchronization be
 ## STEP-009-CP-002 — Administrative carryover
 
 Project control, execution tracker, documentation index and predecessor execution record reconciled on the working branch. PR #17 and Issues #2/#3 verified independently. Historical records retained, no changes to normative decisions or roadmap. GitHub Project status remains unverified (RISK-002); manual confirmation outstanding. AC-001 satisfied within accessible scope; AC-002 pending workstation synchronization. No technical implementation or server changes. Next: safely synchronize Windows and confirm the exact branch revision before STEP-009.2.
+
+## STEP-009-CP-003 — Windows synchronization and initialization closure
+
+Maintainer terminal evidence: fetch/prune removed the predecessor remote tracking ref, discovered the authorized branch and updated origin/main. Local main fast-forwarded from 3ed9b6a to 531f812. Repeated directory deletion warnings were bypassed by declining retries; possible OneDrive interference remains unconfirmed. A repeated tracking-branch creation command reported that the branch already exists; subsequent status, branch and log output confirm the authorized branch active at 5db6b5a4a6f3f892d78d9f68ed37a6ef375b26db, matching its remote tracking ref, with clean working tree. Previous local branches preserved. SSH-over-443 operational. CP-002 independently verified at the remote branch head before this update. No tooling reinstallation, destructive reset or server modifications. AC-002 satisfied. AC-001 remains satisfied within accessible scope; GitHub Project manual verification outstanding. STEP-009.1 complete within recorded limitations. Next: STEP-009.2, mandatory historical reports and official NetBox 4.4 guidance before implementation. VM synchronization remains deferred to separately authorized operational deployment.
