@@ -25,3 +25,7 @@ RISK-006 remains open, further reduced by STEP-009 native navigation, authentica
 ## Historical functional discovery update (2026-12-14)
 
 RISK-005 remains open: both historical reports were reviewed through all 45 pages of extracted text, but raw bytes/page images were inaccessible; historical deployment/source accuracy and ownership remain unverified. RISK-006 remains open within previously recorded limits. Native duplicate/VRF constraints, custom fields, authorization, concurrency, rollback and supported restriction administration require later technical validation. No existing risk closed or waived. See [functional discovery](../execution/historical-prototype-functional-discovery.md).
+
+## Technical feasibility planning update (2026-12-14)
+
+RISK-001–007 remain open and RISK-008 retains its existing limited resolution. RISK-006 includes unresolved runtime validation of native-only authorization (constrained adds, menu visibility, selectors and auxiliary endpoints), custom fields/native validators, auditing/events, concurrency, rollback, environment synchronization and supported form composition. Documentary source inspection is not runtime evidence. Implementation must resolve material authorization/integrity blockers before writes, and verify exact tested revisions; no broader compatibility claim. IDEA-002 staged by maintainer, not waived. Existing quality/security, installation, CI, personal-environment and release obligations remain intact. See [technical feasibility](../execution/technical-feasibility-development-planning.md).

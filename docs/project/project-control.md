@@ -51,3 +51,7 @@ Authorized by Project Control; questionnaire closed at PD-Q041 with maintainer a
 ### Final pre-merge disposition
 
 Historical visual inspection limitation expressly accepted by maintainer under CLS-010 on 2026-12-14. HPF-AC-001–006 satisfied within recorded documentary scope; HPF-AC-007 pending review, maintainer merge, post-integration verification and handover. No new Project Control acceptance or successor authorization is implied.
+
+## Technical Feasibility & Development Planning — PC-CHECKPOINT-018 (2026-12-14)
+
+Project Control accepted predecessor closure at PC-CHECKPOINT-017 (PR #21, `273fd60a107ef585b5b566c52b55ca0c75dd119e`; [persistent evidence](https://github.com/Zidrenn/netbox-docflow/pull/21#issuecomment-7704892780)), including expressly accepted visual/raw inspection limitation. PC-CHECKPOINT-018 authorized the documentary technical assessment, not implementation. Maintainer approved the minimum native-first architecture, native-only initial authorization and first Network Documentation implementation plan with ND-AC-001–007. TFD-AC-001–006 assessed within documentary scope; TFD-AC-007 remains integration-dependent. See [execution record](../execution/technical-feasibility-development-planning.md). No new Project Control acceptance/checkpoint invented. Issues #5–9 and all obligations preserved; DEC-011 and substantive Global Execution Plan revision remain separately authorized successor work, not started. Final closure evidence and handover belong to this activity under DEC-012.

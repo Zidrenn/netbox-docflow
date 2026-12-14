@@ -38,6 +38,8 @@ Release preparation and publication follow the [versioning and release strategy 
 
 ### Changed
 
+- Approved the documentary Network Documentation implementation plan and ND-AC-001–007; initial native-only authorization, with plugin-specific grants deferred. No functional code or runtime validation added.
+
 - Consolidated historical functional discovery and PD-Q026–041: two initial IPAM workflows, practical incremental development and future native-first restriction management; no functional code added.
 
 - Consolidated initial product discovery (PD-Q001–025) and approved conceptual permission principles PAC-001–011; technical assessment and implementation remain pending.

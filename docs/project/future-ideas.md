@@ -22,3 +22,7 @@ Conceptual discovery completed and approved: PAC-001–011 in the [questionnaire
 ## IDEA-003 — Validation & Restrictions
 
 Status: Maintainer-requested complementary product direction, pending separately authorized technical assessment after initial working documentation increment. See PD-Q039.5 and PD-Q041. Explore an accessible menu for managing native-first validation/restriction mechanisms, initially narrowly scoped, potentially extending across NetBox in later approved increments. Assess supported administration interfaces, enforcement scope, permissions, security and version compatibility. Alternate documentation and restriction improvements according to practical needs. No definitive architecture, global enforcement, implementation or release commitment. IDEA-001 and IDEA-002 obligations unchanged.
+
+## Technical feasibility staging update (2026-12-14)
+
+IDEA-002 remains open as a future implementation obligation. The maintainer approved native-only authorization for the first Network Documentation increment; dedicated DocFlow functionality grants and delegated configuration administration are deferred until after working functionality and must be reconsidered before release decisions requiring the combined model. Native security and auditing are mandatory from first writes. Exact future permission mechanism remains unselected. See [TFD-CP-003/004](../execution/technical-feasibility-development-planning.md). IDEA-001 remains deferred; IDEA-003 remains independently authorized future assessment only, with no restriction engine selected.
