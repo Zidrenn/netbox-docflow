@@ -399,3 +399,21 @@ Status: Explicit selection of B. Filter destinations according to effective nati
 ## Questionnaire checkpoint — PD-CP-022
 
 PD-Q001–021 answered, with PD-Q013 revised to D. Continue IDEA-002 with approval workflows and auditing. Preserve prior responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q022 — Approval workflows (IDEA-002)
+
+Question: Should DocFlow include operation approval mechanisms?
+
+- A — No approval workflows; native NetBox and DocFlow permissions are sufficient.
+- B — Optional administrator-configurable approval for selected functionality.
+- C — Advanced request, approval, rejection and pending-operation management.
+
+Assistant recommendation: A, leaving B and C as potential future options to avoid unnecessary state management and authorization complexity.
+
+Maintainer response: “a”.
+
+Status: Explicit selection of A. No additional approval workflow is required for the initial product scope. Users with all applicable permissions may execute authorized operations, subject to validation, simulation and confirmation requirements. Future approval workflows may be reconsidered if justified by a concrete need; no implementation or backlog commitment is implied. Preserve existing project governance approval requirements, which are distinct from end-user operation approvals.
+
+## Questionnaire checkpoint — PD-CP-023
+
+PD-Q001–022 answered, with PD-Q013 revised to D. Continue IDEA-002 with auditing and traceability. Preserve prior responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
