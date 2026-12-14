@@ -35,7 +35,7 @@ These features are planned, not guarantees of currently available functionality.
 
 The initial target is a native NetBox installation. Docker support and package distribution are planned for later stages.
 
-The development package (unreleased version 0.1.0) has been installed in editable mode and activated on a native NetBox 4.4.9 test instance using Python 3.12.16. The native system check passed, both services were active after restart, and DocFlow appeared as local and active in the installed plugins interface. Compatibility evidence is limited to this tested combination; no production readiness or broader support is claimed. Navigation, dedicated pages and documentation workflows are not implemented yet.
+The development package (unreleased version 0.1.0) has been installed in editable mode and activated on a native NetBox 4.4.9 test instance using Python 3.12.16. The native system check passed, both services were active after restart, and DocFlow appeared as local and active in the installed plugins interface. Compatibility evidence is limited to this tested combination; no production readiness or broader support is claimed. Native DocFlow navigation (General → Overview) and a provisional informational page have been validated on the same test combination. The page requires authentication, including direct URL access; an existing non-administrative user confirmed access. The definitive landing page and documentation workflows remain unimplemented.
 
 ### Development installation (native test instance only)
 
@@ -59,9 +59,9 @@ Service names, account, paths and administrative privileges are examples from th
 sudo -u netbox /opt/netbox/venv/bin/python /opt/netbox/netbox/manage.py check
 ```
 
-If the check passes and a brief interruption is authorized, restart `netbox` and `netbox-rq`, verify both are active, and confirm DocFlow is listed as local and active in the installed plugins interface. No models or static assets were introduced in this revision. To roll back, restore the previous configuration, verify the system check, restart affected services as authorized, and verify health. Restore the previous clean checkout if needed. Uninstall only after disabling the plugin and verifying the configuration, if removal is required.
+If the check passes and a brief interruption is authorized, restart `netbox` and `netbox-rq`, verify both are active, and confirm DocFlow is listed as local and active in the installed plugins interface. No models, migrations or custom static assets are introduced by the navigation change. For an update of an already active editable installation with unchanged metadata and dependencies, preserve the previous clean revision, synchronize the authorized revision, run the system check, restart authorized services and verify Overview and login behavior. Roll back by restoring the previous checkout and rechecking/restarting services; configuration restoration is unnecessary when configuration was unchanged. To roll back, restore the previous configuration, verify the system check, restart affected services as authorized, and verify health. Restore the previous clean checkout if needed. Uninstall only after disabling the plugin and verifying the configuration, if removal is required.
 
-See [DEC-010](docs/project/decisions.md) and the [package foundation record](docs/execution/python-package-structure.md) and [PluginConfig execution record](docs/execution/plugin-configuration.md) for scope and evidence. Native wheel validation and production installation guidance remain deferred to release preparation.
+See [DEC-010](docs/project/decisions.md) and the [package foundation record](docs/execution/python-package-structure.md) and [PluginConfig execution record](docs/execution/plugin-configuration.md) and [Navigation Menu execution record](docs/execution/navigation-menu.md) for scope and evidence. Native wheel validation and production installation guidance remain deferred to release preparation.
 
 ## Contributing
 
