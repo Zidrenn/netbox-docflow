@@ -63,3 +63,9 @@ Historical records document conditions at their respective checkpoints. Current 
 - [Validation & Restrictions direction](project/future-ideas.md#idea-003--validation--restrictions) — future assessment, not implemented.
 
 - [Technical Feasibility & Development Planning](execution/technical-feasibility-development-planning.md) — approved minimum architecture, native-only initial authorization and ND-AC-001–007; documentary assessment, implementation pending.
+
+## Continuous product development
+
+- [DEC-011 and current execution plan](project/global-execution-plan.md#current-execution-plan--dec-011) — approved, pending integration.
+- [Session Handover Protocol](project/handover-protocol.md) and [reusable template](templates/session-handover.md).
+- [Network Documentation](execution/network-documentation.md) — authorized implementation, Issue #23.
