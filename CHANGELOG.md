@@ -33,16 +33,19 @@ Release preparation and publication follow the [versioning and release strategy 
 - Native NetBox PluginConfig with package-derived version, empty configuration defaults and initial NetBox 4.4.9 version bounds.
 - Native editable deployment and activation verified on NetBox 4.4.9 / Python 3.12.16; system check, services and installed-plugin recognition passed.
 
+- Native DocFlow menu with General / Overview and a provisional authenticated page using the native layout; validated on NetBox 4.4.9 / Python 3.12.16.
+- Deferred permissions and access-control discovery topic (IDEA-002).
+
 ### Changed
 
-- Adapted standalone package tests to inspect installed source without importing NetBox-dependent code.
+- Adapted standalone package tests to inspect installed source without importing NetBox-dependent code; added coverage for navigation modules and the installed HTML template.
 - Approved proportional engineering and Git-based editable development policies (DEC-009/010); native wheel validation deferred to release preparation.
 
 ### Security
 
 - Recorded native GitHub secret protection and maintainer-confirmed push protection; initial full-history scan completion and complementary audits remain pending.
 
-No installable plugin release is available yet. Package metadata version 0.1.0 is unreleased; native registration and activation are verified only for the tested combination above; navigation and functional workflows remain pending.
+No installable plugin release is available yet. Package metadata version 0.1.0 is unreleased; native registration, activation and provisional navigation are verified only for the tested combination above; definitive landing page and functional workflows remain pending.
 
 <!--
 Release maintenance:

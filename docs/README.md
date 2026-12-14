@@ -47,4 +47,6 @@ Historical records document conditions at their respective checkpoints. Current 
 ## Foundation execution
 
 - [STEP-007 — Python Package Structure](execution/python-package-structure.md) — completed through PR #16; DEC-007–010 integrated.
-- [STEP-008 — NetBox Plugin Configuration](execution/plugin-configuration.md) — in progress under PC-CHECKPOINT-010.
+- [STEP-008 — NetBox Plugin Configuration](execution/plugin-configuration.md) — completed through PR #17; handover accepted at PC-CHECKPOINT-012.
+
+- [STEP-009 — Navigation Menu](execution/navigation-menu.md) — in progress under PC-CHECKPOINT-012.
