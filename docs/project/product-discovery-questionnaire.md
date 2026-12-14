@@ -244,3 +244,13 @@ Status: Explicit selection of B; simulation should always be optional, including
 ## Questionnaire checkpoint — PD-CP-013
 
 PD-Q001–013 answered. Continue with existing-object handling and operational integrity before detailed IDEA-002 discovery. Preserve previous answers and outstanding obligations, including full complementary report reading and STEP-009 administrative reconciliation. Track the simulation policy reconciliation for final product and governance review.
+
+### PD-Q013 — Maintainer revision (superseding response)
+
+Maintainer correction: “alias desculpa, concordo contigo D Simulação obrigatória ou opcional, dependendo da complexidade e do risco da operação.”
+
+Current disposition: Option D supersedes the earlier selection of B. Simulation is mandatory or optional according to operation complexity and risk. The earlier answer remains historical evidence and is no longer the current preference. Assistant-proposed interpretation: optional for simple low-risk operations; mandatory for multi-object writes and operations presenting greater risk to existing data. Exact classification remains subject to feature-level discovery and approval. Mandatory server-side validation, permission checks, internal planning, revalidation and explicit write confirmation remain preserved. The previously identified conflict with the existing multi-object dry-run policy is removed at the product-direction level; no amendment to relax that policy is required on the basis of PD-Q013. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-014
+
+PD-Q013 revised from B to D by the maintainer. PD-Q014 (Existing Object Handling) remains unanswered; resume there. Preserve all prior responses, historical evidence and outstanding obligations.
