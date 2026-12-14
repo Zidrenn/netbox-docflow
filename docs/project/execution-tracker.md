@@ -50,3 +50,7 @@ STEP-007.1–7 completed in approved scopes (CP-031). AC-001–010 satisfied wit
 ## Current foundation execution — PC-CHECKPOINT-010 (2026-12-11)
 
 STEP-007 completed (PR #16, 3ed9b6a; AC-001–013 satisfied per accepted handover; Issue #2 closed/completed verified). STEP-008 / Issue #3 in progress on `feature/issue-3-plugin-configuration`; [execution record](../execution/plugin-configuration.md). Native workplace package installation previously verified, plugin activation pending; Windows and VM synchronization pending. GitHub Project item status unverified. STEP-009 onward and CI implementation remain pending. Historical entries above retained.
+
+## STEP-008 native activation and pre-merge validation (2026-12-14)
+
+STEP-008.1–6 completed within authorized scope, subject to final checkpoint verification. AC-001–007 satisfied with recorded limitations; AC-008 remains pending PR, maintainer merge, post-integration verification and handover. Issue #3 remains open. NetBox 4.4.9 / Python 3.12.16 native registration verified at 49577886dda696b915d7f02eab4bbca823737299; Windows functional revision 2fda780 tested. Backup existence and active PLUGINS list confirmed by maintainer. Navigation, landing page, CI implementation and wider compatibility remain pending. See [execution record](../execution/plugin-configuration.md).
