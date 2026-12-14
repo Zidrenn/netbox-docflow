@@ -49,4 +49,11 @@ Historical records document conditions at their respective checkpoints. Current 
 - [STEP-007 — Python Package Structure](execution/python-package-structure.md) — completed through PR #16; DEC-007–010 integrated.
 - [STEP-008 — NetBox Plugin Configuration](execution/plugin-configuration.md) — completed through PR #17; handover accepted at PC-CHECKPOINT-012.
 
-- [STEP-009 — Navigation Menu](execution/navigation-menu.md) — in progress under PC-CHECKPOINT-012.
+- [STEP-009 — Navigation Menu](execution/navigation-menu.md) — completed through PR #18; handover accepted at PC-CHECKPOINT-013.
+
+## Product discovery and closure
+
+- [Product Vision & Conceptual Direction](project/product-vision.md)
+- [Product Discovery Questionnaire](project/product-discovery-questionnaire.md) — PD-Q001–025 and approved PAC-001–011.
+- [Product Vision & Conceptual Discovery execution record](execution/product-discovery.md) — pre-merge closure; integration and final handover pending.
+- [DEC-012 — Self-Contained Activity Closure](project/working-protocol.md#dec-012--self-contained-activity-closure) — maintainer-approved, integration pending. DEC-011 and substantive Global Execution Plan revision remain pending approval.
