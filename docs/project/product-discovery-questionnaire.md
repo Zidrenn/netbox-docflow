@@ -1,6 +1,6 @@
 # Product Discovery Questionnaire
 
-Status: Working record — conclusions subject to maintainer review.
+Status: Consolidated conceptual discovery record — integration and final handover pending; tentative preferences remain tentative.
 Activity: [Product Discovery & Development Direction](../execution/product-discovery.md).
 Authorization: PC-CHECKPOINT-014. Date opened: 2026-12-14.
 
@@ -497,3 +497,7 @@ Conceptual discovery approved; technical feasibility and exact permission schema
 ## Questionnaire checkpoint — PD-CP-027
 
 PAC-001–011 conceptual consolidation approved. PD-Q001–025 preserved, with PD-Q013 revised to D. Next: complete complementary historical report reading and conceptual analysis, then refine IPAM functionality. Preserve technical feasibility assessment, STEP-009 administrative reconciliation, DEC-011 and Global Execution Plan approval gates and all remaining obligations.
+
+## Approved activity split — closure disposition
+
+Maintainer approval: “aprovo” in response to DEC-012 and the proposed independently closable discovery activities. PD-Q001–025 and approved PAC-001–011 form the current Product Vision & Conceptual Discovery record. All original answers, tentative preferences and superseded PD-Q013 response are preserved. See [product vision](product-vision.md) for concise synthesis and [execution record](../execution/product-discovery.md) for closure status. Historical report completion, detailed functional discovery, official technical feasibility, development priorities, DEC-011 and Global Execution Plan revision remain future separately authorized scopes. No implementation authorized.
