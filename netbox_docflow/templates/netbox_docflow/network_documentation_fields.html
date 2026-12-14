@@ -1,9 +1,16 @@
 {% load form_helpers %}
 {% csrf_token %}
 {% if checked %}
-    <div class="alert {% if cidr_error %}alert-danger{% else %}alert-success{% endif %}" role="status">
-        {% if cidr_error %}{{ cidr_error }}{% else %}CIDR syntax valid: {{ canonical_prefix }}. Context and creation authorization are not yet validated.{% endif %}
-    </div>
+    {% if preview_valid %}
+        <div class="alert alert-success" role="status">Validation passed for {{ canonical_prefix }}. No objects created. Confirmation and execution are not yet enabled.</div>
+    {% elif preview_unavailable %}
+        <div class="alert alert-warning">Read-only validation is unavailable in this database context.</div>
+    {% elif restricted_error %}
+        <div class="alert alert-danger">Validation failed. Check your input and permitted context.</div>
+    {% else %}
+        <div class="alert alert-danger">Validation failed. Review the errors below.</div>
+        {% render_errors form %}
+    {% endif %}
 {% endif %}
 <div class="row g-3">
     <div class="col-12 col-xl-6">
