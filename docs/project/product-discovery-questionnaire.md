@@ -544,3 +544,16 @@ Assistant initially recommended B, then revised the recommendation to C with inc
 Maintainer response: “pois eu acho que o ideal no futuro é a C, porém, numa primeira fase eu não vejo mal nenhum em termos a A... o plugin vai se construindo”.
 
 Status: Explicit initial selection of A, with C as a future functional direction. IP Address and IP Range creation are future candidates; VRF creation and potential native quick-add integration require further assessment. No commitment to first-public-release inclusion, delivery dates or implementation sequence beyond the initial scope direction. Preserve existing VRF selection, native attributes, optional VLAN association, permissions, non-destructive reuse and operational safety. Avoid speculative scaffolding and unnecessary complexity. Detailed field behavior remains open. No architecture or technical implementation approved.
+
+
+### PD-Q029 — Supported scopes
+
+- A — Sites only.
+- B — Sites and unscoped networks.
+- C — All applicable native scopes, subject to supported NetBox version capabilities: Region, Site Group, Site, Location and no scope.
+
+Assistant recommendation: C, for installation independence and versatility without introducing additional object types into the workflow.
+
+Maintainer response: “C”.
+
+Status: Explicit selection of C for the initial ordinary network documentation functionality. Support applicable native Prefix scopes, including absence of scope. Selecting a parent scope does not automatically expand creation to descendants. Preserve native authorization, object restrictions and version-specific compatibility validation. Interconnection-specific destination rules remain subject to separate functional discovery. No architecture or technical implementation approved.
