@@ -309,3 +309,22 @@ Status: Explicit selection of C. DocFlow functionality authorization must comple
 ## Questionnaire checkpoint — PD-CP-017
 
 PD-Q001–016 answered, with PD-Q013 revised to D. Combined permission model selected. Continue IDEA-002 with access granularity and visibility. Preserve prior responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q017 — Permission granularity (IDEA-002)
+
+Question: At what level should DocFlow-specific access permissions be controlled?
+
+- A — Plugin level.
+- B — Module level.
+- C — Functionality level.
+- D — Action level.
+
+Assistant recommendation: C, with D only when justified.
+
+Maintainer response: “C, e sim não quero que isto se torne algo demasiado complexo porque a base de permissoes devera ser as nativas do netbox”.
+
+Status: Explicit selection of C. Native NetBox permissions shall remain the foundation of authorization; DocFlow-specific permissions control access to individual functionality without unnecessarily duplicating native object/action permissions. Avoid excessive administrative complexity. Action-level plugin permissions are not an initial requirement and may be reconsidered if a concrete need arises. Assistant-proposed formulation: Native Permissions First. Exact permission definitions, menu visibility, object restrictions and official technical feasibility remain subject to discovery. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-018
+
+PD-Q001–017 answered, with PD-Q013 revised to D. Functionality-level plugin authorization selected, grounded in native permissions. Continue IDEA-002 with plugin and menu visibility. Preserve prior responses and all outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
