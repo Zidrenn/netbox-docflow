@@ -570,3 +570,17 @@ Assistant recommendation: C. Example: 10.20.30.15/24 corresponds to 10.20.30.0/2
 Maintainer response: “A”.
 
 Status: Explicit selection of A. Reject prefix input containing host bits rather than silently normalizing or offering automatic correction. Assistant-proposed complementary behavior: clearly explain the error and indicate the correct network address where possible. Retain proposed IPv4/IPv6 support, explicit masks, valid explicit /32 and /128, native model constraints and mandatory server-side validation, subject to feature-level confirmation and version-specific technical assessment. Duplicate and overlap policy remains open. This resolves the historical host-bit handling discrepancy at the functional direction level without claiming that the prototype's final runtime behavior was verified. No architecture or implementation approved.
+
+
+### PD-Q031 — Exact prefix duplicates
+
+- A — Block any existing identical CIDR in the same VRF, irrespective of scope.
+- B — Permit with warning and explicit confirmation where native constraints allow.
+- C — Follow native uniqueness constraints only, without additional warnings.
+- D — Contextual validation: block duplicate creation for the same CIDR, VRF and scope; allow identical CIDR/VRF in a different scope with warning and confirmation, subject to native constraints; different VRFs are not duplicates for this rule.
+
+Assistant initially recommended B, then D after considering legitimate expansion and accidental same-scope duplication.
+
+Maintainer response: “também acho que será a D. mas agora a questão imagina que se está a fazer a expansao da interligação... vamos ter o aviso e quando confirmo ele vai criar no novo site e de novo nos sites que já têm aquele prefixo?”
+
+Status: D selected in principle. Clarification requested for expansion involving existing and new destinations. Assistant proposes distinguishing prohibited duplicate creation from non-destructive reuse of compatible existing prefixes in a coordinated interconnection operation, creating only missing objects and leaving existing objects unchanged. This clarification, compatibility rules, handling of inconsistent existing objects and expansion workflow remain pending maintainer confirmation. Preserve PD-Q014, PD-Q015, PAC-001–011, native uniqueness constraints and mandatory multi-object simulation. No architecture or implementation approved.
