@@ -471,3 +471,29 @@ Status: Explicit selection of B. Default to no access for ordinary users until a
 ## Questionnaire checkpoint — PD-CP-026
 
 PD-Q001–025 answered, with PD-Q013 revised to D. Safe permission defaults selected. Proceed to conceptual consolidation of IDEA-002, distinguishing maintainer choices, assistant proposals and outstanding technical validation. Preserve all prior responses and outstanding obligations, including full complementary historical report reading, official NetBox capability assessment and STEP-009 administrative reconciliation.
+
+## IDEA-002 — Approved conceptual consolidation
+
+Maintainer approval: “sim”, in response to the proposed consolidation of PAC-001–011 and closure of the conceptual permissions discussion.
+
+| ID | Principle | Approved direction | Source |
+|---|---|---|---|
+| PAC-001 | Permission model | Require both applicable DocFlow functionality authorization and native NetBox authorization. | PD-Q016 |
+| PAC-002 | Permission foundation | Native permissions remain authoritative; avoid duplication. | PD-Q016–017 |
+| PAC-003 | Granularity | Functionality-level DocFlow permissions; no initial action-level proliferation. | PD-Q017 |
+| PAC-004 | Navigation visibility | Show authorized functionality only; hide empty groups and the entire menu when no functionality is accessible. | PD-Q018 |
+| PAC-005 | Simulation authorization | Require applicable execution permissions; no independent read-only creation-tool simulation. | PD-Q019 |
+| PAC-006 | Conditional permissions | Distinguish essential access permissions from operation-dependent native permissions. | PD-Q020 |
+| PAC-007 | Object restrictions | Filter by effective native permissions when determinable; revalidate actual attributes and objects on the server. | PD-Q021 |
+| PAC-008 | Approval workflows | No end-user approval workflow in initial scope. | PD-Q022 |
+| PAC-009 | Auditing | Use native NetBox auditing initially; verify actual coverage and actor attribution. | PD-Q023 |
+| PAC-010 | Administration | Delegate configuration administration through native permission management. | PD-Q024 |
+| PAC-011 | Default access | Deny by default for ordinary users; explicit grants and native superuser semantics. | PD-Q025 |
+
+Server-side enforcement applies to every route, auxiliary endpoint, simulation and execution; UI visibility never substitutes for authorization. Do not reveal inaccessible objects. Apply native permissions for read, create, modify and delete as relevant to separately authorized functionality; no modification or deletion tool is approved by this consolidation. The risk-based simulation and atomicity decisions remain intact. Potential future action-level permissions, operation history, advanced configuration and approval workflows are not current commitments.
+
+Conceptual discovery approved; technical feasibility and exact permission schema are pending version-specific official NetBox assessment and later practical validation. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-027
+
+PAC-001–011 conceptual consolidation approved. PD-Q001–025 preserved, with PD-Q013 revised to D. Next: complete complementary historical report reading and conceptual analysis, then refine IPAM functionality. Preserve technical feasibility assessment, STEP-009 administrative reconciliation, DEC-011 and Global Execution Plan approval gates and all remaining obligations.
