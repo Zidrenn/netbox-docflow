@@ -3,7 +3,7 @@
 Authorization: PC-CHECKPOINT-012, 2026-12-14. Issue #4; milestone v0.1.0.
 Branch: `feature/issue-4-navigation-menu`.
 Base: `531f812a6b182d557d2b12a9937538df990c16f7`.
-Status: In progress — STEP-009.1 completed; STEP-009.2 next.
+Status: In progress — STEP-009.1–2 completed within implementation scope; native validation pending.
 
 ## Scope and plan
 
@@ -22,7 +22,7 @@ Excluded: definitive landing page, IPAM workflows, speculative modules, CI/CD, I
 |---|---|---|
 | AC-001 | Initialize branch, record and administrative reconciliation | Satisfied within accessible scope; Project board verification outstanding |
 | AC-002 | Safely synchronize development workstation | Satisfied |
-| AC-003 | Native navigation, routing and provisional page using target API | Pending |
+| AC-003 | Native navigation, routing and provisional page using target API | Satisfied for implementation and standalone checks; native behavior pending AC-005 |
 | AC-004 | Appropriate authentication and permissions | Pending |
 | AC-005 | Native functional validation on NetBox 4.4.9 and browser evidence | Pending |
 | AC-006 | Documentation, PR, integration and final handover | Pending |
@@ -60,3 +60,9 @@ Maintainer terminal evidence: fetch/prune removed the predecessor remote trackin
 CP-003 independently verified at c8e44ed7283acf4f286ec823b2e478345c8c363e before the IDEA-002 update. Both mandatory historical reports retrieved and relevant sections inspected: reconciled report sections 3, 10–15; complementary report sections 2–5 and 18. Retain independent grouped navigation, named URL routing, native layout and server-side authorization concepts. Historical IPAM permissions and functionality do not apply to the empty provisional page. No historical proprietary source imported; historical runtime targeted NetBox 4.6 and is not compatibility evidence.
 
 Official NetBox 4.4 navigation, views and templates guidance consulted: https://netboxlabs.com/docs/netbox/v4.4/plugins/development/navigation/ , https://netboxlabs.com/docs/netbox/v4.4/plugins/development/views/ , https://netboxlabs.com/docs/netbox/v4.4/plugins/development/templates/ . Maintainer authorized proceeding on 2026-12-14. Implement DocFlow top-level menu, General group, Overview link, named home route at plugin root, auth_required=True on menu item and Django LoginRequiredMixin with TemplateView for server-side authentication. No extra object permission for informational page with no business data or writes. Native base/layout.html template, no custom static assets, dependencies, models or migrations. Existing package-data patterns cover the new template; extend standalone installed-artifact checks and validate runtime separately. Final product authorization model remains undecided. IDEA-002 recorded in future-ideas.md at 35c10672fa2c5e6a1da5eb465ea623b44926b4e1 for future questionnaire and final handover. No code implemented or server changes at this checkpoint. Next: synchronize Windows, create four files and extend package tests, execute local checks and publish functional revision.
+
+## STEP-009-CP-005 — Navigation implementation
+
+Maintainer published functional revision cdd5278253f2d23e868a76c217d2bf08410470db. GitHub independently confirmed branch head and reviewed all five changed files (92 insertions, 11 deletions): navigation.py, urls.py, views.py, namespaced home.html and tests/test_package.py. Implementation matches CP-004 direction: native grouped menu, named root route, authenticated view and informational template, no business data or writes. CP-004 is the reported preceding revision (push evidence 8b6594b..cdd5278). No configuration, dependency, migration or static asset changes.
+
+Windows terminal evidence: activation script blocked by PowerShell execution policy; bare python resolved to Microsoft Store alias. Direct .venv Python 3.12.16 used instead, with no policy changes. compileall reported no errors. uv built and installed the package with --link-mode copy; warning about missing RECORD during uninstall of prior distribution, subsequent installation succeeded and RECORD existence confirmed. Residual files cannot be ruled out; no clean-environment claim. Three standalone tests passed (0.033s), including actual installed template presence and all four Python modules; uv pip check passed (28 packages). Staged diff whitespace check passed, expected five files committed and pushed, clean working tree and matching tracking ref. No fresh native runtime, authentication, template rendering or route resolution tests performed. AI-assisted implementation and review, maintainer authored local files and executed checks. Actual template distribution verified in local installed package, final clean release artifact/native wheel validation remains deferred. AC-003 satisfied within implementation scope; AC-004/005 pending native checks. STEP-009.2 complete within recorded scope. Next: STEP-009.3 read-only server readiness inspection, followed by explicit operational authorization before checkout changes or service restart. Preserve IDEA-002 for future questionnaire and handover.
