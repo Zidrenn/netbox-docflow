@@ -81,3 +81,21 @@ Status: Explicit selection of A, B, C and E as primary objectives, without a spe
 ## Questionnaire checkpoint — PD-CP-004
 
 PD-Q001–004 answered. Continue PD-01 with practical use cases. Earlier responses and outstanding discovery obligations remain unchanged.
+
+### PD-Q005 — Workflow philosophy
+
+Question: How should users interact with DocFlow tools?
+
+- A — Single-page form.
+- B — Step-by-step wizard.
+- C — Hybrid approach, selected according to workflow complexity.
+
+Assistant recommendation: C, favoring A where practical.
+
+Maintainer response: “a C pode ser interessante, porém, acho que isto vamos descobrindo à medida que formos fazendo e falando”.
+
+Status: Tentative preference for C, explicitly subject to ongoing discovery and discussion during development. No mandatory interaction pattern or final UI design is approved. Assistant interpretation: prefer simplicity and native NetBox conventions, assess each workflow individually and avoid premature UI decisions.
+
+## Questionnaire checkpoint — PD-CP-005
+
+PD-Q001–005 answered. Continue PD-01, focusing on product boundaries and practical use cases rather than premature implementation details. Preserve all earlier responses and pending discovery obligations.
