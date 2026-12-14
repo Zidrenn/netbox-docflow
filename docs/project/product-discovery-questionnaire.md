@@ -190,3 +190,20 @@ Status: Explicit initial use case and motivation. Prioritize exploration of coor
 ## Questionnaire checkpoint — PD-CP-010
 
 PD-Q001–010 answered. Founding IPAM use case identified. Next: distinguish ordinary single-destination network documentation from multi-destination interconnection documentation and explore their relationship, subject to complete historical report analysis. Full complementary report reading and STEP-009 administrative reconciliation remain pending. Preserve all prior responses, governance and release obligations.
+
+### PD-Q011 — Network documentation workflow
+
+Question: Should DocFlow provide an interconnection-only tool or a network documentation tool covering both ordinary networks and interconnections?
+
+- A — Interconnection documentation only.
+- B — Network documentation covering both ordinary single-destination networks and multi-destination interconnections.
+
+Assistant recommendation: B, because much of the underlying workflow is useful in both scenarios.
+
+Maintainer response: “B, o plugin deverá seguir um caminho de versatibilidade tanto no que ele faz tanto em qual netbox está instalado... não deverá suprir apenas as necessidades do meu netbox mas sim ser geral para um desconhecido instalar no seu netbox”.
+
+Status: Explicit selection of B. The maintainer additionally establishes a general-purpose product direction: versatility in functionality and across NetBox installations, rather than meeting only the needs of the maintainer's own instance. Assistant-proposed principle: Installation Independence. Avoid hardcoded organization-specific naming conventions, object identifiers, custom fields and deployment assumptions; adapt to supported native models, configuration and permissions. Portability is an objective, not a claim of compatibility with untested NetBox versions or deployment methods. Detailed configuration, scope handling, custom-field support and compatibility requirements remain to be explored. Preserve DEC-007, existing compatibility obligations and release gates. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-011
+
+PD-Q001–011 answered. Both ordinary network and interconnection documentation are within the intended initial workflow scope. General-purpose, installation-independent product direction explicitly identified. Next: explore configurable organization-specific conventions and generic defaults. Full complementary historical report reading and STEP-009 administrative reconciliation remain pending. Preserve all prior responses and obligations.
