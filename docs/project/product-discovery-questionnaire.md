@@ -682,3 +682,21 @@ Assistant recommendation: B initially, with C as a possible future enhancement. 
 Maintainer response: “B. Percebo o que queres dizer com futuro C mas o netbox tem nele formas de condicionar textos e afins... no nosso caso deverá ser esse o caminho que vamos tomar. Pode ser um possivel upgrade no plugin porque nem toda a gente saberá usar a forma nativa do netbox”.
 
 Status: Explicit initial selection of B. Provide integrated manual group creation, with applicable user-defined native attributes and inherited exact scope. Require explicit authorization and preserve atomicity, native validation, permissions, dynamic custom field direction and non-destructive reuse. Maintainer explicitly directs a native-first approach to text constraints and related validation/convention mechanisms. Assess actual version-specific native capabilities before proposing plugin-specific convention or validation systems. A future DocFlow enhancement simplifying the use or configuration of native mechanisms remains a possibility, not a committed feature; add custom mechanisms only where justified by a demonstrated native gap. Preserve PD-Q007, PD-Q012, PD-Q014–015, PD-Q034–037 and PAC-001–011. No specific native mechanism, configuration design, architecture or implementation approved.
+
+
+### PD-Q039 — VLAN attributes (attribute-level discovery)
+
+The initial alternatives of mandatory inheritance, independent attributes and optional copying were refined into individual attribute decisions after the maintainer raised the distinction between shared native Role entities and independently defined Prefix/VLAN status choices. Version-specific technical verification remains pending.
+
+#### PD-Q039.1 — Role
+
+- A — Mandatory shared Role.
+- B — Independent Role selection.
+- C — Initially inherit the Prefix Role, allowing the user to change or remove the value.
+- D — Explicit optional inheritance control.
+
+Assistant recommendation: C.
+
+Maintainer response: “c”.
+
+Status: Explicit selection of C. For new VLAN creation, initially populate the VLAN Role with the same native Role reference as the Prefix, subject to applicable permissions and native validation; permit independent editing or removal. No new Role is implicitly created, no permanent synchronization established, and existing VLANs remain unchanged. Exact behavior after manual override and subsequent Prefix edits remains to be refined during feature design. Preserve PD-Q014 and PAC-001–011. Version-specific feasibility pending. No architecture or implementation approved.
