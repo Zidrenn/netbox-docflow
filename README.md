@@ -6,7 +6,7 @@ NetBox DocFlow is an open-source plugin designed to simplify, centralize, and au
 
 ## Project status
 
-Early development. This repository is currently establishing the project foundation. No installable release is available yet.
+Early development. The basic native plugin structure and provisional navigation are established within recorded validation limits. Product discovery is underway; no functional IPAM workflow or installable release is available yet.
 
 ## Vision
 
@@ -65,7 +65,7 @@ See [DEC-010](docs/project/decisions.md) and the [package foundation record](doc
 
 ## Contributing
 
-The project is in its foundation phase. See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines and [AGENTS.md](AGENTS.md) for AI-assisted contributions.
+The project is in product discovery following basic plugin structure validation. See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines and [AGENTS.md](AGENTS.md) for AI-assisted contributions.
 
 ## Project documentation
 
@@ -84,3 +84,7 @@ Distributed under the [MIT License](LICENSE).
 ## Disclaimer
 
 NetBox DocFlow is an independent community project and is not an official NetBox Labs product.
+
+## Current product direction
+
+IPAM is the sole current functional focus. The founding workflow is coordinated documentation of ordinary networks and multi-destination interconnections, including native prefixes, VLANs and VLAN Groups. The maintainer's first-public-release direction is a useful, mature IPAM product; detailed scope, version and roadmap revision remain pending approval. See [Product Vision](docs/project/product-vision.md). No compatibility beyond tested evidence or functional implementation is claimed.
