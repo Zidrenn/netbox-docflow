@@ -643,3 +643,16 @@ Assistant initially recommended C, then recommended A for initial simplicity aft
 Maintainer responses: “não sei... eu acho que quero a A porque estou com receios da C”; final confirmation: “por agora A”.
 
 Status: Explicit initial selection of A. VLAN association is optional. Resolve VLAN identity unambiguously within the applicable group and scope; do not reuse merely by VID across unrelated groups. Reuse compatible existing VLANs without changes; prepare creation when absent, subject to authorization, native constraints and applicable simulation/confirmation. Direct selection and combined approach remain possible future enhancements, not committed requirements. Group selection, compatibility criteria, attributes and exact interface remain open. Preserve PD-Q014–015 and PAC-001–011. No architecture or implementation approved.
+
+
+### PD-Q036 — VLAN Group scope selection
+
+- A — Exact scope only: discover VLAN Groups directly associated with the selected scope.
+- B — Exact scope and compatible ancestor scopes.
+- C — All natively compatible VLAN Groups, subject to effective authorization.
+
+Assistant recommendation: B, to accommodate organizations using shared groups at ancestor scopes.
+
+Maintainer response: “A”.
+
+Status: Explicit selection of A. Restrict VLAN Group discovery to the exact selected scope; do not automatically search ancestor or descendant scopes. For unscoped network documentation, use unscoped VLAN Groups. This preserves the historical exact-scope approach and prioritizes predictable behavior, with the acknowledged limitation that shared groups from other scopes are excluded. Native constraints, effective permissions, PD-Q029 and PD-Q035 remain applicable. Group selection among multiple matches, missing-group creation, naming and compatibility validation remain open. No architecture or implementation approved.
