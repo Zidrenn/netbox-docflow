@@ -27,3 +27,7 @@ Earlier transition and PC-CHECKPOINT-006 text is historical. STEP-006 planning c
 ## Current reconciliation — PC-CHECKPOINT-010 (2026-12-11)
 
 STEP-007 completed; PR #16 integrated at `3ed9b6a2102d8deb20805b4a39231f12659db754`; Issue #2 closed/completed, five criteria checked (GitHub verified). Project Control accepted the handover and AC-001–013 satisfaction, final CP-033 and 13/13 integrated files. DEC-007–010 integrated. Historical STEP-007 proposal PC-CHECKPOINT-007 and feature/python-package-structure were superseded by actual PC-CHECKPOINT-008 and feature/issue-2-python-package-structure. STEP-008 authorized under PC-CHECKPOINT-010; see [execution record](../execution/plugin-configuration.md). Server modifications require operational approval. All deferred obligations remain in force.
+
+## Current reconciliation — PC-CHECKPOINT-012 (2026-12-14)
+
+STEP-008 completed through PR #17 at `531f812a6b182d557d2b12a9937538df990c16f7` (merged 09:34:35 UTC); Issue #3 closed/completed, all three criteria checked. Project Control accepted the final handover, AC-001–008 and 10/10 integrated files verified within recorded limitations. STEP-009 authorized under DEC-001–010 on `feature/issue-4-navigation-menu`, Issue #4; minimal provisional page expressly authorized, definitive landing page reserved for STEP-010. See [execution record](../execution/navigation-menu.md). Prior risks and obligations remain in force. Future feature-driven development and Product Discovery remain proposals, not roadmap amendments. No server modifications without operational approval.
