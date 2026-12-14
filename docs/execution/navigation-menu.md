@@ -3,7 +3,7 @@
 Authorization: PC-CHECKPOINT-012, 2026-12-14. Issue #4; milestone v0.1.0.
 Branch: `feature/issue-4-navigation-menu`.
 Base: `531f812a6b182d557d2b12a9937538df990c16f7`.
-Status: In progress — STEP-009.1–3 complete; STEP-009.4 pre-merge review complete, PR and maintainer integration pending.
+Status: Completed — PR #18 integrated; Issue #4 closed/completed; PC-CHECKPOINT-013 handover accepted. Post-merge reconciliation recorded below.
 
 ## Scope and plan
 
