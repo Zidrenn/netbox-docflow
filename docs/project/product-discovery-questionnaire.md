@@ -532,3 +532,15 @@ Maintainer response: “ah entao B”.
 
 Status: Explicit selection of B. Provide independently accessible ordinary network and interconnection documentation functionality, without requiring an intermediate operation selection page. Preserve functionality-level authorization under PAC-001–011. Final names, visual organization, form design, and shared implementation remain open. No technical architecture or implementation approved.
 
+
+### PD-Q028 — Network documentation functional scope
+
+- A — Initial basic network documentation: Prefix, optional VLAN and VLAN Group when needed, existing VRF selection, native attributes and dynamic custom fields.
+- B — A plus optional IP Address creation.
+- C — B plus optional IP Range and VRF creation.
+
+Assistant initially recommended B, then revised the recommendation to C with incremental development after discussing practical value, complexity and potential native quick-add integration for VRFs.
+
+Maintainer response: “pois eu acho que o ideal no futuro é a C, porém, numa primeira fase eu não vejo mal nenhum em termos a A... o plugin vai se construindo”.
+
+Status: Explicit initial selection of A, with C as a future functional direction. IP Address and IP Range creation are future candidates; VRF creation and potential native quick-add integration require further assessment. No commitment to first-public-release inclusion, delivery dates or implementation sequence beyond the initial scope direction. Preserve existing VRF selection, native attributes, optional VLAN association, permissions, non-destructive reuse and operational safety. Avoid speculative scaffolding and unnecessary complexity. Detailed field behavior remains open. No architecture or technical implementation approved.
