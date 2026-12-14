@@ -69,3 +69,7 @@ Governing policies: [DEC-001](working-protocol.md) and [DEC-002](branching-strat
 Examples: `feat(core): add plugin configuration`; `docs(governance): record branching strategy approval`; `feat(ipam)!: change prefix workflow input` (include a `BREAKING CHANGE:` footer). Use `Refs: #3` as a non-closing reference where relevant. These are illustrative, not implementation claims. The 72-character recommendation is a preference, not a hard enforcement limit. The exception for generated synchronization commits is CP-019. Apply these standards manually until separately authorized automation is implemented. No merge or release authorization is implied.
 
 Use the [Pull Request template](../../.github/pull_request_template.md). Approval provenance and historical proposal: [execution record](../execution/repository-release-strategy.md).
+
+## DEC-012 closure clarification
+
+CP-020 remains the default. A focused supplemental documentary PR is permitted only where material post-merge reconciliation requires canonical document changes; it belongs to the same activity and does not waive review or maintainer squash-merge authority. Apply CLS-001–010 and CP-037 before final handover. Record the supplemental PR's own integration evidence through GitHub and handover without recursive PRs. See [DEC-012](working-protocol.md#dec-012--self-contained-activity-closure).
