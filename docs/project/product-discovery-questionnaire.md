@@ -519,3 +519,16 @@ Maintainer response: “c”.
 
 Status: Explicit selection of C. Combine integrated workflows with independent tools where justified by practical value; avoid unnecessary duplication of native NetBox functionality. Example tool names, navigation groups and bulk VLAN functionality are illustrative candidates, not individually approved requirements. No definitive architecture or UI structure approved. Preserve functionality-level authorization, native permissions and existing safety principles.
 
+
+### PD-Q027 — Network and interconnection workflow separation
+
+- A — Single tool with a mode selector within the form.
+- B — Separate directly accessible tools for ordinary network and interconnection documentation.
+- C — Shared entry point with an intermediate operation selection page and separate forms.
+
+Assistant recommendation: B. Following a maintainer clarification request, the distinction between B and C was explained as direct versus intermediate navigation, not a mandatory difference in architecture or permission capabilities.
+
+Maintainer response: “ah entao B”.
+
+Status: Explicit selection of B. Provide independently accessible ordinary network and interconnection documentation functionality, without requiring an intermediate operation selection page. Preserve functionality-level authorization under PAC-001–011. Final names, visual organization, form design, and shared implementation remain open. No technical architecture or implementation approved.
+
