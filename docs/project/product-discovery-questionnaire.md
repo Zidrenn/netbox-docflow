@@ -254,3 +254,22 @@ Current disposition: Option D supersedes the earlier selection of B. Simulation 
 ## Questionnaire checkpoint — PD-CP-014
 
 PD-Q013 revised from B to D by the maintainer. PD-Q014 (Existing Object Handling) remains unanswered; resume there. Preserve all prior responses, historical evidence and outstanding obligations.
+
+### PD-Q014 — Existing object handling
+
+Question: How should DocFlow handle existing NetBox objects during documentation creation workflows?
+
+- A — Reuse existing objects without modifying them.
+- B — Automatically update existing objects with supplied attributes.
+- C — Allow users to choose between reuse and update.
+- D — Block the operation when differences are detected.
+
+Assistant recommendation: A, with warnings for differences and blocking only for actual incompatibilities.
+
+Maintainer response: “A”.
+
+Status: Explicit selection of A. Existing objects shall be reused without modification in creation workflows. Assistant-proposed complementary behavior: warn about differing attributes and block incompatible reuse; exact incompatibility criteria and warning behavior remain subject to feature-level discovery. Dedicated modification workflows may be considered later but are not approved requirements. Preserve native permissions, validation, data integrity and the risk-based simulation preference recorded in the revised PD-Q013. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-015
+
+PD-Q001–014 answered, with PD-Q013 revised to D. Continue with operational integrity and IDEA-002 permissions discovery. Preserve previous responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
