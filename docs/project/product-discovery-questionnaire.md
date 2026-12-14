@@ -772,3 +772,12 @@ Status: Close the detailed VLAN attribute discussion for this discovery phase. P
 #### HPF questionnaire continuation — proportional scope
 
 Maintainer approved reducing discovery granularity under DEC-009. Focus remaining questions on essential ordinary network documentation scope, interconnection-specific requirements, concrete additional IPAM tools and initial Validation & Restrictions direction. Preserve previously approved functional rules, native authorization, data integrity, simulation, atomicity and all outstanding obligations. Defer detailed layouts, per-field behavior, edge cases and implementation-specific choices to authorized feature-level design and testing. Do not treat deferred decisions as approved. Validation & Restrictions discussion is conceptual direction only; no scope expansion beyond the currently authorized IPAM activity, and no global enforcement design, definitive architecture or implementation. Subsequent technical feasibility and development planning require separate authorization.
+
+
+### PD-Q040 — Initial interconnection documentation scope
+
+Assistant proposal: retain the original coordinated native IPAM workflow with approved improvements: document the same prefix across multiple distinct destinations; create or reuse VLANs and VLAN Groups as applicable; support mixed native scope types; expand existing interconnections through non-destructive reuse and creation of missing objects only; require simulation, explicit confirmation, revalidation and atomic execution. Do not introduce dedicated persistent interconnection models, topology maps or additional persistent relationships in the initial scope.
+
+Maintainer response: “concordo”.
+
+Status: Approved initial functional scope. Preserve PD-Q011, PD-Q013–015, PD-Q026–039 and PAC-001–011. Respect native uniqueness, exact-scope group discovery, manual group selection, compatible reuse, permissions and native validation. Interconnections require multiple distinct scoped destinations, with no automatic expansion to descendants; historical no-scope exclusion and detailed destination validation remain subject to feature-level confirmation. No architecture, implementation, release schedule or broader product scope approved.
