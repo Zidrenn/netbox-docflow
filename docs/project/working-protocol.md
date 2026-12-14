@@ -67,3 +67,20 @@ Apply PKG-017 from [Decision Register](decisions.md) across all subsequent plugi
 ## Proportional engineering (DEC-009)
 
 Apply the [approved decision](decisions.md#dec-009--proportional-engineering--pragmatic-execution) to subsequent work: prioritize functional progress and essential evidence, explain the concrete benefit of additional commands/tools, and defer complementary checks when justified by maturity and risk. Record deferred obligations and revisit triggers rather than silently waive them. Retain existing governance, official NetBox alignment, security requirements and authorization gates.
+
+## DEC-012 — Self-Contained Activity Closure
+
+Status: Approved by maintainer on 2026-12-14 in Product Discovery & Development Direction; integration subject to maintainer merge. Supplements DEC-001–010; DEC-011 remains pending formal approval.
+
+- CLS-001 — Each activity owns its documentary reconciliation and closure.
+- CLS-002 — Identify all affected documents before closure.
+- CLS-003 — Reconcile the Execution Tracker with actual activity status.
+- CLS-004 — Reconcile Project Control documentation without inventing its subsequent acceptance.
+- CLS-005 — Reconcile decisions, risks, ideas and outstanding obligations.
+- CLS-006 — Update documentation index, README, roadmap and changelog where applicable.
+- CLS-007 — Reconcile issues, acceptance criteria and GitHub Project statuses where applicable.
+- CLS-008 — Verify and record evidence dependent on merge after integration.
+- CLS-009 — Do not assign predecessor administrative reconciliation to the next activity.
+- CLS-010 — Deliver final handover only after complete reconciliation, except limitations expressly accepted by the maintainer.
+
+Before the primary PR, reconcile everything knowable before merge. Label integration-dependent states explicitly; never claim an unperformed merge. After maintainer squash merge, verify exact integrated revision, file contents, branch cleanup and issue/Project disposition in the same activity. Use the immutable PR/commit and a persistent PR comment or other appropriate GitHub evidence for merge-dependent facts when sufficient; use a focused supplemental documentary PR only when canonical documents materially require correction or additional evidence. No direct main commits; maintainer retains merge authority. A supplemental closure PR's own integration facts are evidenced by GitHub and final handover, avoiding recursive closure PRs. Project Control verifies and accepts closure, then authorizes subsequent work; its new authorization is not predecessor cleanup. Preserve explicitly approved deferred technical work and genuine constraints; do not confuse them with administrative omissions. DEC-006 remains applicable to intermediate session transitions within a single activity. An independently closed sub-activity requires explicit scope approval.
