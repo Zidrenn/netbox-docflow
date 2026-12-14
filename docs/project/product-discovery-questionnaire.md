@@ -700,3 +700,16 @@ Assistant recommendation: C.
 Maintainer response: “c”.
 
 Status: Explicit selection of C. For new VLAN creation, initially populate the VLAN Role with the same native Role reference as the Prefix, subject to applicable permissions and native validation; permit independent editing or removal. No new Role is implicitly created, no permanent synchronization established, and existing VLANs remain unchanged. Exact behavior after manual override and subsequent Prefix edits remains to be refined during feature design. Preserve PD-Q014 and PAC-001–011. Version-specific feasibility pending. No architecture or implementation approved.
+
+
+#### PD-Q039.2 — Status
+
+- A — Mandatory inheritance; block VLAN creation if the Prefix status is incompatible.
+- B — Independent status selection.
+- C — Initially suggest the Prefix status when valid for the VLAN, permitting independent editing; otherwise require manual selection.
+
+Assistant recommendation: C. Prefix and VLAN have independently defined status choices, potentially customized by the installation. Do not hardcode the illustrative default status lists or invent mappings between incompatible values.
+
+Maintainer response: “estou indeciso entre a b e a c mas pronto fica a c”.
+
+Status: Explicit selection of C, with recorded hesitation between B and C. For new VLANs, suggest the Prefix status only when the corresponding native value is valid for VLAN creation; permit independent editing. Otherwise require manual selection of a valid VLAN status. No arbitrary conversion, permanent synchronization or modification of existing VLANs. Respect native permissions, configured choices and validation. If implementation complexity is disproportionate, reconsider B only with maintainer approval. Version-specific technical feasibility and behavior after manual override remain pending. No architecture or implementation approved.
