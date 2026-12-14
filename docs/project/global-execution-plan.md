@@ -379,3 +379,17 @@ The maintainer supplied this historical recovery record in the dedicated STEP-00
 ## Discovery transition note — 2026-12-14
 
 Historical plan above remains intact. PC-CHECKPOINT-014 approves strategic transition to continuous product development and suspension of STEP-010 as an independent activity; subsequent maintainer approval divides Product Discovery into independently closable scopes (see [tracker](execution-tracker.md)). DEC-012 governs closure; DEC-011 normative wording and substantive revised plan are pending explicit approval. Issues #5–9, all acceptance criteria, release gates and dependencies remain unchanged until approved revision. This note does not replace the historical plan or authorize implementation.
+
+## Current execution plan — DEC-011
+
+Approved 2026-12-14 by maintainer ("concordo") under PC-CHECKPOINT-020. This section supersedes historical sequencing where expressly stated; the historical record above remains intact. Product-driven incremental development replaces mandatory sequential execution of foundation-only activities. Project Control selects each next feature and maintains a dynamic backlog; practical feedback informs subsequent priorities. The current authorized activity is Network Documentation (#23), followed by separately authorized work. Interconnection Documentation, Validation & Restrictions and additional permissions remain future candidates, not current implementation scope.
+
+| Historical activity / issue | Current disposition |
+|---|---|
+| STEP-010 / #5 | Deferred until meaningful functional content exists; not completed. |
+| STEP-011 / #6 | Retained technical backlog obligation. |
+| STEP-006 technical / #7 | Planning completed; implementation deferred pending separate authorization. |
+| STEP-012 / #8 | Incremental compatibility validation plus mandatory formal pre-release validation. |
+| STEP-013 / #9 | Release preparation when a suitable candidate exists. |
+
+Existing issues and milestone assignments remain unchanged as historical tracking; no new milestone assignment for #23. Existing dependencies remain relevant to their respective obligations and release readiness, not a prerequisite to starting #23. First public release must provide useful mature IPAM functionality; exact version, scope and milestone restructuring require subsequent approval. No release dates, publication, waiver or completion of deferred work implied.
