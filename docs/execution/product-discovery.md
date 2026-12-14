@@ -1,6 +1,6 @@
 # Product Discovery & Development Direction
 
-Status: In progress — documentary discovery only.
+Status: Product Vision & Conceptual Discovery — pre-merge closure; integration and final handover pending. Parent discovery continues in separately authorized scopes.
 Authorization: PC-CHECKPOINT-014, 2026-12-14; coordination: 00 — Project Control.
 Branch: `docs/product-discovery`; base: `0d08f6bf2597d6eedbe988942919208c962ce52d`.
 
@@ -21,3 +21,23 @@ Both original reports located in Library (2026-10-20 revision). Reconciled repor
 ## Acceptance and closure
 
 Complete historical analysis and collaborative questionnaire, obtain approval of material product conclusions and initial priorities, prepare DEC-011 and plan revision, preserve all recorded risks and obligations, validate documentation, submit documentary PR after approvals, obtain maintainer merge, verify integration and deliver final handover. No functional development until separately authorized.
+
+## PD-CP-028 — Approved scope split and closure
+
+Maintainer approval (2026-12-14): “aprovo” in response to DEC-012 / CLS-001–010 and division into independently closable scopes. Initial broad plan above is retained as historical authorization; current closure covers Product Vision & Conceptual Discovery only. PD-Q001–025 recorded incrementally; PD-Q013 revised to D; PAC-001–011 consolidation explicitly approved (“sim”) and verified at 639db300b2b5bc79e27e4c3be54aacc1b4b21418. See [questionnaire](../project/product-discovery-questionnaire.md) and [vision](../project/product-vision.md). DEC-012 approved, documented in working protocol and decision register; CP-020 limited exception for necessary supplemental closure PRs, no direct main commits or merge authority. DEC-011 strategic direction approved but normative wording and Global Execution Plan revision pending.
+
+STEP-009 predecessor administrative reconciliation: verified PR #18 merge 2026-12-14 10:48:57 UTC, exact integrated SHA 0d08f6bf2597d6eedbe988942919208c962ce52d, Issue #4 closed/completed and all three criteria checked, feature branch absent. Prior PC-CHECKPOINT-013 accepted evidence retained; native validation and 13/13 comparison not re-executed. Updated tracker, Project Control, navigation record, risks, ideas, index, roadmap transition note and README/changelog. GitHub Project board status remains unverified (RISK-002); request maintainer UI confirmation or explicit limitation acceptance before final handover. No issue disposition changes. Actual rollback, final integrated environment synchronization, personal environment and broader compatibility remain technical obligations.
+
+## Revised closure criteria
+
+- PVD-AC-001: preserve 25 answers and the PD-Q013 revision; consolidate product vision without promoting tentative preferences or approving new features.
+- PVD-AC-002: preserve approved PAC-001–011 and distinguish conceptual direction from technical feasibility.
+- PVD-AC-003: formalize DEC-012 and reconcile affected governance and predecessor records.
+- PVD-AC-004: preserve remaining discovery, risks, issues and release obligations; validate documentary changes.
+- PVD-AC-005: maintainer-reviewed PR, verified squash integration, issue/Project disposition, branch cleanup, post-merge reconciliation and final handover. Pending.
+
+## Preserved successor scopes and obligations
+
+Historical Prototype & Functional Discovery: both original reports dated 2026-10-20; reconciled nine-page report read in full, complementary 36-page report not read in full; complete reading, conceptual comparison, evidence classification, contradictions, IPAM workflow requirements and candidate features. No historical code import. Technical Feasibility & Development Planning: official NetBox version-specific assessment of PAC-001–011, native auditing and authorization, UI/configuration, integrity, concurrency, compatibility and distribution, backlog and priorities. DEC-011 & Global Execution Plan Revision: formal normative proposal and plan amendments for explicit approval; historical plan remains intact. These successor scopes require Project Control authorization and are not administrative cleanup.
+
+Preserve DEC-001–010, all existing governance rules, PKG-001–017, ARC-001–010, CONT-001–010, all 68 CI/CD planning elements, RISK-001–007 open and RISK-008 limited resolution, IDEA-001 deferred, IDEA-002 technical assessment pending, PC-013/014 deferred, personal environment, Windows connectivity/OneDrive/package metadata limitations, clean release artifact rebuild, native wheel/static resource validation, Ruff/pip-audit/Gitleaks, dependency vulnerability review, full-history secret scan and coverage, PyPI name availability, CI implementation and spending safeguards, #5–9 open (including #7), automatic PR template loading verification, GitHub Project verification, actual rollback, negative compatibility tests and final integrated revision synchronization. No risk or obligation waived. No technical implementation, server modifications, tag, publication or merge performed by this activity.
