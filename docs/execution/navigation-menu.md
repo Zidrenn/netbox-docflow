@@ -20,7 +20,7 @@ Excluded: definitive landing page, IPAM workflows, speculative modules, CI/CD, I
 
 | ID | Requirement | Status |
 |---|---|---|
-| AC-001 | Initialize branch, record and administrative reconciliation | In progress |
+| AC-001 | Initialize branch, record and administrative reconciliation | Satisfied within accessible scope; Project board verification outstanding |
 | AC-002 | Safely synchronize development workstation | Pending |
 | AC-003 | Native navigation, routing and provisional page using target API | Pending |
 | AC-004 | Appropriate authentication and permissions | Pending |
@@ -46,3 +46,7 @@ Preserve RISK-001–007 open (RISK-006 reduced only for tested registration); RI
 Future feature-driven development and Product Discovery after STEP-010 remain proposed Project Control topics, not approved roadmap amendments.
 
 Next: finish administrative reconciliation and verify Windows synchronization before STEP-009.2. No technical implementation or server changes at this checkpoint.
+
+## STEP-009-CP-002 — Administrative carryover
+
+Project control, execution tracker, documentation index and predecessor execution record reconciled on the working branch. PR #17 and Issues #2/#3 verified independently. Historical records retained, no changes to normative decisions or roadmap. GitHub Project status remains unverified (RISK-002); manual confirmation outstanding. AC-001 satisfied within accessible scope; AC-002 pending workstation synchronization. No technical implementation or server changes. Next: safely synchronize Windows and confirm the exact branch revision before STEP-009.2.
