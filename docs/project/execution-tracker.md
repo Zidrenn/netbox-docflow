@@ -93,3 +93,9 @@ PC-CHECKPOINT-016 supersedes the earlier pending-authorization row. HPF-001–00
 ### Final pre-merge disposition
 
 Maintainer accepted the historical visual inspection limitation under CLS-010 (“aceito”, 2026-12-14). HPF-AC-001 satisfied with accepted limitation; HPF-AC-002–006 satisfied within documentary scope. HPF-AC-007 remains pending review, merge, integration verification and handover. See HPF-CP-004 in the execution record.
+
+## Technical Feasibility & Development Planning — PC-CHECKPOINT-018 (2026-12-14)
+
+Historical Prototype & Functional Discovery was accepted by Project Control at PC-CHECKPOINT-017 with the expressly accepted raw/visual inspection limitation; PR #21 integrated at `273fd60a107ef585b5b566c52b55ca0c75dd119e`; persistent closure evidence: https://github.com/Zidrenn/netbox-docflow/pull/21#issuecomment-7704892780. This cites accepted predecessor closure, not renewed administrative work.
+
+TFD-001–006 assessed and implementation plan/ND-AC-001–007 approved by maintainer. TFD-AC-001–006 satisfied within documentary scope subject to final pre-merge verification; TFD-AC-007 pending maintainer merge, post-integration verification and handover. Native-only initial authorization, no plugin permission model; IDEA-002 deferred in part, native safeguards mandatory. See [execution record](../execution/technical-feasibility-development-planning.md). No runtime tests, implementation, new issue, CI, release or change to Issues #5–9. DEC-011 and substantive Global Execution Plan revision require separate authorization; no successor activity started.
