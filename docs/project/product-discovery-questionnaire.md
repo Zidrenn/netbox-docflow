@@ -726,3 +726,16 @@ Assistant recommendation: C, following the shared native entity approach used fo
 Maintainer stated that they have no practical experience documenting tenants and, following the conceptual explanation, confirmed: “ok c”.
 
 Status: Explicit selection of C. For new VLANs, initially suggest the Prefix Tenant, allowing independent alteration or removal, subject to native permissions, applicability and validation. Installations without tenancy usage must remain functional with empty optional Tenant fields. Do not modify existing VLANs or establish permanent synchronization. Include tenancy scenarios in later functional validation given the maintainer's stated lack of practical experience. Version-specific technical feasibility and manual override behavior remain pending. No architecture or implementation approved.
+
+
+#### PD-Q039.4 — Tags
+
+- A — Mandatory identical applicable tags.
+- B — Independent tag selection for Prefix and VLAN.
+- C — Initially suggest applicable Prefix tags, allowing additions and removals.
+
+Assistant recommendation: B, preserving the historical separation and avoiding assumptions that tags have equivalent meaning across object types.
+
+Maintainer response: “B”.
+
+Status: Explicit selection of B. Prefix and new VLAN tags are selected independently, subject to native applicability, permissions and validation. No automatic inheritance or synchronization. Existing VLAN tag associations remain unchanged. Optional copying is not an approved initial requirement. Preserve PD-Q014–015 and PAC-001–011. Exact technical integration remains pending. No architecture or implementation approved.
