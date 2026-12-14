@@ -178,3 +178,15 @@ Status: Explicit selection of C as the preferred publication strategy. First pub
 ## Questionnaire checkpoint — PD-CP-009
 
 PD-Q001–009 answered. Continue discovery with concrete IPAM use cases and the maintainer's own functional ideas. Preserve all prior answers and outstanding discovery obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q010 — IPAM functional vision
+
+Question: What IPAM functionality would the maintainer like DocFlow to provide? Open-ended discovery, without predefined options.
+
+Maintainer response: The original motivation is documenting interconnections between multiple sites. Today the same prefix is created separately for each site, together with the associated VLAN and, when absent, its VLAN Group. Repeating this process for ten sites illustrates the manual workload. Other documentation ideas may emerge later, but this is the current functional objective.
+
+Status: Explicit initial use case and motivation. Prioritize exploration of coordinated native Prefix, VLAN and VLAN Group creation and association for multi-site interconnection documentation. The assistant identifies this as the founding use case and proposes reducing repetitive manual work through an integrated workflow. Illustrative scenario: ten sites requiring all three objects each could involve thirty individual object creations, while DocFlow aims to coordinate these through one workflow; actual object counts depend on existing objects and final requirements. No technical implementation, duplicate-prefix policy, scope expansion, UI design, or additional feature is approved by this response. Preserve native data integrity and permission requirements. Further IPAM ideas are open for future discovery, not mandatory speculative backlog items.
+
+## Questionnaire checkpoint — PD-CP-010
+
+PD-Q001–010 answered. Founding IPAM use case identified. Next: distinguish ordinary single-destination network documentation from multi-destination interconnection documentation and explore their relationship, subject to complete historical report analysis. Full complementary report reading and STEP-009 administrative reconciliation remain pending. Preserve all prior responses, governance and release obligations.
