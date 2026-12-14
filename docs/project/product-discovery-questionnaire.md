@@ -136,3 +136,27 @@ Status: Explicit selection of B with A as the primary guiding principle. Users s
 ## Questionnaire checkpoint — PD-CP-007
 
 PD-Q001–007 answered. Continue with practical use cases and functional priorities. Preserve earlier answers and outstanding discovery obligations.
+
+### PD-Q008 — Functional scope
+
+Question: Which NetBox areas should be considered for future DocFlow functionality?
+
+- A — IPAM.
+- B — DCIM.
+- C — Connectivity.
+- D — Virtualization.
+- E — Wireless.
+- F — VPN.
+- G — Tenancy.
+- H — Cross-domain operations.
+- I — All areas, without predetermined functional restrictions.
+
+Assistant recommendation: I, starting with IPAM.
+
+Maintainer response: “é possivel que a resposta de facto seja a I, porém, aos dias de hoje apenas tenho objetivo e ideias para o ipam... depois de ter o ipam num estado que acho pronto a ser publicado quem sabe faça mais coisas em outras areas”.
+
+Status: I is a tentative long-term possibility; IPAM is the sole current functional focus and development priority. Other domains are possible future areas, not approved requirements or committed backlog items. The maintainer intends to mature IPAM to a state considered suitable for publication before potentially expanding into other areas. Assistant interpretation: avoid speculative modules, scaffolding or unnecessary complexity while preserving reasonable extensibility. The exact publication scope and release readiness remain subject to maintainer approval and existing release gates; no assumption that all possible IPAM features must be implemented before publication.
+
+## Questionnaire checkpoint — PD-CP-008
+
+PD-Q001–008 answered. Continue discovery with concrete IPAM use cases, informed by the historical prototype analysis. Preserve earlier answers and outstanding discovery obligations.
