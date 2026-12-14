@@ -55,5 +55,5 @@ Historical records document conditions at their respective checkpoints. Current 
 
 - [Product Vision & Conceptual Direction](project/product-vision.md)
 - [Product Discovery Questionnaire](project/product-discovery-questionnaire.md) — PD-Q001–025 and approved PAC-001–011.
-- [Product Vision & Conceptual Discovery execution record](execution/product-discovery.md) — pre-merge closure; integration and final handover pending.
-- [DEC-012 — Self-Contained Activity Closure](project/working-protocol.md#dec-012--self-contained-activity-closure) — maintainer-approved, integration pending. DEC-011 and substantive Global Execution Plan revision remain pending approval.
+- [Product Vision & Conceptual Discovery execution record](execution/product-discovery.md) — conceptual scope completed and integrated through PR #19; see execution record for closure evidence.
+- [DEC-012 — Self-Contained Activity Closure](project/working-protocol.md#dec-012--self-contained-activity-closure) — approved and integrated through PR #19. DEC-011 and substantive Global Execution Plan revision remain pending approval.
