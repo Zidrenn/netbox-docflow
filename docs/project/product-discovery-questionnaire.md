@@ -381,3 +381,21 @@ Status: Explicit selection of B. Missing conditional permissions must not indepe
 ## Questionnaire checkpoint — PD-CP-021
 
 PD-Q001–020 answered, with PD-Q013 revised to D. Continue IDEA-002 with native object-level and scope-based restrictions. Preserve prior responses and all outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q021 — Object-level & scope-based permissions (IDEA-002)
+
+Question: How should destination selection respect native object-level and scope-based restrictions?
+
+- A — Display all readable destinations and validate creation permissions later.
+- B — Display only destinations where the intended operation is authorized.
+- C — Display readable destinations but disable those where the operation is unauthorized.
+
+Assistant recommendation: B wherever authorization can be determined in advance through native NetBox mechanisms.
+
+Maintainer response: “b”.
+
+Status: Explicit selection of B. Filter destinations according to effective native read and operation permissions whenever determinable in advance. Where authorization depends on additional form attributes, evaluate those conditions before simulation or execution and enforce server-side authorization before persistence. Do not disclose unreadable objects or introduce a parallel scope restriction system. Exact filtering mechanisms and technical feasibility remain subject to official version-specific NetBox assessment. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-022
+
+PD-Q001–021 answered, with PD-Q013 revised to D. Continue IDEA-002 with approval workflows and auditing. Preserve prior responses and outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
