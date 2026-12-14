@@ -604,3 +604,16 @@ Assistant recommendation: B. Prefix containment is a normal IPAM relationship, n
 Maintainer response: “B”.
 
 Status: Explicit selection of B. Present permission-filtered contextual information about parent and child prefixes in the same routing table without requiring additional confirmation solely because a containment relationship exists. Preserve native validation, PD-Q031 exact-duplicate rules, PAC-001–011, risk-based simulation and existing write confirmation obligations. Do not disclose inaccessible objects. Exact presentation and technical implementation remain open.
+
+
+### PD-Q033 — Native prefix attributes
+
+- A — Reduced set of essential native attributes.
+- B — All applicable native prefix creation attributes.
+- C — All applicable native attributes with administrator-configurable field visibility, preserving required fields, dependencies and native validation.
+
+Assistant recommendation: B initially, with C as a possible future enhancement. Illustrative attributes include prefix, scope, VRF, status, role, tenant, description, tags, pool and utilization settings. The exact inventory depends on supported NetBox versions.
+
+Maintainer response: “podemos ficar pela B agora, mas sem dúvida o caminho é a C”.
+
+Status: Explicit initial selection of B, with C as the intended future direction. Provide all applicable native prefix creation attributes rather than requiring users to complete documentation through a separate native form. Future administrator-configurable visibility must preserve required fields, dependencies, native permissions and validation; exact behavior and configuration mechanisms remain to be assessed. No commitment to first-public-release inclusion of configurable visibility. Dynamic custom fields are addressed separately. Preserve incremental delivery, installation independence and PAC-001–011. No architecture or implementation approved.
