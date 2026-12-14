@@ -591,3 +591,16 @@ Status: D selected in principle. Clarification requested for expansion involving
 Maintainer confirmation: “okok... D então”, following the proposed consolidated contextual duplicate policy and expansion behavior.
 
 Current disposition: D approved, including non-destructive reuse of compatible existing prefixes in interconnection expansion and creation only of missing objects. Same CIDR/VRF/scope must not generate a second prefix in ordinary creation. Identical CIDR/VRF in another scope requires warning and explicit confirmation where native constraints permit. Different VRFs are not duplicates under this rule. In expansion, incompatible existing objects block the operation; no existing attributes or associations are silently modified. Native uniqueness constraints remain authoritative. Mandatory multi-object preview, permission checks, revalidation and atomicity remain applicable. Detailed compatibility criteria, ambiguous matches and hierarchical scopes remain to be refined. No dedicated expansion tool, architecture or implementation is approved.
+
+
+### PD-Q032 — Prefix hierarchy and overlap
+
+- A — Follow native NetBox validation without additional contextual information.
+- B — Permit valid parent/child prefix relationships and present contextual information about existing containing or contained prefixes.
+- C — Require additional warning and explicit confirmation whenever such an overlap exists.
+
+Assistant recommendation: B. Prefix containment is a normal IPAM relationship, not inherently an error.
+
+Maintainer response: “B”.
+
+Status: Explicit selection of B. Present permission-filtered contextual information about parent and child prefixes in the same routing table without requiring additional confirmation solely because a containment relationship exists. Preserve native validation, PD-Q031 exact-duplicate rules, PAC-001–011, risk-based simulation and existing write confirmation obligations. Do not disclose inaccessible objects. Exact presentation and technical implementation remain open.
