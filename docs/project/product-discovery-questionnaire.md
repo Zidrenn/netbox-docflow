@@ -557,3 +557,16 @@ Assistant recommendation: C, for installation independence and versatility witho
 Maintainer response: “C”.
 
 Status: Explicit selection of C for the initial ordinary network documentation functionality. Support applicable native Prefix scopes, including absence of scope. Selecting a parent scope does not automatically expand creation to descendants. Preserve native authorization, object restrictions and version-specific compatibility validation. Interconnection-specific destination rules remain subject to separate functional discovery. No architecture or technical implementation approved.
+
+
+### PD-Q030 — Prefix input validation
+
+- A — Strict validation: reject input containing host bits and require manual correction.
+- B — Automatic normalization to the corresponding network address without separate correction confirmation.
+- C — Suggest the corresponding network address and allow explicit acceptance.
+
+Assistant recommendation: C. Example: 10.20.30.15/24 corresponds to 10.20.30.0/24.
+
+Maintainer response: “A”.
+
+Status: Explicit selection of A. Reject prefix input containing host bits rather than silently normalizing or offering automatic correction. Assistant-proposed complementary behavior: clearly explain the error and indicate the correct network address where possible. Retain proposed IPv4/IPv6 support, explicit masks, valid explicit /32 and /128, native model constraints and mandatory server-side validation, subject to feature-level confirmation and version-specific technical assessment. Duplicate and overlap policy remains open. This resolves the historical host-bit handling discrepancy at the functional direction level without claiming that the prototype's final runtime behavior was verified. No architecture or implementation approved.
