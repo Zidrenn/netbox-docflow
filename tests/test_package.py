@@ -1,4 +1,3 @@
-
 """Standalone checks for the installed NetBox DocFlow distribution."""
 
 import unittest
@@ -28,20 +27,44 @@ class PackageTests(unittest.TestCase):
 
     def test_installed_package_source(self):
         installed = distribution("netbox-docflow")
-        package_path = "netbox_docflow/__init__.py"
-
-        self.assertTrue(
-            any(
-                str(path) == package_path
-                for path in installed.files or []
-            )
+        package_paths = (
+            "netbox_docflow/__init__.py",
+            "netbox_docflow/navigation.py",
+            "netbox_docflow/urls.py",
+            "netbox_docflow/views.py",
         )
 
-        source_path = Path(installed.locate_file(package_path))
-        self.assertTrue(source_path.is_file())
+        installed_files = {
+            str(path) for path in installed.files or []
+        }
 
-        source = source_path.read_text(encoding="utf-8")
-        compile(source, str(source_path), "exec")
+        for package_path in package_paths:
+            with self.subTest(path=package_path):
+                self.assertIn(package_path, installed_files)
+
+                source_path = Path(
+                    installed.locate_file(package_path)
+                )
+                self.assertTrue(source_path.is_file())
+
+                source = source_path.read_text(encoding="utf-8")
+                compile(source, str(source_path), "exec")
+
+    def test_installed_template(self):
+        installed = distribution("netbox-docflow")
+        template_path = (
+            "netbox_docflow/templates/netbox_docflow/home.html"
+        )
+
+        installed_files = {
+            str(path) for path in installed.files or []
+        }
+
+        self.assertIn(template_path, installed_files)
+
+        source_path = Path(installed.locate_file(template_path))
+        self.assertTrue(source_path.is_file())
+        self.assertTrue(source_path.read_text(encoding="utf-8").strip())
 
 
 if __name__ == "__main__":
