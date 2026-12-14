@@ -99,3 +99,22 @@ Status: Tentative preference for C, explicitly subject to ongoing discovery and 
 ## Questionnaire checkpoint — PD-CP-005
 
 PD-Q001–005 answered. Continue PD-01, focusing on product boundaries and practical use cases rather than premature implementation details. Preserve all earlier responses and pending discovery obligations.
+
+### PD-Q006 — Product boundaries
+
+Question: Should DocFlow focus exclusively on documentation within NetBox, or potentially interact with external network infrastructure?
+
+- A — Documentation and NetBox object management only.
+- B — Documentation and read-only external information collection.
+- C — Documentation, information collection and infrastructure changes.
+- D — Documentation as the initial focus, leaving future external integrations open.
+
+Assistant recommendation: A or D, recognizing the security, responsibility and complexity differences between documentation automation and infrastructure automation.
+
+Maintainer response: “ok pode ser a D, por agora não tenho qualquer outra visão a não ser exclusivamente a documentação mas quem sabe...”
+
+Status: Explicit selection of D, clarified by the maintainer. The current product vision is exclusively documentation-oriented. Future external integrations are neither planned requirements nor permanently excluded; any such proposal requires separate assessment and authorization. No external collection, infrastructure changes or speculative integration architecture is approved. The latter is an assistant interpretation consistent with proportional engineering.
+
+## Questionnaire checkpoint — PD-CP-006
+
+PD-Q001–006 answered. Continue PD-01 with practical use cases and initial functional priorities, without prematurely fixing implementation details. Preserve previous answers and all pending discovery obligations.
