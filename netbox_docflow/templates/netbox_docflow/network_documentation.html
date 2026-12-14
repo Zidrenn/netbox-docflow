@@ -4,31 +4,21 @@
 {% block title %}Network Documentation{% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="col col-md-8 col-lg-7">
-        <div class="alert alert-info" role="status">
-            Interface preview only. No objects will be created or changed.
-        </div>
-        <div class="card">
-            <h2 class="card-header">Prefix</h2>
-            <div class="card-body">
-                {% for field in form %}
-                    {% render_field field %}
-                {% endfor %}
-            </div>
-        </div>
-        <div class="card mt-3">
-            <h2 class="card-header">Network context</h2>
-            <div class="card-body text-muted">
-                VRF, scope, tenancy, role, tags and custom fields will be
-                available as their permission-aware selectors are implemented.
-                VLAN assignment will follow the prefix workflow.
-            </div>
-        </div>
-        <div class="d-flex justify-content-end gap-2 mt-3">
-            <a href="{% url 'plugins:netbox_docflow:home' %}" class="btn btn-outline-secondary">Cancel</a>
-            <button type="button" class="btn btn-primary" disabled>Preview</button>
-        </div>
-    </div>
+<h1 class="mb-3">Network Documentation</h1>
+<div class="alert alert-info" role="status">
+    Input preview only. CIDR syntax can be checked; no objects will be created or changed.
+    Context validation and creation authorization are not yet available.
 </div>
+<form method="post" class="object-edit">
+    <div id="form_fields">
+        {% include 'netbox_docflow/network_documentation_fields.html' %}
+    </div>
+    <div class="d-flex justify-content-end gap-2 mt-3">
+        <a href="{% url 'plugins:netbox_docflow:home' %}" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" name="_check_cidr" value="1" class="btn btn-primary" formnovalidate>Check CIDR</button>
+    </div>
+</form>
+{% endblock %}
+{% block modals %}
+    {% include 'inc/htmx_modal.html' with size='lg' %}
 {% endblock %}
