@@ -41,3 +41,22 @@ Status: Explicit choice of A for current product philosophy. The assistant recom
 ## Current questionnaire checkpoint — PD-CP-002
 
 PD-Q001 and PD-Q002 answered; no material consolidated product decision finalized. Maintainer explicitly requested persistent Git documentation of questionnaire answers. Continue with PD-01, clarifying intended users and practical use cases. Historical analysis and execution reconciliation remain pending as recorded in the execution record.
+
+### PD-Q003 — Target users
+
+Question: Who is NetBox DocFlow intended for?
+
+- A — Network technicians and engineers.
+- B — Network, systems and infrastructure teams.
+- C — Any NetBox user, regardless of technical domain.
+- D — Users with different experience levels, including limited NetBox experience.
+
+Assistant recommendation: C, with initial functionality particularly relevant to network teams.
+
+Maintainer response: “B/C”.
+
+Status: Explicit combined preference for B and C. Assistant interpretation: network, systems and infrastructure teams are the primary audience, with other NetBox users as a potential secondary audience. This distinction is proposed, not separately approved. Effective access should depend on permissions rather than professional domain; detailed authorization remains subject to IDEA-002 discovery. No assumption about novice-user support is made.
+
+## Questionnaire checkpoint — PD-CP-003
+
+PD-Q001–003 answered. Continue PD-01 with primary use cases and practical pain points. Earlier responses and outstanding discovery obligations remain unchanged.
