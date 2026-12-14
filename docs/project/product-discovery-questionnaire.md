@@ -584,3 +584,10 @@ Assistant initially recommended B, then D after considering legitimate expansion
 Maintainer response: “também acho que será a D. mas agora a questão imagina que se está a fazer a expansao da interligação... vamos ter o aviso e quando confirmo ele vai criar no novo site e de novo nos sites que já têm aquele prefixo?”
 
 Status: D selected in principle. Clarification requested for expansion involving existing and new destinations. Assistant proposes distinguishing prohibited duplicate creation from non-destructive reuse of compatible existing prefixes in a coordinated interconnection operation, creating only missing objects and leaving existing objects unchanged. This clarification, compatibility rules, handling of inconsistent existing objects and expansion workflow remain pending maintainer confirmation. Preserve PD-Q014, PD-Q015, PAC-001–011, native uniqueness constraints and mandatory multi-object simulation. No architecture or implementation approved.
+
+
+#### PD-Q031 — Expansion clarification and approval
+
+Maintainer confirmation: “okok... D então”, following the proposed consolidated contextual duplicate policy and expansion behavior.
+
+Current disposition: D approved, including non-destructive reuse of compatible existing prefixes in interconnection expansion and creation only of missing objects. Same CIDR/VRF/scope must not generate a second prefix in ordinary creation. Identical CIDR/VRF in another scope requires warning and explicit confirmation where native constraints permit. Different VRFs are not duplicates under this rule. In expansion, incompatible existing objects block the operation; no existing attributes or associations are silently modified. Native uniqueness constraints remain authoritative. Mandatory multi-object preview, permission checks, revalidation and atomicity remain applicable. Detailed compatibility criteria, ambiguous matches and hierarchical scopes remain to be refined. No dedicated expansion tool, architecture or implementation is approved.
