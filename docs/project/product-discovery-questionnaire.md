@@ -328,3 +328,21 @@ Status: Explicit selection of C. Native NetBox permissions shall remain the foun
 ## Questionnaire checkpoint — PD-CP-018
 
 PD-Q001–017 answered, with PD-Q013 revised to D. Functionality-level plugin authorization selected, grounded in native permissions. Continue IDEA-002 with plugin and menu visibility. Preserve prior responses and all outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
+
+### PD-Q018 — Plugin & menu visibility (IDEA-002)
+
+Question: How should DocFlow navigation be presented to users with different permissions?
+
+- A — Show all functionality, with unauthorized entries inaccessible.
+- B — Show authorized functionality only.
+- C — Fully dynamic visibility: show authorized functionality only and hide the entire DocFlow menu when no functionality is accessible.
+
+Assistant recommendation: C, avoiding a separate general plugin access permission and deriving visibility from effective permissions.
+
+Maintainer response: “C”.
+
+Status: Explicit selection of C. Hide unauthorized functionality and hide the entire DocFlow navigation menu when no functionality is accessible. Assistant-proposed complementary behavior: hide empty navigation groups and avoid a redundant global plugin access permission. Menu visibility never replaces server-side authorization, including direct URL and auxiliary endpoint access. Overview visibility, exact effective-access criteria and implementation feasibility remain subject to official NetBox capability assessment. Preserve the combined native-first, functionality-level authorization model selected in PD-Q016–017. No implementation authorized.
+
+## Questionnaire checkpoint — PD-CP-019
+
+PD-Q001–018 answered, with PD-Q013 revised to D. Dynamic menu visibility selected. Continue IDEA-002 with simulation and execution authorization, native object-level restrictions and operational safety. Preserve prior responses and all outstanding obligations, including full complementary historical report reading and STEP-009 administrative reconciliation.
