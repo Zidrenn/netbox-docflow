@@ -1,0 +1,48 @@
+# STEP-009 — Navigation Menu
+
+Authorization: PC-CHECKPOINT-012, 2026-12-14. Issue #4; milestone v0.1.0.
+Branch: `feature/issue-4-navigation-menu`.
+Base: `531f812a6b182d557d2b12a9937538df990c16f7`.
+Status: In progress — STEP-009.1.
+
+## Scope and plan
+
+Implement a native visible DocFlow menu, URL routing and a minimal authenticated provisional destination using official NetBox 4.4 APIs. The provisional view, URL and template are explicitly authorized exceptions to the STEP-010 ownership boundary in ARC-007; the definitive landing page remains STEP-010 scope. Apply DEC-001–010, PKG-017, ARC-001–010 and proportional engineering.
+
+1. Initialize and reconcile predecessor records; safely synchronize Windows.
+2. Consult official version-specific guidance and both historical prototype reports; implement navigation and minimal destination, authentication and permissions; publish incremental checkpoints.
+3. Obtain operational authorization, deploy an exact revision through the existing Git editable installation, validate routes, menu, permissions, rendering and service health; obtain maintainer browser evidence.
+4. Reconcile documentation and acceptance, submit one PR, obtain maintainer merge, verify integration, issue disposition and branch cleanup, deliver handover.
+
+Excluded: definitive landing page, IPAM workflows, speculative modules, CI/CD, Issue #7 closure, core modifications, unauthorized server changes, releases, tags, publication, financial commitments and STEP-010 onward.
+
+## Acceptance criteria
+
+| ID | Requirement | Status |
+|---|---|---|
+| AC-001 | Initialize branch, record and administrative reconciliation | In progress |
+| AC-002 | Safely synchronize development workstation | Pending |
+| AC-003 | Native navigation, routing and provisional page using target API | Pending |
+| AC-004 | Appropriate authentication and permissions | Pending |
+| AC-005 | Native functional validation on NetBox 4.4.9 and browser evidence | Pending |
+| AC-006 | Documentation, PR, integration and final handover | Pending |
+
+Issue #4 retains all three original criteria: navigation and routing using target API; visibility and route resolution for intended users; authentication and permissions.
+
+## STEP-009-CP-001 — Initialization
+
+AGENTS.md, documentation index, project control, execution tracker, working protocol, decisions, branching strategy, commit standards, risks and STEP-008 record consulted. Main verified at base above; Issue #4 open, no open PRs returned; maintainer git ls-remote independently showed only main before branch creation. PR #17 verified merged 2026-12-14 09:34:35 UTC; Issues #2 and #3 closed/completed with five and three checked criteria respectively. Accepted Project Control handover records STEP-008 AC-001–008 satisfied within limitations, final CP-007, reviewed revision d64e7486ecba64dea58466a297985a5bde0869b0, 10/10 integrated files with no discrepancies, deleted predecessor remote branch. Native tested revision 49577886dda696b915d7f02eab4bbca823737299; functional revision 2fda780ec6cff2d18aa5a5b8029f7e3354558f89. These test results are historical, not fresh tests of main.
+
+Windows maintainer evidence: clean tree on predecessor branch at 2fda780, local main at 3ed9b6a, stale tracking refs, SSH-over-443 origin operational, only remote main at 531f812. Preserve local branches; fetch/prune remote tracking references and fast-forward main before tracking new branch. No force or destructive reset. Actual synchronization pending. GitHub Project item statuses not available through current connector; manual verification outstanding. Administrative reconciliation still pending.
+
+## Baseline and outstanding obligations
+
+Native RHEL 9.9, NetBox 4.4.9, Python 3.12.16; active plugin 0.1.0, editable installation, existing services previously active. Current VM checkout not verified against integrated main; synchronize only during authorized deployment. Windows existing Python 3.12.16, uv 0.13.13, venv and copy-mode workaround; no tooling reinstall required unless evidence warrants.
+
+Mandatory conceptual references before design: Relatorio_Plugin_NetBox_Estado_Atual_Reconciliado.docx and Relatorio_Plugin_NetBox_Interligacoes_Validacao_Atualizado.docx (2026-10-20, historical NetBox 4.6). Inspect navigation, grouping, routes, UX and limitations; no unauthorized historical code, employer data or credentials. Retrieval and review pending.
+
+Preserve RISK-001–007 open (RISK-006 reduced only for tested registration); RISK-008 limited resolution; IDEA-001 and PC-013/014 deferred; personal test environment; Windows connectivity and OneDrive limitations; actual template/static package-data validation; native wheel and final artifact rebuild before release; deferred Ruff, pip-audit, Gitleaks and development dependency vulnerability review; full-history secret scan completion/coverage and PyPI name availability; CI/CD implementation and spending safeguards, Issue #7; automatic PR template loading; GitHub Project reconciliation; actual rollback and negative compatibility tests; predecessor administrative reconciliation and workstation/VM synchronization. Preserve 242 governance rules and principles, 68 CI/CD planning elements and all approved amendments. No production or wider compatibility claim.
+
+Future feature-driven development and Product Discovery after STEP-010 remain proposed Project Control topics, not approved roadmap amendments.
+
+Next: finish administrative reconciliation and verify Windows synchronization before STEP-009.2. No technical implementation or server changes at this checkpoint.
