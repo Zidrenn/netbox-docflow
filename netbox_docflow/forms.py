@@ -4,6 +4,7 @@ from django import forms
 from ipam.forms import PrefixForm
 from ipam.models import VLAN, VLANGroup
 from utilities.forms import restrict_form_fields
+from utilities.forms.fields import DynamicModelChoiceField
 from .validation import strict_cidr
 
 
@@ -11,7 +12,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
     """Reuse NetBox fields without offering any persistence path."""
 
     vlan_group = forms.ModelChoiceField(queryset=VLANGroup.objects.none(), required=False, label="VLAN Group")
-    vlan_vid = forms.TypedChoiceField(required=False, coerce=int, empty_value=None, choices=(), label="VLAN ID")
+    vlan_vid = DynamicModelChoiceField(queryset=VLAN.objects.none(), required=False, label="VLAN ID", context={"description": "description"})
 
     def __init__(self, *, user, submitted=None, validate=False):
         self.user = user
@@ -55,10 +56,14 @@ class NetworkDocumentationPreviewForm(PrefixForm):
             selected_group = self.fields["vlan_group"].clean(raw_group)
         except (forms.ValidationError, ValueError, TypeError):
             selected_group = None
-        self.fields["vlan_vid"].choices = [("", "---------")]
+        vlan_field = self.fields["vlan_vid"]
+        vlan_field.queryset = VLAN.objects.none()
         if selected_group is not None:
-            vlans = VLAN.objects.restrict(user, "view").filter(group=selected_group).order_by("vid", "pk")
-            self.fields["vlan_vid"].choices += [(vlan.vid, f"{vlan.vid} — {vlan.name}") for vlan in vlans]
+            vlan_field.queryset = VLAN.objects.restrict(user, "view").filter(group=selected_group).order_by("vid", "pk")
+            vlan_field.widget.add_query_params({"group_id": selected_group.pk, "ordering": "vid"})
+        else:
+            vlan_field.disabled = True
+            vlan_field.widget.add_query_params({"id": 0})
 
         for name, field in self.fields.items():
             if name != "scope_type" and hasattr(field, "queryset"):
@@ -115,17 +120,16 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         ):
             self.add_error("scope_type", "Select a valid scope type.")
         group = self.cleaned_data.get("vlan_group")
-        vid = self.cleaned_data.get("vlan_vid")
-        if bool(group) != (vid is not None):
+        vlan = self.cleaned_data.get("vlan_vid")
+        if bool(group) != (vlan is not None):
             self.add_error("vlan_vid", "Select an explicit VLAN Group and select a VLAN ID, or leave both empty.")
-        elif group and vid is not None:
+        elif group and vlan is not None:
             scope = self.cleaned_data.get("scope")
             scope_type = self.cleaned_data.get("scope_type")
             if group.scope_type_id != getattr(scope_type, "pk", None) or group.scope_id != getattr(scope, "pk", None):
                 self.add_error("vlan_group", "Select a VLAN Group matching the exact Prefix scope.")
             else:
-                vlan = VLAN.objects.restrict(self.user, "view").filter(group=group, vid=vid).first()
-                if vlan is None:
+                if vlan.group_id != group.pk:
                     self.add_error("vlan_vid", "No accessible VLAN matches this group and ID. New VLAN creation is not yet available.")
                 else:
                     self.instance.vlan = vlan
