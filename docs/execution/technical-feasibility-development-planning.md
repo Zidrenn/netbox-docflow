@@ -141,3 +141,7 @@ Official 4.4 development, forms, navigation, permissions and prefix documentatio
 ## Subsequent approved amendment — 2026-12-15
 
 Historical assessment and closure retained. During #23 the maintainer revised PD-Q031: native uniqueness alone determines whether exact duplication is prohibited; same-VRF exact matches in either scope require warning and explicit acknowledgement if native rules permit; other VRFs and same-VRF hierarchy are informational. ND-AC-002/005 apply the revised policy, including revalidation and acknowledgement of warnings. Preserve native restrictions, permissions, non-destructive interconnection reuse, concurrency and audit obligations. See current questionnaire and Network Documentation execution record.
+
+## Practical feedback amendment — PD-Q032 (2026-12-15)
+
+Maintainer approved removing parent/child contextual information from ordinary prefix creation. ND-AC-002 no longer requires hierarchy feedback in this workflow; native validation and all remaining criteria, including duplicate handling, remain in force. Historical assessment retained.
