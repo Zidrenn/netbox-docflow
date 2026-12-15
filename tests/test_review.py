@@ -1,8 +1,18 @@
 """Regression tests for review identity and snapshot matching."""
 
+import importlib.util
+from pathlib import Path
 import unittest
 
-from netbox_docflow.review import matches_review, new_review_id, review_digest
+spec = importlib.util.spec_from_file_location(
+    "docflow_review", Path(__file__).resolve().parents[1] / "netbox_docflow" / "review.py"
+)
+review_module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(review_module)
+
+matches_review = review_module.matches_review
+new_review_id = review_module.new_review_id
+review_digest = review_module.review_digest
 
 
 class ReviewTests(unittest.TestCase):
