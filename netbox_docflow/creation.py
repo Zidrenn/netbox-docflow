@@ -1,8 +1,4 @@
-"""Native Prefix creation primitives; not connected to any request handler.
-
-Execution remains disabled pending replay protection, current review
-revalidation, concurrency, audit and isolated database validation.
-"""
+"""Native Prefix creation primitives for explicitly gated experimental use."""
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import router, transaction
@@ -20,11 +16,11 @@ def prepare_prefix_creation(user, submitted):
 
 
 def save_validated_prefix(form, user):
-    """Native save primitive for future isolated integration tests only.
+    """Native save primitive for isolated tests and gated experimental use.
 
     The caller must enforce review identity, acknowledgement, replay protection,
     current authorization and concurrency safeguards before exposing execution.
-    This function is deliberately not called by any view.
+    Production execution remains unsupported.
     """
     if not user.has_perm("ipam.add_prefix"):
         raise PermissionDenied("Prefix creation is not permitted.")
