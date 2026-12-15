@@ -2,7 +2,6 @@
 
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import render, redirect
-from django.conf import settings
 from django.contrib import messages
 from django.db import connection, transaction
 from django.core.exceptions import PermissionDenied
@@ -22,25 +21,21 @@ class HomeView(LoginRequiredMixin, TemplateView):
 
 
 class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, TemplateView):
-    """Preview native Prefix fields and optionally expose test-only creation."""
+    """Preview and create Prefix objects using native NetBox forms."""
 
     permission_required = "ipam.add_prefix"
     template_name = "netbox_docflow/network_documentation.html"
     http_method_names = ["get", "post", "head", "options"]
 
-    def experimental_creation_enabled(self):
-        return self.request.user.is_superuser and settings.PLUGINS_CONFIG.get("netbox_docflow", {}).get("experimental_prefix_creation", False) is True
-
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["form"] = NetworkDocumentationPreviewForm(user=self.request.user)
-        context["experimental_creation"] = self.experimental_creation_enabled()
         return context
 
     def post(self, request, *args, **kwargs):
         creating = "_create_prefix" in request.POST
-        if creating and (not self.experimental_creation_enabled() or request.headers.get("HX-Target")):
-            raise PermissionDenied("Experimental creation is not available.")
+        if creating and request.headers.get("HX-Target"):
+            raise PermissionDenied("Creation requires a full form submission.")
         confirming = creating or "_confirm_preview" in request.POST
         checking = confirming or "_preview" in request.POST
         context = {
@@ -48,7 +43,6 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                 user=request.user, submitted=request.POST, validate=checking
             ),
             "checked": checking,
-            "experimental_creation": self.experimental_creation_enabled(),
         }
         if checking:
             # Until constrained creation can be evaluated without persistence,
@@ -74,10 +68,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
             else:
                 with transaction.atomic():
                     with connection.cursor() as cursor:
-                        if creating:
-                            # Test-only serialization with native Prefix writers.
-                            cursor.execute("LOCK TABLE " + connection.ops.quote_name(Prefix._meta.db_table) + " IN SHARE ROW EXCLUSIVE MODE")
-                        else:
+                        if not creating:
                             cursor.execute("SET TRANSACTION READ ONLY")
                     valid = form.is_valid()
                     if valid:
@@ -176,14 +167,9 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                     context["confirmation_error"] = "Acknowledge the warnings before confirming."
                                 else:
                                     if creating:
-                                        # Deliberately limited test path: no exact duplicates.
-                                        # Not the final approved duplicate policy.
-                                        if Prefix.objects.filter(prefix=str(candidate.prefix), vrf_id=candidate.vrf_id).exists():
-                                            context["confirmation_error"] = "Experimental creation requires a new CIDR in this VRF."
-                                        else:
-                                            obj = save_validated_prefix(form, request.user)
-                                            messages.success(request, "Prefix created: " + str(obj.prefix))
-                                            return redirect(obj.get_absolute_url())
+                                        obj = save_validated_prefix(form, request.user)
+                                        messages.success(request, "Prefix created: " + str(obj.prefix))
+                                        return redirect(obj.get_absolute_url())
                                     else:
                                         context["confirmation_checked"] = True
                                 context["review_token"] = request.POST["_review_token"]
