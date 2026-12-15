@@ -5,13 +5,12 @@ from django.shortcuts import render
 from django.db import connection, transaction
 from django.core.exceptions import PermissionDenied
 from django.core import signing
-import hashlib
-import json
 from django.core.serializers.json import DjangoJSONEncoder
 from ipam.models import Prefix
 from django.views.generic import TemplateView
 
 from .forms import NetworkDocumentationPreviewForm
+from .review import matches_review, new_review_id, review_digest
 
 
 class HomeView(LoginRequiredMixin, TemplateView):
@@ -149,11 +148,9 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             "information": information,
                             "fields": sorted(form.fields),
                         }
-                        digest = hashlib.sha256(json.dumps(
-                            snapshot, cls=DjangoJSONEncoder, sort_keys=True
-                        ).encode()).hexdigest()
-                        salt = "netbox_docflow.prefix_review.v1"
-                        context["review_token"] = signing.dumps(digest, salt=salt)
+                        digest = review_digest(snapshot, encoder=DjangoJSONEncoder)
+                        salt = "netbox_docflow.prefix_review.v2"
+                        review = {"id": new_review_id(), "digest": digest}
                         if confirming:
                             try:
                                 previous = signing.loads(
@@ -162,14 +159,21 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 )
                             except signing.BadSignature:
                                 previous = None
-                            if previous != digest:
+                            if not matches_review(previous, digest):
                                 context["confirmation_error"] = (
                                     "Preview expired or data changed. Review the refreshed preview and confirm again."
                                 )
-                            elif warnings and request.POST.getlist("_acknowledge_warnings") != ["1"]:
-                                context["confirmation_error"] = "Acknowledge the warnings before confirming."
                             else:
-                                context["confirmation_checked"] = True
+                                # Keep the original operation identity and expiry.
+                                # This is NOT a consumed execution receipt.
+                                review = previous
+                                if warnings and request.POST.getlist("_acknowledge_warnings") != ["1"]:
+                                    context["confirmation_error"] = "Acknowledge the warnings before confirming."
+                                else:
+                                    context["confirmation_checked"] = True
+                                context["review_token"] = request.POST["_review_token"]
+                        if "review_token" not in context:
+                            context["review_token"] = signing.dumps(review, salt=salt)
                     # Native errors can include details about inaccessible
                     # existing objects. Only expose those errors to superusers.
                     if form.errors and not request.user.is_superuser:
