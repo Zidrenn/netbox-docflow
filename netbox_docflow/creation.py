@@ -1,4 +1,4 @@
-"""Native Prefix creation primitives for explicitly gated experimental use."""
+"""Native Prefix creation primitives."""
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import router, transaction
@@ -16,11 +16,11 @@ def prepare_prefix_creation(user, submitted):
 
 
 def save_validated_prefix(form, user):
-    """Native save primitive for isolated tests and gated experimental use.
+    """Save a validated new Prefix using native NetBox persistence.
 
     The caller must enforce review identity, acknowledgement, replay protection,
     current authorization and concurrency safeguards before exposing execution.
-    Production execution remains unsupported.
+    Durable replay and concurrency protection remain outstanding.
     """
     if not user.has_perm("ipam.add_prefix"):
         raise PermissionDenied("Prefix creation is not permitted.")
