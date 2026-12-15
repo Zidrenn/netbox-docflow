@@ -5,7 +5,7 @@ from django.shortcuts import render, redirect
 from django.conf import settings
 from django.contrib import messages
 from django.db import connection, transaction
-from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.exceptions import PermissionDenied
 from django.core.serializers.json import DjangoJSONEncoder
 from ipam.models import Prefix
 from django.views.generic import TemplateView
@@ -22,7 +22,7 @@ class HomeView(LoginRequiredMixin, TemplateView):
 
 
 class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, TemplateView):
-    """Display native fields and check CIDR syntax without saving."""
+    """Preview native Prefix fields and optionally expose test-only creation."""
 
     permission_required = "ipam.add_prefix"
     template_name = "netbox_docflow/network_documentation.html"
