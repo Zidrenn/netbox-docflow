@@ -11,7 +11,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
     """Reuse NetBox fields without offering any persistence path."""
 
     vlan_group = forms.ModelChoiceField(queryset=VLANGroup.objects.none(), required=False, label="VLAN Group")
-    vlan_vid = forms.IntegerField(required=False, min_value=1, max_value=4094, label="VLAN ID")
+    vlan_vid = forms.TypedChoiceField(required=False, coerce=int, empty_value=None, choices=(), label="VLAN ID")
 
     def __init__(self, *, user, submitted=None, validate=False):
         self.user = user
@@ -36,15 +36,29 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         self.fields.pop("vlan", None)
         restrict_form_fields(self, user)
         self.fields["vlan_group"].queryset = VLANGroup.objects.restrict(user, "view")
-        # Ordinary select for this first increment; server validates exact scope.
+        # Populate only groups in the exact, permitted scope.
         scope_type_id = initial.get("scope_type")
         scope_id = submitted.get("scope") if submitted is not None else None
         if scope_type_id and scope_id and scope_id.isascii() and scope_id.isdecimal() and len(scope_id) <= 18:
-            self.fields["vlan_group"].queryset = self.fields["vlan_group"].queryset.filter(scope_type_id=scope_type_id, scope_id=int(scope_id))
+            try:
+                permitted_scope = self.fields["scope"].clean(scope_id)
+            except (forms.ValidationError, ValueError, TypeError):
+                permitted_scope = None
+            self.fields["vlan_group"].queryset = self.fields["vlan_group"].queryset.filter(scope_type_id=scope_type_id, scope_id=permitted_scope.pk) if permitted_scope is not None else VLANGroup.objects.none()
         elif not scope_type_id and not scope_id:
             self.fields["vlan_group"].queryset = self.fields["vlan_group"].queryset.filter(scope_type__isnull=True, scope_id__isnull=True)
         else:
             self.fields["vlan_group"].queryset = self.fields["vlan_group"].queryset.none()
+
+        raw_group = submitted.get("vlan_group") if submitted is not None else None
+        try:
+            selected_group = self.fields["vlan_group"].clean(raw_group)
+        except (forms.ValidationError, ValueError, TypeError):
+            selected_group = None
+        self.fields["vlan_vid"].choices = [("", "---------")]
+        if selected_group is not None:
+            vlans = VLAN.objects.restrict(user, "view").filter(group=selected_group).order_by("vid", "pk")
+            self.fields["vlan_vid"].choices += [(vlan.vid, f"{vlan.vid} — {vlan.name}") for vlan in vlans]
 
         for name, field in self.fields.items():
             if name != "scope_type" and hasattr(field, "queryset"):
@@ -58,11 +72,15 @@ class NetworkDocumentationPreviewForm(PrefixForm):
 
         # Use a non-writing POST for scope refresh instead of putting inputs
         # (including custom fields) in the URL.
-        widget = self.fields["scope_type"].widget
-        widget.attrs.pop("hx-get", None)
-        widget.attrs["hx-post"] = "."
-        widget.attrs["hx-include"] = "#form_fields"
-        widget.attrs["hx-target"] = "#form_fields"
+        for name in ("scope_type", "scope", "vlan_group"):
+            widget = self.fields[name].widget
+            widget.attrs.pop("hx-get", None)
+            widget.attrs.update({
+                "hx-post": ".", "hx-include": "#form_fields",
+                "hx-target": "#form_fields", "hx-trigger": "change",
+                "hx-vals": '{"_refresh_vlan": "' + name + '"}',
+                "hx-sync": "closest form:replace",
+            })
 
         if submitted is not None and not validate:
             for name, field in self.fields.items():
@@ -99,7 +117,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         group = self.cleaned_data.get("vlan_group")
         vid = self.cleaned_data.get("vlan_vid")
         if bool(group) != (vid is not None):
-            self.add_error("vlan_vid", "Select an explicit VLAN Group and enter a VLAN ID, or leave both empty.")
+            self.add_error("vlan_vid", "Select an explicit VLAN Group and select a VLAN ID, or leave both empty.")
         elif group and vid is not None:
             scope = self.cleaned_data.get("scope")
             scope_type = self.cleaned_data.get("scope_type")
