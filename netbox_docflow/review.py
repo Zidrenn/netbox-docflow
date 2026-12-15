@@ -30,3 +30,25 @@ def matches_review(review, digest):
         and isinstance(previous, str)
         and hmac.compare_digest(previous.encode("utf-8"), digest.encode("utf-8"))
     )
+
+
+REVIEW_SALT = "netbox_docflow.prefix_review.v2"
+REVIEW_MAX_AGE = 900
+
+
+def issue_review_token(digest):
+    """Sign a fresh review with its independent identity."""
+    from django.core import signing
+
+    return signing.dumps({"id": new_review_id(), "digest": digest}, salt=REVIEW_SALT)
+
+
+def verified_review_token(token, digest):
+    """Return the matching signed review, or None without renewing its age."""
+    from django.core import signing
+
+    try:
+        review = signing.loads(token, salt=REVIEW_SALT, max_age=REVIEW_MAX_AGE)
+    except signing.BadSignature:
+        return None
+    return review if matches_review(review, digest) else None
