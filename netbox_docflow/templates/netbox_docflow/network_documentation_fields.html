@@ -75,7 +75,7 @@
 <div class="card mt-3">
     <h2 class="card-header">Confirmation Summary</h2>
     <div class="card-body">
-        <p class="text-muted">Snapshot of the last successful preview. Run Preview again after editing any field. Creation is not enabled in this increment.</p>
+        <p class="text-muted">Snapshot of the last successful preview. Review the values and confirm. Changes require a fresh preview. Creation is not enabled in this increment.</p>
         <div class="table-responsive">
             <table class="table table-sm">
                 <tbody>
@@ -85,9 +85,12 @@
                 </tbody>
             </table>
         </div>
-        {% if form.custom_fields %}
-            <p class="text-muted">Review custom field values in the form above. They are not included in this summary yet.</p>
+        {% if confirmation_error %}
+            <div class="alert alert-danger" role="alert">{{ confirmation_error }}</div>
+        {% elif confirmation_checked %}
+            <div class="alert alert-success" role="status">Confirmation validated by the server. No objects created.</div>
         {% endif %}
+        <input type="hidden" name="_review_token" value="{{ review_token }}">
         {% if prefix_warnings %}
             <div class="alert alert-warning">
                 <strong>Warnings requiring acknowledgement</strong>
@@ -95,13 +98,13 @@
                     {% for warning in prefix_warnings %}<li>{{ warning }}</li>{% endfor %}
                 </ul>
                 <div class="form-check">
-                    <input type="checkbox" class="form-check-input" id="docflow_acknowledge_warnings" autocomplete="off">
+                    <input type="checkbox" class="form-check-input" id="docflow_acknowledge_warnings" name="_acknowledge_warnings" value="1" autocomplete="off">
                     <label class="form-check-label" for="docflow_acknowledge_warnings">I acknowledge the warnings in this preview.</label>
                 </div>
-                <small class="text-muted">Preview only. This acknowledgement is not stored or used to authorize creation.</small>
+                <small class="text-muted">Acknowledgement is checked by the server. No objects will be created.</small>
             </div>
         {% endif %}
-        <button type="button" class="btn btn-primary" disabled>Confirm &amp; Create</button>
+        <button type="submit" name="_confirm_preview" value="1" class="btn btn-primary" formnovalidate>Validate Confirmation</button>
     </div>
 </div>
 {% endif %}
