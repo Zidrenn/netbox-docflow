@@ -1,14 +1,17 @@
 """Views for NetBox DocFlow."""
 
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.conf import settings
+from django.contrib import messages
 from django.db import connection, transaction
-from django.core.exceptions import PermissionDenied
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.serializers.json import DjangoJSONEncoder
 from ipam.models import Prefix
 from django.views.generic import TemplateView
 
 from .forms import NetworkDocumentationPreviewForm
+from .creation import save_validated_prefix
 from .review import issue_review_token, review_digest, verified_review_token
 
 
@@ -25,19 +28,27 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
     template_name = "netbox_docflow/network_documentation.html"
     http_method_names = ["get", "post", "head", "options"]
 
+    def experimental_creation_enabled(self):
+        return self.request.user.is_superuser and settings.PLUGINS_CONFIG.get("netbox_docflow", {}).get("experimental_prefix_creation", False) is True
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["form"] = NetworkDocumentationPreviewForm(user=self.request.user)
+        context["experimental_creation"] = self.experimental_creation_enabled()
         return context
 
     def post(self, request, *args, **kwargs):
-        confirming = "_confirm_preview" in request.POST
+        creating = "_create_prefix" in request.POST
+        if creating and (not self.experimental_creation_enabled() or request.headers.get("HX-Target")):
+            raise PermissionDenied("Experimental creation is not available.")
+        confirming = creating or "_confirm_preview" in request.POST
         checking = confirming or "_preview" in request.POST
         context = {
             "form": NetworkDocumentationPreviewForm(
                 user=request.user, submitted=request.POST, validate=checking
             ),
             "checked": checking,
+            "experimental_creation": self.experimental_creation_enabled(),
         }
         if checking:
             # Until constrained creation can be evaluated without persistence,
@@ -63,7 +74,11 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
             else:
                 with transaction.atomic():
                     with connection.cursor() as cursor:
-                        cursor.execute("SET TRANSACTION READ ONLY")
+                        if creating:
+                            # Test-only serialization with native Prefix writers.
+                            cursor.execute("LOCK TABLE " + connection.ops.quote_name(Prefix._meta.db_table) + " IN SHARE ROW EXCLUSIVE MODE")
+                        else:
+                            cursor.execute("SET TRANSACTION READ ONLY")
                     valid = form.is_valid()
                     if valid:
                         candidate = form.instance
@@ -134,7 +149,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         # Bind the review to submitted inputs and validated state.
                         # The signed token contains only a digest, not form data.
                         controls = {"csrfmiddlewaretoken", "_preview", "_confirm_preview",
-                                    "_review_token", "_acknowledge_warnings"}
+                                    "_review_token", "_acknowledge_warnings", "_create_prefix"}
                         inputs = sorted((key, values) for key, values in request.POST.lists()
                                         if key not in controls)
                         snapshot = {
@@ -160,7 +175,17 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 if warnings and request.POST.getlist("_acknowledge_warnings") != ["1"]:
                                     context["confirmation_error"] = "Acknowledge the warnings before confirming."
                                 else:
-                                    context["confirmation_checked"] = True
+                                    if creating:
+                                        # Deliberately limited test path: no exact duplicates.
+                                        # Not the final approved duplicate policy.
+                                        if Prefix.objects.filter(prefix=str(candidate.prefix), vrf_id=candidate.vrf_id).exists():
+                                            context["confirmation_error"] = "Experimental creation requires a new CIDR in this VRF."
+                                        else:
+                                            obj = save_validated_prefix(form, request.user)
+                                            messages.success(request, "Prefix created: " + str(obj.prefix))
+                                            return redirect(obj.get_absolute_url())
+                                    else:
+                                        context["confirmation_checked"] = True
                                 context["review_token"] = request.POST["_review_token"]
                         if "review_token" not in context:
                             context["review_token"] = issue_review_token(digest)
