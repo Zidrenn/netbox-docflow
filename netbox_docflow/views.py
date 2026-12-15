@@ -33,6 +33,21 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
         return context
 
     def post(self, request, *args, **kwargs):
+        submitted = request.POST
+        refresh = submitted.get("_refresh_vlan")
+        if refresh in ("scope_type", "scope", "vlan_group"):
+            if request.headers.get("HX-Target") != "form_fields":
+                raise PermissionDenied("Invalid field refresh.")
+            submitted = submitted.copy()
+            for key in ("_preview", "_confirm_preview", "_create_prefix", "_review_token", "_acknowledge_warnings", "vlan_vid"):
+                submitted.pop(key, None)
+            if refresh in ("scope_type", "scope"):
+                submitted.pop("vlan_group", None)
+            if refresh == "scope_type":
+                submitted.pop("scope", None)
+            return render(request, "netbox_docflow/network_documentation_fields.html", {
+                "form": NetworkDocumentationPreviewForm(user=request.user, submitted=submitted),
+            })
         creating = "_create_prefix" in request.POST
         if creating and request.headers.get("HX-Target"):
             raise PermissionDenied("Creation requires a full form submission.")
