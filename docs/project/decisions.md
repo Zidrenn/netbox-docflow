@@ -133,3 +133,7 @@ Develop incrementally around useful product functionality, with a dynamic backlo
 ## Approved feature-level amendment — Prefix duplicate policy and feedback (2026-12-15)
 
 Maintainer approved the revised PD-Q031 and clarified PD-Q032 during #23 (“aprovo”). Native uniqueness remains authoritative; DocFlow warnings do not impose an additional duplicate prohibition. Adopt Success, Information, Warning and Error feedback classification with explicit acknowledgement of warnings and normal creation confirmation. See [questionnaire](product-discovery-questionnaire.md#pd-q031-revised-disposition-and-feedback-classification-2026-12-15). Existing governance and authorization obligations retained; no new DEC identifier assigned.
+
+## Approved feature-level amendment — Remove prefix hierarchy feedback (2026-12-15)
+
+Following runtime screenshots and practical feedback, maintainer approved removal of both parent and child prefix contextual messages from ordinary creation preview (“sim”). Revised PD-Q032 supersedes the hierarchy feedback requirement only; PD-Q031, native constraints and feedback classification remain unchanged. No new DEC identifier assigned.
