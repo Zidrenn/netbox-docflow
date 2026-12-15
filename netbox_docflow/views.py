@@ -89,25 +89,6 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         if exact.exclude(vrf_id=candidate.vrf_id).exists():
                             information.append("This prefix also exists in another VRF.")
 
-                        # Only disclose visible objects; exclude exact matches
-                        # from hierarchy checks and keep the result bounded.
-                        routing_table = visible.filter(vrf_id=candidate.vrf_id)
-                        parents = routing_table.filter(
-                            prefix__net_contains=str(candidate.prefix)
-                        ).order_by("prefix", "pk")
-                        children = routing_table.filter(
-                            prefix__net_contained=str(candidate.prefix)
-                        ).order_by("prefix", "pk")
-                        for relation, queryset in (
-                            ("Contained within existing prefix(es)", parents),
-                            ("Contains existing prefix(es)", children),
-                        ):
-                            values = list(queryset.values_list("prefix", flat=True)[:6])
-                            if values:
-                                suffix = "; more matches exist" if len(values) > 5 else ""
-                                information.append(
-                                    f"{relation}: {', '.join(str(value) for value in values[:5])}{suffix}."
-                                )
                         context["prefix_warnings"] = warnings
                         context["prefix_information"] = information
                         context["preview_valid"] = True
