@@ -6,7 +6,7 @@
 {% block content %}
 <h1 class="mb-3">Network Documentation</h1>
 <div class="alert alert-info" role="status">
-    Read-only preview. Native prefix validation is authoritative. Duplicate warnings and contextual information are displayed when permitted. No objects will be created or changed.
+    {% if experimental_creation %}Experimental test-only Prefix creation is enabled for superusers. Use a new CIDR in the selected VRF. Do not use in production.{% else %}Read-only preview. Native prefix validation is authoritative. No objects will be created or changed.{% endif %}
 </div>
 <form method="post" class="object-edit">
     <div id="form_fields">
