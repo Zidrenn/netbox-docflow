@@ -17,7 +17,7 @@ class NetBoxDocFlowConfig(PluginConfig):
     max_version = "4.4.9"
 
     required_settings = []
-    default_settings = {}
+    default_settings = {"experimental_prefix_creation": False}
 
 
 config = NetBoxDocFlowConfig
