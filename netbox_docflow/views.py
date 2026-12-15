@@ -4,6 +4,10 @@ from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMix
 from django.shortcuts import render
 from django.db import connection, transaction
 from django.core.exceptions import PermissionDenied
+from django.core import signing
+import hashlib
+import json
+from django.core.serializers.json import DjangoJSONEncoder
 from ipam.models import Prefix
 from django.views.generic import TemplateView
 
@@ -29,7 +33,8 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
         return context
 
     def post(self, request, *args, **kwargs):
-        checking = "_preview" in request.POST
+        confirming = "_confirm_preview" in request.POST
+        checking = confirming or "_preview" in request.POST
         context = {
             "form": NetworkDocumentationPreviewForm(
                 user=request.user, submitted=request.POST, validate=checking
@@ -115,6 +120,56 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             ("Comments", cleaned.get("comments") or "—"),
                             ("Changelog message", cleaned.get("changelog_message") or "—"),
                         ]
+                        # Summarize only visible form custom fields, never hidden
+                        # instance values or raw submitted data.
+                        for name in form.custom_fields:
+                            field = form.fields.get(name)
+                            if field is None or field.widget.is_hidden or name not in cleaned:
+                                continue
+                            value = cleaned[name]
+                            if hasattr(value, "all"):
+                                value = ", ".join(str(item) for item in value)
+                            context["confirmation_rows"].append(
+                                (str(field.label), "—" if value is None or value == "" else str(value))
+                            )
+
+                        # Bind the review to submitted inputs and validated state.
+                        # The signed token contains only a digest, not form data.
+                        controls = {"csrfmiddlewaretoken", "_preview", "_confirm_preview",
+                                    "_review_token", "_acknowledge_warnings"}
+                        inputs = sorted((key, values) for key, values in request.POST.lists()
+                                        if key not in controls)
+                        snapshot = {
+                            "user": str(request.user.pk),
+                            "session": request.session.session_key,
+                            "inputs": inputs,
+                            "rows": context["confirmation_rows"],
+                            "custom": candidate.custom_field_data,
+                            "warnings": warnings,
+                            "information": information,
+                            "fields": sorted(form.fields),
+                        }
+                        digest = hashlib.sha256(json.dumps(
+                            snapshot, cls=DjangoJSONEncoder, sort_keys=True
+                        ).encode()).hexdigest()
+                        salt = "netbox_docflow.prefix_review.v1"
+                        context["review_token"] = signing.dumps(digest, salt=salt)
+                        if confirming:
+                            try:
+                                previous = signing.loads(
+                                    request.POST.get("_review_token", ""),
+                                    salt=salt, max_age=900
+                                )
+                            except signing.BadSignature:
+                                previous = None
+                            if previous != digest:
+                                context["confirmation_error"] = (
+                                    "Preview expired or data changed. Review the refreshed preview and confirm again."
+                                )
+                            elif warnings and request.POST.getlist("_acknowledge_warnings") != ["1"]:
+                                context["confirmation_error"] = "Acknowledge the warnings before confirming."
+                            else:
+                                context["confirmation_checked"] = True
                     # Native errors can include details about inaccessible
                     # existing objects. Only expose those errors to superusers.
                     if form.errors and not request.user.is_superuser:
