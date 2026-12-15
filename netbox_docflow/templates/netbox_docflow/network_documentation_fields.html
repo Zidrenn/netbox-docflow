@@ -55,6 +55,14 @@
         </div>
     </div>
 </div>
+<div class="card mt-3">
+    <h2 class="card-header">VLAN Assignment</h2>
+    <div class="card-body">
+        <p class="text-muted">Optional. Select the Prefix scope and click Preview to refresh eligible VLAN groups. Select a group explicitly and enter an existing VLAN ID. Leave both empty for no VLAN.</p>
+        {% render_field form.vlan_group %}
+        {% render_field form.vlan_vid %}
+    </div>
+</div>
 {% if form.custom_fields %}
 <div class="card mt-3">
     <h2 class="card-header">Custom Fields</h2>
