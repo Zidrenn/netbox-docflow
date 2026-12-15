@@ -93,6 +93,28 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         context["prefix_information"] = information
                         context["preview_valid"] = True
                         context["canonical_prefix"] = str(candidate.prefix)
+                        # Snapshot of validated core values, not an execution token.
+                        # Use cleaned, permission-filtered selections, never raw POST.
+                        cleaned = form.cleaned_data
+                        scope = cleaned.get("scope")
+                        scope_type = cleaned.get("scope_type")
+                        tags = cleaned.get("tags")
+                        context["confirmation_rows"] = [
+                            ("Prefix", str(candidate.prefix)),
+                            ("Status", candidate.get_status_display()),
+                            ("VRF", str(cleaned["vrf"]) if cleaned.get("vrf") else "Global"),
+                            ("Scope type", str(scope_type) if scope_type else "None"),
+                            ("Scope", str(scope) if scope else "None"),
+                            ("Role", str(cleaned["role"]) if cleaned.get("role") else "None"),
+                            ("Tenant group", str(cleaned["tenant_group"]) if cleaned.get("tenant_group") else "None"),
+                            ("Tenant", str(cleaned["tenant"]) if cleaned.get("tenant") else "None"),
+                            ("Description", cleaned.get("description") or "—"),
+                            ("Is a pool", "Yes" if cleaned.get("is_pool") else "No"),
+                            ("Mark utilized", "Yes" if cleaned.get("mark_utilized") else "No"),
+                            ("Tags", ", ".join(str(tag) for tag in tags) if tags is not None else "—"),
+                            ("Comments", cleaned.get("comments") or "—"),
+                            ("Changelog message", cleaned.get("changelog_message") or "—"),
+                        ]
                     # Native errors can include details about inaccessible
                     # existing objects. Only expose those errors to superusers.
                     if form.errors and not request.user.is_superuser:
