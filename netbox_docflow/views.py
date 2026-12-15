@@ -64,17 +64,54 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                     valid = form.is_valid()
                     if valid:
                         candidate = form.instance
-                        duplicate = Prefix.objects.filter(
-                            prefix=str(candidate.prefix),
-                            vrf_id=candidate.vrf_id,
+                        visible = Prefix.objects.restrict(request.user, "view")
+                        exact = visible.filter(prefix=str(candidate.prefix))
+                        same_vrf = exact.filter(vrf_id=candidate.vrf_id)
+                        same_scope = same_vrf.filter(
                             scope_type_id=candidate.scope_type_id,
                             scope_id=candidate.scope_id,
-                        ).exists()
-                        if duplicate:
-                            form.add_error("prefix", "This prefix cannot be created in the selected context.")
-                        else:
-                            context["preview_valid"] = True
-                            context["canonical_prefix"] = str(candidate.prefix)
+                        )
+                        warnings = []
+                        information = []
+                        if same_scope.exists():
+                            warnings.append(
+                                "A prefix with the same CIDR, VRF and scope already exists. "
+                                "Explicit acknowledgement will be required before creation."
+                            )
+                        if same_vrf.exclude(
+                            scope_type_id=candidate.scope_type_id,
+                            scope_id=candidate.scope_id,
+                        ).exists():
+                            warnings.append(
+                                "This prefix already exists in the same VRF in a different scope. "
+                                "Explicit acknowledgement will be required before creation."
+                            )
+                        if exact.exclude(vrf_id=candidate.vrf_id).exists():
+                            information.append("This prefix also exists in another VRF.")
+
+                        # Only disclose visible objects; exclude exact matches
+                        # from hierarchy checks and keep the result bounded.
+                        routing_table = visible.filter(vrf_id=candidate.vrf_id)
+                        parents = routing_table.filter(
+                            prefix__net_contains=str(candidate.prefix)
+                        ).order_by("prefix", "pk")
+                        children = routing_table.filter(
+                            prefix__net_contained=str(candidate.prefix)
+                        ).order_by("prefix", "pk")
+                        for relation, queryset in (
+                            ("Contained within existing prefix(es)", parents),
+                            ("Contains existing prefix(es)", children),
+                        ):
+                            values = list(queryset.values_list("prefix", flat=True)[:6])
+                            if values:
+                                suffix = "; more matches exist" if len(values) > 5 else ""
+                                information.append(
+                                    f"{relation}: {', '.join(str(value) for value in values[:5])}{suffix}."
+                                )
+                        context["prefix_warnings"] = warnings
+                        context["prefix_information"] = information
+                        context["preview_valid"] = True
+                        context["canonical_prefix"] = str(candidate.prefix)
                     # Native errors can include details about inaccessible
                     # existing objects. Only expose those errors to superusers.
                     if form.errors and not request.user.is_superuser:
