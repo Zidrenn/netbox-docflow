@@ -2,7 +2,7 @@
 {% csrf_token %}
 {% if checked %}
     {% if preview_valid %}
-        <div class="alert alert-success" role="status">Validation passed for {{ canonical_prefix }}.{% if prefix_warnings %} Review the warnings below.{% endif %} No objects created. Review the validated snapshot below. Creation is not yet enabled.</div>
+        <div class="alert alert-success" role="status">Validation passed for {{ canonical_prefix }}.{% if prefix_warnings %} Review the warnings below.{% endif %} No objects created. Review the validated snapshot below. {% if experimental_creation %}Experimental creation is available below.{% else %}Creation is not enabled.{% endif %}</div>
     {% elif preview_unavailable %}
         <div class="alert alert-warning">Read-only validation is unavailable in this database context.</div>
     {% elif restricted_error %}
@@ -75,7 +75,7 @@
 <div class="card mt-3">
     <h2 class="card-header">Confirmation Summary</h2>
     <div class="card-body">
-        <p class="text-muted">Snapshot of the last successful preview. Review the values and confirm. Changes require a fresh preview. Creation is not enabled in this increment.</p>
+        <p class="text-muted">Snapshot of the last successful preview. Review the values and confirm. Changes require a fresh preview. {% if experimental_creation %}Test-only creation requires a new CIDR in the selected VRF.{% else %}Creation is not enabled.{% endif %}</p>
         <div class="table-responsive">
             <table class="table table-sm">
                 <tbody>
@@ -101,10 +101,11 @@
                     <input type="checkbox" class="form-check-input" id="docflow_acknowledge_warnings" name="_acknowledge_warnings" value="1" autocomplete="off">
                     <label class="form-check-label" for="docflow_acknowledge_warnings">I acknowledge the warnings in this preview.</label>
                 </div>
-                <small class="text-muted">Acknowledgement is checked by the server. No objects will be created.</small>
+                <small class="text-muted">Acknowledgement is checked by the server.</small>
             </div>
         {% endif %}
         <button type="submit" name="_confirm_preview" value="1" class="btn btn-primary" formnovalidate>Validate Confirmation</button>
+        {% if experimental_creation %}<button type="submit" name="_create_prefix" value="1" class="btn btn-success" formnovalidate>Create Prefix (Experimental)</button>{% endif %}
     </div>
 </div>
 {% endif %}
