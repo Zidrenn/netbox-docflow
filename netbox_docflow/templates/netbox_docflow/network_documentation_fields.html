@@ -2,7 +2,7 @@
 {% csrf_token %}
 {% if checked %}
     {% if preview_valid %}
-        <div class="alert alert-success" role="status">Validation passed for {{ canonical_prefix }}. No objects created. Confirmation and execution are not yet enabled.</div>
+        <div class="alert alert-success" role="status">Validation passed for {{ canonical_prefix }}.{% if prefix_warnings %} Review the warnings below.{% endif %} No objects created. Confirmation and execution are not yet enabled.</div>
     {% elif preview_unavailable %}
         <div class="alert alert-warning">Read-only validation is unavailable in this database context.</div>
     {% elif restricted_error %}
@@ -18,6 +18,16 @@
             <h2 class="card-header">Prefix</h2>
             <div class="card-body">
                 {% render_field form.prefix %}
+                {% for warning in prefix_warnings %}
+                    <div class="alert alert-warning py-2" role="status">
+                        <i class="mdi mdi-alert-outline"></i> {{ warning }}
+                    </div>
+                {% endfor %}
+                {% for information in prefix_information %}
+                    <div class="alert alert-info py-2" role="status">
+                        <i class="mdi mdi-information-outline"></i> {{ information }}
+                    </div>
+                {% endfor %}
                 {% render_field form.status %}
                 {% render_field form.role %}
                 {% render_field form.description %}
