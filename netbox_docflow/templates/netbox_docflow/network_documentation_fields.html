@@ -2,7 +2,7 @@
 {% csrf_token %}
 {% if checked %}
     {% if preview_valid %}
-        <div class="alert alert-success" role="status">Validation passed for {{ canonical_prefix }}.{% if prefix_warnings %} Review the warnings below.{% endif %} No objects created. Confirmation and execution are not yet enabled.</div>
+        <div class="alert alert-success" role="status">Validation passed for {{ canonical_prefix }}.{% if prefix_warnings %} Review the warnings below.{% endif %} No objects created. Review the validated snapshot below. Creation is not yet enabled.</div>
     {% elif preview_unavailable %}
         <div class="alert alert-warning">Read-only validation is unavailable in this database context.</div>
     {% elif restricted_error %}
@@ -70,3 +70,38 @@
         {% render_field form.changelog_message %}
     </div>
 </div>
+
+{% if preview_valid %}
+<div class="card mt-3">
+    <h2 class="card-header">Confirmation Summary</h2>
+    <div class="card-body">
+        <p class="text-muted">Snapshot of the last successful preview. Run Preview again after editing any field. Creation is not enabled in this increment.</p>
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <tbody>
+                {% for label, value in confirmation_rows %}
+                    <tr><th scope="row">{{ label }}</th><td class="text-break" style="white-space: pre-wrap;">{{ value }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if form.custom_fields %}
+            <p class="text-muted">Review custom field values in the form above. They are not included in this summary yet.</p>
+        {% endif %}
+        {% if prefix_warnings %}
+            <div class="alert alert-warning">
+                <strong>Warnings requiring acknowledgement</strong>
+                <ul class="mb-2">
+                    {% for warning in prefix_warnings %}<li>{{ warning }}</li>{% endfor %}
+                </ul>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="docflow_acknowledge_warnings" autocomplete="off">
+                    <label class="form-check-label" for="docflow_acknowledge_warnings">I acknowledge the warnings in this preview.</label>
+                </div>
+                <small class="text-muted">Preview only. This acknowledgement is not stored or used to authorize creation.</small>
+            </div>
+        {% endif %}
+        <button type="button" class="btn btn-primary" disabled>Confirm &amp; Create</button>
+    </div>
+</div>
+{% endif %}
