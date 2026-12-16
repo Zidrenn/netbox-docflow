@@ -59,7 +59,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         creating_group = submitted is not None and self.fields["create_group"].widget.value_from_datadict(submitted, {}, "create_group")
         if creating_group and not self.fields["create_group"].disabled:
             self.fields["vlan_group"].disabled = True
-            self.group_form = build_group_form(user, submitted, scope_type_id, scope_id, validate)
+            self.group_form = build_group_form(user, submitted, scope_type_id, permitted_scope, validate)
         raw_group = submitted.get("vlan_group") if submitted is not None else None
         try:
             selected_group = self.fields["vlan_group"].clean(raw_group) if self.group_form is None else None
@@ -228,12 +228,20 @@ def build_group_form(user, submitted, scope_type_id, scope_id, validate):
     data = submitted.copy()
     for name in ("scope_type", "scope"):
         data.pop("new_group-" + name, None)
+    scope_id = permitted_scope.pk if permitted_scope is not None else None
     if scope_type_id:
         data["new_group-scope_type"] = str(scope_type_id)
         data["new_group-scope"] = str(scope_id)
+    instance = VLANGroup(scope=permitted_scope)
     initial = {"scope_type": scope_type_id, "scope": scope_id}
-    form = VLANGroupForm(data=data if validate else None, prefix="new_group", initial=initial)
+    form = VLANGroupForm(data=data if validate else None, prefix="new_group", initial=initial, instance=instance)
     restrict_form_fields(form, user)
+    # Native initialization may clear scope when its type differs from the instance.
+    # Restore the already permission-checked inherited object explicitly.
+    form.initial.update(initial)
+    if permitted_scope is not None:
+        form.fields["scope"].queryset = type(permitted_scope).objects.restrict(user, "view").filter(pk=scope_id)
+    form.fields["scope"].disabled = True
     for name, field in form.fields.items():
         if name in ("scope_type", "scope"):
             field.disabled = True
