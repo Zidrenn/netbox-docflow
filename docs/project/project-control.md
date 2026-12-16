@@ -59,3 +59,7 @@ Project Control accepted predecessor closure at PC-CHECKPOINT-017 (PR #21, `273f
 ## Network Documentation — PC-CHECKPOINT-020 (2026-12-14)
 
 Predecessor closure recognized by maintainer; PR #22 integrated at a6913b3f870a64cca4751004b6e2d844428447ec. Network Documentation implementation authorized; Issue #23 and dedicated branch initialized. DEC-011 consolidated disposition approved ("concordo"); revised plan and reusable handover protocol implemented on activity branch, pending integration. Native-only initial permissions; no unrelated feature, CI implementation or release authorization. See [execution record](../execution/network-documentation.md).
+
+## Network Documentation — transition requested (2026-12-16)
+
+Maintainer requested session transition following successful core functional scenarios and approved focused branches/PRs, issue-driven management, documentation consolidation and alternating feature/UI refinement. Existing version scheme retained; no alpha stage requested. See ND-CP-037. Formal governance reconciliation and remaining merge gates require Project Control disposition; no new PC acceptance, release or completed issue implied.
