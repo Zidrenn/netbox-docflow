@@ -3,7 +3,7 @@
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import router, transaction
 from ipam.forms import PrefixForm
-from ipam.models import Prefix, VLAN
+from ipam.models import Prefix, VLAN, VLANGroup
 
 from .forms import NetworkDocumentationPreviewForm
 
@@ -37,6 +37,18 @@ def save_validated_prefix(form, user):
                 raise PermissionDenied("VLAN creation is not permitted.")
             if router.db_for_write(VLAN) != using:
                 raise ValidationError("Combined creation requires a shared database.")
+            if form.cleaned_data.get("create_group"):
+                group_form = form.group_form
+                if not user.has_perm("ipam.add_vlangroup") or group_form is None or not group_form.is_valid():
+                    raise PermissionDenied("VLAN Group creation is not permitted.")
+                if router.db_for_write(VLANGroup) != using:
+                    raise ValidationError("Combined creation requires a shared database.")
+                group_form.instance._changelog_message = group_form.cleaned_data.get("changelog_message", "")
+                group = group_form.save()
+                if not VLANGroup.objects.using(using).restrict(user, "add").filter(pk=group.pk).exists():
+                    raise PermissionDenied("VLAN Group creation is not permitted.")
+                vlan_form.instance.group = group
+                vlan_form.instance.full_clean()
             vlan_form.instance._changelog_message = vlan_form.cleaned_data.get("changelog_message", "")
             vlan = vlan_form.save()
             if not VLAN.objects.using(using).restrict(user, "add").filter(pk=vlan.pk).exists():
