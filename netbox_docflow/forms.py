@@ -1,7 +1,7 @@
 """Native prefix fields for a non-persistent input preview."""
 
 from django import forms
-from ipam.forms import PrefixForm, VLANForm
+from ipam.forms import PrefixForm, VLANForm, VLANGroupForm
 from ipam.models import VLAN, VLANGroup
 from utilities.forms import restrict_form_fields
 from utilities.forms.fields import DynamicModelChoiceField
@@ -12,6 +12,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
     """Reuse NetBox fields without offering any persistence path."""
 
     vlan_group = forms.ModelChoiceField(queryset=VLANGroup.objects.none(), required=False, label="VLAN Group")
+    create_group = forms.BooleanField(required=False, label="Create new VLAN Group")
     create_vlan = forms.BooleanField(required=False, label="Create new VLAN")
     vlan_vid = DynamicModelChoiceField(queryset=VLAN.objects.none(), required=False, label="VLAN ID", context={"description": "description"})
 
@@ -52,9 +53,16 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         else:
             self.fields["vlan_group"].queryset = self.fields["vlan_group"].queryset.none()
 
+        permitted_scope = locals().get("permitted_scope")
+        self.group_form = None
+        self.fields["create_group"].disabled = not user.has_perm("ipam.add_vlangroup") or not user.has_perm("ipam.add_vlan") or self.invalid_scope_type or bool(scope_type_id) != bool(scope_id) or (bool(scope_type_id) and permitted_scope is None)
+        creating_group = submitted is not None and self.fields["create_group"].widget.value_from_datadict(submitted, {}, "create_group")
+        if creating_group and not self.fields["create_group"].disabled:
+            self.fields["vlan_group"].disabled = True
+            self.group_form = build_group_form(user, submitted, scope_type_id, scope_id, validate)
         raw_group = submitted.get("vlan_group") if submitted is not None else None
         try:
-            selected_group = self.fields["vlan_group"].clean(raw_group)
+            selected_group = self.fields["vlan_group"].clean(raw_group) if self.group_form is None else None
         except (forms.ValidationError, ValueError, TypeError):
             selected_group = None
         vlan_field = self.fields["vlan_vid"]
@@ -78,7 +86,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
 
         # Use a non-writing POST for scope refresh instead of putting inputs
         # (including custom fields) in the URL.
-        for name in ("scope_type", "scope", "vlan_group", "create_vlan"):
+        for name in ("scope_type", "scope", "vlan_group", "create_vlan", "create_group"):
             widget = self.fields[name].widget
             widget.attrs.pop("hx-get", None)
             widget.attrs.update({
@@ -89,9 +97,13 @@ class NetworkDocumentationPreviewForm(PrefixForm):
             })
 
         self.vlan_form = None
-        self.fields["create_vlan"].disabled = not user.has_perm("ipam.add_vlan") or selected_group is None
+        self.fields["create_vlan"].disabled = not user.has_perm("ipam.add_vlan") or (selected_group is None and self.group_form is None)
         creating_vlan = submitted is not None and self.fields["create_vlan"].widget.value_from_datadict(submitted, {}, "create_vlan")
-        if creating_vlan and not self.fields["create_vlan"].disabled:
+        if self.group_form is not None:
+            self.fields["create_vlan"].disabled = True
+            self.initial["create_vlan"] = True
+            creating_vlan = True
+        if creating_vlan and (not self.fields["create_vlan"].disabled or self.group_form is not None):
             self.fields["vlan_vid"].disabled = True
             self.vlan_form = build_vlan_form(user, submitted, selected_group, validate)
         if submitted is not None and not validate:
@@ -128,7 +140,20 @@ class NetworkDocumentationPreviewForm(PrefixForm):
             self.add_error("scope_type", "Select a valid scope type.")
         group = self.cleaned_data.get("vlan_group")
         vlan = self.cleaned_data.get("vlan_vid")
-        if self.data.get("create_vlan") and not self.cleaned_data.get("create_vlan"):
+        if self.data.get("create_group") and not self.cleaned_data.get("create_group"):
+            self.add_error("create_group", "New VLAN Group creation is not permitted in this scope.")
+        elif self.cleaned_data.get("create_group"):
+            if self.data.get("vlan_group") or self.data.get("vlan_vid"):
+                self.add_error("create_group", "Choose either a new group or an existing group.")
+            elif self.group_form is None or not self.group_form.is_valid():
+                self.add_error("create_group", "Review the new VLAN Group fields.")
+            elif self.group_form.instance.scope_type_id != getattr(self.cleaned_data.get("scope_type"), "pk", None) or self.group_form.instance.scope_id != getattr(self.cleaned_data.get("scope"), "pk", None):
+                self.add_error("create_group", "New group must match the exact Prefix scope.")
+            elif self.vlan_form is None or not self.vlan_form.is_valid():
+                self.add_error("create_group", "Review the new VLAN fields.")
+            elif not any(self.vlan_form.instance.vid in r for r in self.group_form.instance.vid_ranges):
+                self.add_error("create_group", "VLAN ID must be within the new group ranges.")
+        elif self.data.get("create_vlan") and not self.cleaned_data.get("create_vlan"):
             self.add_error("create_vlan", "Select an eligible VLAN Group and ensure VLAN add permission.")
         elif self.cleaned_data.get("create_vlan"):
             if self.data.get("vlan_vid"):
@@ -157,14 +182,14 @@ class NetworkDocumentationPreviewForm(PrefixForm):
 
 def build_vlan_form(user, submitted, group, validate):
     """Use a separate native VLAN form with independent values and custom fields."""
-    initial = {"group": group.pk, "site": None}
+    initial = {"group": group.pk if group else None, "site": None}
     # Suggest shared native attributes only on first opening, never overwrite edits.
     opened = "new_vlan-vid" not in submitted
     if opened:
         initial.update({name: submitted.get(name) or None for name in ("role", "tenant_group", "tenant")})
     form = VLANForm(data=submitted if validate else None, prefix="new_vlan", initial=initial)
     restrict_form_fields(form, user)
-    form.fields["group"].queryset = VLANGroup.objects.restrict(user, "view").filter(pk=group.pk)
+    form.fields["group"].queryset = VLANGroup.objects.restrict(user, "view").filter(pk=group.pk) if group else VLANGroup.objects.none()
     form.fields["group"].disabled = True
     form.fields["site"].disabled = True
     for name, field in form.fields.items():
@@ -195,4 +220,39 @@ def build_vlan_form(user, submitted, group, validate):
     if opened:
         status = submitted.get("status")
         form.initial["status"] = status if form.fields["status"].valid_value(status) else ""
+    return form
+
+
+def build_group_form(user, submitted, scope_type_id, scope_id, validate):
+    """Native group form; scope is inherited, never accepted from child inputs."""
+    data = submitted.copy()
+    for name in ("scope_type", "scope"):
+        data.pop("new_group-" + name, None)
+    if scope_type_id:
+        data["new_group-scope_type"] = str(scope_type_id)
+        data["new_group-scope"] = str(scope_id)
+    initial = {"scope_type": scope_type_id, "scope": scope_id}
+    form = VLANGroupForm(data=data if validate else None, prefix="new_group", initial=initial)
+    restrict_form_fields(form, user)
+    for name, field in form.fields.items():
+        if name in ("scope_type", "scope"):
+            field.disabled = True
+            continue
+        if hasattr(field, "queryset") and not hasattr(field.queryset, "restrict"):
+            field.queryset = field.queryset.none()
+        if hasattr(field, "quick_add"):
+            field.quick_add = False
+        if hasattr(field.widget, "quick_add_context"):
+            field.widget.quick_add_context = None
+        if not validate and not field.disabled:
+            key = form.add_prefix(name)
+            if key not in data:
+                continue
+            value = field.widget.value_from_datadict(data, {}, key)
+            if hasattr(field, "queryset"):
+                try:
+                    value = field.prepare_value(field.clean(value))
+                except (forms.ValidationError, ValueError, TypeError):
+                    value = None
+            form.initial[name] = value
     return form
