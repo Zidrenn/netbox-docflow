@@ -37,18 +37,23 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
     def post(self, request, *args, **kwargs):
         submitted = request.POST
         refresh = submitted.get("_refresh_vlan")
-        if refresh in ("scope_type", "scope", "vlan_group", "create_vlan"):
+        if refresh in ("scope_type", "scope", "vlan_group", "create_vlan", "create_group"):
             if request.headers.get("HX-Target") != "form_fields":
                 raise PermissionDenied("Invalid field refresh.")
             submitted = submitted.copy()
             for key in ("_preview", "_confirm_preview", "_create_prefix", "_review_token", "_acknowledge_warnings", "vlan_vid"):
                 submitted.pop(key, None)
-            if refresh in ("scope_type", "scope", "vlan_group"):
+            if refresh in ("scope_type", "scope", "vlan_group", "create_group"):
+                if refresh != "create_group":
+                    submitted.pop("create_group", None)
+                for key in list(submitted):
+                    if key.startswith("new_group-"):
+                        submitted.pop(key, None)
                 submitted.pop("create_vlan", None)
                 for key in list(submitted):
                     if key.startswith("new_vlan-"):
                         submitted.pop(key, None)
-            if refresh in ("scope_type", "scope"):
+            if refresh in ("scope_type", "scope", "create_group"):
                 submitted.pop("vlan_group", None)
             if refresh == "scope_type":
                 submitted.pop("scope", None)
@@ -161,6 +166,15 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 (str(field.label), "—" if value is None or value == "" else str(value))
                             )
 
+                        if form.group_form is not None:
+                            context["confirmation_rows"].append(("VLAN Group action", "Create new VLAN Group"))
+                            for name, field in form.group_form.fields.items():
+                                if name in ("scope_type", "scope") or field.widget.is_hidden or not field.label or name not in form.group_form.cleaned_data:
+                                    continue
+                                value = form.group_form.cleaned_data[name]
+                                if hasattr(value, "all"):
+                                    value = ", ".join(str(item) for item in value)
+                                context["confirmation_rows"].append((f"VLAN Group — {field.label}", str(value) if value is not None else "—"))
                         if form.vlan_form is not None:
                             context["confirmation_rows"].append(("VLAN action", "Create new VLAN"))
                             for name, field in form.vlan_form.fields.items():
@@ -184,6 +198,8 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             "rows": context["confirmation_rows"],
                             "custom": candidate.custom_field_data,
                             "vlan_id": candidate.vlan_id,
+                            "new_group_custom": form.group_form.instance.custom_field_data if form.group_form is not None else None,
+                            "new_group_fields": sorted(form.group_form.fields) if form.group_form is not None else [],
                             "new_vlan_custom": form.vlan_form.instance.custom_field_data if form.vlan_form is not None else None,
                             "new_vlan_fields": sorted(form.vlan_form.fields) if form.vlan_form is not None else [],
                             "warnings": warnings,
