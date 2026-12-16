@@ -1,7 +1,7 @@
 """Native prefix fields for a non-persistent input preview."""
 
 from django import forms
-from ipam.forms import PrefixForm
+from ipam.forms import PrefixForm, VLANForm
 from ipam.models import VLAN, VLANGroup
 from utilities.forms import restrict_form_fields
 from utilities.forms.fields import DynamicModelChoiceField
@@ -12,6 +12,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
     """Reuse NetBox fields without offering any persistence path."""
 
     vlan_group = forms.ModelChoiceField(queryset=VLANGroup.objects.none(), required=False, label="VLAN Group")
+    create_vlan = forms.BooleanField(required=False, label="Create new VLAN")
     vlan_vid = DynamicModelChoiceField(queryset=VLAN.objects.none(), required=False, label="VLAN ID", context={"description": "description"})
 
     def __init__(self, *, user, submitted=None, validate=False):
@@ -77,7 +78,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
 
         # Use a non-writing POST for scope refresh instead of putting inputs
         # (including custom fields) in the URL.
-        for name in ("scope_type", "scope", "vlan_group"):
+        for name in ("scope_type", "scope", "vlan_group", "create_vlan"):
             widget = self.fields[name].widget
             widget.attrs.pop("hx-get", None)
             widget.attrs.update({
@@ -87,6 +88,12 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                 "hx-sync": "closest form:replace",
             })
 
+        self.vlan_form = None
+        self.fields["create_vlan"].disabled = not user.has_perm("ipam.add_vlan") or selected_group is None
+        creating_vlan = submitted is not None and self.fields["create_vlan"].widget.value_from_datadict(submitted, {}, "create_vlan")
+        if creating_vlan and not self.fields["create_vlan"].disabled:
+            self.fields["vlan_vid"].disabled = True
+            self.vlan_form = build_vlan_form(user, submitted, selected_group, validate)
         if submitted is not None and not validate:
             for name, field in self.fields.items():
                 if name == "scope_type" or field.disabled or name not in submitted and not isinstance(field, forms.BooleanField):
@@ -121,7 +128,16 @@ class NetworkDocumentationPreviewForm(PrefixForm):
             self.add_error("scope_type", "Select a valid scope type.")
         group = self.cleaned_data.get("vlan_group")
         vlan = self.cleaned_data.get("vlan_vid")
-        if bool(group) != (vlan is not None):
+        if self.data.get("create_vlan") and not self.cleaned_data.get("create_vlan"):
+            self.add_error("create_vlan", "Select an eligible VLAN Group and ensure VLAN add permission.")
+        elif self.cleaned_data.get("create_vlan"):
+            if self.data.get("vlan_vid"):
+                self.add_error("vlan_vid", "Choose either an existing VLAN or a new VLAN.")
+            if not group or self.vlan_form is None or not self.vlan_form.is_valid():
+                self.add_error("create_vlan", "Review the new VLAN fields.")
+            elif group.scope_type_id != getattr(self.cleaned_data.get("scope_type"), "pk", None) or group.scope_id != getattr(self.cleaned_data.get("scope"), "pk", None):
+                self.add_error("vlan_group", "Select a VLAN Group matching the exact Prefix scope.")
+        elif bool(group) != (vlan is not None):
             self.add_error("vlan_vid", "Select an explicit VLAN Group and select a VLAN ID, or leave both empty.")
         elif group and vlan is not None:
             scope = self.cleaned_data.get("scope")
@@ -137,3 +153,46 @@ class NetworkDocumentationPreviewForm(PrefixForm):
 
     def save(self, *args, **kwargs):
         raise NotImplementedError("This interface cannot persist objects.")
+
+
+def build_vlan_form(user, submitted, group, validate):
+    """Use a separate native VLAN form with independent values and custom fields."""
+    initial = {"group": group.pk, "site": None}
+    # Suggest shared native attributes only on first opening, never overwrite edits.
+    opened = "new_vlan-vid" not in submitted
+    if opened:
+        initial.update({name: submitted.get(name) or None for name in ("role", "tenant_group", "tenant")})
+    form = VLANForm(data=submitted if validate else None, prefix="new_vlan", initial=initial)
+    restrict_form_fields(form, user)
+    form.fields["group"].queryset = VLANGroup.objects.restrict(user, "view").filter(pk=group.pk)
+    form.fields["group"].disabled = True
+    form.fields["site"].disabled = True
+    for name, field in form.fields.items():
+        if hasattr(field, "queryset") and not hasattr(field.queryset, "restrict"):
+            field.queryset = field.queryset.none()
+        if hasattr(field, "quick_add"):
+            field.quick_add = False
+        if hasattr(field.widget, "quick_add_context"):
+            field.widget.quick_add_context = None
+        if name in ("group", "site"):
+            continue
+        if not validate:
+            key = form.add_prefix(name)
+            if field.disabled:
+                continue
+            if key in submitted or not opened and isinstance(field, forms.BooleanField):
+                value = field.widget.value_from_datadict(submitted, {}, key)
+            elif opened and name in initial:
+                value = initial[name]
+            else:
+                continue
+            if hasattr(field, "queryset"):
+                try:
+                    value = field.prepare_value(field.clean(value))
+                except (forms.ValidationError, ValueError, TypeError):
+                    value = None
+            form.initial[name] = value
+    if opened:
+        status = submitted.get("status")
+        form.initial["status"] = status if form.fields["status"].valid_value(status) else ""
+    return form
