@@ -223,7 +223,7 @@ def build_vlan_form(user, submitted, group, validate):
     return form
 
 
-def build_group_form(user, submitted, scope_type_id, scope_id, validate):
+def build_group_form(user, submitted, scope_type_id, permitted_scope, validate):
     """Native group form; scope is inherited, never accepted from child inputs."""
     data = submitted.copy()
     for name in ("scope_type", "scope"):
