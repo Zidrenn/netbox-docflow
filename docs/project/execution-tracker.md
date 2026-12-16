@@ -103,3 +103,7 @@ TFD-001–006 assessed and implementation plan/ND-AC-001–007 approved by maint
 ## Network Documentation — PC-CHECKPOINT-020
 
 In progress, Issue #23. Predecessor closure recognized by maintainer. DEC-011 formalization and plan revision approved; see current Global Execution Plan. ND-AC-001–007 pending functional evidence. Existing Issues #5–9 remain open. See [execution record](../execution/network-documentation.md).
+
+## Network Documentation — functional baseline transition (2026-12-16)
+
+Issue #23 remains in progress; ND-CP-037 records successful core creation/reuse scenarios and the maintainer-approved direction for governance simplification. Mandatory validation and integration remain pending; draft PR is not merge-ready. Preserve Issues #5–9, all acceptance criteria and deferred obligations. See [execution record](../execution/network-documentation.md). No successor authorization or release.
