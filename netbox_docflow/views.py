@@ -3,8 +3,10 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from django.db import connection, transaction
-from django.core.exceptions import PermissionDenied
+from django.db import connection, transaction, IntegrityError
+from django.core.exceptions import PermissionDenied, ValidationError
+from core.signals import clear_events
+from utilities.exceptions import AbortRequest, PermissionsViolation
 from django.core.serializers.json import DjangoJSONEncoder
 from ipam.models import Prefix
 from django.views.generic import TemplateView
@@ -35,12 +37,17 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
     def post(self, request, *args, **kwargs):
         submitted = request.POST
         refresh = submitted.get("_refresh_vlan")
-        if refresh in ("scope_type", "scope", "vlan_group"):
+        if refresh in ("scope_type", "scope", "vlan_group", "create_vlan"):
             if request.headers.get("HX-Target") != "form_fields":
                 raise PermissionDenied("Invalid field refresh.")
             submitted = submitted.copy()
             for key in ("_preview", "_confirm_preview", "_create_prefix", "_review_token", "_acknowledge_warnings", "vlan_vid"):
                 submitted.pop(key, None)
+            if refresh in ("scope_type", "scope", "vlan_group"):
+                submitted.pop("create_vlan", None)
+                for key in list(submitted):
+                    if key.startswith("new_vlan-"):
+                        submitted.pop(key, None)
             if refresh in ("scope_type", "scope"):
                 submitted.pop("vlan_group", None)
             if refresh == "scope_type":
@@ -154,6 +161,16 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 (str(field.label), "—" if value is None or value == "" else str(value))
                             )
 
+                        if form.vlan_form is not None:
+                            context["confirmation_rows"].append(("VLAN action", "Create new VLAN"))
+                            for name, field in form.vlan_form.fields.items():
+                                if name in ("group", "site") or field.widget.is_hidden or name not in form.vlan_form.cleaned_data:
+                                    continue
+                                value = form.vlan_form.cleaned_data[name]
+                                if hasattr(value, "all"):
+                                    value = ", ".join(str(item) for item in value)
+                                context["confirmation_rows"].append((f"VLAN — {field.label}", "—" if value is None or value == "" else str(value)))
+
                         # Bind the review to submitted inputs and validated state.
                         # The signed token contains only a digest, not form data.
                         controls = {"csrfmiddlewaretoken", "_preview", "_confirm_preview",
@@ -167,6 +184,8 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             "rows": context["confirmation_rows"],
                             "custom": candidate.custom_field_data,
                             "vlan_id": candidate.vlan_id,
+                            "new_vlan_custom": form.vlan_form.instance.custom_field_data if form.vlan_form is not None else None,
+                            "new_vlan_fields": sorted(form.vlan_form.fields) if form.vlan_form is not None else [],
                             "warnings": warnings,
                             "information": information,
                             "fields": sorted(form.fields),
@@ -185,9 +204,14 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                     context["confirmation_error"] = "Acknowledge the warnings before confirming."
                                 else:
                                     if creating:
-                                        obj = save_validated_prefix(form, request.user)
-                                        messages.success(request, "Prefix created: " + str(obj.prefix))
-                                        return redirect(obj.get_absolute_url())
+                                        try:
+                                            obj = save_validated_prefix(form, request.user)
+                                        except (ValidationError, IntegrityError, PermissionDenied, AbortRequest, PermissionsViolation):
+                                            clear_events.send(sender=self)
+                                            context["confirmation_error"] = "Creation failed. No objects were saved by this operation. Review the current data and permissions."
+                                        else:
+                                            messages.success(request, "Prefix created: " + str(obj.prefix))
+                                            return redirect(obj.get_absolute_url())
                                     else:
                                         context["confirmation_checked"] = True
                                 context["review_token"] = request.POST["_review_token"]
