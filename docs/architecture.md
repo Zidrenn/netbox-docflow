@@ -94,6 +94,22 @@ NetBox or Python version within the corresponding ranges.
 - Avoid plugin-owned IPAM models, permission models, and speculative frameworks in the initial scope.
 - Use native selection endpoints where authorization requirements are satisfied.
 
+## Network Documentation presentation
+
+- Use selective HTMX updates for dependent form regions.
+- Preserve unaffected fields, collapsible sections, and viewport position.
+- Use HTMX POST requests for intermediate preview operations without
+  changing browser navigation history.
+- Present the editable form and Confirmation Summary as separate
+  visual states within the same page.
+- Preserve submitted values when returning from the summary to editing.
+- Discard the displayed review token when returning to editing.
+- Keep presentation values separate from the signed review snapshot.
+- Submit final creation through a conventional POST request.
+- Preserve server-side authorization, validation, and confirmation
+  requirements independently of client-side controls.
+- Do not introduce persistent storage solely for presentation state.
+
 ## Authorization and persistence
 
 - Enforce native object permissions and constraints on the server.

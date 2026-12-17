@@ -63,6 +63,20 @@
 - Display VLAN descriptions beneath their names.
 - Preserve native VLAN Group defaults, including VID ranges.
 - Maintain viewport stability during form updates.
+- Use responsive cards and vertically aligned field labels.
+- Keep optional Prefix Custom Fields and Additional Information
+  collapsible, preserving their state during preview and editing.
+- Automatically expand sections containing required fields or
+  validation errors.
+- Keep new VLAN and VLAN Group fields visible while creation is selected.
+- Navigate to the first visible invalid field after failed validation.
+- Present successful previews in a separate Confirmation Summary view.
+- Group confirmation values by object and functional context.
+- Clearly identify new objects and their intended associations.
+- Display informational messages and warnings in the summary.
+- Disable the creation action until applicable warnings are acknowledged.
+- Allow users to return to editing without losing entered values.
+- Reset the workflow and viewport on browser reload after preview.
 - Clearly communicate validation outcomes and subsequent actions.
 - Identify all created and reused objects in operation feedback.
 - Follow the feedback classification defined in [product.md](product.md).
@@ -71,7 +85,9 @@
 
 - Require applicable native permissions for preview and execution.
 - Provide a preview without persistent side effects.
-- Require explicit creation confirmation.
+- Require explicit creation confirmation through the Create Objects action.
+- Do not require a separate confirmation-validation action in the UI.
+- Preserve mandatory server-side revalidation before creation.
 - Bind confirmation to validated inputs, user identity, and session.
 - Invalidate confirmation when relevant inputs or validation results change.
 - Require fresh acknowledgement of current warnings.
