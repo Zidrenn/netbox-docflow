@@ -38,7 +38,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
         submitted = request.POST
         refresh = submitted.get("_refresh_vlan")
         if refresh in ("scope_type", "scope", "vlan_group", "create_vlan", "create_group"):
-            if request.headers.get("HX-Target") != "form_fields":
+            if request.headers.get("HX-Target") != "docflow_vlan_fields":
                 raise PermissionDenied("Invalid field refresh.")
             submitted = submitted.copy()
             for key in ("_preview", "_confirm_preview", "_create_prefix", "_review_token", "_acknowledge_warnings", "vlan_vid"):
@@ -57,8 +57,9 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                 submitted.pop("vlan_group", None)
             if refresh == "scope_type":
                 submitted.pop("scope", None)
-            return render(request, "netbox_docflow/network_documentation_fields.html", {
+            return render(request, "netbox_docflow/network_documentation_refresh.html", {
                 "form": NetworkDocumentationPreviewForm(user=request.user, submitted=submitted),
+                "refresh_scope": refresh == "scope_type",
             })
         creating = "_create_prefix" in request.POST
         if creating and request.headers.get("HX-Target"):

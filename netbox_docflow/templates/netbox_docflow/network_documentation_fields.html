@@ -1,5 +1,6 @@
 {% load form_helpers %}
 {% csrf_token %}
+<div id="docflow_validation">
 {% if checked %}
     {% if preview_valid %}
         <div class="alert alert-success" role="status">Validation passed for {{ canonical_prefix }}.{% if prefix_warnings %} Review the warnings below.{% endif %} No objects created. Review the validated snapshot below. </div>
@@ -12,13 +13,15 @@
         {% render_errors form %}
     {% endif %}
 {% endif %}
+</div>
 <div class="row g-3">
     <div class="col-12 col-xl-6">
         <div class="card">
             <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-lan text-primary" aria-hidden="true"></i>Prefix</h2>
             <div class="card-body">
                 {% render_field form.prefix %}
-                {% for warning in prefix_warnings %}
+                <div id="docflow_prefix_feedback">
+{% for warning in prefix_warnings %}
                     <div class="alert alert-warning py-2" role="status">
                         <i class="mdi mdi-alert-outline"></i> {{ warning }}
                     </div>
@@ -28,6 +31,8 @@
                         <i class="mdi mdi-information-outline"></i> {{ information }}
                     </div>
                 {% endfor %}
+</div>
+
                 <div class="row gx-3">
                     <div class="col-12 col-md-6">
                         {% render_field form.status %}
@@ -55,7 +60,10 @@
             <div class="card-body">
                 {% render_field form.vrf %}
                 {% render_field form.scope_type %}
-                {% render_field form.scope %}
+                <div id="docflow_scope">
+{% render_field form.scope %}
+</div>
+
             </div>
         </div>
         <div class="card">
@@ -73,80 +81,10 @@
         </div>
     </div>
 </div>
-<div class="card mt-3">
-    <h2 class="card-header d-flex align-items-center gap-2">
-        <i class="mdi mdi-layers-outline text-primary" aria-hidden="true"></i>
-        VLAN Assignment
-    </h2>
-    <div class="card-body">
-        <p class="text-muted">Optional. Reuse existing VLAN resources or create new ones. Leave empty for no VLAN.</p>
-        <div class="row gx-3">
-            <div class="col-12 col-lg-6">
-                {% render_field form.vlan_group %}
-                {% render_field form.create_group %}
-            </div>
-            <div class="col-12 col-lg-6">
-                {% render_field form.vlan_vid %}
-                {% render_field form.create_vlan %}
-            </div>
-        </div>
-    </div>
+<div id="docflow_vlan_fields">
+{% include 'netbox_docflow/network_documentation_vlan.html' %}
 </div>
 
-{% if form.group_form %}
-<div class="card mt-3">
-    <h2 class="card-header d-flex align-items-center gap-2">
-        <i class="mdi mdi-layers-plus text-primary" aria-hidden="true"></i>
-        New VLAN Group
-    </h2>
-    <div class="card-body">
-        <p class="text-muted">Scope inherited from the Prefix. A new VLAN will be created in this group.</p>
-        {% if not restricted_error and checked %}
-            {% render_errors form.group_form %}
-        {% endif %}
-        <div class="row gx-3">
-            {% for field in form.group_form.visible_fields %}
-                {% if field.name != "scope_type" and field.name != "scope" %}
-                    <div class="col-12 {% if field.name != 'comments' %}col-lg-6{% endif %}">
-                        {% render_field field %}
-                    </div>
-                {% endif %}
-            {% endfor %}
-        </div>
-        {% for field in form.group_form.hidden_fields %}
-            {{ field }}
-        {% endfor %}
-    </div>
-</div>
-{% endif %}
-
-{% if form.vlan_form %}
-<div class="card mt-3">
-    <h2 class="card-header d-flex align-items-center gap-2">
-        <i class="mdi mdi-lan text-primary" aria-hidden="true"></i>
-        New VLAN
-    </h2>
-    <div class="card-body">
-        <p class="text-muted">The selected VLAN Group will be used. Review all VLAN attributes independently.</p>
-        {% if not restricted_error and checked %}
-            {% render_errors form.vlan_form %}
-        {% endif %}
-        <div class="row gx-3">
-            {% for field in form.vlan_form.visible_fields %}
-                {% if field.name != "group" and field.name != "site" %}
-                    <div class="col-12 {% if field.name != 'comments' %}col-lg-6{% endif %}">
-                        {% render_field field %}
-                    </div>
-                {% endif %}
-            {% endfor %}
-        </div>
-
-        {% for field in form.vlan_form.hidden_fields %}
-            {{ field }}
-        {% endfor %}
-    </div>
-</div>
-{% endif %}
 
 {% if form.custom_fields %}
 <details class="card mt-3" {% if checked or form.docflow_required_custom_fields %}open{% endif %}>
@@ -171,6 +109,7 @@
     </div>
 </details>
 
+<div id="docflow_review">
 {% if preview_valid %}
 <div class="card mt-3">
     <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-clipboard-check-outline text-primary" aria-hidden="true"></i>Confirmation Summary</h2>
@@ -209,3 +148,4 @@
     </div>
 </div>
 {% endif %}
+</div>

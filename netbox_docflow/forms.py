@@ -91,7 +91,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
             widget.attrs.pop("hx-get", None)
             widget.attrs.update({
                 "hx-post": ".", "hx-include": "#form_fields",
-                "hx-target": "#form_fields", "hx-trigger": "change",
+                "hx-target": "#docflow_vlan_fields", "hx-trigger": "change",
                 "hx-vals": '{"_refresh_vlan": "' + name + '"}',
                 "hx-sync": "closest form:replace",
             })
