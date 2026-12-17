@@ -4,6 +4,33 @@
 {% block title %}Network Documentation{% endblock %}
 
 {% block content %}
+<style>
+    .docflow-form .card-body .row.mb-3 > .col-sm-3 {
+        flex: 0 0 100%;
+        width: 100%;
+        text-align: start !important;
+    }
+
+    .docflow-form .card-body .row.mb-3 > .col-sm-3 > label {
+        padding-top: 0;
+        padding-bottom: 0.375rem;
+    }
+
+    .docflow-form .card-body .row.mb-3 > .col {
+        flex: 0 0 100%;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .docflow-form .card-body .row.mb-3 > .offset-3 {
+        margin-left: 0;
+    }
+
+    .docflow-form .card-body .row > h3.col-9.offset-3 {
+        width: 100%;
+        margin-left: 0;
+    }
+</style>
 <div class="container-fluid py-3">
 
     <div class="d-flex align-items-center gap-3 mb-4">
@@ -19,7 +46,7 @@
 
     <hr class="mb-4">
 
-    <form method="post" class="object-edit w-100 mw-100">
+    <form method="post" class="object-edit docflow-form w-100 mw-100">
         <div id="form_fields">
             {% include 'netbox_docflow/network_documentation_fields.html' %}
         </div>
