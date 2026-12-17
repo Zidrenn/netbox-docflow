@@ -41,8 +41,19 @@
         <div class="card-body">
             {% for object_type, object_name in objects_to_create %}
             <div class="d-flex align-items-center gap-2 py-2">
-                <i class="mdi mdi-plus-circle-outline text-success"
-                   aria-hidden="true"></i>
+                {% if object_type == "VLAN Group" %}
+                    <i class="mdi mdi-folder-plus-outline text-success"
+                       aria-hidden="true"></i>
+                {% elif object_type == "VLAN" %}
+                    <i class="mdi mdi-layers-outline text-success"
+                       aria-hidden="true"></i>
+                {% elif object_type == "Prefix" %}
+                    <i class="mdi mdi-ip-network-outline text-success"
+                       aria-hidden="true"></i>
+                {% else %}
+                    <i class="mdi mdi-plus-circle-outline text-success"
+                       aria-hidden="true"></i>
+                {% endif %}
                 <strong>{{ object_type }}</strong>
                 <span class="text-break">{{ object_name }}</span>
             </div>
@@ -98,7 +109,7 @@
                 class="btn btn-success" formnovalidate>
             <i class="mdi mdi-check me-1"
                aria-hidden="true"></i>
-            Create Prefix
+            Create Objects
         </button>
     </div>
 

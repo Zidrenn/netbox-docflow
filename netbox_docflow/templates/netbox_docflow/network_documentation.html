@@ -66,7 +66,7 @@
 <div class="container-fluid py-3">
 
     <div class="d-flex align-items-center gap-3 mb-4">
-        <i class="mdi mdi-lan display-5 text-primary"
+        <i id="docflow_page_icon" class="mdi mdi-lan display-5 text-primary"
            aria-hidden="true"></i>
         <div>
             <h1 id="docflow_page_title" class="mb-1">Network Documentation</h1>
@@ -184,6 +184,13 @@
             const actions = document.getElementById("docflow_edit_actions");
             const title = document.getElementById("docflow_page_title");
             const description = document.getElementById("docflow_page_description");
+
+            const icon = document.getElementById("docflow_page_icon");
+
+            if (icon) {
+                icon.classList.toggle("mdi-lan", !active);
+                icon.classList.toggle("mdi-clipboard-check-outline", active);
+            }
 
             if (edit) edit.hidden = active;
             if (actions) actions.hidden = active;

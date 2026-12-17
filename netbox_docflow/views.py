@@ -254,6 +254,69 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             str(candidate.prefix),
                         ))
 
+                        # Presentation-only refinements.
+                        for section in context["confirmation_sections"]:
+                            title = section["title"]
+                            display_rows = []
+
+                            for label, value in section["rows"]:
+                                if title == "New VLAN Group":
+                                    if label == "VLAN Group action":
+                                        continue
+                                    label = label.removeprefix("VLAN Group \u2014 ")
+
+                                elif title == "New VLAN":
+                                    if label == "VLAN action":
+                                        continue
+                                    label = label.removeprefix("VLAN \u2014 ")
+
+                                if title in ("New VLAN Group", "New VLAN"):
+                                    if not label or label == "None":
+                                        continue
+
+                                if label == "VLAN (reuse)":
+                                    label = "VLAN"
+
+                                if title == "VLAN Assignment":
+                                    if label == "VLAN Group" and form.group_form is not None:
+                                        value = f'{form.group_form.cleaned_data["name"]} (new)'
+
+                                    if label == "VLAN" and form.vlan_form is not None:
+                                        vlan_data = form.vlan_form.cleaned_data
+                                        value = f'{vlan_data["vid"]} \u2014 {vlan_data["name"]} (new)'
+
+                                if title == "New VLAN" and label == "Status":
+                                    value = form.vlan_form.instance.get_status_display()
+
+                                if title == "New VLAN Group" and label == "VLAN IDs":
+                                    ranges = form.group_form.instance.vid_ranges
+                                    if ranges is not None:
+                                        formatted = []
+                                        for interval in ranges:
+                                            lower = interval.lower
+                                            upper = interval.upper
+
+                                            if lower is None or upper is None:
+                                                formatted.append(str(interval))
+                                                continue
+
+                                            first = lower if interval.lower_inc else lower + 1
+                                            last = upper if interval.upper_inc else upper - 1
+
+                                            formatted.append(
+                                                str(first) if first == last
+                                                else f"{first}-{last}"
+                                            )
+
+                                        value = ", ".join(formatted)
+
+                                if value is None or value in ("", "None"):
+                                    value = "\u2014"
+
+                                display_rows.append((label, value))
+
+                            section["rows"] = display_rows
+
                         # Bind the review to submitted inputs and validated state.
                         # The signed token contains only a digest, not form data.
                         controls = {"csrfmiddlewaretoken", "_preview", "_confirm_preview",
