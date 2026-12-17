@@ -114,6 +114,24 @@
         const key = "docflow-section-state:" + window.location.pathname;
         let sectionState = {};
 
+        const navigation = performance.getEntriesByType("navigation")[0];
+
+        if (navigation?.type === "reload") {
+            if ("scrollRestoration" in history) {
+                history.scrollRestoration = "manual";
+            }
+
+            window.addEventListener("load", function () {
+                window.requestAnimationFrame(function () {
+                    window.scrollTo({
+                        top: 0,
+                        left: 0,
+                        behavior: "instant"
+                    });
+                });
+            }, { once: true });
+        }
+
         function captureState() {
             const state = {};
 
