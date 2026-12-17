@@ -310,7 +310,18 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
 
                                         value = ", ".join(formatted)
 
-                                if value is None or value in ("", "None"):
+                                if (
+                                    value is None
+                                    or value == ""
+                                    or (
+                                        value == "None"
+                                        and title in (
+                                            "Network Context",
+                                            "Tenancy",
+                                            "VLAN Assignment",
+                                        )
+                                    )
+                                ):
                                     value = "\u2014"
 
                                 display_rows.append((label, value))

@@ -189,7 +189,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                 self.add_error("vlan_group", "Select a VLAN Group matching the exact Prefix scope.")
             else:
                 if vlan.group_id != group.pk:
-                    self.add_error("vlan_vid", "No accessible VLAN matches this group and ID. New VLAN creation is not yet available.")
+                    self.add_error("vlan_vid", "No accessible VLAN matches this group and ID.")
                 else:
                     self.instance.vlan = vlan
         return self.cleaned_data
