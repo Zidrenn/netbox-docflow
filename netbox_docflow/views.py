@@ -152,6 +152,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             ("Comments", cleaned.get("comments") or "—"),
                             ("Changelog message", cleaned.get("changelog_message") or "—"),
                         ]
+                        custom_start = len(context["confirmation_rows"])
                         # Summarize only visible form custom fields, never hidden
                         # instance values or raw submitted data.
                         for name in form.custom_fields:
@@ -165,6 +166,9 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 (str(field.label), "—" if value is None or value == "" else str(value))
                             )
 
+                        custom_end = len(context["confirmation_rows"])
+                        group_start = custom_end
+
                         if form.group_form is not None:
                             context["confirmation_rows"].append(("VLAN Group action", "Create new VLAN Group"))
                             for name, field in form.group_form.fields.items():
@@ -174,6 +178,9 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 if hasattr(value, "all"):
                                     value = ", ".join(str(item) for item in value)
                                 context["confirmation_rows"].append((f"VLAN Group — {field.label}", str(value) if value is not None else "—"))
+                        group_end = len(context["confirmation_rows"])
+                        vlan_start = group_end
+
                         if form.vlan_form is not None:
                             context["confirmation_rows"].append(("VLAN action", "Create new VLAN"))
                             for name, field in form.vlan_form.fields.items():
@@ -183,6 +190,69 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 if hasattr(value, "all"):
                                     value = ", ".join(str(item) for item in value)
                                 context["confirmation_rows"].append((f"VLAN — {field.label}", "—" if value is None or value == "" else str(value)))
+
+                        vlan_end = len(context["confirmation_rows"])
+                        rows = context["confirmation_rows"]
+
+                        context["confirmation_sections"] = [
+                            {
+                                "title": "Prefix",
+                                "icon": "mdi-ip-network-outline",
+                                "rows": [rows[i] for i in (0, 1, 7, 10, 11, 12, 13)],
+                            },
+                            {
+                                "title": "Network Context",
+                                "icon": "mdi-lan",
+                                "rows": rows[2:5],
+                            },
+                            {
+                                "title": "Tenancy",
+                                "icon": "mdi-domain",
+                                "rows": rows[8:10],
+                            },
+                            {
+                                "title": "VLAN Assignment",
+                                "icon": "mdi-layers-outline",
+                                "rows": rows[5:7],
+                            },
+                        ]
+
+                        for title, icon, start, end in (
+                            ("New VLAN Group", "mdi-folder-plus-outline", group_start, group_end),
+                            ("New VLAN", "mdi-layers-plus", vlan_start, vlan_end),
+                            ("Custom Fields", "mdi-form-textbox", custom_start, custom_end),
+                        ):
+                            if start < end:
+                                context["confirmation_sections"].append({
+                                    "title": title,
+                                    "icon": icon,
+                                    "rows": rows[start:end],
+                                })
+
+                        context["confirmation_sections"].append({
+                            "title": "Additional Information",
+                            "icon": "mdi-information-outline",
+                            "rows": rows[14:16],
+                        })
+
+                        context["objects_to_create"] = []
+
+                        if form.group_form is not None:
+                            context["objects_to_create"].append((
+                                "VLAN Group",
+                                str(form.group_form.cleaned_data.get("name") or ""),
+                            ))
+
+                        if form.vlan_form is not None:
+                            context["objects_to_create"].append((
+                                "VLAN",
+                                str(form.vlan_form.cleaned_data.get("name") or ""),
+                            ))
+
+                        context["objects_to_create"].append((
+                            "Prefix",
+                            str(candidate.prefix),
+                        ))
 
                         # Bind the review to submitted inputs and validated state.
                         # The signed token contains only a digest, not form data.

@@ -5,6 +5,11 @@
 
 {% block content %}
 <style>
+    #docflow_edit_step[hidden],
+    #docflow_edit_actions[hidden] {
+        display: none !important;
+    }
+
     .docflow-form .card-body .row.mb-3 > .col-sm-3 {
         flex: 0 0 100%;
         width: 100%;
@@ -64,8 +69,8 @@
         <i class="mdi mdi-lan display-5 text-primary"
            aria-hidden="true"></i>
         <div>
-            <h1 class="mb-1">Network Documentation</h1>
-            <p class="text-muted mb-0">
+            <h1 id="docflow_page_title" class="mb-1">Network Documentation</h1>
+            <p id="docflow_page_description" class="text-muted mb-0">
                 Define, validate and document your network.
             </p>
         </div>
@@ -78,11 +83,8 @@
             {% include 'netbox_docflow/network_documentation_fields.html' %}
         </div>
 
+        <div id="docflow_edit_actions">
         <div class="d-flex justify-content-end gap-2 mt-3">
-            <a href="{% url 'plugins:netbox_docflow:home' %}"
-               class="btn btn-outline-secondary">
-                Cancel
-            </a>
             <button type="submit" name="_preview" value="1"
                     hx-post="."
                     hx-include="closest form"
@@ -95,6 +97,7 @@
                 <i class="mdi mdi-arrow-right ms-1"
                    aria-hidden="true"></i>
             </button>
+        </div>
         </div>
     </form>
 
@@ -155,6 +158,51 @@
             });
         }
 
+        function setReviewMode(active) {
+            const edit = document.getElementById("docflow_edit_step");
+            const actions = document.getElementById("docflow_edit_actions");
+            const title = document.getElementById("docflow_page_title");
+            const description = document.getElementById("docflow_page_description");
+
+            if (edit) edit.hidden = active;
+            if (actions) actions.hidden = active;
+
+            if (title) {
+                title.textContent = active
+                    ? "Confirmation Summary"
+                    : "Network Documentation";
+            }
+
+            if (description) {
+                description.textContent = active
+                    ? "Review your network documentation before creating objects."
+                    : "Define, validate and document your network.";
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "instant"
+            });
+        }
+
+        form.addEventListener("click", function (event) {
+            if (!event.target.closest("#docflow_back")) return;
+
+            const review = document.getElementById("docflow_review");
+            if (review) review.replaceChildren();
+
+            ["docflow_validation", "docflow_prefix_feedback"].forEach(function (id) {
+                const feedback = document.getElementById(id);
+                if (feedback) feedback.replaceChildren();
+            });
+
+            setReviewMode(false);
+            scrollToTop();
+        });
+
         function navigateToResult() {
             window.requestAnimationFrame(function () {
                 const review = document.getElementById("docflow_review");
@@ -163,8 +211,11 @@
                 let target = null;
 
                 if (review && review.querySelector(".card")) {
-                    target = review;
+                    setReviewMode(true);
+                    scrollToTop();
+                    return;
                 } else {
+                    setReviewMode(false);
                     target = Array.from(
                         form.querySelectorAll(
                             '.has-errors, [aria-invalid="true"], .is-invalid'

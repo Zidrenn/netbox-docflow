@@ -1,5 +1,6 @@
 {% load form_helpers %}
 {% csrf_token %}
+<div id="docflow_edit_step">
 <div id="docflow_validation">
 {% if checked and not preview_valid %}
     {% if preview_unavailable %}
@@ -121,63 +122,5 @@
     </div>
 </details>
 
-<div id="docflow_review">
-{% if preview_valid %}
-<div class="card mt-3">
-    <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-clipboard-check-outline text-primary" aria-hidden="true"></i>Confirmation Summary</h2>
-    <div class="card-body">
-        <p class="text-muted">Snapshot of the last successful preview. Review the values and confirm. Changes require a fresh preview. </p>
-        <div class="table-responsive">
-            <table class="table table-sm">
-                <tbody>
-                {% for label, value in confirmation_rows %}
-                    <tr><th scope="row">{{ label }}</th><td class="text-break" style="white-space: pre-wrap;">{{ value }}</td></tr>
-                {% endfor %}
-                </tbody>
-            </table>
-        </div>
-        {% if confirmation_error %}
-            <div class="alert alert-danger" role="alert">{{ confirmation_error }}</div>
-        {% elif confirmation_checked %}
-            <div class="alert alert-success" role="status">Confirmation validated by the server. No objects created.</div>
-        {% endif %}
-        <input type="hidden" name="_review_token" value="{{ review_token }}">
-        {% if prefix_information %}
-            <div class="alert alert-info d-block" role="status">
-                <div class="d-flex align-items-center gap-2 mb-2">
-                    <i class="mdi mdi-information-outline text-info" aria-hidden="true"></i>
-                    <strong>Information</strong>
-                </div>
-                {% for information in prefix_information %}
-                    <div>{{ information }}</div>
-                {% endfor %}
-            </div>
-        {% endif %}
-        {% if prefix_warnings %}
-            <div class="alert alert-warning d-block" role="group" aria-labelledby="docflow_warning_title">
-                <div class="d-flex align-items-center gap-2 mb-2">
-                    <i class="mdi mdi-alert-outline text-warning" aria-hidden="true"></i>
-                    <strong id="docflow_warning_title">Warnings</strong>
-                </div>
-                {% for warning in prefix_warnings %}
-                    <div class="mb-2">{{ warning }}</div>
-                {% endfor %}
-                <hr class="my-3">
-                <div class="form-check mb-0">
-                    <input type="checkbox" class="form-check-input" id="docflow_acknowledge_warnings" name="_acknowledge_warnings" value="1" autocomplete="off">
-                    <label class="form-check-label" for="docflow_acknowledge_warnings">I acknowledge the warnings.</label>
-                </div>
-            </div>
-        {% endif %}
-        <button type="submit" name="_confirm_preview" value="1"
-                hx-post="."
-                hx-include="closest form"
-                hx-target="#form_fields"
-                hx-swap="innerHTML"
-                hx-push-url="false"
-                hx-sync="closest form:replace" class="btn btn-primary" formnovalidate>Validate Confirmation</button>
-        <button type="submit" name="_create_prefix" value="1" class="btn btn-success" formnovalidate>Create Prefix</button>
-    </div>
 </div>
-{% endif %}
-</div>
+{% include 'netbox_docflow/network_documentation_summary.html' %}
