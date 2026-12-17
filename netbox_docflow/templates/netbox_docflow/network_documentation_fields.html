@@ -28,11 +28,23 @@
                         <i class="mdi mdi-information-outline"></i> {{ information }}
                     </div>
                 {% endfor %}
-                {% render_field form.status %}
-                {% render_field form.role %}
+                <div class="row gx-3">
+                    <div class="col-12 col-md-6">
+                        {% render_field form.status %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        {% render_field form.role %}
+                    </div>
+                </div>
                 {% render_field form.description %}
-                {% render_field form.is_pool %}
-                {% render_field form.mark_utilized %}
+                <div class="row gx-3">
+                    <div class="col-12 col-md-6">
+                        {% render_field form.is_pool %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        {% render_field form.mark_utilized %}
+                    </div>
+                </div>
                 {% render_field form.tags %}
             </div>
         </div>
@@ -49,8 +61,14 @@
         <div class="card">
             <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-domain text-primary" aria-hidden="true"></i>Tenancy</h2>
             <div class="card-body">
-                {% render_field form.tenant_group %}
-                {% render_field form.tenant %}
+                <div class="row gx-3">
+                    <div class="col-12 col-md-6">
+                        {% render_field form.tenant_group %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        {% render_field form.tenant %}
+                    </div>
+                </div>
             </div>
         </div>
     </div>
