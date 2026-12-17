@@ -1,90 +1,146 @@
 # Contributing to NetBox DocFlow
 
-Thank you for your interest in contributing to NetBox DocFlow. The project is in early development and contributions should follow its incremental roadmap.
+**Scope:** Contribution guidelines, branching, commits, pull requests, and merge readiness.
+**Excludes:** Release procedures, project management, and detailed technical specifications.
 
 ## Getting started
 
-- Read the README and review existing issues before proposing changes.
+- Read the README and review existing issues.
 - Discuss substantial features, architectural changes, and new dependencies before implementation.
-- Use a dedicated development or test NetBox instance, never production.
-- Native NetBox installation is the initial development target. Detailed setup instructions and a tested compatibility matrix will be added as the plugin foundation evolves.
+- Use authorized non-production environments.
+- Follow the technical principles in [architecture.md](docs/architecture.md).
 
 ## Reporting bugs and suggesting features
 
-For bugs, include the NetBox, Python, and plugin versions, deployment method, reproduction steps, expected and actual behavior, and sanitized logs where applicable.
+For bugs, include:
 
-For features, describe the problem, the proposed workflow, and why it would benefit different NetBox installations. Do not include credentials, confidential network information, or production data. Report suspected security vulnerabilities privately to the maintainer rather than opening a public issue.
+- NetBox, Python, and plugin versions.
+- Deployment method.
+- Reproduction steps.
+- Expected and actual behavior.
+- Sanitized logs where applicable.
 
-## Development workflow
+For features, describe the problem, proposed workflow, and benefit to different NetBox installations.
 
-Follow the approved [branching strategy (DEC-002)](docs/project/branching-strategy.md), including branch naming, incremental checkpoints and synchronization.
+Report security vulnerabilities according to [SECURITY.md](SECURITY.md).
 
-1. Start from an up-to-date main branch.
-2. Create a task-specific branch, such as feature/issue-3-plugin-config or docs/repository-release-strategy; include the related issue number when applicable.
-3. Make focused changes and add or update relevant tests and documentation.
-4. Run available checks and record their results.
-5. Push the branch and open a pull request targeting main.
-6. Address review feedback and wait for maintainer approval before merging.
+## Branching strategy
 
-Never commit directly to main. The project uses squash merging to keep the main branch history focused. External contributors may use a fork when the repository becomes public.
+Use GitHub Flow with `main` as the permanent integration branch.
 
-Development workstations author and publish code. Authorized non-production NetBox test instances consume the intended published revision, including working branches before merge. Record the exact tested commit, runtime versions and outcome. Updating a checkout alone does not establish that the running plugin has been updated.
+- Never commit directly to `main`.
+- Create short-lived branches from an up-to-date `main`.
+- Keep branches focused on independently reviewable changes.
+- Integrate through reviewed pull requests using squash merges.
+- The maintainer retains final merge authority.
+- Delete branches after successful integration or authorized cancellation.
+- Avoid permanent development or environment-specific branches.
+- External contributors may use forks.
 
-## Commit messages
+### Branch naming
 
-Follow the approved [commit and Pull Request standards (DEC-003)](docs/project/commit-pull-request-standards.md). Use meaningful incremental commits, optional scopes and non-closing issue references where applicable.
+| Prefix | Purpose |
+|---|---|
+| `feature/` | New functionality |
+| `fix/` | Bug fixes |
+| `docs/` | Documentation |
+| `chore/` | Maintenance |
+| `hotfix/` | Urgent fixes |
+| `release/` | Release preparation |
 
-Use Conventional Commits in English, for example:
+Use descriptive English names in lowercase kebab-case.
+Include the related issue number when applicable.
+Version dots are permitted in release branch names.
 
-- feat: add prefix creation workflow
-- fix: validate VLAN group selection
-- docs: update installation instructions
-- test: cover permission restrictions
-- refactor: separate planning from persistence
-- chore: update development tooling
+### Synchronization
 
-## Coding guidelines
+- Inspect existing branches and pull requests before starting work.
+- Synchronize relevant changes from `main` before final validation.
+- Preserve unrelated work when resolving conflicts.
+- Escalate conflicts affecting approved requirements or security.
+- Repeat affected validation after synchronization.
+- Do not force-push, rewrite published history, or perform destructive resets without maintainer approval.
 
-- Use readable Python and descriptive English names.
-- Prefer native NetBox models, forms, validation, permissions, and UI components.
-- Keep the plugin independent of NetBox core modifications.
-- Avoid organization-specific assumptions and make naming policies configurable where needed.
-- Separate presentation, validation, planning, and persistence where appropriate.
-- Preserve existing data and enforce object-level permissions.
-- For multi-object write operations, provide dry-run previews, explicit confirmation, revalidation, and atomic writes where appropriate.
-- Keep dependencies minimal and verify compatibility with the targeted NetBox version.
+## Commit standards
 
-## Testing
+Use Conventional Commits in English.
 
-Follow the approved [release gates and Definition of Done (DEC-005)](docs/project/release-gates-definition-of-done.md). Select applicable technical or documentary checks, record actual evidence and distinguish Not run from Not applicable. Required checks are not waived by unavailable automation.
+Format: `type[(scope)][!]: description`.
 
-New features should include relevant tests; bug fixes should include regression tests where practical. Cover successful operations, invalid inputs, permissions, dry-run behavior, and rollback as applicable. Assess concurrency risks for write workflows.
+Supported types: feat, fix, docs, test, refactor, perf, build, ci, chore, style, revert.
 
-Run the relevant NetBox system checks and automated tests once the development infrastructure is available. Report actual results and explicitly identify checks that could not be run. Do not claim unsupported compatibility or unverified functionality.
+Examples:
+
+- `feat(ipam): add prefix creation workflow`
+- `fix: validate VLAN group selection`
+- `docs: update installation instructions`
+- `test: cover permission restrictions`
+
+Keep commits focused and descriptions concise and imperative.
+
+- Inspect staged changes before committing.
+- Explain relevant rationale and impact in the commit body.
+- Identify breaking changes with `!` and a `BREAKING CHANGE:` footer.
+- Reference related issues where applicable.
+- Include relevant tests and documentation.
+- Revert integrated changes through reviewed pull requests.
+
+Git-generated synchronization commits may retain their original messages.
+
+Commit types do not automatically authorize version changes or releases.
 
 ## Pull requests
 
-Use the [Pull Request template](.github/pull_request_template.md) and follow DEC-003 for traceability, evidence, review and issue closure. Automated enforcement is not implied by this policy.
+Use the [Pull Request template](.github/pull_request_template.md).
 
-Include:
+- Keep pull requests focused and independently reviewable.
+- Use Conventional Commit titles.
+- Reference related issues.
+- Document changes, validation results, relevant impacts, and outstanding work.
+- Include sanitized screenshots for relevant UI changes.
+- Disclose material AI assistance, assumptions, and limitations.
+- Keep pull request descriptions updated.
+- Use draft pull requests when early feedback is useful.
+- Use automatic issue-closing keywords only with maintainer approval when acceptance criteria are satisfied.
+- Verify integration and issue status after merging.
 
-- Purpose and scope of the change.
-- Related issue, if applicable.
-- Summary of implementation and design decisions.
-- Test results and remaining validation.
-- Compatibility, configuration, migration, or security implications.
-- Screenshots for relevant UI changes, using synthetic or sanitized data.
+## Testing
 
-Keep pull requests focused. Only the maintainer may authorize merges and releases.
+Follow [ci-cd.md](docs/ci-cd.md).
+
+Include relevant tests for new functionality and regression tests for bug fixes where practical.
+
+Validation requirements apply regardless of automated enforcement.
+
+## Merge readiness
+
+- Review the complete diff against the authorized scope.
+- Satisfy applicable pre-merge acceptance criteria.
+- Complete mandatory validation.
+- Update affected documentation and changelog where applicable.
+- Document compatibility, security, migration, and rollback implications.
+- Resolve material blockers and review findings.
+- Obtain maintainer approval for the reviewed revision.
+
+Material changes require renewed review and affected validation.
+Unavailable checks must not be reported as passed.
+Non-blocking deferrals require explicit maintainer approval.
+
+Human review is mandatory for all contributions.
 
 ## Versioning and releases
 
-Follow the approved [versioning and release strategy (DEC-004)](docs/project/versioning-release-strategy.md). Development revisions may be tested without publishing a release. Maintain consistent package and plugin version metadata, record notable changes under Unreleased, and declare only validated compatibility. Do not infer version changes or release authorization from commit types. The maintainer retains authority over tagging and publication.
+Follow [RELEASING.md](RELEASING.md).
 
 ## Licensing
 
-Contributions are provided under the project's MIT License. Submit only material you have the right to contribute. Do not include employer-owned or third-party proprietary code without authorization.
+Contributions are provided under the project's MIT License.
 
-## Additional guidance
+Submit only material you have the right to contribute.
+Do not include secrets, confidential data, or unauthorized proprietary material.
 
-AI-assisted contributions must also follow the repository's AGENTS.md instructions. Contributors remain responsible for reviewing and validating submitted changes.
+## AI-assisted contributions
+
+AI assistants must follow [AGENTS.md](AGENTS.md).
+
+Contributors remain responsible for reviewing and validating submitted changes.
