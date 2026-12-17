@@ -164,6 +164,17 @@
             <div class="alert alert-success" role="status">Confirmation validated by the server. No objects created.</div>
         {% endif %}
         <input type="hidden" name="_review_token" value="{{ review_token }}">
+        {% if prefix_information %}
+            <div class="alert alert-info d-block" role="status">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="mdi mdi-information-outline text-info" aria-hidden="true"></i>
+                    <strong>Information</strong>
+                </div>
+                {% for information in prefix_information %}
+                    <div>{{ information }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
         {% if prefix_warnings %}
             <div class="alert alert-warning d-block" role="group" aria-labelledby="docflow_warning_title">
                 <div class="d-flex align-items-center gap-2 mb-2">
