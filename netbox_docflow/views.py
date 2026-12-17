@@ -274,6 +274,10 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                     if not label or label == "None":
                                         continue
 
+                                if title == "Prefix" and label == "Role":
+                                    if cleaned.get("role") is None:
+                                        value = "\u2014"
+
                                 if label == "VLAN (reuse)":
                                     label = "VLAN"
 
