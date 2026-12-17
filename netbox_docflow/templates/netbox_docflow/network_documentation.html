@@ -84,6 +84,12 @@
                 Cancel
             </a>
             <button type="submit" name="_preview" value="1"
+                    hx-post="."
+                    hx-include="closest form"
+                    hx-target="#form_fields"
+                    hx-swap="innerHTML"
+                    hx-push-url="false"
+                    hx-sync="closest form:replace"
                     class="btn btn-primary" formnovalidate>
                 Preview
                 <i class="mdi mdi-arrow-right ms-1"
@@ -106,25 +112,9 @@
         if (!form) return;
 
         const key = "docflow-section-state:" + window.location.pathname;
+        let sectionState = {};
 
-        {% if checked %}
-        try {
-            const state = JSON.parse(sessionStorage.getItem(key) || "{}");
-
-            ids.forEach(function (id) {
-                const section = document.getElementById(id);
-                if (!section) return;
-
-                if (section.dataset.forceOpen !== "true") {
-                    section.open = state[id] === true;
-                }
-            });
-        } catch (error) {
-            // Keep server-rendered defaults if storage is unavailable.
-        }
-        {% endif %}
-
-        form.addEventListener("submit", function () {
+        function captureState() {
             const state = {};
 
             ids.forEach(function (id) {
@@ -132,51 +122,88 @@
                 if (section) state[id] = section.open;
             });
 
+            return state;
+        }
+
+        function restoreState(state) {
+            ids.forEach(function (id) {
+                const section = document.getElementById(id);
+                if (!section) return;
+
+                if (section.dataset.forceOpen !== "true" &&
+                    Object.prototype.hasOwnProperty.call(state, id)) {
+                    section.open = state[id] === true;
+                }
+            });
+        }
+
+        function navigateToResult() {
+            window.requestAnimationFrame(function () {
+                const review = document.getElementById("docflow_review");
+                const validation = document.getElementById("docflow_validation");
+
+                let target = null;
+
+                if (review && review.querySelector(".card")) {
+                    target = review;
+                } else {
+                    target = Array.from(
+                        form.querySelectorAll(
+                            '.has-errors, [aria-invalid="true"], .is-invalid'
+                        )
+                    ).find(element => element.getClientRects().length > 0);
+
+                    if (!target && validation && validation.children.length) {
+                        target = validation;
+                    }
+                }
+
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: "instant",
+                        block: "start"
+                    });
+                }
+            });
+        }
+
+        document.body.addEventListener("htmx:beforeRequest", function (event) {
+            if (event.detail.target?.id !== "form_fields") return;
+
+            sectionState = captureState();
+        });
+
+        document.body.addEventListener("htmx:afterSettle", function (event) {
+            if (event.detail.target?.id !== "form_fields") return;
+
+            restoreState(sectionState);
+            navigateToResult();
+        });
+
+        form.addEventListener("submit", function () {
             try {
-                sessionStorage.setItem(key, JSON.stringify(state));
+                sessionStorage.setItem(
+                    key,
+                    JSON.stringify(captureState())
+                );
             } catch (error) {
                 // Storage must not prevent form submission.
             }
         });
+
+        {% if checked %}
+        try {
+            restoreState(
+                JSON.parse(sessionStorage.getItem(key) || "{}")
+            );
+        } catch (error) {
+            // Keep server-rendered defaults.
+        }
+
+        window.addEventListener("load", navigateToResult, { once: true });
+        {% endif %}
     })();
 </script>
-
-{% if checked %}
-<script>
-    window.addEventListener("load", function () {
-        window.requestAnimationFrame(function () {
-            const review = document.getElementById("docflow_review");
-            const validation = document.getElementById("docflow_validation");
-            const form = document.querySelector(".docflow-form");
-
-            if (!form) return;
-
-            let target = null;
-
-            if (review && review.querySelector(".card")) {
-                target = review;
-            } else {
-                target = Array.from(
-                    form.querySelectorAll(
-                        '.has-errors, [aria-invalid="true"], .is-invalid'
-                    )
-                ).find(element => element.getClientRects().length > 0);
-
-                if (!target && validation && validation.children.length) {
-                    target = validation;
-                }
-            }
-
-            if (target) {
-                target.scrollIntoView({
-                    behavior: "instant",
-                    block: "start"
-                });
-            }
-        });
-    }, { once: true });
-</script>
-{% endif %}
 {% endblock %}
 
 {% block modals %}

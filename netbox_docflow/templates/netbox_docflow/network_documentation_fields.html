@@ -169,7 +169,13 @@
                 </div>
             </div>
         {% endif %}
-        <button type="submit" name="_confirm_preview" value="1" class="btn btn-primary" formnovalidate>Validate Confirmation</button>
+        <button type="submit" name="_confirm_preview" value="1"
+                hx-post="."
+                hx-include="closest form"
+                hx-target="#form_fields"
+                hx-swap="innerHTML"
+                hx-push-url="false"
+                hx-sync="closest form:replace" class="btn btn-primary" formnovalidate>Validate Confirmation</button>
         <button type="submit" name="_create_prefix" value="1" class="btn btn-success" formnovalidate>Create Prefix</button>
     </div>
 </div>
