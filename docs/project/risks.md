@@ -29,3 +29,14 @@ RISK-005 remains open: both historical reports were reviewed through all 45 page
 ## Technical feasibility planning update (2026-12-14)
 
 RISK-001–007 remain open and RISK-008 retains its existing limited resolution. RISK-006 includes unresolved runtime validation of native-only authorization (constrained adds, menu visibility, selectors and auxiliary endpoints), custom fields/native validators, auditing/events, concurrency, rollback, environment synchronization and supported form composition. Documentary source inspection is not runtime evidence. Implementation must resolve material authorization/integrity blockers before writes, and verify exact tested revisions; no broader compatibility claim. IDEA-002 staged by maintainer, not waived. Existing quality/security, installation, CI, personal-environment and release obligations remain intact. See [technical feasibility](../execution/technical-feasibility-development-planning.md).
+
+## Network Documentation - residual execution risk
+
+Replay and concurrent submissions may cause unintended repeated
+creation where native constraints permit it.
+
+Status: Open; implementation deferred by maintainer.
+Owner: Project maintainer.
+Follow-up: Dedicated integrity refinement before release readiness.
+No durable execution receipt or plugin-owned schema introduced.
+Mandatory merge-gate disposition remains outstanding under DEC-005.

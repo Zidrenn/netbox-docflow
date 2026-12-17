@@ -71,3 +71,7 @@ PD-Q041 limits the first working increment to Network Documentation and Intercon
 ## Technical planning update (2026-12-14)
 
 The approved first implementation plan prioritizes Network Documentation before Interconnection Documentation, with native-only initial authorization and later IDEA-002/003 assessment. See [technical feasibility](docs/execution/technical-feasibility-development-planning.md). This records feature-level planning only: the historical milestone sequence, issue dependencies, release scope and Global Execution Plan remain unchanged pending DEC-011 and separate approval.
+
+## Continuous development update — DEC-011
+
+The [current execution plan](docs/project/global-execution-plan.md#current-execution-plan--dec-011) supersedes fixed historical sequencing. Network Documentation (#23) is the current implementation priority. Historical milestones remain planning references; exact first public release scope/version and milestone restructuring require approval. No publication or waiver of existing release obligations.

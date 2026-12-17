@@ -99,3 +99,22 @@ Maintainer accepted the historical visual inspection limitation under CLS-010 (�
 Historical Prototype & Functional Discovery was accepted by Project Control at PC-CHECKPOINT-017 with the expressly accepted raw/visual inspection limitation; PR #21 integrated at `273fd60a107ef585b5b566c52b55ca0c75dd119e`; persistent closure evidence: https://github.com/Zidrenn/netbox-docflow/pull/21#issuecomment-7704892780. This cites accepted predecessor closure, not renewed administrative work.
 
 TFD-001–006 assessed and implementation plan/ND-AC-001–007 approved by maintainer. TFD-AC-001–006 satisfied within documentary scope subject to final pre-merge verification; TFD-AC-007 pending maintainer merge, post-integration verification and handover. Native-only initial authorization, no plugin permission model; IDEA-002 deferred in part, native safeguards mandatory. See [execution record](../execution/technical-feasibility-development-planning.md). No runtime tests, implementation, new issue, CI, release or change to Issues #5–9. DEC-011 and substantive Global Execution Plan revision require separate authorization; no successor activity started.
+
+## Network Documentation — PC-CHECKPOINT-020
+
+In progress, Issue #23. Predecessor closure recognized by maintainer. DEC-011 formalization and plan revision approved; see current Global Execution Plan. ND-AC-001–007 pending functional evidence. Existing Issues #5–9 remain open. See [execution record](../execution/network-documentation.md).
+
+## Network Documentation — functional baseline transition (2026-12-16)
+
+Issue #23 remains in progress; ND-CP-037 records successful core creation/reuse scenarios and the maintainer-approved direction for governance simplification. Mandatory validation and integration remain pending; draft PR is not merge-ready. Preserve Issues #5–9, all acceptance criteria and deferred obligations. See [execution record](../execution/network-documentation.md). No successor authorization or release.
+
+## Network Documentation - integration validation (2026-12-16)
+
+ND-INT-001 through ND-INT-005 passed.
+ND-INT-006 deferred; replay and concurrency safeguards remain unresolved.
+ND-INT-007 retains previously collected functional evidence.
+ND-INT-008 governance reconciliation in progress.
+
+Issue #23 and PR #24 remain open.
+ND-AC-001 through ND-AC-007 retain their outstanding obligations.
+No full acceptance or release readiness is claimed.

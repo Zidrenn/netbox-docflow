@@ -1,0 +1,23 @@
+{% extends 'base/layout.html' %}
+{% load form_helpers %}
+
+{% block title %}Network Documentation{% endblock %}
+
+{% block content %}
+<h1 class="mb-3">Network Documentation</h1>
+<div class="alert alert-info" role="status">
+    Review the prefix before creation. Native NetBox validation and permissions apply.
+</div>
+<form method="post" class="object-edit">
+    <div id="form_fields">
+        {% include 'netbox_docflow/network_documentation_fields.html' %}
+    </div>
+    <div class="d-flex justify-content-end gap-2 mt-3">
+        <a href="{% url 'plugins:netbox_docflow:home' %}" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" name="_preview" value="1" class="btn btn-primary" formnovalidate>Preview</button>
+    </div>
+</form>
+{% endblock %}
+{% block modals %}
+    {% include 'inc/htmx_modal.html' with size='lg' %}
+{% endblock %}

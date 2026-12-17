@@ -36,6 +36,8 @@ Release preparation and publication follow the [versioning and release strategy 
 - Native DocFlow menu with General / Overview and a provisional authenticated page using the native layout; validated on NetBox 4.4.9 / Python 3.12.16.
 - Deferred permissions and access-control discovery topic (IDEA-002).
 
+- Initial Network Documentation workflow: native Prefix creation, signed preview and confirmation, optional existing VLAN reuse, new VLAN and VLAN Group creation with shared transaction and inherited scope. Successful test-environment happy paths demonstrated; security, rollback, concurrency, compatibility and UX validation remain incomplete.
+
 ### Changed
 
 - Approved the documentary Network Documentation implementation plan and ND-AC-001–007; initial native-only authorization, with plugin-specific grants deferred. No functional code or runtime validation added.
@@ -52,7 +54,7 @@ Release preparation and publication follow the [versioning and release strategy 
 
 - Recorded native GitHub secret protection and maintainer-confirmed push protection; initial full-history scan completion and complementary audits remain pending.
 
-No installable plugin release is available yet. Package metadata version 0.1.0 is unreleased; native registration, activation and provisional navigation are verified only for the tested combination above; definitive landing page and functional workflows remain pending.
+No installable plugin release is available yet. Package metadata version 0.1.0 is unreleased; native registration, activation and provisional navigation are verified only for the tested combination above; definitive landing page and full functional acceptance remain pending; initial Network Documentation happy paths have been demonstrated in the test environment.
 
 <!--
 Release maintenance:

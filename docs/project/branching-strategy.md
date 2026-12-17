@@ -76,3 +76,11 @@ GitHub Flow uses one permanent integration branch and temporary task branches. I
 Version dots are permitted in release branch names (e.g. `release/v0.1.0`). Example task branch: `feature/issue-3-plugin-config`. The number of test instances does not determine the branching model. Development workstations author and publish changes; authorized NetBox test instances consume published revisions, install or update and validate the plugin. No specific VM configuration, access, installation method or supported runtime combination is assumed. Older-version maintenance details remain subject to STEP-005.4. No automatic release or merge authority is granted.
 
 Approval provenance and historical proposals: [execution record](../execution/repository-release-strategy.md).
+
+## Incremental feature delivery (2026-12-16)
+
+Use short-lived, issue-specific branches and focused pull requests.
+Separate independently reviewable functional increments.
+Prefer frequent integration over long-lived feature branches.
+Do not retrospectively split existing historical branches.
+All existing merge gates remain applicable.

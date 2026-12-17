@@ -16,6 +16,17 @@ menu = PluginMenu(
                 ),
             ),
         ),
+        (
+            "Documentation",
+            (
+                PluginMenuItem(
+                    link="plugins:netbox_docflow:network_documentation",
+                    link_text="Network Documentation",
+                    permissions=["ipam.add_prefix"],
+                    auth_required=True,
+                ),
+            ),
+        ),
     ),
     icon_class="mdi mdi-file-document-outline",
 )

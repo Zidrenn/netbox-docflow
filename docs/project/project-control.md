@@ -55,3 +55,22 @@ Historical visual inspection limitation expressly accepted by maintainer under C
 ## Technical Feasibility & Development Planning — PC-CHECKPOINT-018 (2026-12-14)
 
 Project Control accepted predecessor closure at PC-CHECKPOINT-017 (PR #21, `273fd60a107ef585b5b566c52b55ca0c75dd119e`; [persistent evidence](https://github.com/Zidrenn/netbox-docflow/pull/21#issuecomment-7704892780)), including expressly accepted visual/raw inspection limitation. PC-CHECKPOINT-018 authorized the documentary technical assessment, not implementation. Maintainer approved the minimum native-first architecture, native-only initial authorization and first Network Documentation implementation plan with ND-AC-001–007. TFD-AC-001–006 assessed within documentary scope; TFD-AC-007 remains integration-dependent. See [execution record](../execution/technical-feasibility-development-planning.md). No new Project Control acceptance/checkpoint invented. Issues #5–9 and all obligations preserved; DEC-011 and substantive Global Execution Plan revision remain separately authorized successor work, not started. Final closure evidence and handover belong to this activity under DEC-012.
+
+## Network Documentation — PC-CHECKPOINT-020 (2026-12-14)
+
+Predecessor closure recognized by maintainer; PR #22 integrated at a6913b3f870a64cca4751004b6e2d844428447ec. Network Documentation implementation authorized; Issue #23 and dedicated branch initialized. DEC-011 consolidated disposition approved ("concordo"); revised plan and reusable handover protocol implemented on activity branch, pending integration. Native-only initial permissions; no unrelated feature, CI implementation or release authorization. See [execution record](../execution/network-documentation.md).
+
+## Network Documentation — transition requested (2026-12-16)
+
+Maintainer requested session transition following successful core functional scenarios and approved focused branches/PRs, issue-driven management, documentation consolidation and alternating feature/UI refinement. Existing version scheme retained; no alpha stage requested. See ND-CP-037. Formal governance reconciliation and remaining merge gates require Project Control disposition; no new PC acceptance, release or completed issue implied.
+
+## Network Documentation - baseline integration (2026-12-16)
+
+PC-CHECKPOINT-021 authorizes functional baseline integration.
+ND-CP-038 records 20 successful automated tests against revision
+22cd24aabcab3f1a86d68ff5a9c15d68171da39e.
+
+The maintainer approved incremental integration as distinct from
+complete functional acceptance and public release readiness.
+Issue #23 remains open. Mandatory unresolved safeguards remain
+subject to DEC-005. No release or successor authorization is implied.

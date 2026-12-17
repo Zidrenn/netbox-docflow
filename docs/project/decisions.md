@@ -123,3 +123,17 @@ Canonical principles: [working protocol](working-protocol.md#dec-012--self-conta
 ## Approved feature-level technical disposition (2026-12-14)
 
 Under PC-CHECKPOINT-018, the maintainer selected native-only initial authorization and approved the minimum architecture and first Network Documentation plan with ND-AC-001–007. See [TFD-CP-003/004 and closure record](../execution/technical-feasibility-development-planning.md). This stages plugin-specific PAC requirements while preserving their long-term direction and mandatory native safeguards. No new DEC identifier assigned; DEC-001–010/012 remain unchanged and DEC-011 is not formalized. No implementation authorized by this record.
+
+## DEC-011 — Continuous Product Development
+
+Status: Strategic direction approved at PC-CHECKPOINT-014; formalization authorized at PC-CHECKPOINT-020 and consolidated proposal approved by maintainer ("concordo", 2026-12-14). Effective on this activity branch, pending integration.
+
+Develop incrementally around useful product functionality, with a dynamic backlog and maintainer-directed priorities. Use independent feature lifecycles, practical feedback and continuous discovery, proportional engineering (DEC-009), evidence-based release readiness and central Project Control coordination. Retain all security, quality, compatibility, installation and governance obligations. The revised [Global Execution Plan](global-execution-plan.md#current-execution-plan--dec-011) governs sequencing without erasing historical approvals. No release, CI implementation or unrelated feature is authorized by this decision. DEC-012 governs closure; DEC-006 governs intermediate continuity.
+
+## Approved feature-level amendment — Prefix duplicate policy and feedback (2026-12-15)
+
+Maintainer approved the revised PD-Q031 and clarified PD-Q032 during #23 (“aprovo”). Native uniqueness remains authoritative; DocFlow warnings do not impose an additional duplicate prohibition. Adopt Success, Information, Warning and Error feedback classification with explicit acknowledgement of warnings and normal creation confirmation. See [questionnaire](product-discovery-questionnaire.md#pd-q031-revised-disposition-and-feedback-classification-2026-12-15). Existing governance and authorization obligations retained; no new DEC identifier assigned.
+
+## Approved feature-level amendment — Remove prefix hierarchy feedback (2026-12-15)
+
+Following runtime screenshots and practical feedback, maintainer approved removal of both parent and child prefix contextual messages from ordinary creation preview (“sim”). Revised PD-Q032 supersedes the hierarchy feedback requirement only; PD-Q031, native constraints and feedback classification remain unchanged. No new DEC identifier assigned.

@@ -84,3 +84,16 @@ Status: Approved by maintainer on 2026-12-14 in Product Discovery & Development 
 - CLS-010 — Deliver final handover only after complete reconciliation, except limitations expressly accepted by the maintainer.
 
 Before the primary PR, reconcile everything knowable before merge. Label integration-dependent states explicitly; never claim an unperformed merge. After maintainer squash merge, verify exact integrated revision, file contents, branch cleanup and issue/Project disposition in the same activity. Use the immutable PR/commit and a persistent PR comment or other appropriate GitHub evidence for merge-dependent facts when sufficient; use a focused supplemental documentary PR only when canonical documents materially require correction or additional evidence. No direct main commits; maintainer retains merge authority. A supplemental closure PR's own integration facts are evidenced by GitHub and final handover, avoiding recursive closure PRs. Project Control verifies and accepts closure, then authorizes subsequent work; its new authorization is not predecessor cleanup. Preserve explicitly approved deferred technical work and genuine constraints; do not confuse them with administrative omissions. DEC-006 remains applicable to intermediate session transitions within a single activity. An independently closed sub-activity requires explicit scope approval.
+
+## DEC-011 and reusable handovers
+
+Apply DEC-011 as recorded in the Decision Register and revised Global Execution Plan. The [handover protocol](handover-protocol.md) and [template](../templates/session-handover.md) operationalize the handover requirements above under DEC-006 and DEC-012; they replace the earlier generic handover template for future transitions without waiving any required evidence or authorization.
+
+## Maintainer-mediated execution (2026-12-16)
+
+Prefer maintainer-executed Git, filesystem and operational commands.
+Provide copy-ready commands and explain their purpose and impact.
+Use direct external integrations only when expressly authorized.
+Reuse valid evidence instead of repeating equivalent checks.
+Maintain proportional checkpoints and handovers independently
+of individual branch lifecycles.
