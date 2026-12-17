@@ -49,6 +49,12 @@
     details[open] > .docflow-section-toggle::before {
         content: "\F0140";
     }
+
+    #docflow_review,
+    #docflow_validation,
+    .docflow-form .is-invalid {
+        scroll-margin-top: 6rem;
+    }
 </style>
 <div class="container-fluid py-3">
 
@@ -85,6 +91,41 @@
     </form>
 
 </div>
+
+{% if checked %}
+<script>
+    window.addEventListener("load", function () {
+        window.requestAnimationFrame(function () {
+            const review = document.getElementById("docflow_review");
+            const validation = document.getElementById("docflow_validation");
+            const form = document.querySelector(".docflow-form");
+
+            if (!form) return;
+
+            let target = null;
+
+            if (review && review.querySelector(".card")) {
+                target = review;
+            } else {
+                target = Array.from(
+                    form.querySelectorAll(".is-invalid")
+                ).find(element => element.getClientRects().length > 0);
+
+                if (!target && validation && validation.children.length) {
+                    target = validation;
+                }
+            }
+
+            if (target) {
+                target.scrollIntoView({
+                    behavior: "instant",
+                    block: "start"
+                });
+            }
+        });
+    }, { once: true });
+</script>
+{% endif %}
 {% endblock %}
 
 {% block modals %}
