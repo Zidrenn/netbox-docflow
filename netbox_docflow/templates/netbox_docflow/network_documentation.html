@@ -30,6 +30,25 @@
         width: 100%;
         margin-left: 0;
     }
+    .docflow-section-toggle {
+        display: flex;
+        align-items: center;
+        list-style: none;
+    }
+
+    .docflow-section-toggle::-webkit-details-marker {
+        display: none;
+    }
+
+    .docflow-section-toggle::before {
+        font-family: "Material Design Icons";
+        content: "\F0142";
+        margin-right: 0.5rem;
+    }
+
+    details[open] > .docflow-section-toggle::before {
+        content: "\F0140";
+    }
 </style>
 <div class="container-fluid py-3">
 

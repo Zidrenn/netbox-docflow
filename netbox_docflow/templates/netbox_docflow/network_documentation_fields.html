@@ -131,37 +131,15 @@
         {% if not restricted_error and checked %}
             {% render_errors form.vlan_form %}
         {% endif %}
-        {% with additional="qinq_role qinq_svlan description comments tags changelog_message" %}
         <div class="row gx-3">
             {% for field in form.vlan_form.visible_fields %}
                 {% if field.name != "group" and field.name != "site" %}
-                    {% if field.field.required or field.name not in additional.split %}
-                        <div class="col-12 col-lg-6">
-                            {% render_field field %}
-                        </div>
-                    {% endif %}
+                    <div class="col-12 {% if field.name != 'comments' %}col-lg-6{% endif %}">
+                        {% render_field field %}
+                    </div>
                 {% endif %}
             {% endfor %}
         </div>
-
-        <details class="border rounded mt-2" {% if checked %}open{% endif %}>
-            <summary class="p-3 fw-semibold" style="cursor: pointer;">
-                <i class="mdi mdi-cog-outline text-primary" aria-hidden="true"></i>
-                Additional VLAN Information
-            </summary>
-            <div class="p-3 pt-0">
-                <div class="row gx-3">
-                    {% for field in form.vlan_form.visible_fields %}
-                        {% if field.name in additional.split and not field.field.required %}
-                            <div class="col-12 {% if field.name != 'comments' %}col-lg-6{% endif %}">
-                                {% render_field field %}
-                            </div>
-                        {% endif %}
-                    {% endfor %}
-                </div>
-            </div>
-        </details>
-        {% endwith %}
 
         {% for field in form.vlan_form.hidden_fields %}
             {{ field }}
@@ -172,7 +150,7 @@
 
 {% if form.custom_fields %}
 <details class="card mt-3" {% if checked or form.docflow_required_custom_fields %}open{% endif %}>
-    <summary class="card-header" style="cursor: pointer;">
+    <summary class="card-header docflow-section-toggle" style="cursor: pointer;">
         <i class="mdi mdi-cog-outline text-primary me-2" aria-hidden="true"></i>
         Custom Fields
     </summary>
@@ -183,7 +161,7 @@
 {% endif %}
 
 <details class="card mt-3" {% if checked or form.comments.field.required or form.changelog_message.field.required %}open{% endif %}>
-    <summary class="card-header" style="cursor: pointer;">
+    <summary class="card-header docflow-section-toggle" style="cursor: pointer;">
         <i class="mdi mdi-text-box-outline text-primary me-2" aria-hidden="true"></i>
         Additional Information
     </summary>
