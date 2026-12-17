@@ -92,7 +92,9 @@
                aria-hidden="true"></i>
             Back
         </button>
-        <button type="submit" name="_create_prefix" value="1"
+        <button type="submit" id="docflow_create_prefix"
+                name="_create_prefix" value="1"
+                {% if prefix_warnings %}disabled{% endif %}
                 class="btn btn-success" formnovalidate>
             <i class="mdi mdi-check me-1"
                aria-hidden="true"></i>

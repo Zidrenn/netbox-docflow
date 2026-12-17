@@ -158,7 +158,28 @@
             });
         }
 
+        function updateCreateButton() {
+            const checkbox = document.getElementById(
+                "docflow_acknowledge_warnings"
+            );
+            const button = document.getElementById(
+                "docflow_create_prefix"
+            );
+
+            if (button) {
+                button.disabled = Boolean(checkbox && !checkbox.checked);
+            }
+        }
+
+        form.addEventListener("change", function (event) {
+            if (event.target.id === "docflow_acknowledge_warnings") {
+                updateCreateButton();
+            }
+        });
+
         function setReviewMode(active) {
+            updateCreateButton();
+
             const edit = document.getElementById("docflow_edit_step");
             const actions = document.getElementById("docflow_edit_actions");
             const title = document.getElementById("docflow_page_title");
