@@ -1,0 +1,56 @@
+# Decision Register
+
+**Scope:** Significant project, product, and architectural decisions and their rationale.
+**Excludes:** Active rules, implementation details, execution records, and historical validation evidence.
+
+## DEC-001 — Project Governance
+Centralized project coordination with independent working sessions to maintain direction and continuity.
+
+## DEC-002 — Branching Strategy
+GitHub Flow was selected to support incremental development without unnecessary branching complexity.
+
+## DEC-003 — Commit & Pull Request Standards
+Consistent commits and focused pull requests support reviewability and traceability.
+
+## DEC-004 — Versioning & Release Strategy
+Semantic Versioning and controlled incremental releases provide predictable version evolution.
+
+## DEC-005 — Quality & Release Gates
+Evidence-based validation distinguishes work completion, integration, and release readiness.
+
+## DEC-006 — Proactive Session Continuity
+Concise handovers preserve context and reduce repeated work between sessions.
+
+## DEC-007 — Python Packaging & NetBox Alignment
+Modern Python packaging and official NetBox extension interfaces were selected to improve maintainability and compatibility.
+
+## DEC-008 — Package Architecture
+A flat Python package structure was selected to minimize complexity and support incremental development.
+
+## DEC-009 — Proportional Engineering
+Engineering effort should reflect project maturity, practical value, and change risk.
+
+## DEC-010 — Git-based Editable Development
+Git and editable installations were selected to simplify development and testing. Native wheel installation validation was deferred to release preparation.
+
+## DEC-011 — Continuous Product Development
+Incremental functional delivery and maintainer-directed priorities replace rigid sequential development.
+
+## DEC-012 — Self-Contained Activity Closure
+Each activity maintains its own documentation to prevent unfinished administrative work from passing to subsequent activities.
+
+## Governance Simplification — 2026-12-17
+The documentation structure and governance processes were simplified to reduce duplication, administrative overhead, and unnecessary validation.
+
+Existing decisions remain historical context. Current requirements and rules are maintained in their respective authoritative documents.
+
+## Deferred execution receipt storage — 2026-12-15
+
+A plugin-owned execution receipt model was deferred to avoid
+unnecessary NetBox database schema changes.
+
+Evaluate native or less intrusive alternatives first.
+Reconsider durable transactional receipt storage if no adequate
+alternative exists.
+
+The deferral does not waive replay protection or concurrency requirements.

@@ -1,0 +1,107 @@
+# Project Plan
+
+**Scope:** Development priorities, overall progress, outstanding obligations, active risks, and completion criteria.
+**Excludes:** Detailed task tracking, historical execution records, release procedures, and functional specifications.
+
+## Development approach
+
+- Develop incrementally around useful product functionality.
+- Define priorities through Project Control.
+- Use practical feedback to guide subsequent increments.
+- Maintain the detailed backlog in GitHub Issues and Projects.
+- Avoid rigid development sequences and artificial deadlines.
+
+## Overall progress
+
+| Development area | Status |
+|---|---|
+| Project Foundation & Governance | Completed |
+| Plugin Foundation | Partially completed |
+| Product & Functional Discovery | Completed for initial scope |
+| Network Documentation (#23) | In progress |
+| Interconnection Documentation | Planned |
+| Validation & Restrictions | Planned |
+| Customization and permissions | Planned |
+| Distribution and release preparation | Pending |
+
+## Current technical baseline
+
+- Python package structure, plugin registration, and navigation implemented.
+- Native runtime validated on NetBox 4.4.9 / Python 3.12.16 within the tested scope.
+- Network Documentation core creation and reuse scenarios validated.
+- Replay protection, concurrency, and remaining acceptance obligations require resolution.
+- Broader compatibility and release readiness remain unverified.
+
+## Outstanding foundation obligations
+
+| Issue | Activity | Disposition |
+|---|---|---|
+| #5 | Plugin Landing Page | Deferred until meaningful functional content exists. |
+| #6 | Native Installation | Retained in backlog. |
+| #7 | Automated Testing and CI | Planning completed; implementation deferred. |
+| #8 | Compatibility and Installation Validation | Incremental and formal pre-release validation. |
+| #9 | Release Preparation | When a suitable release candidate exists. |
+
+## Network Documentation — Remaining work
+
+| Issue | Scope |
+|---|---|
+| #23 | Complete Network Documentation functional acceptance. |
+| #25 | UI/UX refinement and native component compliance. |
+| #26 | Selector performance investigation and optimization. |
+| #27 | Security, authorization, execution integrity, and remaining acceptance obligations. |
+
+Functional baseline integration does not constitute complete
+functional acceptance or release readiness.
+
+## Outstanding technical validation
+
+- Rebuild distribution artifacts from the final release revision.
+- Validate native wheel installation.
+- Validate actual template and static resources in distribution artifacts.
+- Validate rejection of unsupported NetBox versions.
+- Execute outstanding quality and security checks.
+- Verify full-history secret scanning coverage.
+- Validate actual rollback procedures.
+- Verify PyPI name availability before publication.
+
+## Development environments
+
+- Personal NetBox test VM.
+- Workplace-hosted NetBox test VM.
+
+Validate each environment independently before relying on it for development or compatibility claims.
+
+## Active risks and limitations
+
+| Risk | Treatment |
+|---|---|
+| Branch protection enforcement | Verify before public release. |
+| Historical prototype ownership and accuracy | Verify suitability and obtain authorization before reusing proprietary code. |
+| Limited NetBox and Python compatibility validation | Extend validation beyond NetBox 4.4.9 / Python 3.12.16. |
+| Deployment and release artifact validation | Validate remaining environments and distribution artifacts. |
+| Vulnerability reporting channel | Establish before public distribution. |
+| Authorization and data integrity | Complete validation of permissions, native constraints, custom fields, auditing, concurrency, replay protection, and rollback. Resolve mandatory merge blockers before integration. |
+
+## Deferred project improvements
+
+- Evaluate GitHub project management automation using least-privilege access.
+- Preserve human approval of merges and releases.
+
+## Definition of Ready
+
+- Define scope, objectives, and acceptance criteria.
+- Identify dependencies, risks, and required permissions.
+- Ensure necessary validation environments are available.
+- Obtain authorization before implementation.
+
+## Definition of Done
+
+- Fulfill applicable acceptance criteria.
+- Complete required validation and resolve material blockers.
+- Update affected documentation.
+- Obtain maintainer review and merge where applicable.
+- Verify integration and reconcile GitHub Issues and Projects.
+- Explicitly document deferred work and limitations.
+
+Implementation completion does not imply release readiness.

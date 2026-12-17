@@ -1,0 +1,109 @@
+# Technical Architecture
+
+**Scope:** Technical architecture, packaging, development environments, and integration with NetBox.
+**Excludes:** Product requirements, detailed functional specifications, and execution history.
+
+## Architecture principles
+
+- Follow official, version-specific NetBox development guidance.
+- Use supported plugin interfaces.
+- Never modify NetBox core.
+- Prefer native NetBox components.
+- Keep dependencies minimal.
+- Introduce modules only when required.
+
+## Python packaging
+
+- Distribution name: `netbox-docflow`.
+- Python package: `netbox_docflow`.
+- Use a flat package layout.
+- Use `pyproject.toml` as the authoritative packaging configuration.
+- Use setuptools as the build backend.
+- Read version metadata from the installed distribution.
+- Use explicit package discovery and package-data configuration.
+- Keep build and development dependencies separate from runtime dependencies.
+- Do not install or upgrade NetBox or Django through plugin dependencies.
+- Build wheel and source distributions.
+
+## Resources
+
+Use namespaced resource directories:
+
+- `netbox_docflow/templates/netbox_docflow/`
+- `netbox_docflow/static/netbox_docflow/`
+
+Verify resource inclusion in distribution artifacts.
+
+## Development and test environments
+
+- Development workstations author and publish changes.
+- Authorized test instances consume published revisions.
+- Maintain a dedicated plugin checkout outside NetBox core.
+- Use Git-based editable installations during development.
+- Verify repository state, working tree cleanliness, and service-account access before updating.
+- Preserve the previous working revision for rollback.
+- Synchronize test checkouts using fast-forward-only updates.
+- Reinstall when packaging metadata or dependencies change.
+- Perform required migrations, static collection, and service restarts when authorized.
+- Run native NetBox system checks before restarting services.
+- Verify the running plugin after installation or updates.
+- Record tested revisions, runtime versions, installation methods, and results.
+- Use isolated or sanitized test data and least-privilege credentials.
+- Validate compatibility independently across environments.
+
+## Compatibility baseline
+
+- Initial NetBox reference: 4.4.9.
+- Initial Python requirement: `>=3.12,<3.13`.
+- Validated reference interpreter: Python 3.12.16.
+
+These references do not establish compatibility with every
+NetBox or Python version within the corresponding ranges.
+
+## Plugin registration
+
+- Use the native NetBox PluginConfig interface.
+- Configuration class: `NetBoxDocFlowConfig`.
+- Plugin identifier: `netbox_docflow`.
+- Display name: NetBox DocFlow.
+- Base URL: `docflow`.
+- Derive the plugin version from installed distribution metadata.
+- Declare NetBox version bounds according to validated compatibility.
+- Introduce plugin settings only when functionally required.
+- Activate the plugin through the native NetBox PLUGINS configuration.
+- Preserve existing plugin configurations.
+- Back up affected configuration before operational changes.
+
+## Navigation and views
+
+- Use native NetBox navigation components and grouped menus.
+- Use named URL routes within the plugin namespace.
+- Extend native NetBox templates and layouts.
+- Require server-side authentication for plugin views.
+- Enforce applicable native permissions on views and endpoints.
+- Restrict menu visibility according to functionality permissions.
+- Allow authenticated users to access informational pages without additional object permissions.
+- Avoid custom UI components when suitable native components exist.
+
+## Functional architecture
+
+- Separate presentation, authorization, validation, planning, and persistence where appropriate.
+- Prefer native NetBox forms, dynamic fields, selectors, and models.
+- Verify supported extension interfaces before reusing internal NetBox components.
+- Introduce shared services only when justified by actual functionality.
+- Avoid plugin-owned IPAM models, permission models, and speculative frameworks in the initial scope.
+- Use native selection endpoints where authorization requirements are satisfied.
+
+## Authorization and persistence
+
+- Enforce native object permissions and constraints on the server.
+- Validate submitted object identifiers and proposed attributes.
+- Apply conditional permissions according to the requested operation.
+- Prevent disclosure of inaccessible objects.
+- Deny execution when authorization cannot be safely established.
+- Keep simulation free of persistent side effects.
+- Revalidate data and permissions before persistence.
+- Execute multi-object writes atomically.
+- Handle database integrity errors safely.
+- Assess concurrency risks beyond transaction atomicity.
+- Preserve native change logging and actor attribution.

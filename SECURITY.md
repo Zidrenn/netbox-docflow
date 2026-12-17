@@ -1,38 +1,52 @@
 # Security Policy
 
+**Scope:** Supported versions, vulnerability reporting, and security incident handling.
+**Excludes:** Technical architecture, testing procedures, and release criteria.
+
 ## Supported versions
 
-NetBox DocFlow is in early development. No installable release is currently available, and no version is formally supported yet. This section will be updated when releases and their support policies are established, in accordance with the [versioning and release strategy (DEC-004)](docs/project/versioning-release-strategy.md). No parallel maintenance, fixed support duration or remediation SLA is implied.
+NetBox DocFlow is under active development.
+No public release or formally supported version is currently available.
+
+Future support policies will follow [RELEASING.md](RELEASING.md).
 
 ## Reporting a vulnerability
 
-Please report suspected security vulnerabilities privately to the project maintainer. Do not open a public issue or disclose exploit details before a fix can be coordinated.
+Report suspected vulnerabilities privately to the project maintainer.
 
-If GitHub private vulnerability reporting is enabled, use the repository's Security tab to submit a report. Otherwise, contact the maintainer privately using an established contact channel. A dedicated reporting channel will be documented before public distribution.
+Use GitHub private vulnerability reporting when available.
+Otherwise, contact the maintainer through an established private channel.
+
+Do not disclose vulnerabilities through public issues.
 
 Include, where applicable:
 
 - Affected plugin, NetBox, and Python versions.
-- Deployment method and relevant configuration, with sensitive information removed.
-- A description of the vulnerability, its impact, and prerequisites.
-- Reproduction steps using a test environment and synthetic data.
-- Relevant sanitized logs or screenshots.
+- Deployment method and relevant configuration.
+- Vulnerability description, impact, and prerequisites.
+- Reproduction steps using synthetic test data.
+- Sanitized logs or screenshots.
 
-Never include credentials, API tokens, private keys, production data, or confidential network information.
+Never include credentials, tokens, private keys, production data,
+or confidential information.
 
 ## Handling reports
 
-The maintainer will assess reports, determine affected versions and impact, coordinate remediation, and document security fixes in the changelog or a security advisory when appropriate. No fixed response or remediation deadline is currently promised.
+The maintainer will assess reported vulnerabilities, determine
+their impact, and coordinate remediation and responsible disclosure.
 
-## Security principles
+Security fixes will be documented in the changelog or through
+security advisories where appropriate.
 
-- Enforce authentication, authorization, and object-level permissions server-side.
-- Validate input and respect native NetBox constraints.
-- Use dry-run previews, explicit confirmation, and atomic writes for relevant multi-object workflows.
-- Avoid leaking sensitive information through logs, errors, or documentation.
-- Review dependencies and compatibility before releasing updates.
-- Test security-related behavior in non-production environments.
+No fixed response or remediation deadline is guaranteed.
 
-## Scope
+## Security requirements
 
-This policy covers NetBox DocFlow. Vulnerabilities in NetBox itself or third-party dependencies should also be reported to their respective maintainers through their official security channels.
+- [Technical Architecture](docs/architecture.md)
+- [CI/CD Strategy](docs/ci-cd.md)
+- [Release Strategy](RELEASING.md)
+
+## Third-party vulnerabilities
+
+Vulnerabilities affecting NetBox or third-party dependencies
+should also be reported through their respective security channels.
