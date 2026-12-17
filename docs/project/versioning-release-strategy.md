@@ -92,3 +92,11 @@ Release flow: approved scope, implementation and validation, release preparation
 References: [Semantic Versioning 2.0.0](https://semver.org/), [Python Packaging version specifiers](https://packaging.python.org/en/latest/specifications/version-specifiers/), [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). See [CHANGELOG.md](../../CHANGELOG.md) and [SECURITY.md](../../SECURITY.md).
 
 Approval provenance and historical proposal: [execution record](../execution/repository-release-strategy.md).
+
+## Incremental versioning clarification (2026-12-16)
+
+Retain the existing Semantic Versioning strategy.
+Use minor increments for new functionality and patch increments
+for backward-compatible fixes, subject to DEC-004.
+No mandatory alpha stage is introduced.
+Branch integration does not automatically authorize a release.

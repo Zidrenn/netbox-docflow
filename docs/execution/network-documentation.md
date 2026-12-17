@@ -190,3 +190,47 @@ Initial scoped group preview failed with 'Cannot set scope_type without scope_id
 ## ND-CP-037 — Functional baseline and session transition (2026-12-16)
 
 Maintainer supplied native VLAN Group detail screenshot confirming persisted group identity, inherited site scope, description, VID range 1–4094 and one related VLAN. Test 07 happy path passed; initial untouched default and alternate ranges remain unverified. Maintainer approved focused short-lived branches and frequent PRs, issue-driven work and Projects, milestone/version alignment, consolidated documentation, alternating functional and UI/UX increments, and proportional handovers independent of branch lifecycles. Maintainer explicitly rejected introducing alpha versions; retain DEC-004 existing version scheme and separate release authorization. Project Control must reconcile these directions with existing governance, without retroactive branch splitting or losing obligations. No full ND acceptance: ND-AC-001–004 partial, ND-AC-005–006 partial with mandatory security/data-integrity checks outstanding, ND-AC-007 pending integration and reconciliation. Exact latest tested code SHA not independently verified; latest standalone/runtime tests predate combined creation. Native constrained permissions, hidden duplicates, uniqueness, rollback/event handling, concurrency, replay, extended attributes and regressions remain unverified. UX-001–007 and PERF-001 open. No new tables/configuration/migrations; deferred receipt proposal ND-CP-022 preserved. Prepare draft PR for review, not merge-ready under DEC-005; issue #23 remains open. Intermediate handover to Project Control for transition and disposition of remaining merge gates; no release or version change authorized by this record.
+
+## ND-CP-038 — Functional baseline integration validation (2026-12-16)
+
+Validated revision: 22cd24aabcab3f1a86d68ff5a9c15d68171da39e.
+
+- ND-INT-001: Environment baseline passed.
+- ND-INT-002: Revision deployment passed.
+- ND-INT-003: Standalone tests passed (10/10).
+- ND-INT-004: Runtime review tests passed (2/2).
+- ND-INT-005: Native database integration passed (8/8).
+- ND-INT-006: Replay and concurrency protection deferred by maintainer.
+- ND-INT-007: Existing functional evidence retained; redundant manual regression testing discontinued by maintainer.
+
+Native database integration used an isolated temporary PostgreSQL
+database, subsequently removed. Both NetBox services remain active
+and Django system checks report zero issues.
+
+The maintainer approved incremental baseline integration as distinct
+from complete functional acceptance and public release readiness.
+
+Preserve all outstanding acceptance criteria, security and integrity
+obligations, UX-001–007, PERF-001 and ND-CP-022.
+
+The plugin must remain infrastructure-independent and must not require
+instance-specific configuration or modifications to NetBox core.
+
+Issue #23 remains open. No release, version increment, schema change
+or full functional acceptance is implied.
+
+Mandatory unresolved safeguards remain subject to DEC-005 disposition.
+
+## ND-CP-039 - Follow-up issue registration
+
+The maintainer created the following dedicated follow-up issues:
+
+- #25 - UI/UX Refinement: UX-001 through UX-007 and native component compliance.
+- #26 - Selector Performance: PERF-001.
+- #27 - Security and Execution Integrity: outstanding security,
+  authorization, rollback, replay, concurrency and acceptance obligations.
+
+Issue #23 remains open as the parent functional activity.
+Existing evidence and acceptance criteria remain preserved.
+Issue registration does not constitute implementation, acceptance
+or waiver of mandatory merge gates.

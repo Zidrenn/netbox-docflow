@@ -107,3 +107,14 @@ In progress, Issue #23. Predecessor closure recognized by maintainer. DEC-011 fo
 ## Network Documentation — functional baseline transition (2026-12-16)
 
 Issue #23 remains in progress; ND-CP-037 records successful core creation/reuse scenarios and the maintainer-approved direction for governance simplification. Mandatory validation and integration remain pending; draft PR is not merge-ready. Preserve Issues #5–9, all acceptance criteria and deferred obligations. See [execution record](../execution/network-documentation.md). No successor authorization or release.
+
+## Network Documentation - integration validation (2026-12-16)
+
+ND-INT-001 through ND-INT-005 passed.
+ND-INT-006 deferred; replay and concurrency safeguards remain unresolved.
+ND-INT-007 retains previously collected functional evidence.
+ND-INT-008 governance reconciliation in progress.
+
+Issue #23 and PR #24 remain open.
+ND-AC-001 through ND-AC-007 retain their outstanding obligations.
+No full acceptance or release readiness is claimed.

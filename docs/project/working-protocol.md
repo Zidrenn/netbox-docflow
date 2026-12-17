@@ -88,3 +88,12 @@ Before the primary PR, reconcile everything knowable before merge. Label integra
 ## DEC-011 and reusable handovers
 
 Apply DEC-011 as recorded in the Decision Register and revised Global Execution Plan. The [handover protocol](handover-protocol.md) and [template](../templates/session-handover.md) operationalize the handover requirements above under DEC-006 and DEC-012; they replace the earlier generic handover template for future transitions without waiving any required evidence or authorization.
+
+## Maintainer-mediated execution (2026-12-16)
+
+Prefer maintainer-executed Git, filesystem and operational commands.
+Provide copy-ready commands and explain their purpose and impact.
+Use direct external integrations only when expressly authorized.
+Reuse valid evidence instead of repeating equivalent checks.
+Maintain proportional checkpoints and handovers independently
+of individual branch lifecycles.

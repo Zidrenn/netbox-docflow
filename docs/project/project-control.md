@@ -63,3 +63,14 @@ Predecessor closure recognized by maintainer; PR #22 integrated at a6913b3f870a6
 ## Network Documentation — transition requested (2026-12-16)
 
 Maintainer requested session transition following successful core functional scenarios and approved focused branches/PRs, issue-driven management, documentation consolidation and alternating feature/UI refinement. Existing version scheme retained; no alpha stage requested. See ND-CP-037. Formal governance reconciliation and remaining merge gates require Project Control disposition; no new PC acceptance, release or completed issue implied.
+
+## Network Documentation - baseline integration (2026-12-16)
+
+PC-CHECKPOINT-021 authorizes functional baseline integration.
+ND-CP-038 records 20 successful automated tests against revision
+22cd24aabcab3f1a86d68ff5a9c15d68171da39e.
+
+The maintainer approved incremental integration as distinct from
+complete functional acceptance and public release readiness.
+Issue #23 remains open. Mandatory unresolved safeguards remain
+subject to DEC-005. No release or successor authorization is implied.
