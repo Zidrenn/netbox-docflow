@@ -15,7 +15,7 @@
 <div class="row g-3">
     <div class="col-12 col-xl-6">
         <div class="card">
-            <h2 class="card-header">Prefix</h2>
+            <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-lan text-primary" aria-hidden="true"></i>Prefix</h2>
             <div class="card-body">
                 {% render_field form.prefix %}
                 {% for warning in prefix_warnings %}
@@ -39,7 +39,7 @@
     </div>
     <div class="col-12 col-xl-6">
         <div class="card mb-3">
-            <h2 class="card-header">Network Context</h2>
+            <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-earth text-primary" aria-hidden="true"></i>Network Context</h2>
             <div class="card-body">
                 {% render_field form.vrf %}
                 {% render_field form.scope_type %}
@@ -47,7 +47,7 @@
             </div>
         </div>
         <div class="card">
-            <h2 class="card-header">Tenancy</h2>
+            <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-domain text-primary" aria-hidden="true"></i>Tenancy</h2>
             <div class="card-body">
                 {% render_field form.tenant_group %}
                 {% render_field form.tenant %}
@@ -56,7 +56,7 @@
     </div>
 </div>
 <div class="card mt-3">
-    <h2 class="card-header">VLAN Assignment</h2>
+    <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-layers-outline text-primary" aria-hidden="true"></i>VLAN Assignment</h2>
     <div class="card-body">
         <p class="text-muted">Optional. Select the Prefix scope and VLAN Group, then reuse an existing VLAN or select Create new VLAN. Leave both empty for no VLAN.</p>
         {% render_field form.vlan_group %}
@@ -85,14 +85,14 @@
 </div>
 {% if form.custom_fields %}
 <div class="card mt-3">
-    <h2 class="card-header">Custom Fields</h2>
+    <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-cog-outline text-primary" aria-hidden="true"></i>Custom Fields</h2>
     <div class="card-body">
         {% render_custom_fields form %}
     </div>
 </div>
 {% endif %}
 <div class="card mt-3">
-    <h2 class="card-header">Additional information</h2>
+    <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-text-box-outline text-primary" aria-hidden="true"></i>Additional Information</h2>
     <div class="card-body">
         {% render_field form.comments %}
         {% render_field form.changelog_message %}
@@ -101,7 +101,7 @@
 
 {% if preview_valid %}
 <div class="card mt-3">
-    <h2 class="card-header">Confirmation Summary</h2>
+    <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-clipboard-check-outline text-primary" aria-hidden="true"></i>Confirmation Summary</h2>
     <div class="card-body">
         <p class="text-muted">Snapshot of the last successful preview. Review the values and confirm. Changes require a fresh preview. </p>
         <div class="table-responsive">
