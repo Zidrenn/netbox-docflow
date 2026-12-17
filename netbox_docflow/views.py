@@ -112,16 +112,14 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         information = []
                         if same_scope.exists():
                             warnings.append(
-                                "A prefix with the same CIDR, VRF and scope already exists. "
-                                "Explicit acknowledgement will be required before creation."
+                                "This prefix already exists in the same VRF and scope."
                             )
                         if same_vrf.exclude(
                             scope_type_id=candidate.scope_type_id,
                             scope_id=candidate.scope_id,
                         ).exists():
                             warnings.append(
-                                "This prefix already exists in the same VRF in a different scope. "
-                                "Explicit acknowledgement will be required before creation."
+                                "This prefix already exists in the same VRF but a different scope."
                             )
                         if exact.exclude(vrf_id=candidate.vrf_id).exists():
                             information.append("This prefix also exists in another VRF.")
