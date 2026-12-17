@@ -123,6 +123,15 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                         value = field.prepare_value(value)
                 self.initial[name] = value
 
+    @property
+    def docflow_required_custom_fields(self):
+        return any(
+            self.fields[name].required
+            for names in self.custom_field_groups.values()
+            for name in names
+            if name in self.fields
+        )
+
     def clean_prefix(self):
         try:
             strict_cidr(self.data.get("prefix", ""))
