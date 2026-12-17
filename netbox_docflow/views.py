@@ -73,17 +73,9 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
             "checked": checking,
         }
         if checking:
-            # Until constrained creation can be evaluated without persistence,
-            # fail closed. Native unrestricted grants remain eligible.
-            request.user.get_all_permissions()
-            constraints = getattr(request.user, "_object_perm_cache", {}).get(
-                "ipam.add_prefix", ()
-            )
-            if not request.user.is_superuser and not any(
-                constraint is None or constraint == {} for constraint in constraints
-            ):
-                raise PermissionDenied("Constrained creation preview is not yet supported.")
-
+            # Preview validates input without persisting objects.
+            # Native object-level creation permissions are enforced
+            # during transactional persistence.
             form = context["form"]
             # PostgreSQL read-only transaction prevents accidental database
             # writes during native model validation on the default connection.
