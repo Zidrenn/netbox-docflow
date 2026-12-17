@@ -29,7 +29,7 @@
     <div class="card-body">
         <p class="text-muted">Scope inherited from the Prefix. A new VLAN will be created in this group.</p>
         {% if not restricted_error and checked %}
-            {% render_errors form.group_form %}
+            {% include "netbox_docflow/form_general_errors.html" with error_form=form.group_form excluded_first="scope_type" excluded_second="scope" only %}
         {% endif %}
         <div class="row gx-3">
             {% for field in form.group_form.visible_fields %}
@@ -56,7 +56,7 @@
     <div class="card-body">
         <p class="text-muted">The selected VLAN Group will be used. Review all VLAN attributes independently.</p>
         {% if not restricted_error and checked %}
-            {% render_errors form.vlan_form %}
+            {% include "netbox_docflow/form_general_errors.html" with error_form=form.vlan_form excluded_first="group" excluded_second="site" only %}
         {% endif %}
         <div class="row gx-3">
             {% for field in form.vlan_form.visible_fields %}

@@ -92,6 +92,53 @@
 
 </div>
 
+
+<script>
+    (function () {
+        const ids = [
+            "docflow_custom_fields",
+            "docflow_additional_information"
+        ];
+
+        const form = document.querySelector(".docflow-form");
+        if (!form) return;
+
+        const key = "docflow-section-state:" + window.location.pathname;
+
+        {% if checked %}
+        try {
+            const state = JSON.parse(sessionStorage.getItem(key) || "{}");
+
+            ids.forEach(function (id) {
+                const section = document.getElementById(id);
+                if (!section) return;
+
+                if (section.dataset.forceOpen !== "true") {
+                    section.open = state[id] === true;
+                }
+            });
+        } catch (error) {
+            // Keep server-rendered defaults if storage is unavailable.
+        }
+        {% endif %}
+
+        form.addEventListener("submit", function () {
+            const state = {};
+
+            ids.forEach(function (id) {
+                const section = document.getElementById(id);
+                if (section) state[id] = section.open;
+            });
+
+            try {
+                sessionStorage.setItem(key, JSON.stringify(state));
+            } catch (error) {
+                // Storage must not prevent form submission.
+            }
+        });
+    })();
+</script>
+
 {% if checked %}
 <script>
     window.addEventListener("load", function () {

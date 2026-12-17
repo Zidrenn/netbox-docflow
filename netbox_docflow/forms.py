@@ -132,6 +132,15 @@ class NetworkDocumentationPreviewForm(PrefixForm):
             if name in self.fields
         )
 
+    @property
+    def docflow_custom_field_errors(self):
+        return any(
+            name in self.errors
+            for names in self.custom_field_groups.values()
+            for name in names
+            if name in self.fields
+        )
+
     def clean_prefix(self):
         try:
             strict_cidr(self.data.get("prefix", ""))

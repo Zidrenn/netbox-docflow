@@ -9,8 +9,16 @@
     {% elif restricted_error %}
         <div class="alert alert-danger">Validation failed. Check your input and permitted context.</div>
     {% else %}
-        <div class="alert alert-danger">Validation failed. Review the errors below.</div>
-        {% render_errors form %}
+        <div class="alert alert-danger" role="alert">
+            <div class="d-flex align-items-start gap-2">
+                <i class="mdi mdi-alert-circle-outline fs-3 text-danger" aria-hidden="true"></i>
+                <div>
+                    <strong>Validation failed</strong>
+                    <div>Correct the highlighted fields before continuing.</div>
+                    {% include "netbox_docflow/form_general_errors.html" with error_form=form excluded_first="" excluded_second="" only %}
+                </div>
+            </div>
+        </div>
     {% endif %}
 {% endif %}
 </div>
@@ -87,7 +95,7 @@
 
 
 {% if form.custom_fields %}
-<details class="card mt-3" {% if checked or form.docflow_required_custom_fields %}open{% endif %}>
+<details id="docflow_custom_fields" class="card mt-3" {% if form.docflow_required_custom_fields or form.docflow_custom_field_errors %}open data-force-open="true"{% endif %}>
     <summary class="card-header docflow-section-toggle" style="cursor: pointer;">
         <i class="mdi mdi-cog-outline text-primary me-2" aria-hidden="true"></i>
         Custom Fields
@@ -98,7 +106,7 @@
 </details>
 {% endif %}
 
-<details class="card mt-3" {% if checked or form.comments.field.required or form.changelog_message.field.required %}open{% endif %}>
+<details id="docflow_additional_information" class="card mt-3" {% if form.comments.errors or form.changelog_message.errors or form.comments.field.required or form.changelog_message.field.required %}open data-force-open="true"{% endif %}>
     <summary class="card-header docflow-section-toggle" style="cursor: pointer;">
         <i class="mdi mdi-text-box-outline text-primary me-2" aria-hidden="true"></i>
         Additional Information
