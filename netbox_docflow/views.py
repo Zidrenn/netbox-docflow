@@ -13,6 +13,7 @@ from django.views.generic import TemplateView
 
 from .forms import NetworkDocumentationPreviewForm
 from .creation import save_validated_prefix
+from .formatting import format_vlan_id_ranges
 from .review import issue_review_token, review_digest, verified_review_token
 
 
@@ -160,6 +161,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
 
                         custom_end = len(context["confirmation_rows"])
                         group_start = custom_end
+                        group_display_values = {}
 
                         if form.group_form is not None:
                             context["confirmation_rows"].append(("VLAN Group action", "Create new VLAN Group"))
@@ -167,6 +169,12 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 if name in ("scope_type", "scope") or field.widget.is_hidden or not field.label or name not in form.group_form.cleaned_data:
                                     continue
                                 value = form.group_form.cleaned_data[name]
+                                if name == "vid_ranges":
+                                    group_display_values[
+                                        len(context["confirmation_rows"]) - group_start
+                                    ] = format_vlan_id_ranges(
+                                        form.group_form.instance.vid_ranges
+                                    )
                                 if hasattr(value, "all"):
                                     value = ", ".join(str(item) for item in value)
                                 context["confirmation_rows"].append((f"VLAN Group — {field.label}", str(value) if value is not None else "—"))
@@ -219,6 +227,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                     "title": title,
                                     "icon": icon,
                                     "rows": rows[start:end],
+                                    "display_values": group_display_values if start == group_start and title == "New VLAN Group" else {},
                                 })
 
                         context["confirmation_sections"].append({
@@ -251,7 +260,8 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             title = section["title"]
                             display_rows = []
 
-                            for label, value in section["rows"]:
+                            for index, (label, value) in enumerate(section["rows"]):
+                                value = section.get("display_values", {}).get(index, value)
                                 if title == "New VLAN Group":
                                     if label == "VLAN Group action":
                                         continue
@@ -283,28 +293,6 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
 
                                 if title == "New VLAN" and label == "Status":
                                     value = form.vlan_form.instance.get_status_display()
-
-                                if title == "New VLAN Group" and label == "VLAN IDs":
-                                    ranges = form.group_form.instance.vid_ranges
-                                    if ranges is not None:
-                                        formatted = []
-                                        for interval in ranges:
-                                            lower = interval.lower
-                                            upper = interval.upper
-
-                                            if lower is None or upper is None:
-                                                formatted.append(str(interval))
-                                                continue
-
-                                            first = lower if interval.lower_inc else lower + 1
-                                            last = upper if interval.upper_inc else upper - 1
-
-                                            formatted.append(
-                                                str(first) if first == last
-                                                else f"{first}-{last}"
-                                            )
-
-                                        value = ", ".join(formatted)
 
                                 if (
                                     value is None
