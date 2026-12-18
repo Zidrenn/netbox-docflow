@@ -54,3 +54,19 @@ Reconsider durable transactional receipt storage if no adequate
 alternative exists.
 
 The deferral does not waive replay protection or concurrency requirements.
+
+## Native permission alignment - 2026-12-18
+
+The maintainer confirmed that DocFlow must adapt to existing
+NetBox permissions without requiring administrators to change
+their permission model for the plugin.
+
+Native object-level and conditional permissions remain authoritative.
+Optional object creation permissions must not prevent unrelated
+authorized functionality.
+
+Native NetBox mechanisms take precedence over additional plugin
+infrastructure. Durable execution receipt storage remains deferred.
+Replay protection beyond the native baseline is not, by itself,
+an integration blocker. Outstanding execution integrity requirements
+remain subject to explicit reconciliation and validation.
