@@ -28,6 +28,22 @@ Release preparation and publication follow [RELEASING.md](RELEASING.md).
 - Adopted native NetBox components throughout documentation workflows where suitable.
 - Simplified project documentation and development governance.
 - Adopted incremental, feature-driven development.
+- Redesigned the DocFlow Overview and Network Documentation interfaces.
+- Organized related fields into responsive cards and columns.
+- Introduced collapsible optional Prefix sections.
+- Replaced full-form dynamic refreshes with selective HTMX updates.
+- Simplified native field-level validation feedback.
+- Introduced a separate Confirmation Summary with preserved editing state.
+- Added contextual warning acknowledgement and creation controls.
+- Improved presentation of new objects and their associations.
+
+### Fixed
+
+- Unnecessary form flicker and viewport movement during dependent updates.
+- Navigation to native validation errors.
+- Loss of collapsible section state during preview.
+- Browser reload behavior after intermediate preview operations.
+- Redundant validation banners and confirmation presentation.
 
 ### Security
 
@@ -39,6 +55,9 @@ Release preparation and publication follow [RELEASING.md](RELEASING.md).
 
 - Full functional acceptance remains pending.
 - Replay protection, concurrency, and remaining authorization safeguards require further validation.
-- UI/UX and selector performance improvements remain pending.
+- Selector performance investigation and optimization remain pending.
+- Independent custom-field handling for new VLAN and VLAN Group
+  objects remains outstanding.
+- Fresh native and Docker installation validation remains pending.
 - Compatibility validation is limited to NetBox 4.4.9 and Python 3.12.16.
 - No public release is available.

@@ -11,6 +11,9 @@ Features are not commitments to specific versions or release dates.
 - Guided IPv4 and IPv6 prefix creation.
 - Optional VLAN association and VLAN Group creation.
 - Native scopes, attributes, and custom fields.
+- Independent custom-field support for new VLAN and VLAN Group objects,
+  including applicable field visibility, required values, native validation,
+  confirmation presentation, and persistence.
 - Improved native UI integration and object selection.
 
 ## Interconnection Documentation

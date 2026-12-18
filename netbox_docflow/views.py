@@ -38,7 +38,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
         submitted = request.POST
         refresh = submitted.get("_refresh_vlan")
         if refresh in ("scope_type", "scope", "vlan_group", "create_vlan", "create_group"):
-            if request.headers.get("HX-Target") != "form_fields":
+            if request.headers.get("HX-Target") != "docflow_vlan_fields":
                 raise PermissionDenied("Invalid field refresh.")
             submitted = submitted.copy()
             for key in ("_preview", "_confirm_preview", "_create_prefix", "_review_token", "_acknowledge_warnings", "vlan_vid"):
@@ -57,8 +57,9 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                 submitted.pop("vlan_group", None)
             if refresh == "scope_type":
                 submitted.pop("scope", None)
-            return render(request, "netbox_docflow/network_documentation_fields.html", {
+            return render(request, "netbox_docflow/network_documentation_refresh.html", {
                 "form": NetworkDocumentationPreviewForm(user=request.user, submitted=submitted),
+                "refresh_scope": refresh == "scope_type",
             })
         creating = "_create_prefix" in request.POST
         if creating and request.headers.get("HX-Target"):
@@ -72,17 +73,9 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
             "checked": checking,
         }
         if checking:
-            # Until constrained creation can be evaluated without persistence,
-            # fail closed. Native unrestricted grants remain eligible.
-            request.user.get_all_permissions()
-            constraints = getattr(request.user, "_object_perm_cache", {}).get(
-                "ipam.add_prefix", ()
-            )
-            if not request.user.is_superuser and not any(
-                constraint is None or constraint == {} for constraint in constraints
-            ):
-                raise PermissionDenied("Constrained creation preview is not yet supported.")
-
+            # Preview validates input without persisting objects.
+            # Native object-level creation permissions are enforced
+            # during transactional persistence.
             form = context["form"]
             # PostgreSQL read-only transaction prevents accidental database
             # writes during native model validation on the default connection.
@@ -111,16 +104,14 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         information = []
                         if same_scope.exists():
                             warnings.append(
-                                "A prefix with the same CIDR, VRF and scope already exists. "
-                                "Explicit acknowledgement will be required before creation."
+                                "This prefix already exists in the same VRF and scope."
                             )
                         if same_vrf.exclude(
                             scope_type_id=candidate.scope_type_id,
                             scope_id=candidate.scope_id,
                         ).exists():
                             warnings.append(
-                                "This prefix already exists in the same VRF in a different scope. "
-                                "Explicit acknowledgement will be required before creation."
+                                "This prefix already exists in the same VRF but a different scope."
                             )
                         if exact.exclude(vrf_id=candidate.vrf_id).exists():
                             information.append("This prefix also exists in another VRF.")
@@ -153,6 +144,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             ("Comments", cleaned.get("comments") or "—"),
                             ("Changelog message", cleaned.get("changelog_message") or "—"),
                         ]
+                        custom_start = len(context["confirmation_rows"])
                         # Summarize only visible form custom fields, never hidden
                         # instance values or raw submitted data.
                         for name in form.custom_fields:
@@ -166,6 +158,9 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 (str(field.label), "—" if value is None or value == "" else str(value))
                             )
 
+                        custom_end = len(context["confirmation_rows"])
+                        group_start = custom_end
+
                         if form.group_form is not None:
                             context["confirmation_rows"].append(("VLAN Group action", "Create new VLAN Group"))
                             for name, field in form.group_form.fields.items():
@@ -175,6 +170,9 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 if hasattr(value, "all"):
                                     value = ", ".join(str(item) for item in value)
                                 context["confirmation_rows"].append((f"VLAN Group — {field.label}", str(value) if value is not None else "—"))
+                        group_end = len(context["confirmation_rows"])
+                        vlan_start = group_end
+
                         if form.vlan_form is not None:
                             context["confirmation_rows"].append(("VLAN action", "Create new VLAN"))
                             for name, field in form.vlan_form.fields.items():
@@ -184,6 +182,147 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 if hasattr(value, "all"):
                                     value = ", ".join(str(item) for item in value)
                                 context["confirmation_rows"].append((f"VLAN — {field.label}", "—" if value is None or value == "" else str(value)))
+
+                        vlan_end = len(context["confirmation_rows"])
+                        rows = context["confirmation_rows"]
+
+                        context["confirmation_sections"] = [
+                            {
+                                "title": "Prefix",
+                                "icon": "mdi-ip-network-outline",
+                                "rows": [rows[i] for i in (0, 1, 7, 10, 11, 12, 13)],
+                            },
+                            {
+                                "title": "Network Context",
+                                "icon": "mdi-lan",
+                                "rows": rows[2:5],
+                            },
+                            {
+                                "title": "Tenancy",
+                                "icon": "mdi-domain",
+                                "rows": rows[8:10],
+                            },
+                            {
+                                "title": "VLAN Assignment",
+                                "icon": "mdi-layers-outline",
+                                "rows": rows[5:7],
+                            },
+                        ]
+
+                        for title, icon, start, end in (
+                            ("New VLAN Group", "mdi-folder-plus-outline", group_start, group_end),
+                            ("New VLAN", "mdi-layers-plus", vlan_start, vlan_end),
+                            ("Custom Fields", "mdi-form-textbox", custom_start, custom_end),
+                        ):
+                            if start < end:
+                                context["confirmation_sections"].append({
+                                    "title": title,
+                                    "icon": icon,
+                                    "rows": rows[start:end],
+                                })
+
+                        context["confirmation_sections"].append({
+                            "title": "Additional Information",
+                            "icon": "mdi-information-outline",
+                            "rows": rows[14:16],
+                        })
+
+                        context["objects_to_create"] = []
+
+                        if form.group_form is not None:
+                            context["objects_to_create"].append((
+                                "VLAN Group",
+                                str(form.group_form.cleaned_data.get("name") or ""),
+                            ))
+
+                        if form.vlan_form is not None:
+                            context["objects_to_create"].append((
+                                "VLAN",
+                                str(form.vlan_form.cleaned_data.get("name") or ""),
+                            ))
+
+                        context["objects_to_create"].append((
+                            "Prefix",
+                            str(candidate.prefix),
+                        ))
+
+                        # Presentation-only refinements.
+                        for section in context["confirmation_sections"]:
+                            title = section["title"]
+                            display_rows = []
+
+                            for label, value in section["rows"]:
+                                if title == "New VLAN Group":
+                                    if label == "VLAN Group action":
+                                        continue
+                                    label = label.removeprefix("VLAN Group \u2014 ")
+
+                                elif title == "New VLAN":
+                                    if label == "VLAN action":
+                                        continue
+                                    label = label.removeprefix("VLAN \u2014 ")
+
+                                if title in ("New VLAN Group", "New VLAN"):
+                                    if not label or label == "None":
+                                        continue
+
+                                if title == "Prefix" and label == "Role":
+                                    if cleaned.get("role") is None:
+                                        value = "\u2014"
+
+                                if label == "VLAN (reuse)":
+                                    label = "VLAN"
+
+                                if title == "VLAN Assignment":
+                                    if label == "VLAN Group" and form.group_form is not None:
+                                        value = f'{form.group_form.cleaned_data["name"]} (new)'
+
+                                    if label == "VLAN" and form.vlan_form is not None:
+                                        vlan_data = form.vlan_form.cleaned_data
+                                        value = f'{vlan_data["vid"]} \u2014 {vlan_data["name"]} (new)'
+
+                                if title == "New VLAN" and label == "Status":
+                                    value = form.vlan_form.instance.get_status_display()
+
+                                if title == "New VLAN Group" and label == "VLAN IDs":
+                                    ranges = form.group_form.instance.vid_ranges
+                                    if ranges is not None:
+                                        formatted = []
+                                        for interval in ranges:
+                                            lower = interval.lower
+                                            upper = interval.upper
+
+                                            if lower is None or upper is None:
+                                                formatted.append(str(interval))
+                                                continue
+
+                                            first = lower if interval.lower_inc else lower + 1
+                                            last = upper if interval.upper_inc else upper - 1
+
+                                            formatted.append(
+                                                str(first) if first == last
+                                                else f"{first}-{last}"
+                                            )
+
+                                        value = ", ".join(formatted)
+
+                                if (
+                                    value is None
+                                    or value == ""
+                                    or (
+                                        value == "None"
+                                        and title in (
+                                            "Network Context",
+                                            "Tenancy",
+                                            "VLAN Assignment",
+                                        )
+                                    )
+                                ):
+                                    value = "\u2014"
+
+                                display_rows.append((label, value))
+
+                            section["rows"] = display_rows
 
                         # Bind the review to submitted inputs and validated state.
                         # The signed token contains only a digest, not form data.

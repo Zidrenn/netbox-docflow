@@ -29,6 +29,10 @@
 - Python package structure, plugin registration, and navigation implemented.
 - Native runtime validated on NetBox 4.4.9 / Python 3.12.16 within the tested scope.
 - Network Documentation core creation and reuse scenarios validated.
+- Redesigned Network Documentation workflow validated on the native
+  NetBox 4.4.9 reference environment.
+- Integrated VLAN Group, VLAN, and Prefix creation verified through
+  the redesigned Confirmation Summary.
 - Replay protection, concurrency, and remaining acceptance obligations require resolution.
 - Broader compatibility and release readiness remain unverified.
 
@@ -47,9 +51,13 @@
 | Issue | Scope |
 |---|---|
 | #23 | Complete Network Documentation functional acceptance. |
-| #25 | UI/UX refinement and native component compliance. |
+| #25 | UI/UX implementation and scoped runtime validation completed; review and integration pending. |
 | #26 | Selector performance investigation and optimization. |
 | #27 | Security, authorization, execution integrity, and remaining acceptance obligations. |
+
+Independent native custom-field handling for new VLAN and VLAN Group
+objects remains an outstanding implementation and acceptance obligation
+under ND-AC-004.
 
 Functional baseline integration does not constitute complete
 functional acceptance or release readiness.
@@ -58,6 +66,11 @@ functional acceptance or release readiness.
 
 - Rebuild distribution artifacts from the final release revision.
 - Validate native wheel installation.
+- Before v1.0.0, validate fresh installations using the same distributed
+  Python package on supported native NetBox and NetBox Docker environments.
+- Verify installation, activation, dependencies, documented operational
+  steps, and safe removal without instance-specific prerequisites or
+  NetBox core modifications.
 - Validate actual template and static resources in distribution artifacts.
 - Validate rejection of unsupported NetBox versions.
 - Execute outstanding quality and security checks.

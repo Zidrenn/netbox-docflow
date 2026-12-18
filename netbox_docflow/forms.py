@@ -91,7 +91,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
             widget.attrs.pop("hx-get", None)
             widget.attrs.update({
                 "hx-post": ".", "hx-include": "#form_fields",
-                "hx-target": "#form_fields", "hx-trigger": "change",
+                "hx-target": "#docflow_vlan_fields", "hx-trigger": "change",
                 "hx-vals": '{"_refresh_vlan": "' + name + '"}',
                 "hx-sync": "closest form:replace",
             })
@@ -122,6 +122,24 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                     elif value is not None:
                         value = field.prepare_value(value)
                 self.initial[name] = value
+
+    @property
+    def docflow_required_custom_fields(self):
+        return any(
+            self.fields[name].required
+            for names in self.custom_field_groups.values()
+            for name in names
+            if name in self.fields
+        )
+
+    @property
+    def docflow_custom_field_errors(self):
+        return any(
+            name in self.errors
+            for names in self.custom_field_groups.values()
+            for name in names
+            if name in self.fields
+        )
 
     def clean_prefix(self):
         try:
@@ -171,7 +189,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                 self.add_error("vlan_group", "Select a VLAN Group matching the exact Prefix scope.")
             else:
                 if vlan.group_id != group.pk:
-                    self.add_error("vlan_vid", "No accessible VLAN matches this group and ID. New VLAN creation is not yet available.")
+                    self.add_error("vlan_vid", "No accessible VLAN matches this group and ID.")
                 else:
                     self.instance.vlan = vlan
         return self.cleaned_data
