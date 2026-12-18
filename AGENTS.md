@@ -65,6 +65,7 @@
 - Prefer maintainer-executed Git, filesystem, and operational commands.
 - Provide copy-ready commands and explain their purpose and impact.
 - Use external integrations only when explicitly authorized.
+- Obtain explicit prior maintainer authorization for every GitHub tool operation, including read-only access. Explain the necessity and intended scope before requesting authorization. Do not assume authorization from previous operations or general activity approval. Reuse existing evidence whenever sufficient.
 - Reuse valid evidence and avoid redundant checks.
 - Consult official, version-specific NetBox documentation when necessary.
 - Prioritize functional progress and proportionate validation over administrative work.
