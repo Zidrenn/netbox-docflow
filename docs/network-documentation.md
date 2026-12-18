@@ -84,6 +84,13 @@
 ## Confirmation and execution
 
 - Require applicable native permissions for preview and execution.
+- Allow Prefix creation independently of VLAN and VLAN Group creation permissions.
+- Allow compatible existing VLAN and VLAN Group selection with native view permissions.
+- Do not require add or change permissions to reuse existing objects.
+- Disable new VLAN and VLAN Group creation controls when the corresponding
+  native add permission is absent.
+- Enforce conditional object creation permissions during transactional persistence.
+- A successful preview does not guarantee final creation authorization.
 - Provide a preview without persistent side effects.
 - Require explicit creation confirmation through the Create Objects action.
 - Do not require a separate confirmation-validation action in the UI.

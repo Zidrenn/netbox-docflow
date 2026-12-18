@@ -113,6 +113,13 @@ NetBox or Python version within the corresponding ranges.
 ## Authorization and persistence
 
 - Enforce native object permissions and constraints on the server.
+- DocFlow must adapt to existing NetBox permissions rather than require
+  administrators to adapt their permissions to DocFlow.
+- Do not require plugin-specific permission configuration.
+- Evaluate permissions independently for each object type and action.
+- Do not require unrelated permissions for authorized functionality.
+- Adapt interface controls to native permissions without relying on
+  client-side controls for authorization.
 - Validate submitted object identifiers and proposed attributes.
 - Apply conditional permissions according to the requested operation.
 - Prevent disclosure of inaccessible objects.
