@@ -10,11 +10,51 @@ from utilities.exceptions import AbortRequest, PermissionsViolation
 from django.core.serializers.json import DjangoJSONEncoder
 from ipam.models import Prefix
 from django.views.generic import TemplateView
+from django.utils.translation import gettext as _
+from django.db.models import Model, QuerySet
+from netaddr import IPNetwork, IPAddress
 
 from .forms import NetworkDocumentationPreviewForm
 from .creation import save_validated_prefix
 from .formatting import format_vlan_id_ranges
 from .review import issue_review_token, review_digest, verified_review_token
+
+
+def review_value(value):
+    """Normalize validated values without using translated display labels."""
+    if isinstance(value, Model):
+        return {
+            "model": value._meta.label_lower,
+            "pk": str(value.pk),
+            "revision": value.__dict__.get("last_updated"),
+            "attributes": {
+                name: value.__dict__[name]
+                for name in ("name", "slug", "vid", "app_label", "model", "status")
+                if name in value.__dict__
+            },
+        }
+    if isinstance(value, QuerySet):
+        return sorted((review_value(item) for item in value), key=lambda item: (item["model"], item["pk"]))
+    if isinstance(value, (list, tuple)):
+        return [review_value(item) for item in value]
+    if isinstance(value, dict):
+        return {key: review_value(item) for key, item in value.items()}
+    if isinstance(value, (IPNetwork, IPAddress)):
+        return str(value)
+    if all(hasattr(value, attr) for attr in ("lower", "upper", "bounds", "isempty")):
+        return {"lower": value.lower, "upper": value.upper, "bounds": value.bounds, "empty": value.isempty}
+    return value
+
+
+def review_form_values(form):
+    """Include only validated, visible fields, keyed by native field names."""
+    if form is None:
+        return None
+    return {
+        name: review_value(form.cleaned_data[name])
+        for name, field in form.fields.items()
+        if not field.widget.is_hidden and name in form.cleaned_data
+    }
 
 
 class HomeView(LoginRequiredMixin, TemplateView):
@@ -40,7 +80,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
         refresh = submitted.get("_refresh_vlan")
         if refresh in ("scope_type", "scope", "vlan_group", "create_vlan", "create_group"):
             if request.headers.get("HX-Target") != "docflow_vlan_fields":
-                raise PermissionDenied("Invalid field refresh.")
+                raise PermissionDenied(_("Invalid field refresh."))
             submitted = submitted.copy()
             for key in ("_preview", "_confirm_preview", "_create_prefix", "_review_token", "_acknowledge_warnings", "vlan_vid"):
                 submitted.pop(key, None)
@@ -64,7 +104,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
             })
         creating = "_create_prefix" in request.POST
         if creating and request.headers.get("HX-Target"):
-            raise PermissionDenied("Creation requires a full form submission.")
+            raise PermissionDenied(_("Creation requires a full form submission."))
         confirming = creating or "_confirm_preview" in request.POST
         checking = confirming or "_preview" in request.POST
         context = {
@@ -103,19 +143,24 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         )
                         warnings = []
                         information = []
+                        warning_codes = []
+                        information_codes = []
                         if same_scope.exists():
+                            warning_codes.append("duplicate_same_scope")
                             warnings.append(
-                                "This prefix already exists in the same VRF and scope."
+                                _("This prefix already exists in the same VRF and scope.")
                             )
                         if same_vrf.exclude(
                             scope_type_id=candidate.scope_type_id,
                             scope_id=candidate.scope_id,
                         ).exists():
+                            warning_codes.append("duplicate_different_scope")
                             warnings.append(
-                                "This prefix already exists in the same VRF but a different scope."
+                                _("This prefix already exists in the same VRF but a different scope.")
                             )
                         if exact.exclude(vrf_id=candidate.vrf_id).exists():
-                            information.append("This prefix also exists in another VRF.")
+                            information_codes.append("duplicate_other_vrf")
+                            information.append(_("This prefix also exists in another VRF."))
 
                         context["prefix_warnings"] = warnings
                         context["prefix_information"] = information
@@ -127,25 +172,26 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         scope = cleaned.get("scope")
                         scope_type = cleaned.get("scope_type")
                         tags = cleaned.get("tags")
-                        context["confirmation_rows"] = [
-                            ("Prefix", str(candidate.prefix)),
-                            ("Status", candidate.get_status_display()),
-                            ("VRF", str(cleaned["vrf"]) if cleaned.get("vrf") else "Global"),
-                            ("Scope type", str(scope_type) if scope_type else "None"),
-                            ("Scope", str(scope) if scope else "None"),
-                            ("VLAN Group", str(cleaned["vlan_group"]) if cleaned.get("vlan_group") else "None"),
-                            ("VLAN (reuse)", str(candidate.vlan) if candidate.vlan_id else "None"),
-                            ("Role", str(cleaned["role"]) if cleaned.get("role") else "None"),
-                            ("Tenant group", str(cleaned["tenant_group"]) if cleaned.get("tenant_group") else "None"),
-                            ("Tenant", str(cleaned["tenant"]) if cleaned.get("tenant") else "None"),
-                            ("Description", cleaned.get("description") or "—"),
-                            ("Is a pool", "Yes" if cleaned.get("is_pool") else "No"),
-                            ("Mark utilized", "Yes" if cleaned.get("mark_utilized") else "No"),
-                            ("Tags", ", ".join(str(tag) for tag in tags) if tags is not None else "—"),
-                            ("Comments", cleaned.get("comments") or "—"),
-                            ("Changelog message", cleaned.get("changelog_message") or "—"),
+                        confirmation_rows = [
+                            (_("Prefix"), str(candidate.prefix)),
+                            (_("Status"), candidate.get_status_display()),
+                            (_("VRF"), str(cleaned["vrf"]) if cleaned.get("vrf") else _("Global")),
+                            (_("Scope type"), str(scope_type) if scope_type else None),
+                            (_("Scope"), str(scope) if scope else None),
+                            (_("VLAN Group"), str(cleaned["vlan_group"]) if cleaned.get("vlan_group") else None),
+                            (_("VLAN (reuse)"), str(candidate.vlan) if candidate.vlan_id else None),
+                            (_("Role"), str(cleaned["role"]) if cleaned.get("role") else None),
+                            (_("Tenant group"), str(cleaned["tenant_group"]) if cleaned.get("tenant_group") else None),
+                            (_("Tenant"), str(cleaned["tenant"]) if cleaned.get("tenant") else None),
+                            (_("Description"), cleaned.get("description") or "—"),
+                            (_("Is a pool"), _("Yes") if cleaned.get("is_pool") else _("No")),
+                            (_("Mark utilized"), _("Yes") if cleaned.get("mark_utilized") else _("No")),
+                            (_("Tags"), ", ".join(str(tag) for tag in tags) if tags is not None else "—"),
+                            (_("Comments"), cleaned.get("comments") or "—"),
+                            (_("Changelog message"), cleaned.get("changelog_message") or "—"),
                         ]
-                        custom_start = len(context["confirmation_rows"])
+                        row_keys = ["prefix", "status", "vrf", "scope_type", "scope", "vlan_group", "vlan", "role", "tenant_group", "tenant", "description", "is_pool", "mark_utilized", "tags", "comments", "changelog_message"]
+                        custom_start = len(confirmation_rows)
                         # Summarize only visible form custom fields, never hidden
                         # instance values or raw submitted data.
                         for name in form.custom_fields:
@@ -155,156 +201,169 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             value = cleaned[name]
                             if hasattr(value, "all"):
                                 value = ", ".join(str(item) for item in value)
-                            context["confirmation_rows"].append(
+                            row_keys.append(name)
+                            confirmation_rows.append(
                                 (str(field.label), "—" if value is None or value == "" else str(value))
                             )
 
-                        custom_end = len(context["confirmation_rows"])
+                        custom_end = len(confirmation_rows)
                         group_start = custom_end
                         group_display_values = {}
 
                         if form.group_form is not None:
-                            context["confirmation_rows"].append(("VLAN Group action", "Create new VLAN Group"))
+                            row_keys.append("_action")
+                            confirmation_rows.append((_("VLAN Group action"), _("Create new VLAN Group")))
                             for name, field in form.group_form.fields.items():
                                 if name in ("scope_type", "scope") or field.widget.is_hidden or not field.label or name not in form.group_form.cleaned_data:
                                     continue
                                 value = form.group_form.cleaned_data[name]
                                 if name == "vid_ranges":
                                     group_display_values[
-                                        len(context["confirmation_rows"]) - group_start
+                                        len(confirmation_rows) - group_start
                                     ] = format_vlan_id_ranges(
                                         form.group_form.instance.vid_ranges
                                     )
                                 if hasattr(value, "all"):
                                     value = ", ".join(str(item) for item in value)
-                                context["confirmation_rows"].append((f"VLAN Group — {field.label}", str(value) if value is not None else "—"))
-                        group_end = len(context["confirmation_rows"])
+                                row_keys.append(name)
+                                confirmation_rows.append((str(field.label), str(value) if value is not None else "—"))
+                        group_end = len(confirmation_rows)
                         vlan_start = group_end
 
                         if form.vlan_form is not None:
-                            context["confirmation_rows"].append(("VLAN action", "Create new VLAN"))
+                            row_keys.append("_action")
+                            confirmation_rows.append((_("VLAN action"), _("Create new VLAN")))
                             for name, field in form.vlan_form.fields.items():
-                                if name in ("group", "site") or field.widget.is_hidden or name not in form.vlan_form.cleaned_data:
+                                if name in ("group", "site") or field.widget.is_hidden or not field.label or name not in form.vlan_form.cleaned_data:
                                     continue
                                 value = form.vlan_form.cleaned_data[name]
                                 if hasattr(value, "all"):
                                     value = ", ".join(str(item) for item in value)
-                                context["confirmation_rows"].append((f"VLAN — {field.label}", "—" if value is None or value == "" else str(value)))
+                                row_keys.append(name)
+                                confirmation_rows.append((str(field.label), "—" if value is None or value == "" else str(value)))
 
-                        vlan_end = len(context["confirmation_rows"])
+                        vlan_end = len(confirmation_rows)
+
+                        context["confirmation_rows"] = confirmation_rows
                         rows = context["confirmation_rows"]
 
                         context["confirmation_sections"] = [
                             {
-                                "title": "Prefix",
+                                "key": "prefix",
+                                "title": _("Prefix"),
                                 "icon": "mdi-ip-network-outline",
                                 "rows": [rows[i] for i in (0, 1, 7, 10, 11, 12, 13)],
+                                "row_keys": [row_keys[i] for i in (0, 1, 7, 10, 11, 12, 13)],
                             },
                             {
-                                "title": "Network Context",
+                                "key": "network_context",
+                                "title": _("Network Context"),
                                 "icon": "mdi-lan",
                                 "rows": rows[2:5],
+                                "row_keys": row_keys[2:5],
                             },
                             {
-                                "title": "Tenancy",
+                                "key": "tenancy",
+                                "title": _("Tenancy"),
                                 "icon": "mdi-domain",
                                 "rows": rows[8:10],
+                                "row_keys": row_keys[8:10],
                             },
                             {
-                                "title": "VLAN Assignment",
+                                "key": "vlan_assignment",
+                                "title": _("VLAN Assignment"),
                                 "icon": "mdi-layers-outline",
                                 "rows": rows[5:7],
+                                "row_keys": row_keys[5:7],
                             },
                         ]
 
-                        for title, icon, start, end in (
-                            ("New VLAN Group", "mdi-folder-plus-outline", group_start, group_end),
-                            ("New VLAN", "mdi-layers-plus", vlan_start, vlan_end),
-                            ("Custom Fields", "mdi-form-textbox", custom_start, custom_end),
+                        for key, title, icon, start, end in (
+                            ("new_vlan_group", _("New VLAN Group"), "mdi-folder-plus-outline", group_start, group_end),
+                            ("new_vlan", _("New VLAN"), "mdi-layers-plus", vlan_start, vlan_end),
+                            ("custom_fields", _("Custom Fields"), "mdi-form-textbox", custom_start, custom_end),
                         ):
                             if start < end:
                                 context["confirmation_sections"].append({
+                                    "key": key,
                                     "title": title,
                                     "icon": icon,
                                     "rows": rows[start:end],
-                                    "display_values": group_display_values if start == group_start and title == "New VLAN Group" else {},
+                                    "row_keys": row_keys[start:end],
+                                    "display_values": group_display_values if key == "new_vlan_group" else {},
                                 })
 
                         context["confirmation_sections"].append({
-                            "title": "Additional Information",
+                            "key": "additional_information",
+                            "title": _("Additional Information"),
                             "icon": "mdi-information-outline",
                             "rows": rows[14:16],
+                            "row_keys": row_keys[14:16],
                         })
 
                         context["objects_to_create"] = []
 
                         if form.group_form is not None:
                             context["objects_to_create"].append((
-                                "VLAN Group",
+                                "vlan_group",
+                                _("VLAN Group"),
                                 str(form.group_form.cleaned_data.get("name") or ""),
                             ))
 
                         if form.vlan_form is not None:
                             context["objects_to_create"].append((
-                                "VLAN",
+                                "vlan",
+                                _("VLAN"),
                                 str(form.vlan_form.cleaned_data.get("name") or ""),
                             ))
 
                         context["objects_to_create"].append((
-                            "Prefix",
+                            "prefix",
+                            _("Prefix"),
                             str(candidate.prefix),
                         ))
 
                         # Presentation-only refinements.
                         for section in context["confirmation_sections"]:
-                            title = section["title"]
+                            key = section["key"]
                             display_rows = []
 
                             for index, (label, value) in enumerate(section["rows"]):
+                                field_key = section["row_keys"][index]
                                 value = section.get("display_values", {}).get(index, value)
-                                if title == "New VLAN Group":
-                                    if label == "VLAN Group action":
-                                        continue
-                                    label = label.removeprefix("VLAN Group \u2014 ")
-
-                                elif title == "New VLAN":
-                                    if label == "VLAN action":
-                                        continue
-                                    label = label.removeprefix("VLAN \u2014 ")
-
-                                if title in ("New VLAN Group", "New VLAN"):
-                                    if not label or label == "None":
+                                if key == "new_vlan_group":
+                                    if field_key == "_action":
                                         continue
 
-                                if title == "Prefix" and label == "Role":
+                                elif key == "new_vlan":
+                                    if field_key == "_action":
+                                        continue
+
+                                if key in ("new_vlan_group", "new_vlan"):
+                                    if not label:
+                                        continue
+
+                                if key == "prefix" and field_key == "role":
                                     if cleaned.get("role") is None:
                                         value = "\u2014"
 
-                                if label == "VLAN (reuse)":
-                                    label = "VLAN"
+                                if key == "vlan_assignment" and field_key == "vlan":
+                                    label = _("VLAN")
 
-                                if title == "VLAN Assignment":
-                                    if label == "VLAN Group" and form.group_form is not None:
-                                        value = f'{form.group_form.cleaned_data["name"]} (new)'
+                                if key == "vlan_assignment":
+                                    if field_key == "vlan_group" and form.group_form is not None:
+                                        value = _("%(name)s (new)") % {"name": form.group_form.cleaned_data["name"]}
 
-                                    if label == "VLAN" and form.vlan_form is not None:
+                                    if field_key == "vlan" and form.vlan_form is not None:
                                         vlan_data = form.vlan_form.cleaned_data
-                                        value = f'{vlan_data["vid"]} \u2014 {vlan_data["name"]} (new)'
+                                        value = _("%(vid)s — %(name)s (new)") % {"vid": vlan_data["vid"], "name": vlan_data["name"]}
 
-                                if title == "New VLAN" and label == "Status":
+                                if key == "new_vlan" and field_key == "status":
                                     value = form.vlan_form.instance.get_status_display()
 
                                 if (
                                     value is None
                                     or value == ""
-                                    or (
-                                        value == "None"
-                                        and title in (
-                                            "Network Context",
-                                            "Tenancy",
-                                            "VLAN Assignment",
-                                        )
-                                    )
                                 ):
                                     value = "\u2014"
 
@@ -322,15 +381,20 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             "user": str(request.user.pk),
                             "session": request.session.session_key,
                             "inputs": inputs,
-                            "rows": context["confirmation_rows"],
+                            "validated": review_form_values(form),
+                            "new_group_validated": review_form_values(form.group_form),
+                            "new_vlan_validated": review_form_values(form.vlan_form),
+                            "prefix": str(candidate.prefix),
+                            "status": candidate.status,
+                            "group_ranges": review_value(form.group_form.instance.vid_ranges) if form.group_form is not None else None,
                             "custom": candidate.custom_field_data,
                             "vlan_id": candidate.vlan_id,
                             "new_group_custom": form.group_form.instance.custom_field_data if form.group_form is not None else None,
                             "new_group_fields": sorted(form.group_form.fields) if form.group_form is not None else [],
                             "new_vlan_custom": form.vlan_form.instance.custom_field_data if form.vlan_form is not None else None,
                             "new_vlan_fields": sorted(form.vlan_form.fields) if form.vlan_form is not None else [],
-                            "warnings": warnings,
-                            "information": information,
+                            "warnings": warning_codes,
+                            "information": information_codes,
                             "fields": sorted(form.fields),
                         }
                         digest = review_digest(snapshot, encoder=DjangoJSONEncoder)
@@ -338,22 +402,22 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             previous = verified_review_token(request.POST.get("_review_token", ""), digest)
                             if previous is None:
                                 context["confirmation_error"] = (
-                                    "Preview expired or data changed. Review the refreshed preview and confirm again."
+                                    _("Preview expired or data changed. Review the refreshed preview and confirm again.")
                                 )
                             else:
                                 # Keep the original operation identity and expiry.
                                 # This is NOT a consumed execution receipt.
-                                if warnings and request.POST.getlist("_acknowledge_warnings") != ["1"]:
-                                    context["confirmation_error"] = "Acknowledge the warnings before confirming."
+                                if warning_codes and request.POST.getlist("_acknowledge_warnings") != ["1"]:
+                                    context["confirmation_error"] = _("Acknowledge the warnings before confirming.")
                                 else:
                                     if creating:
                                         try:
                                             obj = save_validated_prefix(form, request.user)
                                         except (ValidationError, IntegrityError, PermissionDenied, AbortRequest, PermissionsViolation):
                                             clear_events.send(sender=self)
-                                            context["confirmation_error"] = "Creation failed. No objects were saved by this operation. Review the current data and permissions."
+                                            context["confirmation_error"] = _("Creation failed. No objects were saved by this operation. Review the current data and permissions.")
                                         else:
-                                            messages.success(request, "Prefix created: " + str(obj.prefix))
+                                            messages.success(request, _("Prefix created: %(prefix)s") % {"prefix": str(obj.prefix)})
                                             return redirect(obj.get_absolute_url())
                                     else:
                                         context["confirmation_checked"] = True

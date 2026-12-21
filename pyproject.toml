@@ -30,4 +30,6 @@ netbox_docflow = [
     "templates/netbox_docflow/**/*",
     "static/netbox_docflow/*",
     "static/netbox_docflow/**/*",
+    "locale/*/LC_MESSAGES/*.po",
+    "locale/*/LC_MESSAGES/*.mo",
 ]

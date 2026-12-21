@@ -1,12 +1,13 @@
+{% load i18n %}
 {% load form_helpers %}
 
 <div class="card mt-3">
     <h2 class="card-header d-flex align-items-center gap-2">
         <i class="mdi mdi-layers-outline text-primary" aria-hidden="true"></i>
-        VLAN Assignment
+        {% translate "VLAN Assignment" %}
     </h2>
     <div class="card-body">
-        <p class="text-muted">Optional. Reuse existing VLAN resources or create new ones. Leave empty for no VLAN.</p>
+        <p class="text-muted">{% translate "Optional. Reuse existing VLAN resources or create new ones. Leave empty for no VLAN." %}</p>
         <div class="row gx-3">
             <div class="col-12 col-lg-6">
                 {% render_field form.vlan_group %}
@@ -24,10 +25,10 @@
 <div class="card mt-3">
     <h2 class="card-header d-flex align-items-center gap-2">
         <i class="mdi mdi-layers-plus text-primary" aria-hidden="true"></i>
-        New VLAN Group
+        {% translate "New VLAN Group" %}
     </h2>
     <div class="card-body">
-        <p class="text-muted">Scope inherited from the Prefix. A new VLAN will be created in this group.</p>
+        <p class="text-muted">{% translate "Scope inherited from the Prefix. A new VLAN will be created in this group." %}</p>
         {% if not restricted_error and checked %}
             {% include "netbox_docflow/form_general_errors.html" with error_form=form.group_form excluded_first="scope_type" excluded_second="scope" only %}
         {% endif %}
@@ -51,10 +52,10 @@
 <div class="card mt-3">
     <h2 class="card-header d-flex align-items-center gap-2">
         <i class="mdi mdi-lan text-primary" aria-hidden="true"></i>
-        New VLAN
+        {% translate "New VLAN" %}
     </h2>
     <div class="card-body">
-        <p class="text-muted">The selected VLAN Group will be used. Review all VLAN attributes independently.</p>
+        <p class="text-muted">{% translate "The selected VLAN Group will be used. Review all VLAN attributes independently." %}</p>
         {% if not restricted_error and checked %}
             {% include "netbox_docflow/form_general_errors.html" with error_form=form.vlan_form excluded_first="group" excluded_second="site" only %}
         {% endif %}

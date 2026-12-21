@@ -1,0 +1,242 @@
+# NetBox DocFlow translations.
+# Distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: NetBox DocFlow 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-21 00:00+0000\n"
+"PO-Revision-Date: 2026-12-21 00:00+0000\n"
+"Last-Translator: NetBox DocFlow translation contributors\n"
+"Language: tr\n"
+"Language-Team: tr\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#, python-format
+msgid "%(name)s (new)"
+msgstr "%(name)s (yeni)"
+
+#, python-format
+msgid "%(vid)s — %(name)s (new)"
+msgstr "%(vid)s — %(name)s (yeni)"
+
+msgid "A new Prefix form is required."
+msgstr "Yeni bir önek formu gereklidir."
+
+msgid "Acknowledge the warnings before confirming."
+msgstr "Onaylamadan önce uyarıları kabul edin."
+
+msgid "Additional Information"
+msgstr "Ek Bilgiler"
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "Changelog message"
+msgstr "Değişiklik günlüğü mesajı"
+
+msgid "Choose either a new group or an existing group."
+msgstr "Yeni veya mevcut bir grup seçin."
+
+msgid "Choose either an existing VLAN or a new VLAN."
+msgstr "Mevcut veya yeni bir VLAN seçin."
+
+msgid "Combined creation requires a shared database."
+msgstr "Birlikte oluşturma işlemi ortak bir veritabanı gerektirir."
+
+msgid "Confirmation Summary"
+msgstr "Onay Özeti"
+
+msgid "Correct the highlighted fields before continuing."
+msgstr "Devam etmeden önce vurgulanan alanları düzeltin."
+
+msgid "Create Objects"
+msgstr "Nesneleri Oluştur"
+
+msgid "Create and document network resources through a guided workflow."
+msgstr "Rehberli bir iş akışıyla ağ kaynaklarını oluşturun ve belgeleyin."
+
+msgid "Create new VLAN"
+msgstr "Yeni VLAN oluştur"
+
+msgid "Create new VLAN Group"
+msgstr "Yeni VLAN Grubu oluştur"
+
+msgid ""
+"Creation failed. No objects were saved by this operation. Review the current"
+" data and permissions."
+msgstr ""
+"Oluşturma başarısız oldu. Bu işlemde hiçbir nesne kaydedilmedi. Mevcut "
+"verileri ve izinleri gözden geçirin."
+
+msgid "Creation requires a full form submission."
+msgstr "Oluşturma işlemi formun tamamının gönderilmesini gerektirir."
+
+msgid "Define, validate and document your network."
+msgstr "Ağınızı tanımlayın, doğrulayın ve belgeleyin."
+
+msgid "Documentation"
+msgstr "Dokümantasyon"
+
+msgid "Duplicate prefix"
+msgstr "Yinelenen önek"
+
+msgid "Enter a valid network address and mask."
+msgstr "Geçerli bir ağ adresi ve maske girin."
+
+msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
+msgstr "Açıkça belirtilmiş bir CIDR maskesiyle IPv4 veya IPv6 öneki girin."
+
+msgid "General"
+msgstr "Genel"
+
+msgid "I acknowledge the warnings."
+msgstr "Uyarıları kabul ediyorum."
+
+msgid "Information"
+msgstr "Bilgi"
+
+msgid "Invalid field refresh."
+msgstr "Geçersiz alan yenilemesi."
+
+msgid "Mark utilized"
+msgstr "Kullanılıyor olarak işaretle"
+
+msgid "NetBox does not permit a /0 prefix."
+msgstr "NetBox /0 önekine izin vermez."
+
+msgid "Network Context"
+msgstr "Ağ Bağlamı"
+
+msgid "Network Documentation"
+msgstr "Ağ Dokümantasyonu"
+
+msgid "Network documentation workflows for NetBox."
+msgstr "NetBox için ağ dokümantasyonu iş akışları."
+
+msgid "Network documentation, simplified."
+msgstr "Basitleştirilmiş ağ dokümantasyonu."
+
+msgid "New VLAN"
+msgstr "Yeni VLAN"
+
+msgid "New VLAN Group"
+msgstr "Yeni VLAN Grubu"
+
+msgid "New VLAN Group creation is not permitted in this scope."
+msgstr "Bu kapsamda yeni VLAN Grubu oluşturulmasına izin verilmez."
+
+msgid "New group must match the exact Prefix scope."
+msgstr "Yeni grup, önekin kapsamıyla tam olarak eşleşmelidir."
+
+msgid "No accessible VLAN matches this group and ID."
+msgstr "Bu grup ve kimlikle eşleşen erişilebilir VLAN yok."
+
+msgid "No workflows are available with your current permissions."
+msgstr "Mevcut izinlerinizle kullanılabilir iş akışı yok."
+
+msgid "Objects to be created"
+msgstr "Oluşturulacak nesneler"
+
+msgid "Open workflow"
+msgstr "İş akışını aç"
+
+msgid ""
+"Optional. Reuse existing VLAN resources or create new ones. Leave empty for "
+"no VLAN."
+msgstr ""
+"İsteğe bağlı. Mevcut VLAN kaynaklarını yeniden kullanın veya yenilerini "
+"oluşturun. VLAN atamamak için boş bırakın."
+
+#, python-format
+msgid "Prefix created: %(prefix)s"
+msgstr "Önek oluşturuldu: %(prefix)s"
+
+msgid "Prefix creation is not permitted."
+msgstr "Önek oluşturulmasına izin verilmez."
+
+msgid "Prefix validation failed."
+msgstr "Önek doğrulaması başarısız oldu."
+
+msgid ""
+"Preview expired or data changed. Review the refreshed preview and confirm "
+"again."
+msgstr ""
+"Önizlemenin süresi doldu veya veriler değişti. Güncellenen önizlemeyi gözden"
+" geçirin ve tekrar onaylayın."
+
+msgid "Read-only validation is unavailable in this database context."
+msgstr "Bu veritabanı bağlamında salt okunur doğrulama kullanılamıyor."
+
+msgid "Review the form context and try again."
+msgstr "Form bağlamını gözden geçirin ve tekrar deneyin."
+
+msgid "Review the new VLAN Group fields."
+msgstr "Yeni VLAN Grubunun alanlarını gözden geçirin."
+
+msgid "Review the new VLAN fields."
+msgstr "Yeni VLAN alanlarını gözden geçirin."
+
+msgid "Review your network documentation before creating objects."
+msgstr "Nesneleri oluşturmadan önce ağ dokümantasyonunuzu gözden geçirin."
+
+msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgstr "Kapsam önekten devralınır. Bu grupta yeni bir VLAN oluşturulacaktır."
+
+msgid "Select a VLAN Group matching the exact Prefix scope."
+msgstr "Önekin kapsamıyla tam olarak eşleşen bir VLAN Grubu seçin."
+
+msgid "Select a valid scope type."
+msgstr "Geçerli bir kapsam türü seçin."
+
+msgid "Select an eligible VLAN Group and ensure VLAN add permission."
+msgstr "Uygun bir VLAN Grubu seçin ve VLAN ekleme izninizin olduğundan emin olun."
+
+msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgstr "Açıkça bir VLAN Grubu ve VLAN ID seçin veya her ikisini de boş bırakın."
+
+msgid ""
+"The selected VLAN Group will be used. Review all VLAN attributes "
+"independently."
+msgstr ""
+"Seçilen VLAN Grubu kullanılacaktır. Tüm VLAN özniteliklerini ayrı ayrı "
+"gözden geçirin."
+
+msgid "This prefix already exists in the same VRF and scope."
+msgstr "Bu önek aynı VRF ve kapsamda zaten mevcut."
+
+msgid "This prefix already exists in the same VRF but a different scope."
+msgstr "Bu önek aynı VRF içinde farklı bir kapsamda zaten mevcut."
+
+msgid "This prefix also exists in another VRF."
+msgstr "Bu önek başka bir VRF içinde de mevcut."
+
+msgid "VLAN (reuse)"
+msgstr "VLAN (yeniden kullanım)"
+
+msgid "VLAN Group action"
+msgstr "VLAN Grubu işlemi"
+
+msgid "VLAN Group creation is not permitted."
+msgstr "VLAN Grubu oluşturulmasına izin verilmez."
+
+msgid "VLAN ID must be within the new group ranges."
+msgstr "VLAN ID, yeni grubun aralıkları içinde olmalıdır."
+
+msgid "VLAN action"
+msgstr "VLAN işlemi"
+
+msgid "VLAN creation is not permitted."
+msgstr "VLAN oluşturulmasına izin verilmez."
+
+msgid "Validation failed"
+msgstr "Doğrulama başarısız oldu"
+
+msgid "Validation failed. Check your input and permitted context."
+msgstr "Doğrulama başarısız oldu. Girdilerinizi ve izin verilen bağlamı kontrol edin."
+
+msgid "Warnings"
+msgstr "Uyarılar"

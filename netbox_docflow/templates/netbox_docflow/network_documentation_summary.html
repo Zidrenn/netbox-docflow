@@ -1,3 +1,4 @@
+{% load i18n %}
 <div id="docflow_review">
 {% if preview_valid %}
 
@@ -36,18 +37,18 @@
         <h2 class="card-header d-flex align-items-center gap-2">
             <i class="mdi mdi-plus-circle-outline text-success"
                aria-hidden="true"></i>
-            Objects to be created
+            {% translate "Objects to be created" %}
         </h2>
         <div class="card-body">
-            {% for object_type, object_name in objects_to_create %}
+            {% for object_key, object_type, object_name in objects_to_create %}
             <div class="d-flex align-items-center gap-2 py-2">
-                {% if object_type == "VLAN Group" %}
+                {% if object_key == "vlan_group" %}
                     <i class="mdi mdi-folder-plus-outline text-success"
                        aria-hidden="true"></i>
-                {% elif object_type == "VLAN" %}
+                {% elif object_key == "vlan" %}
                     <i class="mdi mdi-layers-outline text-success"
                        aria-hidden="true"></i>
-                {% elif object_type == "Prefix" %}
+                {% elif object_key == "prefix" %}
                     <i class="mdi mdi-ip-network-outline text-success"
                        aria-hidden="true"></i>
                 {% else %}
@@ -70,7 +71,7 @@
             <div class="alert alert-info d-block" role="status">
                 <div class="d-flex align-items-center gap-2 mb-2">
                     <i class="mdi mdi-information-outline text-info" aria-hidden="true"></i>
-                    <strong>Information</strong>
+                    <strong>{% translate "Information" %}</strong>
                 </div>
                 {% for information in prefix_information %}
                     <div>{{ information }}</div>
@@ -81,7 +82,7 @@
             <div class="alert alert-warning d-block" role="group" aria-labelledby="docflow_warning_title">
                 <div class="d-flex align-items-center gap-2 mb-2">
                     <i class="mdi mdi-alert-outline text-warning" aria-hidden="true"></i>
-                    <strong id="docflow_warning_title">Warnings</strong>
+                    <strong id="docflow_warning_title">{% translate "Warnings" %}</strong>
                 </div>
                 {% for warning in prefix_warnings %}
                     <div class="mb-2">{{ warning }}</div>
@@ -89,7 +90,7 @@
                 <hr class="my-3">
                 <div class="form-check mb-0">
                     <input type="checkbox" class="form-check-input" id="docflow_acknowledge_warnings" name="_acknowledge_warnings" value="1" autocomplete="off">
-                    <label class="form-check-label" for="docflow_acknowledge_warnings">I acknowledge the warnings.</label>
+                    <label class="form-check-label" for="docflow_acknowledge_warnings">{% translate "I acknowledge the warnings." %}</label>
                 </div>
             </div>
         {% endif %}
@@ -101,7 +102,7 @@
                 class="btn btn-outline-secondary">
             <i class="mdi mdi-arrow-left me-1"
                aria-hidden="true"></i>
-            Back
+            {% translate "Back" %}
         </button>
         <button type="submit" id="docflow_create_prefix"
                 name="_create_prefix" value="1"
@@ -109,7 +110,7 @@
                 class="btn btn-success" formnovalidate>
             <i class="mdi mdi-check me-1"
                aria-hidden="true"></i>
-            Create Objects
+            {% translate "Create Objects" %}
         </button>
     </div>
 

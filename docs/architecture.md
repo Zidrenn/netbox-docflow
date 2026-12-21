@@ -130,3 +130,25 @@ NetBox or Python version within the corresponding ranges.
 - Handle database integrity errors safely.
 - Assess concurrency risks beyond transaction atomicity.
 - Preserve native change logging and actor attribution.
+
+## Internationalization
+
+- Use native Django and NetBox internationalization mechanisms.
+- Resolve translations through the active NetBox language context.
+- Use English source messages as stable translation identifiers.
+- Reuse native NetBox and Django translations whenever available.
+- Store plugin-specific catalogs under
+  `netbox_docflow/locale/<language>/LC_MESSAGES/`.
+- Follow native NetBox locale identifiers.
+- Use `pt` and native Brazilian Portuguese terminology rather than
+  maintaining an independent `pt_PT` catalog.
+- Include source `.po` and compiled `.mo` catalogs in package data.
+- Preserve interpolation placeholders and applicable plural rules.
+- Keep translated presentation separate from functional identifiers,
+  authorization, validation, and signed confirmation data.
+- Do not introduce external runtime translation services or additional
+  internationalization runtime dependencies.
+- Validate catalog completeness, compilation, runtime resolution,
+  and consistency with native NetBox translations.
+- Use representative visual validation and automated language coverage
+  checks to avoid unnecessary repetitive manual testing.

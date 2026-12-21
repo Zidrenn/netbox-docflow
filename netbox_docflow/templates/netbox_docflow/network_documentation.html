@@ -1,7 +1,8 @@
 {% extends 'base/layout.html' %}
+{% load i18n %}
 {% load form_helpers %}
 
-{% block title %}Network Documentation{% endblock %}
+{% block title %}{% translate "Network Documentation" %}{% endblock %}
 
 {% block content %}
 <style>
@@ -69,9 +70,9 @@
         <i id="docflow_page_icon" class="mdi mdi-lan display-5 text-primary"
            aria-hidden="true"></i>
         <div>
-            <h1 id="docflow_page_title" class="mb-1">Network Documentation</h1>
+            <h1 id="docflow_page_title" class="mb-1">{% translate "Network Documentation" %}</h1>
             <p id="docflow_page_description" class="text-muted mb-0">
-                Define, validate and document your network.
+                {% translate "Define, validate and document your network." %}
             </p>
         </div>
     </div>
@@ -93,7 +94,7 @@
                     hx-push-url="false"
                     hx-sync="closest form:replace"
                     class="btn btn-primary" formnovalidate>
-                Preview
+                {% translate "Preview" %}
                 <i class="mdi mdi-arrow-right ms-1"
                    aria-hidden="true"></i>
             </button>
@@ -197,14 +198,14 @@
 
             if (title) {
                 title.textContent = active
-                    ? "Confirmation Summary"
-                    : "Network Documentation";
+                    ? "{% translate 'Confirmation Summary' as js_text %}{{ js_text|escapejs }}"
+                    : "{% translate 'Network Documentation' as js_text %}{{ js_text|escapejs }}";
             }
 
             if (description) {
                 description.textContent = active
-                    ? "Review your network documentation before creating objects."
-                    : "Define, validate and document your network.";
+                    ? "{% translate 'Review your network documentation before creating objects.' as js_text %}{{ js_text|escapejs }}"
+                    : "{% translate 'Define, validate and document your network.' as js_text %}{{ js_text|escapejs }}";
             }
         }
 

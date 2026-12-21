@@ -1,0 +1,244 @@
+# NetBox DocFlow translations.
+# Distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: NetBox DocFlow 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-21 00:00+0000\n"
+"PO-Revision-Date: 2026-12-21 00:00+0000\n"
+"Last-Translator: NetBox DocFlow translation contributors\n"
+"Language: da\n"
+"Language-Team: da\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#, python-format
+msgid "%(name)s (new)"
+msgstr "%(name)s (ny)"
+
+#, python-format
+msgid "%(vid)s — %(name)s (new)"
+msgstr "%(vid)s — %(name)s (ny)"
+
+msgid "A new Prefix form is required."
+msgstr "En formular til et nyt præfiks er påkrævet."
+
+msgid "Acknowledge the warnings before confirming."
+msgstr "Acceptér advarslerne, før du bekræfter."
+
+msgid "Additional Information"
+msgstr "Yderligere oplysninger"
+
+msgid "Back"
+msgstr "Tilbage"
+
+msgid "Changelog message"
+msgstr "Ændringslogbesked"
+
+msgid "Choose either a new group or an existing group."
+msgstr "Vælg enten en ny eller en eksisterende gruppe."
+
+msgid "Choose either an existing VLAN or a new VLAN."
+msgstr "Vælg enten et eksisterende eller et nyt VLAN."
+
+msgid "Combined creation requires a shared database."
+msgstr "Samlet oprettelse kræver en fælles database."
+
+msgid "Confirmation Summary"
+msgstr "Bekræftelsesoversigt"
+
+msgid "Correct the highlighted fields before continuing."
+msgstr "Ret de fremhævede felter, før du fortsætter."
+
+msgid "Create Objects"
+msgstr "Opret objekter"
+
+msgid "Create and document network resources through a guided workflow."
+msgstr "Opret og dokumentér netværksressourcer gennem en guidet arbejdsgang."
+
+msgid "Create new VLAN"
+msgstr "Opret nyt VLAN"
+
+msgid "Create new VLAN Group"
+msgstr "Opret ny VLAN-gruppe"
+
+msgid ""
+"Creation failed. No objects were saved by this operation. Review the current"
+" data and permissions."
+msgstr ""
+"Oprettelse mislykkedes. Ingen objekter blev gemt ved denne handling. "
+"Kontrollér de aktuelle data og tilladelser."
+
+msgid "Creation requires a full form submission."
+msgstr "Oprettelse kræver indsendelse af hele formularen."
+
+msgid "Define, validate and document your network."
+msgstr "Definér, validér og dokumentér dit netværk."
+
+msgid "Documentation"
+msgstr "Dokumentation"
+
+msgid "Duplicate prefix"
+msgstr "Dubleret præfiks"
+
+msgid "Enter a valid network address and mask."
+msgstr "Indtast en gyldig netværksadresse og maske."
+
+msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
+msgstr "Indtast et IPv4- eller IPv6-præfiks med en eksplicit CIDR-maske."
+
+msgid "General"
+msgstr "Generelt"
+
+msgid "I acknowledge the warnings."
+msgstr "Jeg accepterer advarslerne."
+
+msgid "Information"
+msgstr "Oplysninger"
+
+msgid "Invalid field refresh."
+msgstr "Ugyldig feltopdatering."
+
+msgid "Mark utilized"
+msgstr "Markér som anvendt"
+
+msgid "NetBox does not permit a /0 prefix."
+msgstr "NetBox tillader ikke et /0-præfiks."
+
+msgid "Network Context"
+msgstr "Netværkskontekst"
+
+msgid "Network Documentation"
+msgstr "Netværksdokumentation"
+
+msgid "Network documentation workflows for NetBox."
+msgstr "Arbejdsgange til netværksdokumentation i NetBox."
+
+msgid "Network documentation, simplified."
+msgstr "Forenklet netværksdokumentation."
+
+msgid "New VLAN"
+msgstr "Nyt VLAN"
+
+msgid "New VLAN Group"
+msgstr "Ny VLAN-gruppe"
+
+msgid "New VLAN Group creation is not permitted in this scope."
+msgstr "Oprettelse af en ny VLAN-gruppe er ikke tilladt i dette omfang."
+
+msgid "New group must match the exact Prefix scope."
+msgstr "Den nye gruppe skal matche præfiksets omfang nøjagtigt."
+
+msgid "No accessible VLAN matches this group and ID."
+msgstr "Intet tilgængeligt VLAN matcher denne gruppe og dette ID."
+
+msgid "No workflows are available with your current permissions."
+msgstr "Ingen arbejdsgange er tilgængelige med dine nuværende tilladelser."
+
+msgid "Objects to be created"
+msgstr "Objekter, der skal oprettes"
+
+msgid "Open workflow"
+msgstr "Åbn arbejdsgang"
+
+msgid ""
+"Optional. Reuse existing VLAN resources or create new ones. Leave empty for "
+"no VLAN."
+msgstr ""
+"Valgfrit. Genbrug eksisterende VLAN-ressourcer eller opret nye. Lad felterne"
+" stå tomme, hvis der ikke skal tildeles et VLAN."
+
+#, python-format
+msgid "Prefix created: %(prefix)s"
+msgstr "Præfiks oprettet: %(prefix)s"
+
+msgid "Prefix creation is not permitted."
+msgstr "Oprettelse af præfikser er ikke tilladt."
+
+msgid "Prefix validation failed."
+msgstr "Validering af præfiks mislykkedes."
+
+msgid ""
+"Preview expired or data changed. Review the refreshed preview and confirm "
+"again."
+msgstr ""
+"Forhåndsvisningen er udløbet, eller data er ændret. Gennemgå den opdaterede "
+"forhåndsvisning, og bekræft igen."
+
+msgid "Read-only validation is unavailable in this database context."
+msgstr "Skrivebeskyttet validering er ikke tilgængelig i denne databasekontekst."
+
+msgid "Review the form context and try again."
+msgstr "Kontrollér formularens kontekst, og prøv igen."
+
+msgid "Review the new VLAN Group fields."
+msgstr "Gennemgå felterne for den nye VLAN-gruppe."
+
+msgid "Review the new VLAN fields."
+msgstr "Gennemgå felterne for det nye VLAN."
+
+msgid "Review your network documentation before creating objects."
+msgstr "Gennemgå din netværksdokumentation, før du opretter objekter."
+
+msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgstr "Omfang arvet fra præfikset. Et nyt VLAN oprettes i denne gruppe."
+
+msgid "Select a VLAN Group matching the exact Prefix scope."
+msgstr "Vælg en VLAN-gruppe, der matcher præfiksets omfang nøjagtigt."
+
+msgid "Select a valid scope type."
+msgstr "Vælg en gyldig omfangstype."
+
+msgid "Select an eligible VLAN Group and ensure VLAN add permission."
+msgstr "Vælg en egnet VLAN-gruppe, og kontrollér tilladelsen til at tilføje VLAN."
+
+msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgstr ""
+"Vælg eksplicit en VLAN-gruppe og et VLAN-ID, eller lad begge felter stå "
+"tomme."
+
+msgid ""
+"The selected VLAN Group will be used. Review all VLAN attributes "
+"independently."
+msgstr "Den valgte VLAN-gruppe anvendes. Gennemgå alle VLAN-attributter enkeltvis."
+
+msgid "This prefix already exists in the same VRF and scope."
+msgstr "Dette præfiks findes allerede i samme VRF og omfang."
+
+msgid "This prefix already exists in the same VRF but a different scope."
+msgstr "Dette præfiks findes allerede i samme VRF, men i et andet omfang."
+
+msgid "This prefix also exists in another VRF."
+msgstr "Dette præfiks findes også i en anden VRF."
+
+msgid "VLAN (reuse)"
+msgstr "VLAN (genbrug)"
+
+msgid "VLAN Group action"
+msgstr "VLAN-gruppehandling"
+
+msgid "VLAN Group creation is not permitted."
+msgstr "Oprettelse af VLAN-grupper er ikke tilladt."
+
+msgid "VLAN ID must be within the new group ranges."
+msgstr "VLAN-ID skal ligge inden for den nye gruppes intervaller."
+
+msgid "VLAN action"
+msgstr "VLAN-handling"
+
+msgid "VLAN creation is not permitted."
+msgstr "Oprettelse af VLAN er ikke tilladt."
+
+msgid "Validation failed"
+msgstr "Validering mislykkedes"
+
+msgid "Validation failed. Check your input and permitted context."
+msgstr ""
+"Validering mislykkedes. Kontrollér dine indtastninger og den tilladte "
+"kontekst."
+
+msgid "Warnings"
+msgstr "Advarsler"

@@ -1,0 +1,245 @@
+# NetBox DocFlow translations.
+# Distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: NetBox DocFlow 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-21 00:00+0000\n"
+"PO-Revision-Date: 2026-12-21 00:00+0000\n"
+"Last-Translator: NetBox DocFlow translation contributors\n"
+"Language: lv\n"
+"Language-Team: lv\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
+"2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#, python-format
+msgid "%(name)s (new)"
+msgstr "%(name)s (jauns)"
+
+#, python-format
+msgid "%(vid)s — %(name)s (new)"
+msgstr "%(vid)s — %(name)s (jauns)"
+
+msgid "A new Prefix form is required."
+msgstr "Nepieciešama jauna prefiksa veidlapa."
+
+msgid "Acknowledge the warnings before confirming."
+msgstr "Pirms apstiprināšanas pieņemiet brīdinājumus."
+
+msgid "Additional Information"
+msgstr "Papildu informācija"
+
+msgid "Back"
+msgstr "Atpakaļ"
+
+msgid "Changelog message"
+msgstr "Izmaiņu žurnāla ziņojums"
+
+msgid "Choose either a new group or an existing group."
+msgstr "Izvēlieties jaunu vai esošu grupu."
+
+msgid "Choose either an existing VLAN or a new VLAN."
+msgstr "Izvēlieties esošu vai jaunu VLAN."
+
+msgid "Combined creation requires a shared database."
+msgstr "Kopīgai izveidei nepieciešama koplietota datubāze."
+
+msgid "Confirmation Summary"
+msgstr "Apstiprināšanas kopsavilkums"
+
+msgid "Correct the highlighted fields before continuing."
+msgstr "Pirms turpināšanas izlabojiet izceltos laukus."
+
+msgid "Create Objects"
+msgstr "Izveidot objektus"
+
+msgid "Create and document network resources through a guided workflow."
+msgstr "Izveidojiet un dokumentējiet tīkla resursus, izmantojot vadītu darbplūsmu."
+
+msgid "Create new VLAN"
+msgstr "Izveidot jaunu VLAN"
+
+msgid "Create new VLAN Group"
+msgstr "Izveidot jaunu VLAN grupu"
+
+msgid ""
+"Creation failed. No objects were saved by this operation. Review the current"
+" data and permissions."
+msgstr ""
+"Izveide neizdevās. Šīs darbības laikā netika saglabāts neviens objekts. "
+"Pārbaudiet pašreizējos datus un atļaujas."
+
+msgid "Creation requires a full form submission."
+msgstr "Izveidei jāiesniedz visa veidlapa."
+
+msgid "Define, validate and document your network."
+msgstr "Definējiet, pārbaudiet un dokumentējiet savu tīklu."
+
+msgid "Documentation"
+msgstr "Dokumentācija"
+
+msgid "Duplicate prefix"
+msgstr "Dublēts prefikss"
+
+msgid "Enter a valid network address and mask."
+msgstr "Ievadiet derīgu tīkla adresi un masku."
+
+msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
+msgstr "Ievadiet IPv4 vai IPv6 prefiksu ar skaidri norādītu CIDR masku."
+
+msgid "General"
+msgstr "Vispārīgi"
+
+msgid "I acknowledge the warnings."
+msgstr "Es pieņemu brīdinājumus."
+
+msgid "Information"
+msgstr "Informācija"
+
+msgid "Invalid field refresh."
+msgstr "Nederīga lauka atsvaidzināšana."
+
+msgid "Mark utilized"
+msgstr "Atzīmēt kā izmantotu"
+
+msgid "NetBox does not permit a /0 prefix."
+msgstr "NetBox neatļauj /0 prefiksu."
+
+msgid "Network Context"
+msgstr "Tīkla konteksts"
+
+msgid "Network Documentation"
+msgstr "Tīkla dokumentācija"
+
+msgid "Network documentation workflows for NetBox."
+msgstr "Tīkla dokumentēšanas darbplūsmas NetBox vidē."
+
+msgid "Network documentation, simplified."
+msgstr "Vienkāršota tīkla dokumentācija."
+
+msgid "New VLAN"
+msgstr "Jauns VLAN"
+
+msgid "New VLAN Group"
+msgstr "Jauna VLAN grupa"
+
+msgid "New VLAN Group creation is not permitted in this scope."
+msgstr "Šajā tvērumā nav atļauts izveidot jaunu VLAN grupu."
+
+msgid "New group must match the exact Prefix scope."
+msgstr "Jaunajai grupai precīzi jāatbilst prefiksa tvērumam."
+
+msgid "No accessible VLAN matches this group and ID."
+msgstr "Neviens pieejamais VLAN neatbilst šai grupai un ID."
+
+msgid "No workflows are available with your current permissions."
+msgstr "Ar pašreizējām atļaujām nav pieejama neviena darbplūsma."
+
+msgid "Objects to be created"
+msgstr "Izveidojamie objekti"
+
+msgid "Open workflow"
+msgstr "Atvērt darbplūsmu"
+
+msgid ""
+"Optional. Reuse existing VLAN resources or create new ones. Leave empty for "
+"no VLAN."
+msgstr ""
+"Neobligāti. Atkārtoti izmantojiet esošos VLAN resursus vai izveidojiet "
+"jaunus. Atstājiet laukus tukšus, lai nepiešķirtu VLAN."
+
+#, python-format
+msgid "Prefix created: %(prefix)s"
+msgstr "Prefikss izveidots: %(prefix)s"
+
+msgid "Prefix creation is not permitted."
+msgstr "Prefiksu izveide nav atļauta."
+
+msgid "Prefix validation failed."
+msgstr "Prefiksa pārbaude neizdevās."
+
+msgid ""
+"Preview expired or data changed. Review the refreshed preview and confirm "
+"again."
+msgstr ""
+"Priekšskatījuma derīguma termiņš ir beidzies vai dati ir mainīti. Pārbaudiet"
+" atjaunināto priekšskatījumu un apstipriniet vēlreiz."
+
+msgid "Read-only validation is unavailable in this database context."
+msgstr "Šajā datubāzes kontekstā nav pieejama pārbaude tikai lasīšanas režīmā."
+
+msgid "Review the form context and try again."
+msgstr "Pārbaudiet veidlapas kontekstu un mēģiniet vēlreiz."
+
+msgid "Review the new VLAN Group fields."
+msgstr "Pārbaudiet jaunās VLAN grupas laukus."
+
+msgid "Review the new VLAN fields."
+msgstr "Pārbaudiet jaunā VLAN laukus."
+
+msgid "Review your network documentation before creating objects."
+msgstr "Pirms objektu izveides pārbaudiet tīkla dokumentāciju."
+
+msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgstr "Tvērums mantots no prefiksa. Šajā grupā tiks izveidots jauns VLAN."
+
+msgid "Select a VLAN Group matching the exact Prefix scope."
+msgstr "Izvēlieties VLAN grupu, kas precīzi atbilst prefiksa tvērumam."
+
+msgid "Select a valid scope type."
+msgstr "Izvēlieties derīgu tvēruma veidu."
+
+msgid "Select an eligible VLAN Group and ensure VLAN add permission."
+msgstr ""
+"Izvēlieties piemērotu VLAN grupu un pārliecinieties, ka jums ir atļauja "
+"pievienot VLAN."
+
+msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgstr "Skaidri izvēlieties VLAN grupu un VLAN ID vai atstājiet abus laukus tukšus."
+
+msgid ""
+"The selected VLAN Group will be used. Review all VLAN attributes "
+"independently."
+msgstr ""
+"Tiks izmantota izvēlētā VLAN grupa. Pārbaudiet visus VLAN atribūtus "
+"atsevišķi."
+
+msgid "This prefix already exists in the same VRF and scope."
+msgstr "Šis prefikss jau pastāv tajā pašā VRF un tvērumā."
+
+msgid "This prefix already exists in the same VRF but a different scope."
+msgstr "Šis prefikss jau pastāv tajā pašā VRF, bet citā tvērumā."
+
+msgid "This prefix also exists in another VRF."
+msgstr "Šis prefikss pastāv arī citā VRF."
+
+msgid "VLAN (reuse)"
+msgstr "VLAN (atkārtota izmantošana)"
+
+msgid "VLAN Group action"
+msgstr "VLAN grupas darbība"
+
+msgid "VLAN Group creation is not permitted."
+msgstr "VLAN grupu izveide nav atļauta."
+
+msgid "VLAN ID must be within the new group ranges."
+msgstr "VLAN ID jāietilpst jaunās grupas diapazonos."
+
+msgid "VLAN action"
+msgstr "VLAN darbība"
+
+msgid "VLAN creation is not permitted."
+msgstr "VLAN izveide nav atļauta."
+
+msgid "Validation failed"
+msgstr "Pārbaude neizdevās"
+
+msgid "Validation failed. Check your input and permitted context."
+msgstr "Pārbaude neizdevās. Pārbaudiet ievadītos datus un atļauto kontekstu."
+
+msgid "Warnings"
+msgstr "Brīdinājumi"

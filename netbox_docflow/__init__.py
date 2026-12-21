@@ -1,6 +1,8 @@
 
 """NetBox DocFlow plugin configuration."""
 
+from django.utils.translation import gettext_lazy as _
+
 from importlib.metadata import version
 
 from netbox.plugins import PluginConfig
@@ -9,7 +11,7 @@ from netbox.plugins import PluginConfig
 class NetBoxDocFlowConfig(PluginConfig):
     name = "netbox_docflow"
     verbose_name = "NetBox DocFlow"
-    description = "Network documentation workflows for NetBox."
+    description = _("Network documentation workflows for NetBox.")
     version = version("netbox-docflow")
     base_url = "docflow"
 

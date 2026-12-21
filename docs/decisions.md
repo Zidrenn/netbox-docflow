@@ -70,3 +70,17 @@ infrastructure. Durable execution receipt storage remains deferred.
 Replay protection beyond the native baseline is not, by itself,
 an integration blocker. Outstanding execution integrity requirements
 remain subject to explicit reconciliation and validation.
+
+## Native internationalization alignment - 2026-12-21
+
+The maintainer confirmed that NetBox remains authoritative for
+supported languages, locale identifiers, and terminology.
+
+DocFlow follows native language preferences and reuses existing
+translations wherever available. Plugin-specific catalogs complement
+rather than replace native translations.
+
+Independent language variants and translation settings were rejected
+to preserve consistency with NetBox and reduce maintenance overhead.
+
+English remains the source and fallback language.

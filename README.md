@@ -46,6 +46,35 @@ See the [Roadmap](ROADMAP.md) for future development direction.
 - Native permissions, validation, and data integrity.
 - No modifications to NetBox core.
 
+## Internationalization
+
+DocFlow follows native NetBox language preferences and terminology.
+
+All 16 languages available in the validated NetBox 4.4.9
+reference environment are supported:
+
+- Czech
+- Danish
+- German
+- English
+- Spanish
+- French
+- Italian
+- Japanese
+- Latvian
+- Dutch
+- Polish
+- Portuguese (Brazil)
+- Russian
+- Turkish
+- Ukrainian
+- Chinese
+
+Native translations are reused wherever available.
+English is the source and fallback language.
+
+No independent language configuration is required.
+
 ## Compatibility
 
 | Component | Validated reference |

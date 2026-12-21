@@ -11,6 +11,9 @@ Release preparation and publication follow [RELEASING.md](RELEASING.md).
 
 ### Added
 
+- Internationalization aligned with all 16 native languages in the NetBox 4.4.9 reference environment.
+- Plugin-specific translation catalogs for 15 non-English languages.
+
 - Initial Python package structure and native NetBox plugin registration.
 - Native DocFlow navigation and authenticated Overview page.
 - Network Documentation workflow.
@@ -24,6 +27,9 @@ Release preparation and publication follow [RELEASING.md](RELEASING.md).
 - Development installation and contribution documentation.
 
 ### Changed
+
+- Reused native NetBox translations and terminology wherever available.
+- Adopted native Portuguese locale and Brazilian Portuguese terminology.
 
 - Adopted native NetBox components throughout documentation workflows where suitable.
 - Simplified project documentation and development governance.
@@ -39,6 +45,8 @@ Release preparation and publication follow [RELEASING.md](RELEASING.md).
 
 ### Fixed
 
+- Unwanted unlabeled field entries in the VLAN Confirmation Summary.
+
 - Unnecessary form flicker and viewport movement during dependent updates.
 - Navigation to native validation errors.
 - Loss of collapsible section state during preview.
@@ -52,6 +60,10 @@ Release preparation and publication follow [RELEASING.md](RELEASING.md).
 - Integrated native change logging.
 
 ### Known limitations
+
+- Translation catalogs have not received comprehensive native-speaker review.
+- Native translation limitations may remain visible in reused NetBox components.
+- Missing-message fallback behavior has not been independently validated.
 
 - Full functional acceptance remains pending.
 - Replay protection, concurrency, and remaining authorization safeguards require further validation.
