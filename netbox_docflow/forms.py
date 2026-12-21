@@ -116,7 +116,11 @@ class NetworkDocumentationPreviewForm(PrefixForm):
             self.vlan_form = build_vlan_form(user, submitted, selected_group, validate)
         if submitted is not None and not validate:
             for name, field in self.fields.items():
-                if name == "scope_type" or field.disabled or name not in submitted and not isinstance(field, forms.BooleanField):
+                if (
+                    name == "scope_type"
+                    or field.disabled
+                    or field.widget.value_omitted_from_data(submitted, {}, name)
+                ):
                     continue
                 value = field.widget.value_from_datadict(submitted, {}, name)
                 # Keep only permitted object selections in the redisplay.
@@ -231,7 +235,10 @@ def build_vlan_form(user, submitted, group, validate):
             key = form.add_prefix(name)
             if field.disabled:
                 continue
-            if key in submitted or not opened and isinstance(field, forms.BooleanField):
+            if key in submitted or (
+                not opened
+                and not field.widget.value_omitted_from_data(submitted, {}, key)
+            ):
                 value = field.widget.value_from_datadict(submitted, {}, key)
             elif opened and name in initial:
                 value = initial[name]
@@ -252,6 +259,7 @@ def build_vlan_form(user, submitted, group, validate):
 def build_group_form(user, submitted, scope_type_id, permitted_scope, validate):
     """Native group form; scope is inherited, never accepted from child inputs."""
     data = submitted.copy()
+    opened = "new_group-name" not in submitted
     for name in ("scope_type", "scope"):
         data.pop("new_group-" + name, None)
     scope_id = permitted_scope.pk if permitted_scope is not None else None
@@ -280,7 +288,10 @@ def build_group_form(user, submitted, scope_type_id, permitted_scope, validate):
             field.widget.quick_add_context = None
         if not validate and not field.disabled:
             key = form.add_prefix(name)
-            if key not in data:
+            if key not in data and (
+                opened
+                or field.widget.value_omitted_from_data(data, {}, key)
+            ):
                 continue
             value = field.widget.value_from_datadict(data, {}, key)
             if hasattr(field, "queryset"):
