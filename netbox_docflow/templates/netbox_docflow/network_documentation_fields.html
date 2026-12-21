@@ -1,19 +1,20 @@
+{% load i18n %}
 {% load form_helpers %}
 {% csrf_token %}
 <div id="docflow_edit_step">
 <div id="docflow_validation">
 {% if checked and not preview_valid %}
     {% if preview_unavailable %}
-        <div class="alert alert-warning">Read-only validation is unavailable in this database context.</div>
+        <div class="alert alert-warning">{% translate "Read-only validation is unavailable in this database context." %}</div>
     {% elif restricted_error %}
-        <div class="alert alert-danger">Validation failed. Check your input and permitted context.</div>
+        <div class="alert alert-danger">{% translate "Validation failed. Check your input and permitted context." %}</div>
     {% else %}
         <div class="alert alert-danger" role="alert">
             <div class="d-flex align-items-start gap-2">
                 <i class="mdi mdi-alert-circle-outline fs-3 text-danger" aria-hidden="true"></i>
                 <div>
-                    <strong>Validation failed</strong>
-                    <div>Correct the highlighted fields before continuing.</div>
+                    <strong>{% translate "Validation failed" %}</strong>
+                    <div>{% translate "Correct the highlighted fields before continuing." %}</div>
                     {% include "netbox_docflow/form_general_errors.html" with error_form=form excluded_first="" excluded_second="" only %}
                 </div>
             </div>
@@ -24,7 +25,7 @@
 <div class="row g-3">
     <div class="col-12 col-xl-6">
         <div class="card">
-            <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-lan text-primary" aria-hidden="true"></i>Prefix</h2>
+            <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-lan text-primary" aria-hidden="true"></i>{% translate "Prefix" %}</h2>
             <div class="card-body">
                 {% render_field form.prefix %}
                 <div id="docflow_prefix_feedback">
@@ -33,7 +34,7 @@
                         <div class="d-flex align-items-start gap-2">
                             <i class="mdi mdi-alert-outline text-warning" aria-hidden="true"></i>
                             <div>
-                                <strong>Duplicate prefix</strong>
+                                <strong>{% translate "Duplicate prefix" %}</strong>
                                 <div>{{ warning }}</div>
                             </div>
                         </div>
@@ -69,7 +70,7 @@
     </div>
     <div class="col-12 col-xl-6">
         <div class="card mb-3">
-            <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-earth text-primary" aria-hidden="true"></i>Network Context</h2>
+            <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-earth text-primary" aria-hidden="true"></i>{% translate "Network Context" %}</h2>
             <div class="card-body">
                 {% render_field form.vrf %}
                 {% render_field form.scope_type %}
@@ -80,7 +81,7 @@
             </div>
         </div>
         <div class="card">
-            <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-domain text-primary" aria-hidden="true"></i>Tenancy</h2>
+            <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-domain text-primary" aria-hidden="true"></i>{% translate "Tenancy" %}</h2>
             <div class="card-body">
                 <div class="row gx-3">
                     <div class="col-12 col-md-6">
@@ -103,7 +104,7 @@
 <details id="docflow_custom_fields" class="card mt-3" {% if form.docflow_required_custom_fields or form.docflow_custom_field_errors %}open data-force-open="true"{% endif %}>
     <summary class="card-header docflow-section-toggle" style="cursor: pointer;">
         <i class="mdi mdi-cog-outline text-primary me-2" aria-hidden="true"></i>
-        Custom Fields
+        {% translate "Custom Fields" %}
     </summary>
     <div class="card-body">
         {% render_custom_fields form %}
@@ -114,7 +115,7 @@
 <details id="docflow_additional_information" class="card mt-3" {% if form.comments.errors or form.changelog_message.errors or form.comments.field.required or form.changelog_message.field.required %}open data-force-open="true"{% endif %}>
     <summary class="card-header docflow-section-toggle" style="cursor: pointer;">
         <i class="mdi mdi-text-box-outline text-primary me-2" aria-hidden="true"></i>
-        Additional Information
+        {% translate "Additional Information" %}
     </summary>
     <div class="card-body">
         {% render_field form.comments %}

@@ -55,6 +55,7 @@ cover/
 # Translations
 *.mo
 *.pot
+!netbox_docflow/locale/*/LC_MESSAGES/django.mo
 
 # Django stuff:
 *.log
