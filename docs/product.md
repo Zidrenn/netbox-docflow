@@ -74,3 +74,18 @@ The first public release should provide useful, mature, tested, and documented I
 - Information: context without additional acknowledgement.
 - Warning: explicit acknowledgement required.
 - Error: execution blocked.
+
+## Internationalization
+
+- Follow the languages, language codes, and terminology natively
+  supported by NetBox.
+- Respect native NetBox user language preferences.
+- Reuse native translations whenever available.
+- Maintain translations for DocFlow-specific messages.
+- Use English as the source and fallback language.
+- Preserve native terminology, including regional language conventions.
+- Follow native NetBox translation limitations without introducing
+  plugin-specific overrides for core components.
+- Do not introduce independent language settings or variants.
+- Preserve administrator-defined custom field names and labels.
+- Maintain language coverage according to supported NetBox versions.
