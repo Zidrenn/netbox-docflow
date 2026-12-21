@@ -191,6 +191,17 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             (_("Changelog message"), cleaned.get("changelog_message") or "—"),
                         ]
                         row_keys = ["prefix", "status", "vrf", "scope_type", "scope", "vlan_group", "vlan", "role", "tenant_group", "tenant", "description", "is_pool", "mark_utilized", "tags", "comments", "changelog_message"]
+                        custom_field_values = {}
+
+                        def capture_custom_field(form, name, value):
+                            if name not in form.custom_fields:
+                                return
+                            field = form.fields[name]
+                            custom_field_values[len(confirmation_rows)] = {
+                                "field": field.model,
+                                "value": value,
+                            }
+
                         custom_start = len(confirmation_rows)
                         # Summarize only visible form custom fields, never hidden
                         # instance values or raw submitted data.
@@ -199,6 +210,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             if field is None or field.widget.is_hidden or name not in cleaned:
                                 continue
                             value = cleaned[name]
+                            capture_custom_field(form, name, value)
                             if hasattr(value, "all"):
                                 value = ", ".join(str(item) for item in value)
                             row_keys.append(name)
@@ -217,6 +229,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 if name in ("scope_type", "scope") or field.widget.is_hidden or not field.label or name not in form.group_form.cleaned_data:
                                     continue
                                 value = form.group_form.cleaned_data[name]
+                                capture_custom_field(form.group_form, name, value)
                                 if name == "vid_ranges":
                                     group_display_values[
                                         len(confirmation_rows) - group_start
@@ -237,6 +250,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 if name in ("group", "site") or field.widget.is_hidden or not field.label or name not in form.vlan_form.cleaned_data:
                                     continue
                                 value = form.vlan_form.cleaned_data[name]
+                                capture_custom_field(form.vlan_form, name, value)
                                 if hasattr(value, "all"):
                                     value = ", ".join(str(item) for item in value)
                                 row_keys.append(name)
@@ -290,6 +304,11 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                     "icon": icon,
                                     "rows": rows[start:end],
                                     "row_keys": row_keys[start:end],
+                                    "custom_field_values": {
+                                        index - start: custom_field_values[index]
+                                        for index in range(start, end)
+                                        if index in custom_field_values
+                                    },
                                     "display_values": group_display_values if key == "new_vlan_group" else {},
                                 })
 
@@ -300,6 +319,17 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             "rows": rows[14:16],
                             "row_keys": row_keys[14:16],
                         })
+
+                        for section in context["confirmation_sections"]:
+                            custom_values = section.pop("custom_field_values", {})
+                            section["display_rows"] = [
+                                {
+                                    "label": label,
+                                    "value": value,
+                                    "custom": custom_values.get(index),
+                                }
+                                for index, (label, value) in enumerate(section["rows"])
+                            ]
 
                         context["objects_to_create"] = []
 

@@ -1,4 +1,5 @@
 {% load i18n %}
+{% load helpers %}
 <div id="docflow_review">
 {% if preview_valid %}
 
@@ -15,13 +16,20 @@
                     <div class="table-responsive">
                         <table class="table table-sm mb-0">
                             <tbody>
-                            {% for label, value in section.rows %}
+                            {% for row in section.display_rows %}
                                 <tr>
                                     <th scope="row" style="width: 40%;">
-                                        {{ label }}
+                                        {{ row.label }}
                                     </th>
-                                    <td class="text-break"
-                                        style="white-space: pre-wrap;">{{ value }}</td>
+                                    <td class="text-break">
+                                        {% with custom=row.custom %}
+                                            {% if custom %}
+                                                {% customfield_value custom.field custom.value %}
+                                            {% else %}
+                                                <span style="white-space: pre-wrap;">{{ row.value }}</span>
+                                            {% endif %}
+                                        {% endwith %}
+                                    </td>
                                 </tr>
                             {% endfor %}
                             </tbody>
