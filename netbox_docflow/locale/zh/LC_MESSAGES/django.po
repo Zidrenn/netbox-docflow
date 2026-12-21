@@ -1,0 +1,234 @@
+# NetBox DocFlow translations.
+# Distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: NetBox DocFlow 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-21 00:00+0000\n"
+"PO-Revision-Date: 2026-12-21 00:00+0000\n"
+"Last-Translator: NetBox DocFlow translation contributors\n"
+"Language: zh\n"
+"Language-Team: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#, python-format
+msgid "%(name)s (new)"
+msgstr "%(name)s（新建）"
+
+#, python-format
+msgid "%(vid)s — %(name)s (new)"
+msgstr "%(vid)s — %(name)s（新建）"
+
+msgid "A new Prefix form is required."
+msgstr "需要填写新前缀表单。"
+
+msgid "Acknowledge the warnings before confirming."
+msgstr "确认前请先接受警告。"
+
+msgid "Additional Information"
+msgstr "附加信息"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Changelog message"
+msgstr "变更日志消息"
+
+msgid "Choose either a new group or an existing group."
+msgstr "请选择新建组或现有组之一。"
+
+msgid "Choose either an existing VLAN or a new VLAN."
+msgstr "请选择现有 VLAN 或新建 VLAN 之一。"
+
+msgid "Combined creation requires a shared database."
+msgstr "联合创建需要共享数据库。"
+
+msgid "Confirmation Summary"
+msgstr "确认摘要"
+
+msgid "Correct the highlighted fields before continuing."
+msgstr "继续之前请更正突出显示的字段。"
+
+msgid "Create Objects"
+msgstr "创建对象"
+
+msgid "Create and document network resources through a guided workflow."
+msgstr "通过引导式工作流程创建并记录网络资源。"
+
+msgid "Create new VLAN"
+msgstr "创建新 VLAN"
+
+msgid "Create new VLAN Group"
+msgstr "创建新 VLAN 组"
+
+msgid ""
+"Creation failed. No objects were saved by this operation. Review the current"
+" data and permissions."
+msgstr "创建失败。此次操作未保存任何对象。请检查当前数据和权限。"
+
+msgid "Creation requires a full form submission."
+msgstr "创建操作需要提交完整表单。"
+
+msgid "Define, validate and document your network."
+msgstr "定义、验证并记录您的网络。"
+
+msgid "Documentation"
+msgstr "文档"
+
+msgid "Duplicate prefix"
+msgstr "重复前缀"
+
+msgid "Enter a valid network address and mask."
+msgstr "请输入有效的网络地址和掩码。"
+
+msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
+msgstr "请输入带有明确 CIDR 掩码的 IPv4 或 IPv6 前缀。"
+
+msgid "General"
+msgstr "常规"
+
+msgid "I acknowledge the warnings."
+msgstr "我已知悉并接受警告。"
+
+msgid "Information"
+msgstr "信息"
+
+msgid "Invalid field refresh."
+msgstr "无效的字段刷新。"
+
+msgid "Mark utilized"
+msgstr "标记为已使用"
+
+msgid "NetBox does not permit a /0 prefix."
+msgstr "NetBox 不允许 /0 前缀。"
+
+msgid "Network Context"
+msgstr "网络上下文"
+
+msgid "Network Documentation"
+msgstr "网络文档"
+
+msgid "Network documentation workflows for NetBox."
+msgstr "适用于 NetBox 的网络文档工作流程。"
+
+msgid "Network documentation, simplified."
+msgstr "简化网络文档管理。"
+
+msgid "New VLAN"
+msgstr "新 VLAN"
+
+msgid "New VLAN Group"
+msgstr "新 VLAN 组"
+
+msgid "New VLAN Group creation is not permitted in this scope."
+msgstr "此范围内不允许创建新的 VLAN 组。"
+
+msgid "New group must match the exact Prefix scope."
+msgstr "新组必须与前缀的范围完全一致。"
+
+msgid "No accessible VLAN matches this group and ID."
+msgstr "没有可访问的 VLAN 与此组和 ID 匹配。"
+
+msgid "No workflows are available with your current permissions."
+msgstr "当前权限下没有可用的工作流程。"
+
+msgid "Objects to be created"
+msgstr "待创建的对象"
+
+msgid "Open workflow"
+msgstr "打开工作流程"
+
+msgid ""
+"Optional. Reuse existing VLAN resources or create new ones. Leave empty for "
+"no VLAN."
+msgstr "可选。重用现有 VLAN 资源或创建新资源。留空则不分配 VLAN。"
+
+#, python-format
+msgid "Prefix created: %(prefix)s"
+msgstr "已创建前缀：%(prefix)s"
+
+msgid "Prefix creation is not permitted."
+msgstr "不允许创建前缀。"
+
+msgid "Prefix validation failed."
+msgstr "前缀验证失败。"
+
+msgid ""
+"Preview expired or data changed. Review the refreshed preview and confirm "
+"again."
+msgstr "预览已过期或数据已更改。请检查更新后的预览并再次确认。"
+
+msgid "Read-only validation is unavailable in this database context."
+msgstr "当前数据库上下文不支持只读验证。"
+
+msgid "Review the form context and try again."
+msgstr "请检查表单上下文并重试。"
+
+msgid "Review the new VLAN Group fields."
+msgstr "请检查新 VLAN 组的字段。"
+
+msgid "Review the new VLAN fields."
+msgstr "请检查新 VLAN 的字段。"
+
+msgid "Review your network documentation before creating objects."
+msgstr "创建对象之前请检查您的网络文档。"
+
+msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgstr "范围继承自前缀。将在此组中创建新的 VLAN。"
+
+msgid "Select a VLAN Group matching the exact Prefix scope."
+msgstr "请选择与前缀范围完全一致的 VLAN 组。"
+
+msgid "Select a valid scope type."
+msgstr "请选择有效的范围类型。"
+
+msgid "Select an eligible VLAN Group and ensure VLAN add permission."
+msgstr "请选择符合条件的 VLAN 组，并确保具有添加 VLAN 的权限。"
+
+msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgstr "请明确选择 VLAN 组和 VLAN ID，或将两者均留空。"
+
+msgid ""
+"The selected VLAN Group will be used. Review all VLAN attributes "
+"independently."
+msgstr "将使用所选 VLAN 组。请分别检查所有 VLAN 属性。"
+
+msgid "This prefix already exists in the same VRF and scope."
+msgstr "此前缀已存在于相同的 VRF 和范围内。"
+
+msgid "This prefix already exists in the same VRF but a different scope."
+msgstr "此前缀已存在于相同的 VRF 中，但范围不同。"
+
+msgid "This prefix also exists in another VRF."
+msgstr "此前缀也存在于另一个 VRF 中。"
+
+msgid "VLAN (reuse)"
+msgstr "VLAN（重用）"
+
+msgid "VLAN Group action"
+msgstr "VLAN 组操作"
+
+msgid "VLAN Group creation is not permitted."
+msgstr "不允许创建 VLAN 组。"
+
+msgid "VLAN ID must be within the new group ranges."
+msgstr "VLAN ID 必须在新组的范围内。"
+
+msgid "VLAN action"
+msgstr "VLAN 操作"
+
+msgid "VLAN creation is not permitted."
+msgstr "不允许创建 VLAN。"
+
+msgid "Validation failed"
+msgstr "验证失败"
+
+msgid "Validation failed. Check your input and permitted context."
+msgstr "验证失败。请检查输入内容和允许的上下文。"
+
+msgid "Warnings"
+msgstr "警告"

@@ -1,12 +1,25 @@
+# NetBox DocFlow translations.
+# Distributed under the same license as the project.
 msgid ""
 msgstr ""
-"Language: pt_PT\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: NetBox DocFlow 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-21 00:00+0000\n"
+"PO-Revision-Date: 2026-12-21 00:00+0000\n"
+"Last-Translator: NetBox DocFlow translation contributors\n"
+"Language: pt\n"
+"Language-Team: pt\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
 
+#, python-format
 msgid "%(name)s (new)"
 msgstr "%(name)s (novo)"
 
+#, python-format
 msgid "%(vid)s — %(name)s (new)"
 msgstr "%(vid)s — %(name)s (nova)"
 
@@ -14,16 +27,16 @@ msgid "A new Prefix form is required."
 msgstr "É necessário um formulário de novo prefixo."
 
 msgid "Acknowledge the warnings before confirming."
-msgstr "Aceite os avisos antes de confirmar."
+msgstr "Confirme que está ciente dos avisos antes de confirmar."
 
 msgid "Additional Information"
-msgstr "Informação adicional"
+msgstr "Informações adicionais"
 
 msgid "Back"
 msgstr "Voltar"
 
 msgid "Changelog message"
-msgstr "Mensagem do registo de alterações"
+msgstr "Mensagem do registro de alterações"
 
 msgid "Choose either a new group or an existing group."
 msgstr "Escolha um grupo novo ou um grupo existente."
@@ -32,22 +45,19 @@ msgid "Choose either an existing VLAN or a new VLAN."
 msgstr "Escolha uma VLAN existente ou uma nova VLAN."
 
 msgid "Combined creation requires a shared database."
-msgstr "A criação conjunta requer uma base de dados partilhada."
-
-msgid "Comments"
-msgstr "Comentários"
+msgstr "A criação conjunta requer um banco de dados compartilhado."
 
 msgid "Confirmation Summary"
-msgstr "Resumo de confirmação"
+msgstr "Resumo da confirmação"
 
 msgid "Correct the highlighted fields before continuing."
-msgstr "Corrija os campos assinalados antes de continuar."
+msgstr "Corrija os campos destacados antes de continuar."
 
 msgid "Create Objects"
 msgstr "Criar objetos"
 
 msgid "Create and document network resources through a guided workflow."
-msgstr "Crie e documente recursos de rede através de um fluxo de trabalho guiado."
+msgstr "Crie e documente recursos de rede por meio de um fluxo de trabalho guiado."
 
 msgid "Create new VLAN"
 msgstr "Criar nova VLAN"
@@ -55,20 +65,18 @@ msgstr "Criar nova VLAN"
 msgid "Create new VLAN Group"
 msgstr "Criar novo grupo de VLANs"
 
-msgid "Creation failed. No objects were saved by this operation. Review the current data and permissions."
-msgstr "A criação falhou. Nenhum objeto foi guardado por esta operação. Reveja os dados e as permissões atuais."
+msgid ""
+"Creation failed. No objects were saved by this operation. Review the current"
+" data and permissions."
+msgstr ""
+"Falha na criação. Nenhum objeto foi salvo por esta operação. Revise os dados"
+" e as permissões atuais."
 
 msgid "Creation requires a full form submission."
-msgstr "A criação requer a submissão completa do formulário."
-
-msgid "Custom Fields"
-msgstr "Campos personalizados"
+msgstr "A criação requer o envio completo do formulário."
 
 msgid "Define, validate and document your network."
-msgstr "Defina, valide e documente a sua rede."
-
-msgid "Description"
-msgstr "Descrição"
+msgstr "Defina, valide e documente sua rede."
 
 msgid "Documentation"
 msgstr "Documentação"
@@ -77,28 +85,22 @@ msgid "Duplicate prefix"
 msgstr "Prefixo duplicado"
 
 msgid "Enter a valid network address and mask."
-msgstr "Introduza um endereço de rede e uma máscara válidos."
+msgstr "Insira um endereço de rede e uma máscara válidos."
 
 msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "Introduza um prefixo IPv4 ou IPv6 com uma máscara CIDR explícita."
+msgstr "Insira um prefixo IPv4 ou IPv6 com uma máscara CIDR explícita."
 
 msgid "General"
 msgstr "Geral"
 
-msgid "Global"
-msgstr "Global"
-
 msgid "I acknowledge the warnings."
-msgstr "Aceito os avisos."
+msgstr "Estou ciente dos avisos."
 
 msgid "Information"
-msgstr "Informação"
+msgstr "Informações"
 
 msgid "Invalid field refresh."
 msgstr "Atualização de campo inválida."
-
-msgid "Is a pool"
-msgstr "É um pool"
 
 msgid "Mark utilized"
 msgstr "Marcar como utilizado"
@@ -113,7 +115,7 @@ msgid "Network Documentation"
 msgstr "Documentação de rede"
 
 msgid "Network documentation workflows for NetBox."
-msgstr "Fluxos de documentação de rede para o NetBox."
+msgstr "Fluxos de trabalho de documentação de rede para o NetBox."
 
 msgid "Network documentation, simplified."
 msgstr "Documentação de rede simplificada."
@@ -125,38 +127,31 @@ msgid "New VLAN Group"
 msgstr "Novo grupo de VLANs"
 
 msgid "New VLAN Group creation is not permitted in this scope."
-msgstr "Não é permitida a criação de um grupo de VLANs neste âmbito."
+msgstr "A criação de um novo grupo de VLANs não é permitida neste escopo."
 
 msgid "New group must match the exact Prefix scope."
-msgstr "O novo grupo deve corresponder exatamente ao âmbito do prefixo."
-
-msgid "No"
-msgstr "Não"
+msgstr "O novo grupo deve corresponder exatamente ao escopo do prefixo."
 
 msgid "No accessible VLAN matches this group and ID."
 msgstr "Nenhuma VLAN acessível corresponde a este grupo e ID."
 
 msgid "No workflows are available with your current permissions."
-msgstr "Não existem fluxos de trabalho disponíveis com as suas permissões atuais."
-
-msgid "None"
-msgstr "Nenhum"
+msgstr "Nenhum fluxo de trabalho está disponível com suas permissões atuais."
 
 msgid "Objects to be created"
-msgstr "Objetos a criar"
+msgstr "Objetos a serem criados"
 
 msgid "Open workflow"
 msgstr "Abrir fluxo de trabalho"
 
-msgid "Optional. Reuse existing VLAN resources or create new ones. Leave empty for no VLAN."
-msgstr "Opcional. Reutilize recursos VLAN existentes ou crie novos. Deixe vazio para não atribuir uma VLAN."
+msgid ""
+"Optional. Reuse existing VLAN resources or create new ones. Leave empty for "
+"no VLAN."
+msgstr ""
+"Opcional. Reutilize recursos de VLAN existentes ou crie novos. Deixe em "
+"branco para não atribuir uma VLAN."
 
-msgid "Overview"
-msgstr "Visão geral"
-
-msgid "Prefix"
-msgstr "Prefixo"
-
+#, python-format
 msgid "Prefix created: %(prefix)s"
 msgstr "Prefixo criado: %(prefix)s"
 
@@ -164,100 +159,75 @@ msgid "Prefix creation is not permitted."
 msgstr "A criação de prefixos não é permitida."
 
 msgid "Prefix validation failed."
-msgstr "A validação do prefixo falhou."
+msgstr "Falha na validação do prefixo."
 
-msgid "Preview"
-msgstr "Pré-visualizar"
-
-msgid "Preview expired or data changed. Review the refreshed preview and confirm again."
-msgstr "A pré-visualização expirou ou os dados foram alterados. Reveja a pré-visualização atualizada e confirme novamente."
+msgid ""
+"Preview expired or data changed. Review the refreshed preview and confirm "
+"again."
+msgstr ""
+"A pré-visualização expirou ou os dados foram alterados. Revise a "
+"pré-visualização atualizada e confirme novamente."
 
 msgid "Read-only validation is unavailable in this database context."
-msgstr "A validação em modo de leitura não está disponível neste contexto de base de dados."
+msgstr ""
+"A validação somente leitura não está disponível neste contexto de banco de "
+"dados."
 
 msgid "Review the form context and try again."
-msgstr "Reveja o contexto do formulário e tente novamente."
+msgstr "Revise o contexto do formulário e tente novamente."
 
 msgid "Review the new VLAN Group fields."
-msgstr "Reveja os campos do novo grupo de VLANs."
+msgstr "Revise os campos do novo grupo de VLANs."
 
 msgid "Review the new VLAN fields."
-msgstr "Reveja os campos da nova VLAN."
+msgstr "Revise os campos da nova VLAN."
 
 msgid "Review your network documentation before creating objects."
-msgstr "Reveja a documentação de rede antes de criar os objetos."
-
-msgid "Role"
-msgstr "Função"
-
-msgid "Scope"
-msgstr "Âmbito"
+msgstr "Revise sua documentação de rede antes de criar os objetos."
 
 msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
-msgstr "Âmbito herdado do prefixo. Será criada uma nova VLAN neste grupo."
-
-msgid "Scope type"
-msgstr "Tipo de âmbito"
+msgstr "Escopo herdado do prefixo. Uma nova VLAN será criada neste grupo."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
-msgstr "Selecione um grupo de VLANs que corresponda exatamente ao âmbito do prefixo."
+msgstr "Selecione um grupo de VLANs que corresponda exatamente ao escopo do prefixo."
 
 msgid "Select a valid scope type."
-msgstr "Selecione um tipo de âmbito válido."
+msgstr "Selecione um tipo de escopo válido."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr "Selecione um grupo de VLANs elegível e verifique a permissão de criação de VLANs."
+msgstr ""
+"Selecione um grupo de VLANs elegível e verifique a permissão para adicionar "
+"VLANs."
 
 msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr "Selecione um grupo de VLANs e um ID de VLAN, ou deixe ambos vazios."
+msgstr ""
+"Selecione explicitamente um grupo de VLANs e um ID de VLAN ou deixe ambos em"
+" branco."
 
-msgid "Status"
-msgstr "Estado"
-
-msgid "Tags"
-msgstr "Etiquetas"
-
-msgid "Tenancy"
-msgstr "Entidades"
-
-msgid "Tenant"
-msgstr "Entidade"
-
-msgid "Tenant group"
-msgstr "Grupo de entidades"
-
-msgid "The selected VLAN Group will be used. Review all VLAN attributes independently."
-msgstr "Será utilizado o grupo de VLANs selecionado. Reveja todos os atributos da VLAN de forma independente."
+msgid ""
+"The selected VLAN Group will be used. Review all VLAN attributes "
+"independently."
+msgstr ""
+"O grupo de VLANs selecionado será utilizado. Revise todos os atributos da "
+"VLAN de forma independente."
 
 msgid "This prefix already exists in the same VRF and scope."
-msgstr "Este prefixo já existe na mesma VRF e no mesmo âmbito."
+msgstr "Este prefixo já existe na mesma VRF e no mesmo escopo."
 
 msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Este prefixo já existe na mesma VRF, mas num âmbito diferente."
+msgstr "Este prefixo já existe na mesma VRF, mas em um escopo diferente."
 
 msgid "This prefix also exists in another VRF."
-msgstr "Este prefixo também existe noutra VRF."
-
-msgid "VLAN"
-msgstr "VLAN"
+msgstr "Este prefixo também existe em outra VRF."
 
 msgid "VLAN (reuse)"
 msgstr "VLAN (reutilização)"
-
-msgid "VLAN Assignment"
-msgstr "Atribuição de VLAN"
-
-msgid "VLAN Group"
-msgstr "Grupo de VLANs"
 
 msgid "VLAN Group action"
 msgstr "Ação do grupo de VLANs"
 
 msgid "VLAN Group creation is not permitted."
 msgstr "A criação de grupos de VLANs não é permitida."
-
-msgid "VLAN ID"
-msgstr "ID da VLAN"
 
 msgid "VLAN ID must be within the new group ranges."
 msgstr "O ID da VLAN deve estar dentro dos intervalos do novo grupo."
@@ -268,18 +238,11 @@ msgstr "Ação da VLAN"
 msgid "VLAN creation is not permitted."
 msgstr "A criação de VLANs não é permitida."
 
-msgid "VRF"
-msgstr "VRF"
-
 msgid "Validation failed"
-msgstr "A validação falhou"
+msgstr "Falha na validação"
 
 msgid "Validation failed. Check your input and permitted context."
-msgstr "A validação falhou. Verifique os dados introduzidos e o contexto permitido."
+msgstr "Falha na validação. Verifique os dados inseridos e o contexto permitido."
 
 msgid "Warnings"
 msgstr "Avisos"
-
-msgid "Yes"
-msgstr "Sim"
-
