@@ -320,17 +320,6 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             "row_keys": row_keys[14:16],
                         })
 
-                        for section in context["confirmation_sections"]:
-                            custom_values = section.pop("custom_field_values", {})
-                            section["display_rows"] = [
-                                {
-                                    "label": label,
-                                    "value": value,
-                                    "custom": custom_values.get(index),
-                                }
-                                for index, (label, value) in enumerate(section["rows"])
-                            ]
-
                         context["objects_to_create"] = []
 
                         if form.group_form is not None:
@@ -356,7 +345,9 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         # Presentation-only refinements.
                         for section in context["confirmation_sections"]:
                             key = section["key"]
+                            custom_values = section.pop("custom_field_values", {})
                             display_rows = []
+                            rendered_rows = []
 
                             for index, (label, value) in enumerate(section["rows"]):
                                 field_key = section["row_keys"][index]
@@ -398,8 +389,14 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                     value = "\u2014"
 
                                 display_rows.append((label, value))
+                                rendered_rows.append({
+                                    "label": label,
+                                    "value": value,
+                                    "custom": custom_values.get(index),
+                                })
 
                             section["rows"] = display_rows
+                            section["display_rows"] = rendered_rows
 
                         # Bind the review to submitted inputs and validated state.
                         # The signed token contains only a digest, not form data.
