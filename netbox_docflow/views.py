@@ -234,7 +234,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             row_keys.append("_action")
                             confirmation_rows.append((_("VLAN action"), _("Create new VLAN")))
                             for name, field in form.vlan_form.fields.items():
-                                if name in ("group", "site") or field.widget.is_hidden or name not in form.vlan_form.cleaned_data:
+                                if name in ("group", "site") or field.widget.is_hidden or not field.label or name not in form.vlan_form.cleaned_data:
                                     continue
                                 value = form.vlan_form.cleaned_data[name]
                                 if hasattr(value, "all"):
