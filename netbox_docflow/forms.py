@@ -262,7 +262,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
             return
 
         group = VLANGroup(
-            name=self.group_form.cleaned_data.get("name") or "",
+            name=self.group_form.cleaned_data.get("name") or _("New VLAN Group"),
             vid_ranges=ranges,
         )
 
