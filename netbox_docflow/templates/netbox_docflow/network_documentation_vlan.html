@@ -22,6 +22,9 @@
 </div>
 
 {% if form.group_form %}
+{% if native_validation_errors and form.group_form.non_field_errors %}
+    {% render_errors form.group_form %}
+{% endif %}
 <div class="card mt-3">
     <h2 class="card-header d-flex align-items-center gap-2">
         <i class="mdi mdi-layers-plus text-primary" aria-hidden="true"></i>
@@ -56,6 +59,9 @@
 {% endif %}
 
 {% if form.vlan_form %}
+{% if native_validation_errors and form.vlan_form.non_field_errors %}
+    {% render_errors form.vlan_form %}
+{% endif %}
 <div class="card mt-3">
     <h2 class="card-header d-flex align-items-center gap-2">
         <i class="mdi mdi-lan text-primary" aria-hidden="true"></i>

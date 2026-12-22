@@ -3,6 +3,10 @@
 {% csrf_token %}
 <div id="docflow_edit_step">
 <div id="docflow_validation">
+{% if native_validation_errors and form.non_field_errors %}
+    {% render_errors form %}
+{% endif %}
+
 {% if checked and not preview_valid %}
     {% if preview_unavailable %}
         <div class="alert alert-danger bg-danger-subtle" role="alert">

@@ -7,13 +7,6 @@ from ipam.forms import PrefixForm, VLANForm, VLANGroupForm
 from ipam.models import VLAN, VLANGroup
 from utilities.forms import restrict_form_fields
 from utilities.forms.fields import DynamicModelChoiceField
-from .validation import strict_cidr
-
-_CIDR_ERRORS = {
-    'Enter an IPv4 or IPv6 prefix with an explicit CIDR mask.': _('Enter an IPv4 or IPv6 prefix with an explicit CIDR mask.'),
-    'Enter a valid network address and mask.': _('Enter a valid network address and mask.'),
-    'NetBox does not permit a /0 prefix.': _('NetBox does not permit a /0 prefix.'),
-}
 
 
 class NetworkDocumentationPreviewForm(PrefixForm):
@@ -152,13 +145,6 @@ class NetworkDocumentationPreviewForm(PrefixForm):
             for name in names
             if name in self.fields
         )
-
-    def clean_prefix(self):
-        try:
-            strict_cidr(self.data.get("prefix", ""))
-        except ValueError as exc:
-            raise forms.ValidationError(_CIDR_ERRORS.get(str(exc), str(exc))) from exc
-        return self.cleaned_data["prefix"]
 
     def clean(self):
         super().clean()
