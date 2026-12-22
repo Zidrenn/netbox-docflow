@@ -24,24 +24,7 @@
             <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-lan text-primary" aria-hidden="true"></i>{% translate "Prefix" %}</h2>
             <div class="card-body">
                 {% render_field form.prefix %}
-                <div id="docflow_prefix_feedback">
-{% for warning in prefix_warnings %}
-                    <div class="alert alert-warning py-2" role="status">
-                        <div class="d-flex align-items-start gap-2">
-                            <i class="mdi mdi-alert-outline text-warning" aria-hidden="true"></i>
-                            <div>
-                                <strong>{% translate "Duplicate prefix" %}</strong>
-                                <div>{{ warning }}</div>
-                            </div>
-                        </div>
-                    </div>
-                {% endfor %}
-                {% for information in prefix_information %}
-                    <div class="alert alert-info py-2" role="status">
-                        <i class="mdi mdi-information-outline"></i> {{ information }}
-                    </div>
-                {% endfor %}
-</div>
+
 
                 <div class="row gx-3">
                     <div class="col-12 col-md-6">

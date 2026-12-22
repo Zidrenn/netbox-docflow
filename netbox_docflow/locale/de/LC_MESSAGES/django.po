@@ -70,9 +70,6 @@ msgstr "Definieren, validieren und dokumentieren Sie Ihr Netzwerk."
 msgid "Documentation"
 msgstr "Dokumentation"
 
-msgid "Duplicate prefix"
-msgstr "Doppeltes Präfix"
-
 msgid "General"
 msgstr "Allgemein"
 
@@ -111,9 +108,6 @@ msgstr ""
 msgid "New group must match the exact Prefix scope."
 msgstr ""
 "Die neue Gruppe muss genau dem Geltungsbereich des Präfixes entsprechen."
-
-msgid "No accessible VLAN matches this group and ID."
-msgstr "Kein zugängliches VLAN entspricht dieser Gruppe und ID."
 
 msgid "No workflows are available with your current permissions."
 msgstr ""
@@ -162,17 +156,6 @@ msgstr ""
 "Wählen Sie eine VLAN-Gruppe, die genau dem Geltungsbereich des Präfixes "
 "entspricht."
 
-msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr ""
-"Wählen Sie eine geeignete VLAN-Gruppe und stellen Sie sicher, dass Sie VLANs"
-" hinzufügen dürfen."
-
-msgid ""
-"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr ""
-"Wählen Sie ausdrücklich eine VLAN-Gruppe und eine VLAN-ID oder lassen Sie "
-"beide Felder leer."
-
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
 "independently."
@@ -188,20 +171,8 @@ msgstr ""
 msgid "This prefix also exists in another VRF."
 msgstr "Dieses Präfix existiert auch in einer anderen VRF."
 
-msgid "VLAN (reuse)"
-msgstr "VLAN (Wiederverwendung)"
-
-msgid "VLAN Group action"
-msgstr "VLAN-Gruppenaktion"
-
 msgid "VLAN Group creation is not permitted."
 msgstr "Das Erstellen von VLAN-Gruppen ist nicht erlaubt."
-
-msgid "VLAN ID must be within the new group ranges."
-msgstr "Die VLAN-ID muss innerhalb der Bereiche der neuen Gruppe liegen."
-
-msgid "VLAN action"
-msgstr "VLAN-Aktion"
 
 msgid "VLAN creation is not permitted."
 msgstr "Das Erstellen von VLANs ist nicht erlaubt."

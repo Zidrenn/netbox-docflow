@@ -70,9 +70,6 @@ msgstr "Definujte, ověřujte a dokumentujte svou síť."
 msgid "Documentation"
 msgstr "Dokumentace"
 
-msgid "Duplicate prefix"
-msgstr "Duplicitní prefix"
-
 msgid "General"
 msgstr "Obecné"
 
@@ -108,9 +105,6 @@ msgstr "Vytvoření nové skupiny VLAN není v tomto rozsahu povoleno."
 
 msgid "New group must match the exact Prefix scope."
 msgstr "Nová skupina musí přesně odpovídat rozsahu prefixu."
-
-msgid "No accessible VLAN matches this group and ID."
-msgstr "Žádná dostupná VLAN neodpovídá této skupině a ID."
 
 msgid "No workflows are available with your current permissions."
 msgstr "S aktuálními oprávněními nejsou dostupné žádné pracovní postupy."
@@ -154,14 +148,6 @@ msgstr "Rozsah je zděděn z prefixu. V této skupině bude vytvořena nová VLA
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Vyberte skupinu VLAN přesně odpovídající rozsahu prefixu."
 
-msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr "Vyberte vhodnou skupinu VLAN a ověřte oprávnění k přidávání VLAN."
-
-msgid ""
-"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr ""
-"Explicitně vyberte skupinu VLAN a ID VLAN nebo ponechte obě pole prázdná."
-
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
 "independently."
@@ -175,20 +161,8 @@ msgstr "Tento prefix již existuje ve stejné VRF a stejném rozsahu."
 msgid "This prefix also exists in another VRF."
 msgstr "Tento prefix existuje také v jiné VRF."
 
-msgid "VLAN (reuse)"
-msgstr "VLAN (opětovné použití)"
-
-msgid "VLAN Group action"
-msgstr "Akce skupiny VLAN"
-
 msgid "VLAN Group creation is not permitted."
 msgstr "Vytváření skupin VLAN není povoleno."
-
-msgid "VLAN ID must be within the new group ranges."
-msgstr "ID VLAN musí být v rozsazích nové skupiny."
-
-msgid "VLAN action"
-msgstr "Akce VLAN"
 
 msgid "VLAN creation is not permitted."
 msgstr "Vytváření VLAN není povoleno."

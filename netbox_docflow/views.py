@@ -403,7 +403,6 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         context["prefix_warnings"] = warnings
                         context["prefix_information"] = information
                         context["preview_valid"] = True
-                        context["canonical_prefix"] = str(candidate.prefix)
                         # Snapshot of validated core values, not an execution token.
                         # Use cleaned, permission-filtered selections, never raw POST.
                         cleaned = form.cleaned_data
@@ -417,7 +416,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             (_("Scope type"), str(scope_type) if scope_type else None),
                             (_("Scope"), str(scope) if scope else None),
                             (_("VLAN Group"), str(cleaned["vlan_group"]) if cleaned.get("vlan_group") else None),
-                            (_("VLAN (reuse)"), str(candidate.vlan) if candidate.vlan_id else None),
+                            (_("VLAN"), str(candidate.vlan) if candidate.vlan_id else None),
                             (_("Role"), str(cleaned["role"]) if cleaned.get("role") else None),
                             (_("Tenant group"), str(cleaned["tenant_group"]) if cleaned.get("tenant_group") else None),
                             (_("Tenant"), str(cleaned["tenant"]) if cleaned.get("tenant") else None),
@@ -461,8 +460,6 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         group_display_values = {}
 
                         if form.group_form is not None:
-                            row_keys.append("_action")
-                            confirmation_rows.append((_("VLAN Group action"), _("Create new VLAN Group")))
                             for name, field in form.group_form.fields.items():
                                 if name in ("scope_type", "scope") or field.widget.is_hidden or not field.label or name not in form.group_form.cleaned_data:
                                     continue
@@ -482,8 +479,6 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         vlan_start = group_end
 
                         if form.vlan_form is not None:
-                            row_keys.append("_action")
-                            confirmation_rows.append((_("VLAN action"), _("Create new VLAN")))
                             for name, field in form.vlan_form.fields.items():
                                 if name in ("group", "site") or field.widget.is_hidden or not field.label or name not in form.vlan_form.cleaned_data:
                                     continue
@@ -496,8 +491,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
 
                         vlan_end = len(confirmation_rows)
 
-                        context["confirmation_rows"] = confirmation_rows
-                        rows = context["confirmation_rows"]
+                        rows = confirmation_rows
 
                         context["confirmation_sections"] = [
                             {
@@ -584,30 +578,14 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         for section in context["confirmation_sections"]:
                             key = section["key"]
                             custom_values = section.pop("custom_field_values", {})
-                            display_rows = []
                             rendered_rows = []
 
                             for index, (label, value) in enumerate(section["rows"]):
                                 field_key = section["row_keys"][index]
                                 value = section.get("display_values", {}).get(index, value)
-                                if key == "new_vlan_group":
-                                    if field_key == "_action":
-                                        continue
-
-                                elif key == "new_vlan":
-                                    if field_key == "_action":
-                                        continue
-
-                                if key in ("new_vlan_group", "new_vlan"):
-                                    if not label:
-                                        continue
-
                                 if key == "prefix" and field_key == "role":
                                     if cleaned.get("role") is None:
                                         value = "\u2014"
-
-                                if key == "vlan_assignment" and field_key == "vlan":
-                                    label = _("VLAN")
 
                                 if key == "vlan_assignment":
                                     if field_key == "vlan_group" and form.group_form is not None:
@@ -626,14 +604,12 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 ):
                                     value = "\u2014"
 
-                                display_rows.append((label, value))
                                 rendered_rows.append({
                                     "label": label,
                                     "value": value,
                                     "custom": custom_values.get(index),
                                 })
 
-                            section["rows"] = display_rows
                             section["display_rows"] = rendered_rows
 
                         # Bind the review to submitted inputs and validated state.
@@ -737,8 +713,6 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                         else:
                                             messages.success(request, creation_success_message(obj, form, request.user))
                                             return redirect(obj.get_absolute_url())
-                                    else:
-                                        context["confirmation_checked"] = True
                                 context["review_token"] = request.POST["_review_token"]
                         if "review_token" not in context:
                             context["review_token"] = issue_review_token(digest, owner=owner)

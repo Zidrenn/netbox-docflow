@@ -68,9 +68,6 @@ msgstr "定义、验证并记录您的网络。"
 msgid "Documentation"
 msgstr "文档"
 
-msgid "Duplicate prefix"
-msgstr "重复前缀"
-
 msgid "General"
 msgstr "常规"
 
@@ -106,9 +103,6 @@ msgstr "此范围内不允许创建新的 VLAN 组。"
 
 msgid "New group must match the exact Prefix scope."
 msgstr "新组必须与前缀的范围完全一致。"
-
-msgid "No accessible VLAN matches this group and ID."
-msgstr "没有可访问的 VLAN 与此组和 ID 匹配。"
 
 msgid "No workflows are available with your current permissions."
 msgstr "当前权限下没有可用的工作流程。"
@@ -150,13 +144,6 @@ msgstr "范围继承自前缀。将在此组中创建新的 VLAN。"
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "请选择与前缀范围完全一致的 VLAN 组。"
 
-msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr "请选择符合条件的 VLAN 组，并确保具有添加 VLAN 的权限。"
-
-msgid ""
-"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr "请明确选择 VLAN 组和 VLAN ID，或将两者均留空。"
-
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
 "independently."
@@ -168,20 +155,8 @@ msgstr "此前缀已存在于相同的 VRF 和范围内。"
 msgid "This prefix also exists in another VRF."
 msgstr "此前缀也存在于另一个 VRF 中。"
 
-msgid "VLAN (reuse)"
-msgstr "VLAN（重用）"
-
-msgid "VLAN Group action"
-msgstr "VLAN 组操作"
-
 msgid "VLAN Group creation is not permitted."
 msgstr "不允许创建 VLAN 组。"
-
-msgid "VLAN ID must be within the new group ranges."
-msgstr "VLAN ID 必须在新组的范围内。"
-
-msgid "VLAN action"
-msgstr "VLAN 操作"
 
 msgid "VLAN creation is not permitted."
 msgstr "不允许创建 VLAN。"

@@ -68,9 +68,6 @@ msgstr "Ağınızı tanımlayın, doğrulayın ve belgeleyin."
 msgid "Documentation"
 msgstr "Dokümantasyon"
 
-msgid "Duplicate prefix"
-msgstr "Yinelenen önek"
-
 msgid "General"
 msgstr "Genel"
 
@@ -106,9 +103,6 @@ msgstr "Bu kapsamda yeni VLAN Grubu oluşturulmasına izin verilmez."
 
 msgid "New group must match the exact Prefix scope."
 msgstr "Yeni grup, önekin kapsamıyla tam olarak eşleşmelidir."
-
-msgid "No accessible VLAN matches this group and ID."
-msgstr "Bu grup ve kimlikle eşleşen erişilebilir VLAN yok."
 
 msgid "No workflows are available with your current permissions."
 msgstr "Mevcut izinlerinizle kullanılabilir iş akışı yok."
@@ -152,15 +146,6 @@ msgstr "Kapsam önekten devralınır. Bu grupta yeni bir VLAN oluşturulacaktır
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Önekin kapsamıyla tam olarak eşleşen bir VLAN Grubu seçin."
 
-msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr ""
-"Uygun bir VLAN Grubu seçin ve VLAN ekleme izninizin olduğundan emin olun."
-
-msgid ""
-"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr ""
-"Açıkça bir VLAN Grubu ve VLAN ID seçin veya her ikisini de boş bırakın."
-
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
 "independently."
@@ -174,20 +159,8 @@ msgstr "Bu önek aynı VRF ve kapsamda zaten mevcut."
 msgid "This prefix also exists in another VRF."
 msgstr "Bu önek başka bir VRF içinde de mevcut."
 
-msgid "VLAN (reuse)"
-msgstr "VLAN (yeniden kullanım)"
-
-msgid "VLAN Group action"
-msgstr "VLAN Grubu işlemi"
-
 msgid "VLAN Group creation is not permitted."
 msgstr "VLAN Grubu oluşturulmasına izin verilmez."
-
-msgid "VLAN ID must be within the new group ranges."
-msgstr "VLAN ID, yeni grubun aralıkları içinde olmalıdır."
-
-msgid "VLAN action"
-msgstr "VLAN işlemi"
 
 msgid "VLAN creation is not permitted."
 msgstr "VLAN oluşturulmasına izin verilmez."

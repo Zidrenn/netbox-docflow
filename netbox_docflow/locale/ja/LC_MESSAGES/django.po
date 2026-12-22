@@ -68,9 +68,6 @@ msgstr "ネットワークを定義、検証、文書化します。"
 msgid "Documentation"
 msgstr "ドキュメント"
 
-msgid "Duplicate prefix"
-msgstr "重複プレフィックス"
-
 msgid "General"
 msgstr "一般"
 
@@ -106,9 +103,6 @@ msgstr "このスコープでは新規 VLAN グループの作成は許可され
 
 msgid "New group must match the exact Prefix scope."
 msgstr "新規グループはプレフィックスのスコープと完全に一致する必要があります。"
-
-msgid "No accessible VLAN matches this group and ID."
-msgstr "このグループと ID に一致するアクセス可能な VLAN はありません。"
 
 msgid "No workflows are available with your current permissions."
 msgstr "現在の権限で利用可能なワークフローはありません。"
@@ -150,13 +144,6 @@ msgstr "スコープはプレフィックスから継承されます。このグ
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "プレフィックスのスコープと完全に一致する VLAN グループを選択してください。"
 
-msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr "適格な VLAN グループを選択し、VLAN の追加権限があることを確認してください。"
-
-msgid ""
-"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr "VLAN グループと VLAN ID を明示的に選択するか、両方を空欄にしてください。"
-
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
 "independently."
@@ -168,20 +155,8 @@ msgstr "このプレフィックスは同じ VRF とスコープに既に存在�
 msgid "This prefix also exists in another VRF."
 msgstr "このプレフィックスは別の VRF にも存在します。"
 
-msgid "VLAN (reuse)"
-msgstr "VLAN（再利用）"
-
-msgid "VLAN Group action"
-msgstr "VLAN グループの操作"
-
 msgid "VLAN Group creation is not permitted."
 msgstr "VLAN グループの作成は許可されていません。"
-
-msgid "VLAN ID must be within the new group ranges."
-msgstr "VLAN ID は新規グループの範囲内である必要があります。"
-
-msgid "VLAN action"
-msgstr "VLAN の操作"
 
 msgid "VLAN creation is not permitted."
 msgstr "VLAN の作成は許可されていません。"

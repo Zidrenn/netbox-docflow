@@ -232,10 +232,8 @@
             const review = document.getElementById("docflow_review");
             if (review) review.replaceChildren();
 
-            ["docflow_validation", "docflow_prefix_feedback"].forEach(function (id) {
-                const feedback = document.getElementById(id);
-                if (feedback) feedback.replaceChildren();
-            });
+            const feedback = document.getElementById("docflow_validation");
+            if (feedback) feedback.replaceChildren();
 
             setReviewMode(false);
             scrollToTop();

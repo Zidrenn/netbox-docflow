@@ -261,10 +261,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         if not ranges or vid is None:
             return
 
-        group = VLANGroup(
-            name=self.group_form.cleaned_data.get("name") or str(_("New VLAN Group")),
-            vid_ranges=ranges,
-        )
+        group_name = self.group_form.cleaned_data.get("name") or str(_("New VLAN Group"))
 
         # Only evaluate the relationship when the ranges are valid.
         # Native model validation remains authoritative for persistence.
@@ -278,8 +275,8 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                 "vid",
                 forms.ValidationError(
                     _("VID must be in ranges {ranges} for VLANs in group {group}").format(
-                        ranges=ranges_to_string(group.vid_ranges),
-                        group=group,
+                        ranges=ranges_to_string(ranges),
+                        group=group_name,
                     )
                 ),
             )

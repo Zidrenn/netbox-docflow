@@ -68,9 +68,6 @@ msgstr "Definér, validér og dokumentér dit netværk."
 msgid "Documentation"
 msgstr "Dokumentation"
 
-msgid "Duplicate prefix"
-msgstr "Dubleret præfiks"
-
 msgid "General"
 msgstr "Generelt"
 
@@ -106,9 +103,6 @@ msgstr "Oprettelse af en ny VLAN-gruppe er ikke tilladt i dette omfang."
 
 msgid "New group must match the exact Prefix scope."
 msgstr "Den nye gruppe skal matche præfiksets omfang nøjagtigt."
-
-msgid "No accessible VLAN matches this group and ID."
-msgstr "Intet tilgængeligt VLAN matcher denne gruppe og dette ID."
 
 msgid "No workflows are available with your current permissions."
 msgstr "Ingen arbejdsgange er tilgængelige med dine nuværende tilladelser."
@@ -152,16 +146,6 @@ msgstr "Omfang arvet fra præfikset. Et nyt VLAN oprettes i denne gruppe."
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Vælg en VLAN-gruppe, der matcher præfiksets omfang nøjagtigt."
 
-msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr ""
-"Vælg en egnet VLAN-gruppe, og kontrollér tilladelsen til at tilføje VLAN."
-
-msgid ""
-"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr ""
-"Vælg eksplicit en VLAN-gruppe og et VLAN-ID, eller lad begge felter stå "
-"tomme."
-
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
 "independently."
@@ -174,20 +158,8 @@ msgstr "Dette præfiks findes allerede i samme VRF og omfang."
 msgid "This prefix also exists in another VRF."
 msgstr "Dette præfiks findes også i en anden VRF."
 
-msgid "VLAN (reuse)"
-msgstr "VLAN (genbrug)"
-
-msgid "VLAN Group action"
-msgstr "VLAN-gruppehandling"
-
 msgid "VLAN Group creation is not permitted."
 msgstr "Oprettelse af VLAN-grupper er ikke tilladt."
-
-msgid "VLAN ID must be within the new group ranges."
-msgstr "VLAN-ID skal ligge inden for den nye gruppes intervaller."
-
-msgid "VLAN action"
-msgstr "VLAN-handling"
 
 msgid "VLAN creation is not permitted."
 msgstr "Oprettelse af VLAN er ikke tilladt."
