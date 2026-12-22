@@ -300,6 +300,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                 submitted.pop("vlan_group", None)
             if refresh == "scope_type":
                 submitted.pop("scope", None)
+                submitted.pop("scope_object_id", None)
             return render(request, "netbox_docflow/network_documentation_refresh.html", {
                 "form": NetworkDocumentationPreviewForm(user=request.user, submitted=submitted),
                 "refresh_scope": refresh == "scope_type",
@@ -407,7 +408,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         # Use cleaned, permission-filtered selections, never raw POST.
                         cleaned = form.cleaned_data
                         scope = cleaned.get("scope")
-                        scope_type = cleaned.get("scope_type")
+                        scope_type = candidate.scope_type if scope is not None else None
                         tags = cleaned.get("tags")
                         confirmation_rows = [
                             (_("Prefix"), str(candidate.prefix)),
