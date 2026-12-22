@@ -34,13 +34,23 @@
         {% endif %}
         <div class="row gx-3">
             {% for field in form.group_form.visible_fields %}
-                {% if field.name != "scope_type" and field.name != "scope" %}
+                {% if field.name != "scope_type" and field.name != "scope" and field.name not in form.group_form.custom_fields %}
                     <div class="col-12 {% if field.name != 'comments' %}col-lg-6{% endif %}">
                         {% render_field field %}
                     </div>
                 {% endif %}
             {% endfor %}
         </div>
+
+        {% if form.group_form.custom_fields %}
+            <hr>
+            <h3 class="d-flex align-items-center gap-2 mb-3">
+                <i class="mdi mdi-cog-outline text-primary" aria-hidden="true"></i>
+                {% translate "Custom Fields" %}
+            </h3>
+            {% render_custom_fields form.group_form %}
+        {% endif %}
+
         {% for field in form.group_form.hidden_fields %}
             {{ field }}
         {% endfor %}
@@ -61,13 +71,22 @@
         {% endif %}
         <div class="row gx-3">
             {% for field in form.vlan_form.visible_fields %}
-                {% if field.name != "group" and field.name != "site" %}
+                {% if field.name != "group" and field.name != "site" and field.name not in form.vlan_form.custom_fields %}
                     <div class="col-12 {% if field.name != 'comments' %}col-lg-6{% endif %}">
                         {% render_field field %}
                     </div>
                 {% endif %}
             {% endfor %}
         </div>
+
+        {% if form.vlan_form.custom_fields %}
+            <hr>
+            <h3 class="d-flex align-items-center gap-2 mb-3">
+                <i class="mdi mdi-cog-outline text-primary" aria-hidden="true"></i>
+                {% translate "Custom Fields" %}
+            </h3>
+            {% render_custom_fields form.vlan_form %}
+        {% endif %}
 
         {% for field in form.vlan_form.hidden_fields %}
             {{ field }}
