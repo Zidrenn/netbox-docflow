@@ -7,12 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: tr\n"
 "Language-Team: tr\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -92,9 +92,6 @@ msgstr "Açıkça belirtilmiş bir CIDR maskesiyle IPv4 veya IPv6 öneki girin."
 
 msgid "General"
 msgstr "Genel"
-
-msgid "I acknowledge the warnings."
-msgstr "Uyarıları kabul ediyorum."
 
 msgid "Information"
 msgstr "Bilgi"
@@ -183,7 +180,8 @@ msgstr "Yeni VLAN alanlarını gözden geçirin."
 msgid "Review your network documentation before creating objects."
 msgstr "Nesneleri oluşturmadan önce ağ dokümantasyonunuzu gözden geçirin."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
 msgstr "Kapsam önekten devralınır. Bu grupta yeni bir VLAN oluşturulacaktır."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
@@ -193,10 +191,13 @@ msgid "Select a valid scope type."
 msgstr "Geçerli bir kapsam türü seçin."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr "Uygun bir VLAN Grubu seçin ve VLAN ekleme izninizin olduğundan emin olun."
+msgstr ""
+"Uygun bir VLAN Grubu seçin ve VLAN ekleme izninizin olduğundan emin olun."
 
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr "Açıkça bir VLAN Grubu ve VLAN ID seçin veya her ikisini de boş bırakın."
+msgid ""
+"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgstr ""
+"Açıkça bir VLAN Grubu ve VLAN ID seçin veya her ikisini de boş bırakın."
 
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
@@ -207,9 +208,6 @@ msgstr ""
 
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "Bu önek aynı VRF ve kapsamda zaten mevcut."
-
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Bu önek aynı VRF içinde farklı bir kapsamda zaten mevcut."
 
 msgid "This prefix also exists in another VRF."
 msgstr "Bu önek başka bir VRF içinde de mevcut."
@@ -236,7 +234,24 @@ msgid "Validation failed"
 msgstr "Doğrulama başarısız oldu"
 
 msgid "Validation failed. Check your input and permitted context."
-msgstr "Doğrulama başarısız oldu. Girdilerinizi ve izin verilen bağlamı kontrol edin."
+msgstr ""
+"Doğrulama başarısız oldu. Girdilerinizi ve izin verilen bağlamı kontrol "
+"edin."
 
 msgid "Warnings"
 msgstr "Uyarılar"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "Bu ?nek ayn? VRF i?inde farkl? bir kapsamda zaten mevcut."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "Bu ?nek ayn? VRF i?inde farkl? kapsamlarda zaten mevcut."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "Bu ?nek di?er VRF'lerde de mevcut."
+
+msgid "Existing prefix"
+msgstr "Mevcut ?nek"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "Uyar?lar? inceledim ve devam etmek istiyorum."

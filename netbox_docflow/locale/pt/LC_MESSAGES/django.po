@@ -7,12 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: pt\n"
 "Language-Team: pt\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: pt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -57,7 +57,8 @@ msgid "Create Objects"
 msgstr "Criar objetos"
 
 msgid "Create and document network resources through a guided workflow."
-msgstr "Crie e documente recursos de rede por meio de um fluxo de trabalho guiado."
+msgstr ""
+"Crie e documente recursos de rede por meio de um fluxo de trabalho guiado."
 
 msgid "Create new VLAN"
 msgstr "Criar nova VLAN"
@@ -92,9 +93,6 @@ msgstr "Insira um prefixo IPv4 ou IPv6 com uma máscara CIDR explícita."
 
 msgid "General"
 msgstr "Geral"
-
-msgid "I acknowledge the warnings."
-msgstr "Estou ciente dos avisos."
 
 msgid "Information"
 msgstr "Informações"
@@ -165,8 +163,8 @@ msgid ""
 "Preview expired or data changed. Review the refreshed preview and confirm "
 "again."
 msgstr ""
-"A pré-visualização expirou ou os dados foram alterados. Revise a "
-"pré-visualização atualizada e confirme novamente."
+"A pré-visualização expirou ou os dados foram alterados. Revise a pré-"
+"visualização atualizada e confirme novamente."
 
 msgid "Read-only validation is unavailable in this database context."
 msgstr ""
@@ -185,11 +183,13 @@ msgstr "Revise os campos da nova VLAN."
 msgid "Review your network documentation before creating objects."
 msgstr "Revise sua documentação de rede antes de criar os objetos."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
 msgstr "Escopo herdado do prefixo. Uma nova VLAN será criada neste grupo."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
-msgstr "Selecione um grupo de VLANs que corresponda exatamente ao escopo do prefixo."
+msgstr ""
+"Selecione um grupo de VLANs que corresponda exatamente ao escopo do prefixo."
 
 msgid "Select a valid scope type."
 msgstr "Selecione um tipo de escopo válido."
@@ -199,7 +199,8 @@ msgstr ""
 "Selecione um grupo de VLANs elegível e verifique a permissão para adicionar "
 "VLANs."
 
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgid ""
+"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
 msgstr ""
 "Selecione explicitamente um grupo de VLANs e um ID de VLAN ou deixe ambos em"
 " branco."
@@ -213,9 +214,6 @@ msgstr ""
 
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "Este prefixo já existe na mesma VRF e no mesmo escopo."
-
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Este prefixo já existe na mesma VRF, mas em um escopo diferente."
 
 msgid "This prefix also exists in another VRF."
 msgstr "Este prefixo também existe em outra VRF."
@@ -242,7 +240,23 @@ msgid "Validation failed"
 msgstr "Falha na validação"
 
 msgid "Validation failed. Check your input and permitted context."
-msgstr "Falha na validação. Verifique os dados inseridos e o contexto permitido."
+msgstr ""
+"Falha na validação. Verifique os dados inseridos e o contexto permitido."
 
 msgid "Warnings"
 msgstr "Avisos"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "Este prefixo j? existe na mesma VRF, mas em um escopo diferente."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "Este prefixo j? existe na mesma VRF, mas em escopos diferentes."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "Este prefixo tamb?m existe em outras VRFs."
+
+msgid "Existing prefix"
+msgstr "Prefixo existente"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "Revisei os avisos e desejo continuar."

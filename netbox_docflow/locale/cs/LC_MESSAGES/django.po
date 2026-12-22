@@ -7,12 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: cs\n"
 "Language-Team: cs\n"
-"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -94,9 +94,6 @@ msgstr "Zadejte prefix IPv4 nebo IPv6 s explicitní maskou CIDR."
 
 msgid "General"
 msgstr "Obecné"
-
-msgid "I acknowledge the warnings."
-msgstr "Přijímám varování."
 
 msgid "Information"
 msgstr "Informace"
@@ -185,7 +182,8 @@ msgstr "Zkontrolujte pole nové VLAN."
 msgid "Review your network documentation before creating objects."
 msgstr "Před vytvořením objektů zkontrolujte dokumentaci sítě."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
 msgstr "Rozsah je zděděn z prefixu. V této skupině bude vytvořena nová VLAN."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
@@ -197,8 +195,10 @@ msgstr "Vyberte platný typ rozsahu."
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
 msgstr "Vyberte vhodnou skupinu VLAN a ověřte oprávnění k přidávání VLAN."
 
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr "Explicitně vyberte skupinu VLAN a ID VLAN nebo ponechte obě pole prázdná."
+msgid ""
+"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgstr ""
+"Explicitně vyberte skupinu VLAN a ID VLAN nebo ponechte obě pole prázdná."
 
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
@@ -209,9 +209,6 @@ msgstr ""
 
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "Tento prefix již existuje ve stejné VRF a stejném rozsahu."
-
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Tento prefix již existuje ve stejné VRF, ale v jiném rozsahu."
 
 msgid "This prefix also exists in another VRF."
 msgstr "Tento prefix existuje také v jiné VRF."
@@ -242,3 +239,18 @@ msgstr "Ověření selhalo. Zkontrolujte zadané údaje a povolený kontext."
 
 msgid "Warnings"
 msgstr "Varování"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "Tento prefix ji? existuje ve stejn? VRF v jin?m rozsahu."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "Tento prefix ji? existuje ve stejn? VRF v r?zn?ch rozsaz?ch."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "Tento prefix existuje tak? v jin?ch VRF."
+
+msgid "Existing prefix"
+msgstr "Existuj?c? prefix"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "Zkontroloval jsem varov?n? a chci pokra?ovat."

@@ -7,12 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: it\n"
 "Language-Team: it\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -57,7 +57,8 @@ msgid "Create Objects"
 msgstr "Crea oggetti"
 
 msgid "Create and document network resources through a guided workflow."
-msgstr "Crea e documenta le risorse di rete tramite un flusso di lavoro guidato."
+msgstr ""
+"Crea e documenta le risorse di rete tramite un flusso di lavoro guidato."
 
 msgid "Create new VLAN"
 msgstr "Crea nuova VLAN"
@@ -93,9 +94,6 @@ msgstr "Inserisci un prefisso IPv4 o IPv6 con una maschera CIDR esplicita."
 msgid "General"
 msgstr "Generale"
 
-msgid "I acknowledge the warnings."
-msgstr "Accetto gli avvisi."
-
 msgid "Information"
 msgstr "Informazioni"
 
@@ -127,10 +125,12 @@ msgid "New VLAN Group"
 msgstr "Nuovo gruppo VLAN"
 
 msgid "New VLAN Group creation is not permitted in this scope."
-msgstr "La creazione di un nuovo gruppo VLAN non è consentita in questo ambito."
+msgstr ""
+"La creazione di un nuovo gruppo VLAN non è consentita in questo ambito."
 
 msgid "New group must match the exact Prefix scope."
-msgstr "Il nuovo gruppo deve corrispondere esattamente all'ambito del prefisso."
+msgstr ""
+"Il nuovo gruppo deve corrispondere esattamente all'ambito del prefisso."
 
 msgid "No accessible VLAN matches this group and ID."
 msgstr "Nessuna VLAN accessibile corrisponde a questo gruppo e ID."
@@ -185,11 +185,15 @@ msgstr "Controlla i campi della nuova VLAN."
 msgid "Review your network documentation before creating objects."
 msgstr "Controlla la documentazione di rete prima di creare gli oggetti."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
-msgstr "Ambito ereditato dal prefisso. Verrà creata una nuova VLAN in questo gruppo."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgstr ""
+"Ambito ereditato dal prefisso. Verrà creata una nuova VLAN in questo gruppo."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
-msgstr "Seleziona un gruppo VLAN che corrisponda esattamente all'ambito del prefisso."
+msgstr ""
+"Seleziona un gruppo VLAN che corrisponda esattamente all'ambito del "
+"prefisso."
 
 msgid "Select a valid scope type."
 msgstr "Seleziona un tipo di ambito valido."
@@ -199,7 +203,8 @@ msgstr ""
 "Seleziona un gruppo VLAN idoneo e verifica l'autorizzazione ad aggiungere "
 "VLAN."
 
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgid ""
+"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
 msgstr ""
 "Seleziona esplicitamente un gruppo VLAN e un ID VLAN oppure lascia entrambi "
 "vuoti."
@@ -213,9 +218,6 @@ msgstr ""
 
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "Questo prefisso esiste già nella stessa VRF e nello stesso ambito."
-
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Questo prefisso esiste già nella stessa VRF ma in un ambito diverso."
 
 msgid "This prefix also exists in another VRF."
 msgstr "Questo prefisso esiste anche in un'altra VRF."
@@ -242,7 +244,23 @@ msgid "Validation failed"
 msgstr "Convalida non riuscita"
 
 msgid "Validation failed. Check your input and permitted context."
-msgstr "Convalida non riuscita. Controlla i dati inseriti e il contesto consentito."
+msgstr ""
+"Convalida non riuscita. Controlla i dati inseriti e il contesto consentito."
 
 msgid "Warnings"
 msgstr "Avvisi"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "Questo prefisso esiste gi? nella stessa VRF in un ambito diverso."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "Questo prefisso esiste gi? nella stessa VRF in ambiti diversi."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "Questo prefisso esiste anche in altre VRF."
+
+msgid "Existing prefix"
+msgstr "Prefisso esistente"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "Ho esaminato gli avvisi e desidero continuare."

@@ -7,12 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: nl\n"
 "Language-Team: nl\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -93,9 +93,6 @@ msgstr "Voer een IPv4- of IPv6-prefix met een expliciet CIDR-masker in."
 msgid "General"
 msgstr "Algemeen"
 
-msgid "I acknowledge the warnings."
-msgstr "Ik bevestig de waarschuwingen."
-
 msgid "Information"
 msgstr "Informatie"
 
@@ -127,10 +124,12 @@ msgid "New VLAN Group"
 msgstr "Nieuwe VLAN-groep"
 
 msgid "New VLAN Group creation is not permitted in this scope."
-msgstr "Het aanmaken van een nieuwe VLAN-groep is niet toegestaan binnen dit bereik."
+msgstr ""
+"Het aanmaken van een nieuwe VLAN-groep is niet toegestaan binnen dit bereik."
 
 msgid "New group must match the exact Prefix scope."
-msgstr "De nieuwe groep moet exact overeenkomen met het bereik van het prefix."
+msgstr ""
+"De nieuwe groep moet exact overeenkomen met het bereik van het prefix."
 
 msgid "No accessible VLAN matches this group and ID."
 msgstr "Geen toegankelijke VLAN komt overeen met deze groep en ID."
@@ -183,22 +182,28 @@ msgstr "Controleer de velden van de nieuwe VLAN."
 msgid "Review your network documentation before creating objects."
 msgstr "Controleer uw netwerkdocumentatie voordat u objecten aanmaakt."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
 msgstr ""
 "Bereik overgenomen van het prefix. In deze groep wordt een nieuwe VLAN "
 "aangemaakt."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
-msgstr "Selecteer een VLAN-groep die exact overeenkomt met het bereik van het prefix."
+msgstr ""
+"Selecteer een VLAN-groep die exact overeenkomt met het bereik van het "
+"prefix."
 
 msgid "Select a valid scope type."
 msgstr "Selecteer een geldig bereiktype."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr "Selecteer een geschikte VLAN-groep en controleer of u VLAN's mag toevoegen."
+msgstr ""
+"Selecteer een geschikte VLAN-groep en controleer of u VLAN's mag toevoegen."
 
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr "Selecteer expliciet een VLAN-groep en een VLAN-ID, of laat beide leeg."
+msgid ""
+"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgstr ""
+"Selecteer expliciet een VLAN-groep en een VLAN-ID, of laat beide leeg."
 
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
@@ -209,9 +214,6 @@ msgstr ""
 
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "Dit prefix bestaat al in dezelfde VRF en hetzelfde bereik."
-
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Dit prefix bestaat al in dezelfde VRF, maar in een ander bereik."
 
 msgid "This prefix also exists in another VRF."
 msgstr "Dit prefix bestaat ook in een andere VRF."
@@ -242,3 +244,18 @@ msgstr "Validatie mislukt. Controleer uw invoer en de toegestane context."
 
 msgid "Warnings"
 msgstr "Waarschuwingen"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "Dit prefix bestaat al in dezelfde VRF binnen een ander bereik."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "Dit prefix bestaat al in dezelfde VRF binnen verschillende bereiken."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "Dit prefix bestaat ook in andere VRF's."
+
+msgid "Existing prefix"
+msgstr "Bestaand prefix"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "Ik heb de waarschuwingen bekeken en wil doorgaan."

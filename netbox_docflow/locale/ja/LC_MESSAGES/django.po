@@ -7,12 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: ja\n"
 "Language-Team: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -90,9 +90,6 @@ msgstr "明示的な CIDR マスク付きの IPv4 または IPv6 プレフィッ
 
 msgid "General"
 msgstr "一般"
-
-msgid "I acknowledge the warnings."
-msgstr "警告を了承します。"
 
 msgid "Information"
 msgstr "情報"
@@ -177,7 +174,8 @@ msgstr "新規 VLAN のフィールドを確認してください。"
 msgid "Review your network documentation before creating objects."
 msgstr "オブジェクトを作成する前にネットワークドキュメントを確認してください。"
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
 msgstr "スコープはプレフィックスから継承されます。このグループに新規 VLAN が作成されます。"
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
@@ -189,7 +187,8 @@ msgstr "有効なスコープタイプを選択してください。"
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
 msgstr "適格な VLAN グループを選択し、VLAN の追加権限があることを確認してください。"
 
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgid ""
+"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
 msgstr "VLAN グループと VLAN ID を明示的に選択するか、両方を空欄にしてください。"
 
 msgid ""
@@ -199,9 +198,6 @@ msgstr "選択した VLAN グループが使用されます。VLAN の各属性�
 
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "このプレフィックスは同じ VRF とスコープに既に存在します。"
-
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "このプレフィックスは同じ VRF の異なるスコープに既に存在します。"
 
 msgid "This prefix also exists in another VRF."
 msgstr "このプレフィックスは別の VRF にも存在します。"
@@ -232,3 +228,18 @@ msgstr "検証に失敗しました。入力内容と許可されたコンテキ
 
 msgid "Warnings"
 msgstr "警告"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "????????????VRF?????????????????"
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "????????????VRF????????????????????"
+
+msgid "This prefix also exists in other VRFs."
+msgstr "????????????VRF????????"
+
+msgid "Existing prefix"
+msgstr "??????????"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "????????????????"

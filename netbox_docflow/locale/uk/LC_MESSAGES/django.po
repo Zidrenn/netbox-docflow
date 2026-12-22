@@ -7,13 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: uk\n"
 "Language-Team: uk\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -58,7 +57,8 @@ msgid "Create Objects"
 msgstr "Створити об’єкти"
 
 msgid "Create and document network resources through a guided workflow."
-msgstr "Створюйте й документуйте мережеві ресурси за допомогою покрокового процесу."
+msgstr ""
+"Створюйте й документуйте мережеві ресурси за допомогою покрокового процесу."
 
 msgid "Create new VLAN"
 msgstr "Створити нову VLAN"
@@ -93,9 +93,6 @@ msgstr "Введіть префікс IPv4 або IPv6 із явно зазна�
 
 msgid "General"
 msgstr "Загальне"
-
-msgid "I acknowledge the warnings."
-msgstr "Я приймаю попередження."
 
 msgid "Information"
 msgstr "Інформація"
@@ -170,7 +167,8 @@ msgstr ""
 "оновлений попередній перегляд і підтвердьте знову."
 
 msgid "Read-only validation is unavailable in this database context."
-msgstr "Перевірка в режимі лише читання недоступна в цьому контексті бази даних."
+msgstr ""
+"Перевірка в режимі лише читання недоступна в цьому контексті бази даних."
 
 msgid "Review the form context and try again."
 msgstr "Перевірте контекст форми та повторіть спробу."
@@ -184,8 +182,10 @@ msgstr "Перевірте поля нової VLAN."
 msgid "Review your network documentation before creating objects."
 msgstr "Перевірте мережеву документацію перед створенням об’єктів."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
-msgstr "Область успадковано від префікса. У цій групі буде створено нову VLAN."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgstr ""
+"Область успадковано від префікса. У цій групі буде створено нову VLAN."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Виберіть групу VLAN, що точно відповідає області префікса."
@@ -198,7 +198,8 @@ msgstr ""
 "Виберіть відповідну групу VLAN і переконайтеся в наявності права додавання "
 "VLAN."
 
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgid ""
+"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
 msgstr ""
 "Явно виберіть групу VLAN та ідентифікатор VLAN або залиште обидва поля "
 "порожніми."
@@ -206,13 +207,11 @@ msgstr ""
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
 "independently."
-msgstr "Буде використано вибрану групу VLAN. Перевірте всі атрибути VLAN окремо."
+msgstr ""
+"Буде використано вибрану групу VLAN. Перевірте всі атрибути VLAN окремо."
 
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "Цей префікс уже існує в тій самій VRF і області."
-
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Цей префікс уже існує в тій самій VRF, але в іншій області."
 
 msgid "This prefix also exists in another VRF."
 msgstr "Цей префікс також існує в іншій VRF."
@@ -243,3 +242,18 @@ msgstr "Перевірка не пройдена. Перевірте введе�
 
 msgid "Warnings"
 msgstr "Попередження"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "??? ??????? ??? ????? ? ??? ????? VRF ? ????? ???????."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "??? ??????? ??? ????? ? ??? ????? VRF ? ?????? ????????."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "??? ??????? ????? ????? ? ????? VRF."
+
+msgid "Existing prefix"
+msgstr "??????? ???????"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "? ?????????? ???????????? ?? ????? ??????????."

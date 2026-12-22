@@ -7,12 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: da\n"
 "Language-Team: da\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: da\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -93,9 +93,6 @@ msgstr "Indtast et IPv4- eller IPv6-præfiks med en eksplicit CIDR-maske."
 msgid "General"
 msgstr "Generelt"
 
-msgid "I acknowledge the warnings."
-msgstr "Jeg accepterer advarslerne."
-
 msgid "Information"
 msgstr "Oplysninger"
 
@@ -169,7 +166,8 @@ msgstr ""
 "forhåndsvisning, og bekræft igen."
 
 msgid "Read-only validation is unavailable in this database context."
-msgstr "Skrivebeskyttet validering er ikke tilgængelig i denne databasekontekst."
+msgstr ""
+"Skrivebeskyttet validering er ikke tilgængelig i denne databasekontekst."
 
 msgid "Review the form context and try again."
 msgstr "Kontrollér formularens kontekst, og prøv igen."
@@ -183,7 +181,8 @@ msgstr "Gennemgå felterne for det nye VLAN."
 msgid "Review your network documentation before creating objects."
 msgstr "Gennemgå din netværksdokumentation, før du opretter objekter."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
 msgstr "Omfang arvet fra præfikset. Et nyt VLAN oprettes i denne gruppe."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
@@ -193,9 +192,11 @@ msgid "Select a valid scope type."
 msgstr "Vælg en gyldig omfangstype."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr "Vælg en egnet VLAN-gruppe, og kontrollér tilladelsen til at tilføje VLAN."
+msgstr ""
+"Vælg en egnet VLAN-gruppe, og kontrollér tilladelsen til at tilføje VLAN."
 
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgid ""
+"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
 msgstr ""
 "Vælg eksplicit en VLAN-gruppe og et VLAN-ID, eller lad begge felter stå "
 "tomme."
@@ -203,13 +204,11 @@ msgstr ""
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
 "independently."
-msgstr "Den valgte VLAN-gruppe anvendes. Gennemgå alle VLAN-attributter enkeltvis."
+msgstr ""
+"Den valgte VLAN-gruppe anvendes. Gennemgå alle VLAN-attributter enkeltvis."
 
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "Dette præfiks findes allerede i samme VRF og omfang."
-
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Dette præfiks findes allerede i samme VRF, men i et andet omfang."
 
 msgid "This prefix also exists in another VRF."
 msgstr "Dette præfiks findes også i en anden VRF."
@@ -242,3 +241,18 @@ msgstr ""
 
 msgid "Warnings"
 msgstr "Advarsler"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "Dette pr?fiks findes allerede i samme VRF med et andet omfang."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "Dette pr?fiks findes allerede i samme VRF med forskellige omfang."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "Dette pr?fiks findes ogs? i andre VRF'er."
+
+msgid "Existing prefix"
+msgstr "Eksisterende pr?fiks"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "Jeg har gennemg?et advarslerne og ?nsker at forts?tte."

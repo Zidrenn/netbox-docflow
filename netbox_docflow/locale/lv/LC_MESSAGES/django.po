@@ -7,13 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: lv\n"
 "Language-Team: lv\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
-"2);\n"
+"Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -58,7 +57,8 @@ msgid "Create Objects"
 msgstr "Izveidot objektus"
 
 msgid "Create and document network resources through a guided workflow."
-msgstr "Izveidojiet un dokumentējiet tīkla resursus, izmantojot vadītu darbplūsmu."
+msgstr ""
+"Izveidojiet un dokumentējiet tīkla resursus, izmantojot vadītu darbplūsmu."
 
 msgid "Create new VLAN"
 msgstr "Izveidot jaunu VLAN"
@@ -93,9 +93,6 @@ msgstr "Ievadiet IPv4 vai IPv6 prefiksu ar skaidri norādītu CIDR masku."
 
 msgid "General"
 msgstr "Vispārīgi"
-
-msgid "I acknowledge the warnings."
-msgstr "Es pieņemu brīdinājumus."
 
 msgid "Information"
 msgstr "Informācija"
@@ -170,7 +167,8 @@ msgstr ""
 " atjaunināto priekšskatījumu un apstipriniet vēlreiz."
 
 msgid "Read-only validation is unavailable in this database context."
-msgstr "Šajā datubāzes kontekstā nav pieejama pārbaude tikai lasīšanas režīmā."
+msgstr ""
+"Šajā datubāzes kontekstā nav pieejama pārbaude tikai lasīšanas režīmā."
 
 msgid "Review the form context and try again."
 msgstr "Pārbaudiet veidlapas kontekstu un mēģiniet vēlreiz."
@@ -184,7 +182,8 @@ msgstr "Pārbaudiet jaunā VLAN laukus."
 msgid "Review your network documentation before creating objects."
 msgstr "Pirms objektu izveides pārbaudiet tīkla dokumentāciju."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
 msgstr "Tvērums mantots no prefiksa. Šajā grupā tiks izveidots jauns VLAN."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
@@ -198,8 +197,10 @@ msgstr ""
 "Izvēlieties piemērotu VLAN grupu un pārliecinieties, ka jums ir atļauja "
 "pievienot VLAN."
 
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr "Skaidri izvēlieties VLAN grupu un VLAN ID vai atstājiet abus laukus tukšus."
+msgid ""
+"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgstr ""
+"Skaidri izvēlieties VLAN grupu un VLAN ID vai atstājiet abus laukus tukšus."
 
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
@@ -210,9 +211,6 @@ msgstr ""
 
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "Šis prefikss jau pastāv tajā pašā VRF un tvērumā."
-
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Šis prefikss jau pastāv tajā pašā VRF, bet citā tvērumā."
 
 msgid "This prefix also exists in another VRF."
 msgstr "Šis prefikss pastāv arī citā VRF."
@@ -243,3 +241,18 @@ msgstr "Pārbaude neizdevās. Pārbaudiet ievadītos datus un atļauto kontekstu
 
 msgid "Warnings"
 msgstr "Brīdinājumi"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "?is prefikss jau past?v taj? pa?? VRF cit? tv?rum?."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "?is prefikss jau past?v taj? pa?? VRF da??dos tv?rumos."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "?is prefikss past?v ar? citos VRF."
+
+msgid "Existing prefix"
+msgstr "Eso?ais prefikss"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "Esmu p?rskat?jis br?din?jumus un v?los turpin?t."

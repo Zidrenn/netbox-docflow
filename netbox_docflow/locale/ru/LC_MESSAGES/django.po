@@ -7,13 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: ru\n"
 "Language-Team: ru\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -58,7 +57,8 @@ msgid "Create Objects"
 msgstr "Создать объекты"
 
 msgid "Create and document network resources through a guided workflow."
-msgstr "Создавайте и документируйте сетевые ресурсы с помощью пошагового процесса."
+msgstr ""
+"Создавайте и документируйте сетевые ресурсы с помощью пошагового процесса."
 
 msgid "Create new VLAN"
 msgstr "Создать новую VLAN"
@@ -93,9 +93,6 @@ msgstr "Введите префикс IPv4 или IPv6 с явно указан�
 
 msgid "General"
 msgstr "Общие"
-
-msgid "I acknowledge the warnings."
-msgstr "Я принимаю предупреждения."
 
 msgid "Information"
 msgstr "Информация"
@@ -170,7 +167,8 @@ msgstr ""
 "Проверьте обновлённый предварительный просмотр и подтвердите снова."
 
 msgid "Read-only validation is unavailable in this database context."
-msgstr "Проверка в режиме только чтения недоступна в данном контексте базы данных."
+msgstr ""
+"Проверка в режиме только чтения недоступна в данном контексте базы данных."
 
 msgid "Review the form context and try again."
 msgstr "Проверьте контекст формы и повторите попытку."
@@ -184,8 +182,10 @@ msgstr "Проверьте поля новой VLAN."
 msgid "Review your network documentation before creating objects."
 msgstr "Проверьте сетевую документацию перед созданием объектов."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
-msgstr "Область унаследована от префикса. В этой группе будет создана новая VLAN."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgstr ""
+"Область унаследована от префикса. В этой группе будет создана новая VLAN."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Выберите группу VLAN, точно соответствующую области префикса."
@@ -194,10 +194,14 @@ msgid "Select a valid scope type."
 msgstr "Выберите допустимый тип области."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr "Выберите подходящую группу VLAN и убедитесь в наличии права добавления VLAN."
+msgstr ""
+"Выберите подходящую группу VLAN и убедитесь в наличии права добавления VLAN."
 
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr "Явно выберите группу VLAN и идентификатор VLAN или оставьте оба поля пустыми."
+msgid ""
+"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgstr ""
+"Явно выберите группу VLAN и идентификатор VLAN или оставьте оба поля "
+"пустыми."
 
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
@@ -208,9 +212,6 @@ msgstr ""
 
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "Этот префикс уже существует в той же VRF и области."
-
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Этот префикс уже существует в той же VRF, но в другой области."
 
 msgid "This prefix also exists in another VRF."
 msgstr "Этот префикс также существует в другой VRF."
@@ -237,7 +238,23 @@ msgid "Validation failed"
 msgstr "Проверка не пройдена"
 
 msgid "Validation failed. Check your input and permitted context."
-msgstr "Проверка не пройдена. Проверьте введённые данные и разрешённый контекст."
+msgstr ""
+"Проверка не пройдена. Проверьте введённые данные и разрешённый контекст."
 
 msgid "Warnings"
 msgstr "Предупреждения"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "???? ??????? ??? ?????????? ? ??? ?? VRF ? ?????? ???????."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "???? ??????? ??? ?????????? ? ??? ?? VRF ? ?????? ????????."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "???? ??????? ????? ?????????? ? ?????? VRF."
+
+msgid "Existing prefix"
+msgstr "???????????? ???????"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "? ??????????? ? ???????????????? ? ???? ??????????."

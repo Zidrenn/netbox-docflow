@@ -57,6 +57,68 @@ def review_form_values(form):
     }
 
 
+def visible_related_object(model, pk, user):
+    """Resolve related objects only through native view permissions."""
+    if model is None or pk is None:
+        return None
+
+    manager = model.objects
+    if not hasattr(manager, "restrict"):
+        return None
+
+    return manager.restrict(user, "view").filter(pk=pk).first()
+
+
+def duplicate_prefix_details(prefixes, user, include_vrf=False):
+    """Prepare permission-filtered display rows and review identities."""
+    rows = []
+    identities = []
+    contexts = set()
+
+    for prefix in prefixes.order_by("pk"):
+        contexts.add(
+            prefix.vrf_id if include_vrf
+            else (prefix.scope_type_id, prefix.scope_id)
+        )
+        scope = None
+        vrf = None
+
+        if prefix.scope_type_id and prefix.scope_id:
+            scope = visible_related_object(
+                prefix.scope_type.model_class(),
+                prefix.scope_id,
+                user,
+            )
+
+        if include_vrf and prefix.vrf_id:
+            vrf = visible_related_object(
+                Prefix._meta.get_field("vrf").remote_field.model,
+                prefix.vrf_id,
+                user,
+            )
+
+        rows.append({
+            "prefix": str(prefix.prefix),
+            "url": prefix.get_absolute_url(),
+            "scope": str(scope) if scope is not None else "\u2014",
+            "vrf": (
+                str(vrf) if vrf is not None
+                else _("Global") if prefix.vrf_id is None
+                else "\u2014"
+            ),
+        })
+
+        identities.append({
+            "prefix": review_value(prefix),
+            "scope": review_value(scope),
+            "vrf": review_value(vrf),
+            "scope_label": str(scope) if scope is not None else None,
+            "vrf_label": str(vrf) if vrf is not None else None,
+        })
+
+    return rows, identities, len(contexts)
+
+
 class HomeView(LoginRequiredMixin, TemplateView):
     """Display the authenticated provisional DocFlow page."""
 
@@ -150,17 +212,44 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             warnings.append(
                                 _("This prefix already exists in the same VRF and scope.")
                             )
-                        if same_vrf.exclude(
+                        duplicate_details = {}
+
+                        different_scope = same_vrf.exclude(
                             scope_type_id=candidate.scope_type_id,
                             scope_id=candidate.scope_id,
-                        ).exists():
+                        )
+                        scope_rows, scope_identities, scope_count = duplicate_prefix_details(
+                            different_scope, request.user
+                        )
+
+                        if scope_rows:
                             warning_codes.append("duplicate_different_scope")
+
                             warnings.append(
-                                _("This prefix already exists in the same VRF but a different scope.")
+                                _("This prefix already exists in the same VRF under a different scope.")
+                                if scope_count == 1
+                                else _("This prefix already exists in the same VRF under different scopes.")
                             )
-                        if exact.exclude(vrf_id=candidate.vrf_id).exists():
+
+                            context["duplicate_scope_rows"] = scope_rows
+                            duplicate_details["different_scope"] = scope_identities
+
+                        other_vrf = exact.exclude(vrf_id=candidate.vrf_id)
+                        vrf_rows, vrf_identities, vrf_count = duplicate_prefix_details(
+                            other_vrf, request.user, include_vrf=True
+                        )
+
+                        if vrf_rows:
                             information_codes.append("duplicate_other_vrf")
-                            information.append(_("This prefix also exists in another VRF."))
+
+                            information.append(
+                                _("This prefix also exists in another VRF.")
+                                if vrf_count == 1
+                                else _("This prefix also exists in other VRFs.")
+                            )
+
+                            context["duplicate_vrf_rows"] = vrf_rows
+                            duplicate_details["other_vrf"] = vrf_identities
 
                         context["prefix_warnings"] = warnings
                         context["prefix_information"] = information
@@ -422,6 +511,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             "new_vlan_fields": sorted(form.vlan_form.fields) if form.vlan_form is not None else [],
                             "warnings": warning_codes,
                             "information": information_codes,
+                            "duplicate_details": duplicate_details,
                             "fields": sorted(form.fields),
                         }
                         digest = review_digest(snapshot, encoder=DjangoJSONEncoder)

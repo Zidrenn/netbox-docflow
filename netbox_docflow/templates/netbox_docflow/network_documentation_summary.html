@@ -84,6 +84,28 @@
                 {% for information in prefix_information %}
                     <div>{{ information }}</div>
                 {% endfor %}
+                {% if duplicate_vrf_rows %}
+                    <div class="table-responsive mt-2">
+                        <table class="table table-sm mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{% translate "Existing prefix" %}</th>
+                                    <th scope="col">{% translate "VRF" %}</th>
+                                    <th scope="col">{% translate "Scope" %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in duplicate_vrf_rows %}
+                                    <tr>
+                                        <td><a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.prefix }}</a></td>
+                                        <td class="text-break">{{ row.vrf }}</td>
+                                        <td class="text-break">{{ row.scope }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
             </div>
         {% endif %}
         {% if prefix_warnings %}
@@ -95,10 +117,30 @@
                 {% for warning in prefix_warnings %}
                     <div class="mb-2">{{ warning }}</div>
                 {% endfor %}
+                {% if duplicate_scope_rows %}
+                    <div class="table-responsive mt-2">
+                        <table class="table table-sm mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{% translate "Existing prefix" %}</th>
+                                    <th scope="col">{% translate "Scope" %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in duplicate_scope_rows %}
+                                    <tr>
+                                        <td><a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.prefix }}</a></td>
+                                        <td class="text-break">{{ row.scope }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
                 <hr class="my-3">
                 <div class="form-check mb-0">
                     <input type="checkbox" class="form-check-input" id="docflow_acknowledge_warnings" name="_acknowledge_warnings" value="1" autocomplete="off">
-                    <label class="form-check-label" for="docflow_acknowledge_warnings">{% translate "I acknowledge the warnings." %}</label>
+                    <label class="form-check-label" for="docflow_acknowledge_warnings">{% translate "I have reviewed the warnings and wish to continue." %}</label>
                 </div>
             </div>
         {% endif %}

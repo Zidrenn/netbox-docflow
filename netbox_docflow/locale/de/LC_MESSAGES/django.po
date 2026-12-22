@@ -7,12 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: de\n"
 "Language-Team: de\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -95,9 +95,6 @@ msgstr "Geben Sie ein IPv4- oder IPv6-Präfix mit expliziter CIDR-Maske ein."
 msgid "General"
 msgstr "Allgemein"
 
-msgid "I acknowledge the warnings."
-msgstr "Ich bestätige die Warnungen."
-
 msgid "Information"
 msgstr "Informationen"
 
@@ -134,13 +131,15 @@ msgstr ""
 "erlaubt."
 
 msgid "New group must match the exact Prefix scope."
-msgstr "Die neue Gruppe muss genau dem Geltungsbereich des Präfixes entsprechen."
+msgstr ""
+"Die neue Gruppe muss genau dem Geltungsbereich des Präfixes entsprechen."
 
 msgid "No accessible VLAN matches this group and ID."
 msgstr "Kein zugängliches VLAN entspricht dieser Gruppe und ID."
 
 msgid "No workflows are available with your current permissions."
-msgstr "Mit Ihren aktuellen Berechtigungen sind keine Arbeitsabläufe verfügbar."
+msgstr ""
+"Mit Ihren aktuellen Berechtigungen sind keine Arbeitsabläufe verfügbar."
 
 msgid "Objects to be created"
 msgstr "Zu erstellende Objekte"
@@ -189,7 +188,8 @@ msgstr "Prüfen Sie die Felder des neuen VLANs."
 msgid "Review your network documentation before creating objects."
 msgstr "Prüfen Sie Ihre Netzwerkdokumentation, bevor Sie Objekte erstellen."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
 msgstr ""
 "Geltungsbereich vom Präfix übernommen. In dieser Gruppe wird ein neues VLAN "
 "erstellt."
@@ -207,7 +207,8 @@ msgstr ""
 "Wählen Sie eine geeignete VLAN-Gruppe und stellen Sie sicher, dass Sie VLANs"
 " hinzufügen dürfen."
 
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
+msgid ""
+"Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
 msgstr ""
 "Wählen Sie ausdrücklich eine VLAN-Gruppe und eine VLAN-ID oder lassen Sie "
 "beide Felder leer."
@@ -222,11 +223,6 @@ msgstr ""
 msgid "This prefix already exists in the same VRF and scope."
 msgstr ""
 "Dieses Präfix existiert bereits in derselben VRF und demselben "
-"Geltungsbereich."
-
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr ""
-"Dieses Präfix existiert bereits in derselben VRF, aber in einem anderen "
 "Geltungsbereich."
 
 msgid "This prefix also exists in another VRF."
@@ -260,3 +256,22 @@ msgstr ""
 
 msgid "Warnings"
 msgstr "Warnungen"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr ""
+"Dieses Pr?fix existiert bereits in derselben VRF in einem anderen "
+"Geltungsbereich."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr ""
+"Dieses Pr?fix existiert bereits in derselben VRF in verschiedenen "
+"Geltungsbereichen."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "Dieses Pr?fix existiert auch in anderen VRFs."
+
+msgid "Existing prefix"
+msgstr "Vorhandenes Pr?fix"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "Ich habe die Warnungen gepr?ft und m?chte fortfahren."
