@@ -56,8 +56,12 @@
 | #27 | Security, authorization, execution integrity, and remaining acceptance obligations. |
 
 Independent native custom-field handling for new VLAN and VLAN Group
-objects remains an outstanding implementation and acceptance obligation
-under ND-AC-004.
+objects has been implemented and functionally validated under ND-AC-004
+on the NetBox 4.4.9 reference environment.
+
+The implementation reuses native NetBox form rendering, validation,
+permission filtering, and confirmation value rendering. Custom-field
+values remain independent across Prefix, VLAN, and VLAN Group objects.
 
 Functional baseline integration does not constitute complete
 functional acceptance or release readiness.
