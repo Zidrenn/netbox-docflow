@@ -35,7 +35,7 @@
   the redesigned Confirmation Summary.
 - Replay protection, concurrency, and remaining acceptance obligations require resolution.
 - Native internationalization implemented for the reference NetBox language set.
-- Network Documentation messaging improvements are in development under Issue #23.
+- Network Documentation messaging improvements have been implemented and functionally validated within the tested scope.
 - Broader compatibility and release readiness remain unverified.
 
 ## Outstanding foundation obligations
@@ -71,9 +71,16 @@ and native validation feedback have been improved.
 The redundant validation-message substitution layer and custom CIDR
 validation have been removed in favor of native behavior.
 
-Remaining messaging work includes workflow-specific validation
-messages, creation outcome feedback, and functional acceptance
-reconciliation.
+Workflow-specific validation feedback and creation outcome
+notifications have been implemented. All four core creation and
+reuse scenarios have been validated.
+
+Notification identifiers and links were also verified in an isolated
+test without object view permissions. Full restricted-user workflow
+validation remains outstanding.
+
+Remaining functional acceptance obligations require explicit
+reconciliation with Issue #27 and Project Control.
 
 Representative native scope validation and VLAN Group permission
 behavior have been confirmed. Confirmation expiration was validated

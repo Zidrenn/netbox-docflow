@@ -48,6 +48,8 @@ Release preparation and publication follow [RELEASING.md](RELEASING.md).
 - Improved feedback for expired, changed, and invalid confirmations.
 - Extended confirmation validity to 60 minutes.
 - Improved transactional creation failure feedback.
+- Added permission-aware success feedback identifying created and reused objects.
+- Improved independent VLAN ID range validation alongside unrelated form errors.
 - Improved presentation of new objects and their associations.
 
 ### Fixed
@@ -59,6 +61,8 @@ Release preparation and publication follow [RELEASING.md](RELEASING.md).
 - Loss of collapsible section state during preview.
 - Browser reload behavior after intermediate preview operations.
 - Redundant validation banners and confirmation presentation.
+- Duplicate general errors for required custom fields.
+- Corrupted characters in 63 translations across 14 language catalogs.
 
 ### Security
 
@@ -75,7 +79,12 @@ Release preparation and publication follow [RELEASING.md](RELEASING.md).
 - Full functional acceptance remains pending.
 - Replay protection, concurrency, and remaining authorization safeguards require further validation.
 - Selector performance investigation and optimization remain pending.
-- Messaging acceptance remains incomplete.
+- Core creation and reuse notifications have been functionally validated.
+- Notification permission filtering was validated in isolation, not through
+  the complete restricted-user creation workflow.
+- Comprehensive simultaneous validation error coverage remains unverified.
+- Automated tests do not comprehensively cover native form validation,
+  authorization, or transactional rollback.
 - Restricted-object error disclosure and non-rendered field errors require review following native validation alignment.
 - Creation failure presentation and rollback were not revalidated during the messaging activity.
 - Fresh native and Docker installation validation remains pending.

@@ -60,6 +60,8 @@
 - Preserve entered values during dynamic form updates.
 - Display native validation messages through native form rendering.
 - Use the same validation feedback for equivalent outcomes regardless of user privilege.
+- Present all safely determinable validation errors together, without
+  requiring unrelated errors to be corrected first.
 - Avoid redundant general alerts when field-level feedback already explains the problem.
 - Preserve native non-field errors where applicable.
 - Introduce workflow-specific messages only when native messages cannot describe the outcome.
@@ -85,7 +87,9 @@
 - Allow users to return to editing without losing entered values.
 - Reset the workflow and viewport on browser reload after preview.
 - Clearly communicate validation outcomes and subsequent actions.
-- Identify all created and reused objects in operation feedback.
+- Identify all applicable created and reused objects in operation feedback.
+- Use native success notifications and expose object identifiers and
+  links only when permitted by native view permissions.
 - Follow the feedback classification defined in [product.md](product.md).
 
 ## Confirmation and execution
