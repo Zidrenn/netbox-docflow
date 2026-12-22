@@ -294,8 +294,8 @@ msgstr "Validatie van de VLAN-groep mislukt."
 msgid "The VLAN failed validation."
 msgstr "Validatie van het VLAN mislukt."
 
-msgid "The confirmation has expired after 15 minutes."
-msgstr "De bevestiging is na 15 minuten verlopen."
+msgid "The confirmation has expired after 60 minutes."
+msgstr "De bevestiging is na 60 minuten verlopen."
 
 msgid "The operation could not be completed. No objects were created."
 msgstr ""

@@ -279,8 +279,8 @@ msgstr "VLAN グループの検証に失敗しました。"
 msgid "The VLAN failed validation."
 msgstr "VLAN の検証に失敗しました。"
 
-msgid "The confirmation has expired after 15 minutes."
-msgstr "確認から15分が経過し、有効期限が切れました。"
+msgid "The confirmation has expired after 60 minutes."
+msgstr "確認から60分が経過し、有効期限が切れました。"
 
 msgid "The operation could not be completed. No objects were created."
 msgstr "操作を完了できませんでした。オブジェクトは作成されていません。"

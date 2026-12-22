@@ -293,8 +293,8 @@ msgstr "Weryfikacja grupy VLAN nie powiodła się."
 msgid "The VLAN failed validation."
 msgstr "Weryfikacja sieci VLAN nie powiodła się."
 
-msgid "The confirmation has expired after 15 minutes."
-msgstr "Potwierdzenie wygasło po 15 minutach."
+msgid "The confirmation has expired after 60 minutes."
+msgstr "Potwierdzenie wygasło po 60 minutach."
 
 msgid "The operation could not be completed. No objects were created."
 msgstr "Nie można było ukończyć operacji. Nie utworzono żadnych obiektów."

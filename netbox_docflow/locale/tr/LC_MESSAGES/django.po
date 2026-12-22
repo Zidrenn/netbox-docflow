@@ -288,8 +288,8 @@ msgstr "VLAN Grubu doğrulaması başarısız oldu."
 msgid "The VLAN failed validation."
 msgstr "VLAN doğrulaması başarısız oldu."
 
-msgid "The confirmation has expired after 15 minutes."
-msgstr "Onayın süresi 15 dakika sonra doldu."
+msgid "The confirmation has expired after 60 minutes."
+msgstr "Onayın süresi 60 dakika sonra doldu."
 
 msgid "The operation could not be completed. No objects were created."
 msgstr "İşlem tamamlanamadı. Hiçbir nesne oluşturulmadı."

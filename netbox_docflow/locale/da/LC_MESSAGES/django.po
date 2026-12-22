@@ -288,8 +288,8 @@ msgstr "Validering af VLAN-gruppen mislykkedes."
 msgid "The VLAN failed validation."
 msgstr "Validering af VLAN mislykkedes."
 
-msgid "The confirmation has expired after 15 minutes."
-msgstr "Bekræftelsen er udløbet efter 15 minutter."
+msgid "The confirmation has expired after 60 minutes."
+msgstr "Bekræftelsen er udløbet efter 60 minutter."
 
 msgid "The operation could not be completed. No objects were created."
 msgstr ""

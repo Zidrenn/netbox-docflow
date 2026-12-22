@@ -290,8 +290,8 @@ msgstr "VLAN grupas pārbaude neizdevās."
 msgid "The VLAN failed validation."
 msgstr "VLAN pārbaude neizdevās."
 
-msgid "The confirmation has expired after 15 minutes."
-msgstr "Apstiprinājuma derīguma termiņš beidzās pēc 15 minūtēm."
+msgid "The confirmation has expired after 60 minutes."
+msgstr "Apstiprinājuma derīguma termiņš beidzās pēc 60 minūtēm."
 
 msgid "The operation could not be completed. No objects were created."
 msgstr "Darbību neizdevās pabeigt. Neviens objekts netika izveidots."

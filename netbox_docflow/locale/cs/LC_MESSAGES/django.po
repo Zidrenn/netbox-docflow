@@ -287,8 +287,8 @@ msgstr "Ověření skupiny VLAN selhalo."
 msgid "The VLAN failed validation."
 msgstr "Ověření VLAN selhalo."
 
-msgid "The confirmation has expired after 15 minutes."
-msgstr "Platnost potvrzení vypršela po 15 minutách."
+msgid "The confirmation has expired after 60 minutes."
+msgstr "Platnost potvrzení vypršela po 60 minutách."
 
 msgid "The operation could not be completed. No objects were created."
 msgstr "Operaci nebylo možné dokončit. Nebyly vytvořeny žádné objekty."

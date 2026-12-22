@@ -279,8 +279,8 @@ msgstr "VLAN 组验证失败。"
 msgid "The VLAN failed validation."
 msgstr "VLAN 验证失败。"
 
-msgid "The confirmation has expired after 15 minutes."
-msgstr "确认已在 15 分钟后过期。"
+msgid "The confirmation has expired after 60 minutes."
+msgstr "确认已在 60 分钟后过期。"
 
 msgid "The operation could not be completed. No objects were created."
 msgstr "无法完成操作。未创建任何对象。"

@@ -33,7 +33,7 @@ def matches_review(review, digest):
 
 
 REVIEW_SALT = "netbox_docflow.prefix_review.v2"
-REVIEW_MAX_AGE = 900
+REVIEW_MAX_AGE = 3600
 
 
 def issue_review_token(digest, *, owner=None):

@@ -312,8 +312,8 @@ msgstr "Die Validierung der VLAN-Gruppe ist fehlgeschlagen."
 msgid "The VLAN failed validation."
 msgstr "Die Validierung des VLANs ist fehlgeschlagen."
 
-msgid "The confirmation has expired after 15 minutes."
-msgstr "Die Bestätigung ist nach 15 Minuten abgelaufen."
+msgid "The confirmation has expired after 60 minutes."
+msgstr "Die Bestätigung ist nach 60 Minuten abgelaufen."
 
 msgid "The operation could not be completed. No objects were created."
 msgstr ""

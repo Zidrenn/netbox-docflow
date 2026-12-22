@@ -292,8 +292,8 @@ msgstr "Проверка группы VLAN не пройдена."
 msgid "The VLAN failed validation."
 msgstr "Проверка VLAN не пройдена."
 
-msgid "The confirmation has expired after 15 minutes."
-msgstr "Срок действия подтверждения истёк через 15 минут."
+msgid "The confirmation has expired after 60 minutes."
+msgstr "Срок действия подтверждения истёк через 60 минут."
 
 msgid "The operation could not be completed. No objects were created."
 msgstr "Не удалось завершить операцию. Ни один объект не был создан."

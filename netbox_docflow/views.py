@@ -579,7 +579,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 feedback = {
                                     "expired": (
                                         _("Confirmation expired"),
-                                        _("The confirmation has expired after 15 minutes."),
+                                        _("The confirmation has expired after 60 minutes."),
                                     ),
                                     "changed": (
                                         _("Data changed"),
