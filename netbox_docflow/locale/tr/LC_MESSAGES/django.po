@@ -47,9 +47,6 @@ msgstr "Birlikte oluşturma işlemi ortak bir veritabanı gerektirir."
 msgid "Confirmation Summary"
 msgstr "Onay Özeti"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "Devam etmeden önce vurgulanan alanları düzeltin."
-
 msgid "Create Objects"
 msgstr "Nesneleri Oluştur"
 
@@ -148,9 +145,6 @@ msgstr "Önek oluşturulmasına izin verilmez."
 msgid "Prefix validation failed."
 msgstr "Önek doğrulaması başarısız oldu."
 
-msgid "Read-only validation is unavailable in this database context."
-msgstr "Bu veritabanı bağlamında salt okunur doğrulama kullanılamıyor."
-
 msgid "Review the form context and try again."
 msgstr "Form bağlamını gözden geçirin ve tekrar deneyin."
 
@@ -215,11 +209,6 @@ msgstr "VLAN oluşturulmasına izin verilmez."
 
 msgid "Validation failed"
 msgstr "Doğrulama başarısız oldu"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr ""
-"Doğrulama başarısız oldu. Girdilerinizi ve izin verilen bağlamı kontrol "
-"edin."
 
 msgid "Warnings"
 msgstr "Uyarılar"
@@ -315,3 +304,38 @@ msgstr "VLAN doğrulaması başarısız oldu."
 
 msgid "You do not have the required permissions to complete this operation."
 msgstr "Bu işlemi tamamlamak için gerekli izinlere sahip değilsiniz."
+
+msgid "Select a valid and permitted value."
+msgstr "Geçerli ve izin verilen bir değer seçin."
+
+msgid "Review the value entered for this field."
+msgstr "Bu alana girilen değeri kontrol edin."
+
+msgid "Validation unavailable"
+msgstr "Doğrulama kullanılamıyor"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "Sistem şu anda gönderdiğiniz verileri doğrulayamıyor."
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "Sorun devam ederse NetBox yöneticinizle iletişime geçin."
+
+msgid "Invalid form context"
+msgstr "Geçersiz form bağlamı"
+
+msgid "One or more selections could not be validated."
+msgstr "Bir veya daha fazla seçim doğrulanamadı."
+
+msgid ""
+"Review your selections and try again. If the problem persists, contact your "
+"NetBox administrator."
+msgstr ""
+"Seçimlerinizi kontrol edin ve tekrar deneyin. Sorun devam ederse NetBox "
+"yöneticinizle iletişime geçin."
+
+msgid ""
+"The submitted data could not be validated. Review your selections and "
+"permissions before continuing."
+msgstr ""
+"Gönderilen veriler doğrulanamadı. Devam etmeden önce seçimlerinizi ve "
+"izinlerinizi kontrol edin."

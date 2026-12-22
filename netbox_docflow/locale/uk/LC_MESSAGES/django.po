@@ -47,9 +47,6 @@ msgstr "Спільне створення потребує спільної ба
 msgid "Confirmation Summary"
 msgstr "Підсумок підтвердження"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "Виправте виділені поля перед продовженням."
-
 msgid "Create Objects"
 msgstr "Створити об’єкти"
 
@@ -149,10 +146,6 @@ msgstr "Створення префіксів не дозволено."
 msgid "Prefix validation failed."
 msgstr "Перевірка префікса не пройдена."
 
-msgid "Read-only validation is unavailable in this database context."
-msgstr ""
-"Перевірка в режимі лише читання недоступна в цьому контексті бази даних."
-
 msgid "Review the form context and try again."
 msgstr "Перевірте контекст форми та повторіть спробу."
 
@@ -219,9 +212,6 @@ msgstr "Створення VLAN не дозволено."
 
 msgid "Validation failed"
 msgstr "Перевірка не пройдена"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr "Перевірка не пройдена. Перевірте введені дані та дозволений контекст."
 
 msgid "Warnings"
 msgstr "Попередження"
@@ -319,3 +309,38 @@ msgstr "Перевірка VLAN не пройдена."
 
 msgid "You do not have the required permissions to complete this operation."
 msgstr "У вас немає необхідних дозволів для завершення цієї операції."
+
+msgid "Select a valid and permitted value."
+msgstr "Виберіть дійсне й дозволене значення."
+
+msgid "Review the value entered for this field."
+msgstr "Перевірте значення, введене в це поле."
+
+msgid "Validation unavailable"
+msgstr "Перевірка недоступна"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "Система наразі не може перевірити надіслані дані."
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "Якщо проблема не зникає, зверніться до адміністратора NetBox."
+
+msgid "Invalid form context"
+msgstr "Недійсний контекст форми"
+
+msgid "One or more selections could not be validated."
+msgstr "Не вдалося перевірити одне або кілька вибраних значень."
+
+msgid ""
+"Review your selections and try again. If the problem persists, contact your "
+"NetBox administrator."
+msgstr ""
+"Перевірте вибрані значення та повторіть спробу. Якщо проблема не зникає, "
+"зверніться до адміністратора NetBox."
+
+msgid ""
+"The submitted data could not be validated. Review your selections and "
+"permissions before continuing."
+msgstr ""
+"Не вдалося перевірити надіслані дані. Перш ніж продовжити, перевірте вибрані"
+" значення та права доступу."

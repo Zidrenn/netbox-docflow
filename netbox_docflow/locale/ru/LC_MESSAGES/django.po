@@ -47,9 +47,6 @@ msgstr "Совместное создание требует общей базы
 msgid "Confirmation Summary"
 msgstr "Сводка для подтверждения"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "Исправьте выделенные поля перед продолжением."
-
 msgid "Create Objects"
 msgstr "Создать объекты"
 
@@ -149,10 +146,6 @@ msgstr "Создание префиксов не разрешено."
 msgid "Prefix validation failed."
 msgstr "Проверка префикса не пройдена."
 
-msgid "Read-only validation is unavailable in this database context."
-msgstr ""
-"Проверка в режиме только чтения недоступна в данном контексте базы данных."
-
 msgid "Review the form context and try again."
 msgstr "Проверьте контекст формы и повторите попытку."
 
@@ -219,10 +212,6 @@ msgstr "Создание VLAN не разрешено."
 
 msgid "Validation failed"
 msgstr "Проверка не пройдена"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr ""
-"Проверка не пройдена. Проверьте введённые данные и разрешённый контекст."
 
 msgid "Warnings"
 msgstr "Предупреждения"
@@ -320,3 +309,38 @@ msgstr "Проверка VLAN не пройдена."
 
 msgid "You do not have the required permissions to complete this operation."
 msgstr "У вас нет необходимых прав для завершения этой операции."
+
+msgid "Select a valid and permitted value."
+msgstr "Выберите допустимое и разрешённое значение."
+
+msgid "Review the value entered for this field."
+msgstr "Проверьте значение, введённое в это поле."
+
+msgid "Validation unavailable"
+msgstr "Проверка недоступна"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "Система в данный момент не может проверить отправленные данные."
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "Если проблема сохраняется, обратитесь к администратору NetBox."
+
+msgid "Invalid form context"
+msgstr "Недопустимый контекст формы"
+
+msgid "One or more selections could not be validated."
+msgstr "Не удалось проверить одно или несколько выбранных значений."
+
+msgid ""
+"Review your selections and try again. If the problem persists, contact your "
+"NetBox administrator."
+msgstr ""
+"Проверьте выбранные значения и повторите попытку. Если проблема сохраняется,"
+" обратитесь к администратору NetBox."
+
+msgid ""
+"The submitted data could not be validated. Review your selections and "
+"permissions before continuing."
+msgstr ""
+"Не удалось проверить отправленные данные. Перед продолжением проверьте "
+"выбранные значения и права доступа."

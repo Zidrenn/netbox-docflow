@@ -29,9 +29,6 @@
     </h2>
     <div class="card-body">
         <p class="text-muted">{% translate "Scope inherited from the Prefix. A new VLAN will be created in this group." %}</p>
-        {% if not restricted_error and checked %}
-            {% include "netbox_docflow/form_general_errors.html" with error_form=form.group_form excluded_first="scope_type" excluded_second="scope" only %}
-        {% endif %}
         <div class="row gx-3">
             {% for field in form.group_form.visible_fields %}
                 {% if field.name != "scope_type" and field.name != "scope" and field.name not in form.group_form.custom_fields %}
@@ -66,9 +63,6 @@
     </h2>
     <div class="card-body">
         <p class="text-muted">{% translate "The selected VLAN Group will be used. Review all VLAN attributes independently." %}</p>
-        {% if not restricted_error and checked %}
-            {% include "netbox_docflow/form_general_errors.html" with error_form=form.vlan_form excluded_first="group" excluded_second="site" only %}
-        {% endif %}
         <div class="row gx-3">
             {% for field in form.vlan_form.visible_fields %}
                 {% if field.name != "group" and field.name != "site" and field.name not in form.vlan_form.custom_fields %}

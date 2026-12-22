@@ -47,9 +47,6 @@ msgstr "Kopīgai izveidei nepieciešama koplietota datubāze."
 msgid "Confirmation Summary"
 msgstr "Apstiprināšanas kopsavilkums"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "Pirms turpināšanas izlabojiet izceltos laukus."
-
 msgid "Create Objects"
 msgstr "Izveidot objektus"
 
@@ -149,10 +146,6 @@ msgstr "Prefiksu izveide nav atļauta."
 msgid "Prefix validation failed."
 msgstr "Prefiksa pārbaude neizdevās."
 
-msgid "Read-only validation is unavailable in this database context."
-msgstr ""
-"Šajā datubāzes kontekstā nav pieejama pārbaude tikai lasīšanas režīmā."
-
 msgid "Review the form context and try again."
 msgstr "Pārbaudiet veidlapas kontekstu un mēģiniet vēlreiz."
 
@@ -218,9 +211,6 @@ msgstr "VLAN izveide nav atļauta."
 
 msgid "Validation failed"
 msgstr "Pārbaude neizdevās"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr "Pārbaude neizdevās. Pārbaudiet ievadītos datus un atļauto kontekstu."
 
 msgid "Warnings"
 msgstr "Brīdinājumi"
@@ -318,3 +308,38 @@ msgstr "VLAN pārbaude neizdevās."
 
 msgid "You do not have the required permissions to complete this operation."
 msgstr "Jums nav nepieciešamo atļauju šīs darbības pabeigšanai."
+
+msgid "Select a valid and permitted value."
+msgstr "Atlasiet derīgu un atļautu vērtību."
+
+msgid "Review the value entered for this field."
+msgstr "Pārbaudiet šajā laukā ievadīto vērtību."
+
+msgid "Validation unavailable"
+msgstr "Validācija nav pieejama"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "Sistēma pašlaik nevar validēt iesniegtos datus."
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "Ja problēma joprojām pastāv, sazinieties ar NetBox administratoru."
+
+msgid "Invalid form context"
+msgstr "Nederīgs veidlapas konteksts"
+
+msgid "One or more selections could not be validated."
+msgstr "Neizdevās validēt vienu vai vairākas atlasītās vērtības."
+
+msgid ""
+"Review your selections and try again. If the problem persists, contact your "
+"NetBox administrator."
+msgstr ""
+"Pārbaudiet atlasītās vērtības un mēģiniet vēlreiz. Ja problēma joprojām "
+"pastāv, sazinieties ar NetBox administratoru."
+
+msgid ""
+"The submitted data could not be validated. Review your selections and "
+"permissions before continuing."
+msgstr ""
+"Neizdevās validēt iesniegtos datus. Pirms turpināšanas pārbaudiet atlasītās "
+"vērtības un atļaujas."

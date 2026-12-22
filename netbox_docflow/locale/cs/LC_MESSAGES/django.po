@@ -47,9 +47,6 @@ msgstr "Společné vytváření vyžaduje sdílenou databázi."
 msgid "Confirmation Summary"
 msgstr "Souhrn k potvrzení"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "Před pokračováním opravte zvýrazněná pole."
-
 msgid "Create Objects"
 msgstr "Vytvořit objekty"
 
@@ -150,9 +147,6 @@ msgstr "Vytváření prefixů není povoleno."
 msgid "Prefix validation failed."
 msgstr "Ověření prefixu selhalo."
 
-msgid "Read-only validation is unavailable in this database context."
-msgstr "Ověření pouze pro čtení není v tomto kontextu databáze dostupné."
-
 msgid "Review the form context and try again."
 msgstr "Zkontrolujte kontext formuláře a zkuste to znovu."
 
@@ -216,9 +210,6 @@ msgstr "Vytváření VLAN není povoleno."
 
 msgid "Validation failed"
 msgstr "Ověření selhalo"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr "Ověření selhalo. Zkontrolujte zadané údaje a povolený kontext."
 
 msgid "Warnings"
 msgstr "Varování"
@@ -314,3 +305,38 @@ msgstr "Ověření VLAN selhalo."
 
 msgid "You do not have the required permissions to complete this operation."
 msgstr "Nemáte potřebná oprávnění k dokončení této operace."
+
+msgid "Select a valid and permitted value."
+msgstr "Vyberte platnou a povolenou hodnotu."
+
+msgid "Review the value entered for this field."
+msgstr "Zkontrolujte hodnotu zadanou do tohoto pole."
+
+msgid "Validation unavailable"
+msgstr "Ověření není dostupné"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "Systém momentálně nemůže ověřit odeslané údaje."
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "Pokud problém přetrvává, kontaktujte správce NetBoxu."
+
+msgid "Invalid form context"
+msgstr "Neplatný kontext formuláře"
+
+msgid "One or more selections could not be validated."
+msgstr "Jednu nebo více vybraných hodnot se nepodařilo ověřit."
+
+msgid ""
+"Review your selections and try again. If the problem persists, contact your "
+"NetBox administrator."
+msgstr ""
+"Zkontrolujte výběr a zkuste to znovu. Pokud problém přetrvává, kontaktujte "
+"správce NetBoxu."
+
+msgid ""
+"The submitted data could not be validated. Review your selections and "
+"permissions before continuing."
+msgstr ""
+"Odeslané údaje se nepodařilo ověřit. Před pokračováním zkontrolujte výběr a "
+"oprávnění."

@@ -1,5 +1,8 @@
 """Views for NetBox DocFlow."""
 
+import logging
+
+from django import forms
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import render, redirect
 from django.contrib import messages
@@ -19,6 +22,100 @@ from .forms import NetworkDocumentationPreviewForm
 from .creation import CreationValidationError, save_validated_prefix
 from .formatting import format_vlan_id_ranges
 from .review import issue_review_token, review_digest, review_token_status
+
+
+logger = logging.getLogger(__name__)
+
+
+def visible_validation_fields(form, section):
+    """Identify fields actually rendered by the workflow."""
+    if section == "prefix":
+        names = {
+            "prefix", "status", "role", "description",
+            "is_pool", "mark_utilized", "tags", "vrf",
+            "scope_type", "scope", "tenant_group", "tenant",
+            "vlan_group", "create_group", "vlan_vid",
+            "create_vlan", "comments", "changelog_message",
+        }
+        names.update(form.custom_fields)
+    else:
+        excluded = (
+            {"scope_type", "scope"} if section == "group"
+            else {"group", "site"}
+        )
+        names = set(form.fields) - excluded
+
+    return {
+        name for name in names
+        if name in form.fields
+        and not form.fields[name].widget.is_hidden
+    }
+
+
+def validation_feedback(source, target, *, restricted):
+    """Prepare presentation-only errors without exposing restricted data."""
+    fallback = False
+    invalid_context = False
+    inline_errors = False
+
+    for section, original, display in (
+        ("prefix", source, target),
+        ("group", source.group_form, target.group_form),
+        ("vlan", source.vlan_form, target.vlan_form),
+    ):
+        if original is None:
+            continue
+
+        errors = original._errors
+        if not errors:
+            continue
+
+        if display is None:
+            invalid_context = True
+            continue
+
+        visible = visible_validation_fields(display, section)
+
+        if restricted:
+            display._errors = forms.utils.ErrorDict()
+            display.cleaned_data = {}
+
+        for name, entries in errors.as_data().items():
+            if name == "__all__":
+                fallback = True
+                continue
+
+            if name not in visible:
+                invalid_context = True
+                continue
+
+            if restricted:
+                field = display.fields[name]
+
+                for error in entries:
+                    if error.code == "required":
+                        message = forms.Field.default_error_messages["required"]
+                    elif hasattr(field, "queryset"):
+                        message = _("Select a valid and permitted value.")
+                    else:
+                        message = _("Review the value entered for this field.")
+
+                    display.add_error(name, message)
+
+                field.widget.attrs["aria-invalid"] = "true"
+                classes = field.widget.attrs.get("class", "").split()
+                if "is-invalid" not in classes:
+                    classes.append("is-invalid")
+                field.widget.attrs["class"] = " ".join(classes)
+
+            inline_errors = True
+
+    return {
+        "validation_fallback": fallback or (
+            not inline_errors and not invalid_context
+        ),
+        "invalid_form_context": invalid_context,
+    }
 
 
 def creation_failure_feedback(exc, identifiers):
@@ -229,6 +326,11 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
             # PostgreSQL read-only transaction prevents accidental database
             # writes during native model validation on the default connection.
             if connection.vendor != "postgresql" or connection.in_atomic_block:
+                logger.warning(
+                    "DocFlow validation unavailable: vendor=%s, atomic=%s",
+                    connection.vendor,
+                    connection.in_atomic_block,
+                )
                 context["preview_unavailable"] = True
                 # Do not render a bound form whose errors trigger validation.
                 context["form"] = NetworkDocumentationPreviewForm(
@@ -639,13 +741,19 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 context["review_token"] = request.POST["_review_token"]
                         if "review_token" not in context:
                             context["review_token"] = issue_review_token(digest, owner=owner)
-                    # Native errors can include details about inaccessible
-                    # existing objects. Only expose those errors to superusers.
-                    if form.errors and not request.user.is_superuser:
-                        context["restricted_error"] = True
-                        context["form"] = NetworkDocumentationPreviewForm(
-                            user=request.user, submitted=request.POST
-                        )
+                    if not valid:
+                        restricted = not request.user.is_superuser
+
+                        if restricted:
+                            context["form"] = NetworkDocumentationPreviewForm(
+                                user=request.user, submitted=request.POST
+                            )
+
+                        context.update(validation_feedback(
+                            form,
+                            context["form"],
+                            restricted=restricted,
+                        ))
         if request.headers.get("HX-Target") == "form_fields":
             return render(request, "netbox_docflow/network_documentation_fields.html", context)
         return render(request, self.template_name, context)

@@ -47,9 +47,6 @@ msgstr "La creación conjunta requiere una base de datos compartida."
 msgid "Confirmation Summary"
 msgstr "Resumen de confirmación"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "Corrige los campos resaltados antes de continuar."
-
 msgid "Create Objects"
 msgstr "Crear objetos"
 
@@ -148,11 +145,6 @@ msgstr "No se permite crear prefijos."
 msgid "Prefix validation failed."
 msgstr "Error de validación del prefijo."
 
-msgid "Read-only validation is unavailable in this database context."
-msgstr ""
-"La validación de solo lectura no está disponible en este contexto de base de"
-" datos."
-
 msgid "Review the form context and try again."
 msgstr "Revisa el contexto del formulario e inténtalo de nuevo."
 
@@ -221,11 +213,6 @@ msgstr "No se permite crear VLAN."
 
 msgid "Validation failed"
 msgstr "Error de validación"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr ""
-"Error de validación. Comprueba los datos introducidos y el contexto "
-"permitido."
 
 msgid "Warnings"
 msgstr "Advertencias"
@@ -323,3 +310,38 @@ msgstr "Error de validación de la VLAN."
 
 msgid "You do not have the required permissions to complete this operation."
 msgstr "No tiene los permisos necesarios para completar esta operación."
+
+msgid "Select a valid and permitted value."
+msgstr "Seleccione un valor válido y permitido."
+
+msgid "Review the value entered for this field."
+msgstr "Revise el valor introducido en este campo."
+
+msgid "Validation unavailable"
+msgstr "Validación no disponible"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "El sistema no puede validar los datos enviados en este momento."
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "Contacte con su administrador de NetBox si el problema persiste."
+
+msgid "Invalid form context"
+msgstr "Contexto del formulario no válido"
+
+msgid "One or more selections could not be validated."
+msgstr "No se pudieron validar una o más selecciones."
+
+msgid ""
+"Review your selections and try again. If the problem persists, contact your "
+"NetBox administrator."
+msgstr ""
+"Revise sus selecciones e inténtelo de nuevo. Si el problema persiste, "
+"contacte con su administrador de NetBox."
+
+msgid ""
+"The submitted data could not be validated. Review your selections and "
+"permissions before continuing."
+msgstr ""
+"No se pudieron validar los datos enviados. Revise sus selecciones y permisos"
+" antes de continuar."

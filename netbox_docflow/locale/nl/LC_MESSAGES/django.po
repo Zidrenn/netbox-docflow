@@ -47,9 +47,6 @@ msgstr "Gecombineerd aanmaken vereist een gedeelde database."
 msgid "Confirmation Summary"
 msgstr "Bevestigingsoverzicht"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "Corrigeer de gemarkeerde velden voordat u verdergaat."
-
 msgid "Create Objects"
 msgstr "Objecten aanmaken"
 
@@ -150,9 +147,6 @@ msgstr "Het aanmaken van prefixes is niet toegestaan."
 msgid "Prefix validation failed."
 msgstr "Prefixvalidatie mislukt."
 
-msgid "Read-only validation is unavailable in this database context."
-msgstr "Alleen-lezenvalidatie is niet beschikbaar in deze databasecontext."
-
 msgid "Review the form context and try again."
 msgstr "Controleer de formuliercontext en probeer het opnieuw."
 
@@ -221,9 +215,6 @@ msgstr "Het aanmaken van VLAN's is niet toegestaan."
 
 msgid "Validation failed"
 msgstr "Validatie mislukt"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr "Validatie mislukt. Controleer uw invoer en de toegestane context."
 
 msgid "Warnings"
 msgstr "Waarschuwingen"
@@ -325,3 +316,38 @@ msgid "You do not have the required permissions to complete this operation."
 msgstr ""
 "U beschikt niet over de vereiste machtigingen om deze bewerking te "
 "voltooien."
+
+msgid "Select a valid and permitted value."
+msgstr "Selecteer een geldige en toegestane waarde."
+
+msgid "Review the value entered for this field."
+msgstr "Controleer de ingevoerde waarde voor dit veld."
+
+msgid "Validation unavailable"
+msgstr "Validatie niet beschikbaar"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "Het systeem kan uw invoer momenteel niet valideren."
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "Neem contact op met uw NetBox-beheerder als het probleem aanhoudt."
+
+msgid "Invalid form context"
+msgstr "Ongeldige formuliercontext"
+
+msgid "One or more selections could not be validated."
+msgstr "Een of meer selecties konden niet worden gevalideerd."
+
+msgid ""
+"Review your selections and try again. If the problem persists, contact your "
+"NetBox administrator."
+msgstr ""
+"Controleer uw selecties en probeer het opnieuw. Neem contact op met uw "
+"NetBox-beheerder als het probleem aanhoudt."
+
+msgid ""
+"The submitted data could not be validated. Review your selections and "
+"permissions before continuing."
+msgstr ""
+"De ingediende gegevens konden niet worden gevalideerd. Controleer uw "
+"selecties en machtigingen voordat u doorgaat."

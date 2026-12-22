@@ -47,9 +47,6 @@ msgstr "Samlet oprettelse kræver en fælles database."
 msgid "Confirmation Summary"
 msgstr "Bekræftelsesoversigt"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "Ret de fremhævede felter, før du fortsætter."
-
 msgid "Create Objects"
 msgstr "Opret objekter"
 
@@ -148,10 +145,6 @@ msgstr "Oprettelse af præfikser er ikke tilladt."
 msgid "Prefix validation failed."
 msgstr "Validering af præfiks mislykkedes."
 
-msgid "Read-only validation is unavailable in this database context."
-msgstr ""
-"Skrivebeskyttet validering er ikke tilgængelig i denne databasekontekst."
-
 msgid "Review the form context and try again."
 msgstr "Kontrollér formularens kontekst, og prøv igen."
 
@@ -216,11 +209,6 @@ msgstr "Oprettelse af VLAN er ikke tilladt."
 
 msgid "Validation failed"
 msgstr "Validering mislykkedes"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr ""
-"Validering mislykkedes. Kontrollér dine indtastninger og den tilladte "
-"kontekst."
 
 msgid "Warnings"
 msgstr "Advarsler"
@@ -317,3 +305,38 @@ msgstr "Validering af VLAN mislykkedes."
 msgid "You do not have the required permissions to complete this operation."
 msgstr ""
 "Du har ikke de nødvendige tilladelser til at gennemføre denne handling."
+
+msgid "Select a valid and permitted value."
+msgstr "Vælg en gyldig og tilladt værdi."
+
+msgid "Review the value entered for this field."
+msgstr "Kontrollér værdien i dette felt."
+
+msgid "Validation unavailable"
+msgstr "Validering er ikke tilgængelig"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "Systemet kan i øjeblikket ikke validere dine indsendte data."
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "Kontakt din NetBox-administrator, hvis problemet fortsætter."
+
+msgid "Invalid form context"
+msgstr "Ugyldig formularkontekst"
+
+msgid "One or more selections could not be validated."
+msgstr "Et eller flere valg kunne ikke valideres."
+
+msgid ""
+"Review your selections and try again. If the problem persists, contact your "
+"NetBox administrator."
+msgstr ""
+"Kontrollér dine valg, og prøv igen. Kontakt din NetBox-administrator, hvis "
+"problemet fortsætter."
+
+msgid ""
+"The submitted data could not be validated. Review your selections and "
+"permissions before continuing."
+msgstr ""
+"De indsendte data kunne ikke valideres. Kontrollér dine valg og tilladelser,"
+" før du fortsætter."

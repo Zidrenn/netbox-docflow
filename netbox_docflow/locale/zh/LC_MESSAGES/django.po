@@ -47,9 +47,6 @@ msgstr "联合创建需要共享数据库。"
 msgid "Confirmation Summary"
 msgstr "确认摘要"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "继续之前请更正突出显示的字段。"
-
 msgid "Create Objects"
 msgstr "创建对象"
 
@@ -146,9 +143,6 @@ msgstr "不允许创建前缀。"
 msgid "Prefix validation failed."
 msgstr "前缀验证失败。"
 
-msgid "Read-only validation is unavailable in this database context."
-msgstr "当前数据库上下文不支持只读验证。"
-
 msgid "Review the form context and try again."
 msgstr "请检查表单上下文并重试。"
 
@@ -209,9 +203,6 @@ msgstr "不允许创建 VLAN。"
 
 msgid "Validation failed"
 msgstr "验证失败"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr "验证失败。请检查输入内容和允许的上下文。"
 
 msgid "Warnings"
 msgstr "警告"
@@ -305,3 +296,34 @@ msgstr "VLAN 验证失败。"
 
 msgid "You do not have the required permissions to complete this operation."
 msgstr "您没有完成此操作所需的权限。"
+
+msgid "Select a valid and permitted value."
+msgstr "请选择有效且允许的值。"
+
+msgid "Review the value entered for this field."
+msgstr "请检查此字段中输入的值。"
+
+msgid "Validation unavailable"
+msgstr "验证不可用"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "系统目前无法验证您提交的数据。"
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "如果问题仍然存在，请联系 NetBox 管理员。"
+
+msgid "Invalid form context"
+msgstr "表单上下文无效"
+
+msgid "One or more selections could not be validated."
+msgstr "无法验证一个或多个选项。"
+
+msgid ""
+"Review your selections and try again. If the problem persists, contact your "
+"NetBox administrator."
+msgstr "请检查您的选择并重试。如果问题仍然存在，请联系 NetBox 管理员。"
+
+msgid ""
+"The submitted data could not be validated. Review your selections and "
+"permissions before continuing."
+msgstr "无法验证提交的数据。继续之前，请检查您的选择和权限。"

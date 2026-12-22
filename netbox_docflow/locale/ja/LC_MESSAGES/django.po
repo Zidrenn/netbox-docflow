@@ -47,9 +47,6 @@ msgstr "一括作成には共有データベースが必要です。"
 msgid "Confirmation Summary"
 msgstr "確認の概要"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "続行する前に強調表示されたフィールドを修正してください。"
-
 msgid "Create Objects"
 msgstr "オブジェクトを作成"
 
@@ -146,9 +143,6 @@ msgstr "プレフィックスの作成は許可されていません。"
 msgid "Prefix validation failed."
 msgstr "プレフィックスの検証に失敗しました。"
 
-msgid "Read-only validation is unavailable in this database context."
-msgstr "このデータベースコンテキストでは読み取り専用の検証は利用できません。"
-
 msgid "Review the form context and try again."
 msgstr "フォームのコンテキストを確認して再試行してください。"
 
@@ -209,9 +203,6 @@ msgstr "VLAN の作成は許可されていません。"
 
 msgid "Validation failed"
 msgstr "検証に失敗しました"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr "検証に失敗しました。入力内容と許可されたコンテキストを確認してください。"
 
 msgid "Warnings"
 msgstr "警告"
@@ -305,3 +296,34 @@ msgstr "VLAN の検証に失敗しました。"
 
 msgid "You do not have the required permissions to complete this operation."
 msgstr "この操作を完了するために必要な権限がありません。"
+
+msgid "Select a valid and permitted value."
+msgstr "有効かつ許可された値を選択してください。"
+
+msgid "Review the value entered for this field."
+msgstr "このフィールドに入力した値を確認してください。"
+
+msgid "Validation unavailable"
+msgstr "検証を利用できません"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "現在、システムは送信されたデータを検証できません。"
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "問題が解決しない場合は、NetBox 管理者にお問い合わせください。"
+
+msgid "Invalid form context"
+msgstr "フォームのコンテキストが無効です"
+
+msgid "One or more selections could not be validated."
+msgstr "1 つ以上の選択項目を検証できませんでした。"
+
+msgid ""
+"Review your selections and try again. If the problem persists, contact your "
+"NetBox administrator."
+msgstr "選択内容を確認して再試行してください。問題が解決しない場合は、NetBox 管理者にお問い合わせください。"
+
+msgid ""
+"The submitted data could not be validated. Review your selections and "
+"permissions before continuing."
+msgstr "送信されたデータを検証できませんでした。続行する前に選択内容と権限を確認してください。"
