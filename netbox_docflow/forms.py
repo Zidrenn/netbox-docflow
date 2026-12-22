@@ -21,6 +21,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         self.user = user
         initial = {}
         self.invalid_scope_type = False
+        self.invalid_scope_type_value = None
         # Scope type must be a permitted native scope type before ScopedForm
         # resolves its model. Never resolve an arbitrary submitted content type.
         if submitted is not None:
@@ -33,6 +34,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                     initial["scope_type"] = scope_type.pk
             if raw_scope and "scope_type" not in initial:
                 self.invalid_scope_type = True
+                self.invalid_scope_type_value = raw_scope
                 submitted = submitted.copy()
                 submitted["scope_type"] = ""
 
@@ -148,16 +150,41 @@ class NetworkDocumentationPreviewForm(PrefixForm):
 
     def clean(self):
         super().clean()
-        if self.invalid_scope_type or (
-            self.data.get("scope") and (
-                not self.cleaned_data.get("scope_type") or self.fields["scope"].disabled
-            )
+        if self.invalid_scope_type:
+            if not self.has_error("scope_type"):
+                self.add_error(
+                    "scope_type",
+                    forms.ValidationError(
+                        self.fields["scope_type"].error_messages["invalid_choice"],
+                        code="invalid_choice",
+                        params={"value": self.invalid_scope_type_value},
+                    ),
+                )
+        elif (
+            self.data.get("scope")
+            and not self.cleaned_data.get("scope_type")
+            and not self.has_error("scope_type")
         ):
-            self.add_error("scope_type", _("Select a valid scope type."))
+            self.add_error(
+                "scope_type",
+                _("Cannot set scope_id without scope_type."),
+            )
+
         group = self.cleaned_data.get("vlan_group")
         vlan = self.cleaned_data.get("vlan_vid")
         if self.data.get("create_group") and not self.cleaned_data.get("create_group"):
-            self.add_error("create_group", _("New VLAN Group creation is not permitted in this scope."))
+            if (
+                not self.user.has_perm("ipam.add_vlangroup")
+                or not self.user.has_perm("ipam.add_vlan")
+            ):
+                self.add_error("create_group", _("No permission"))
+            elif not any(
+                self.has_error(name) for name in ("scope_type", "scope")
+            ):
+                self.add_error(
+                    "create_group",
+                    _("New VLAN Group creation is not permitted in this scope."),
+                )
         elif self.cleaned_data.get("create_group"):
             if self.data.get("vlan_group") or self.data.get("vlan_vid"):
                 self.add_error("create_group", _("Choose either a new group or an existing group."))
