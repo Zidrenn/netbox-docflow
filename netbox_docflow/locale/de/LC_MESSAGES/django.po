@@ -211,22 +211,22 @@ msgstr "Warnungen"
 
 msgid "This prefix already exists in the same VRF under a different scope."
 msgstr ""
-"Dieses Pr?fix existiert bereits in derselben VRF in einem anderen "
+"Dieses Präfix existiert bereits in derselben VRF in einem anderen "
 "Geltungsbereich."
 
 msgid "This prefix already exists in the same VRF under different scopes."
 msgstr ""
-"Dieses Pr?fix existiert bereits in derselben VRF in verschiedenen "
+"Dieses Präfix existiert bereits in derselben VRF in verschiedenen "
 "Geltungsbereichen."
 
 msgid "This prefix also exists in other VRFs."
-msgstr "Dieses Pr?fix existiert auch in anderen VRFs."
+msgstr "Dieses Präfix existiert auch in anderen VRFs."
 
 msgid "Existing prefix"
-msgstr "Vorhandenes Pr?fix"
+msgstr "Vorhandenes Präfix"
 
 msgid "I have reviewed the warnings and wish to continue."
-msgstr "Ich habe die Warnungen gepr?ft und m?chte fortfahren."
+msgstr "Ich habe die Warnungen geprüft und möchte fortfahren."
 
 msgid "Affected object"
 msgstr "Betroffenes Objekt"

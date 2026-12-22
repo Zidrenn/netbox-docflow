@@ -199,19 +199,19 @@ msgid "Warnings"
 msgstr "Ostrzeżenia"
 
 msgid "This prefix already exists in the same VRF under a different scope."
-msgstr "Ten prefiks ju? istnieje w tym samym VRF w innym zakresie."
+msgstr "Ten prefiks już istnieje w tym samym VRF w innym zakresie."
 
 msgid "This prefix already exists in the same VRF under different scopes."
-msgstr "Ten prefiks ju? istnieje w tym samym VRF w r??nych zakresach."
+msgstr "Ten prefiks już istnieje w tym samym VRF w różnych zakresach."
 
 msgid "This prefix also exists in other VRFs."
-msgstr "Ten prefiks istnieje r?wnie? w innych VRF."
+msgstr "Ten prefiks istnieje również w innych VRF."
 
 msgid "Existing prefix"
-msgstr "Istniej?cy prefiks"
+msgstr "Istniejący prefiks"
 
 msgid "I have reviewed the warnings and wish to continue."
-msgstr "Zapozna?em si? z ostrze?eniami i chc? kontynuowa?."
+msgstr "Zapoznałem się z ostrzeżeniami i chcę kontynuować."
 
 msgid "Affected object"
 msgstr "Obiekt, którego dotyczy błąd"

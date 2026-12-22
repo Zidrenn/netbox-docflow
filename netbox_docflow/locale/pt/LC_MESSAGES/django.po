@@ -200,13 +200,13 @@ msgid "Warnings"
 msgstr "Avisos"
 
 msgid "This prefix already exists in the same VRF under a different scope."
-msgstr "Este prefixo j? existe na mesma VRF, mas em um escopo diferente."
+msgstr "Este prefixo já existe na mesma VRF, mas num âmbito diferente."
 
 msgid "This prefix already exists in the same VRF under different scopes."
-msgstr "Este prefixo j? existe na mesma VRF, mas em escopos diferentes."
+msgstr "Este prefixo já existe na mesma VRF, mas em âmbitos diferentes."
 
 msgid "This prefix also exists in other VRFs."
-msgstr "Este prefixo tamb?m existe em outras VRFs."
+msgstr "Este prefixo também existe noutras VRFs."
 
 msgid "Existing prefix"
 msgstr "Prefixo existente"

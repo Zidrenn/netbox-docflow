@@ -204,10 +204,10 @@ msgid "Warnings"
 msgstr "Avvisi"
 
 msgid "This prefix already exists in the same VRF under a different scope."
-msgstr "Questo prefisso esiste gi? nella stessa VRF in un ambito diverso."
+msgstr "Questo prefisso esiste già nella stessa VRF in un ambito diverso."
 
 msgid "This prefix already exists in the same VRF under different scopes."
-msgstr "Questo prefisso esiste gi? nella stessa VRF in ambiti diversi."
+msgstr "Questo prefisso esiste già nella stessa VRF in ambiti diversi."
 
 msgid "This prefix also exists in other VRFs."
 msgstr "Questo prefisso esiste anche in altre VRF."

@@ -196,19 +196,19 @@ msgid "Warnings"
 msgstr "Uyarılar"
 
 msgid "This prefix already exists in the same VRF under a different scope."
-msgstr "Bu ?nek ayn? VRF i?inde farkl? bir kapsamda zaten mevcut."
+msgstr "Bu önek aynı VRF içinde farklı bir kapsamda zaten mevcut."
 
 msgid "This prefix already exists in the same VRF under different scopes."
-msgstr "Bu ?nek ayn? VRF i?inde farkl? kapsamlarda zaten mevcut."
+msgstr "Bu önek aynı VRF içinde farklı kapsamlarda zaten mevcut."
 
 msgid "This prefix also exists in other VRFs."
-msgstr "Bu ?nek di?er VRF'lerde de mevcut."
+msgstr "Bu önek diğer VRF'lerde de mevcut."
 
 msgid "Existing prefix"
-msgstr "Mevcut ?nek"
+msgstr "Mevcut önek"
 
 msgid "I have reviewed the warnings and wish to continue."
-msgstr "Uyar?lar? inceledim ve devam etmek istiyorum."
+msgstr "Uyarıları inceledim ve devam etmek istiyorum."
 
 msgid "Affected object"
 msgstr "Etkilenen nesne"

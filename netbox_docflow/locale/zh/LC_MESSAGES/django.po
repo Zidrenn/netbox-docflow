@@ -190,19 +190,19 @@ msgid "Warnings"
 msgstr "警告"
 
 msgid "This prefix already exists in the same VRF under a different scope."
-msgstr "????????? VRF ???????"
+msgstr "此前缀已存在于同一 VRF 的不同范围中。"
 
 msgid "This prefix already exists in the same VRF under different scopes."
-msgstr "????????? VRF ?????????"
+msgstr "此前缀已存在于同一 VRF 的多个不同范围中。"
 
 msgid "This prefix also exists in other VRFs."
-msgstr "????????? VRF ??"
+msgstr "此前缀也存在于其他 VRF 中。"
 
 msgid "Existing prefix"
-msgstr "????"
+msgstr "现有前缀"
 
 msgid "I have reviewed the warnings and wish to continue."
-msgstr "????????????"
+msgstr "我已查看警告并希望继续。"
 
 msgid "Affected object"
 msgstr "受影响的对象"

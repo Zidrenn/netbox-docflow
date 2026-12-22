@@ -196,19 +196,19 @@ msgid "Warnings"
 msgstr "Advarsler"
 
 msgid "This prefix already exists in the same VRF under a different scope."
-msgstr "Dette pr?fiks findes allerede i samme VRF med et andet omfang."
+msgstr "Dette præfiks findes allerede i samme VRF med et andet omfang."
 
 msgid "This prefix already exists in the same VRF under different scopes."
-msgstr "Dette pr?fiks findes allerede i samme VRF med forskellige omfang."
+msgstr "Dette præfiks findes allerede i samme VRF med forskellige omfang."
 
 msgid "This prefix also exists in other VRFs."
-msgstr "Dette pr?fiks findes ogs? i andre VRF'er."
+msgstr "Dette præfiks findes også i andre VRF'er."
 
 msgid "Existing prefix"
-msgstr "Eksisterende pr?fiks"
+msgstr "Eksisterende præfiks"
 
 msgid "I have reviewed the warnings and wish to continue."
-msgstr "Jeg har gennemg?et advarslerne og ?nsker at forts?tte."
+msgstr "Jeg har gennemgået advarslerne og ønsker at fortsætte."
 
 msgid "Affected object"
 msgstr "Berørt objekt"

@@ -197,19 +197,19 @@ msgid "Warnings"
 msgstr "Varování"
 
 msgid "This prefix already exists in the same VRF under a different scope."
-msgstr "Tento prefix ji? existuje ve stejn? VRF v jin?m rozsahu."
+msgstr "Tento prefix již existuje ve stejné VRF v jiném rozsahu."
 
 msgid "This prefix already exists in the same VRF under different scopes."
-msgstr "Tento prefix ji? existuje ve stejn? VRF v r?zn?ch rozsaz?ch."
+msgstr "Tento prefix již existuje ve stejné VRF v různých rozsazích."
 
 msgid "This prefix also exists in other VRFs."
-msgstr "Tento prefix existuje tak? v jin?ch VRF."
+msgstr "Tento prefix existuje také v jiných VRF."
 
 msgid "Existing prefix"
-msgstr "Existuj?c? prefix"
+msgstr "Existující prefix"
 
 msgid "I have reviewed the warnings and wish to continue."
-msgstr "Zkontroloval jsem varov?n? a chci pokra?ovat."
+msgstr "Zkontroloval jsem varování a chci pokračovat."
 
 msgid "Affected object"
 msgstr "Dotčený objekt"

@@ -198,19 +198,19 @@ msgid "Warnings"
 msgstr "Brīdinājumi"
 
 msgid "This prefix already exists in the same VRF under a different scope."
-msgstr "?is prefikss jau past?v taj? pa?? VRF cit? tv?rum?."
+msgstr "Šis prefikss jau pastāv tajā pašā VRF citā tvērumā."
 
 msgid "This prefix already exists in the same VRF under different scopes."
-msgstr "?is prefikss jau past?v taj? pa?? VRF da??dos tv?rumos."
+msgstr "Šis prefikss jau pastāv tajā pašā VRF dažādos tvērumos."
 
 msgid "This prefix also exists in other VRFs."
-msgstr "?is prefikss past?v ar? citos VRF."
+msgstr "Šis prefikss pastāv arī citos VRF."
 
 msgid "Existing prefix"
-msgstr "Eso?ais prefikss"
+msgstr "Esošais prefikss"
 
 msgid "I have reviewed the warnings and wish to continue."
-msgstr "Esmu p?rskat?jis br?din?jumus un v?los turpin?t."
+msgstr "Esmu pārskatījis brīdinājumus un vēlos turpināt."
 
 msgid "Affected object"
 msgstr "Ietekmētais objekts"
