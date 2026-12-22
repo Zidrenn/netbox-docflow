@@ -73,12 +73,6 @@ msgstr "Dokumentace"
 msgid "Duplicate prefix"
 msgstr "Duplicitní prefix"
 
-msgid "Enter a valid network address and mask."
-msgstr "Zadejte platnou síťovou adresu a masku."
-
-msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "Zadejte prefix IPv4 nebo IPv6 s explicitní maskou CIDR."
-
 msgid "General"
 msgstr "Obecné"
 
@@ -90,9 +84,6 @@ msgstr "Neplatná aktualizace pole."
 
 msgid "Mark utilized"
 msgstr "Označit jako využitý"
-
-msgid "NetBox does not permit a /0 prefix."
-msgstr "NetBox nepovoluje prefix /0."
 
 msgid "Network Context"
 msgstr "Kontext sítě"

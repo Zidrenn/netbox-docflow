@@ -72,12 +72,6 @@ msgstr "Documentação"
 msgid "Duplicate prefix"
 msgstr "Prefixo duplicado"
 
-msgid "Enter a valid network address and mask."
-msgstr "Insira um endereço de rede e uma máscara válidos."
-
-msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "Insira um prefixo IPv4 ou IPv6 com uma máscara CIDR explícita."
-
 msgid "General"
 msgstr "Geral"
 
@@ -89,9 +83,6 @@ msgstr "Atualização de campo inválida."
 
 msgid "Mark utilized"
 msgstr "Marcar como utilizado"
-
-msgid "NetBox does not permit a /0 prefix."
-msgstr "O NetBox não permite um prefixo /0."
 
 msgid "Network Context"
 msgstr "Contexto de rede"

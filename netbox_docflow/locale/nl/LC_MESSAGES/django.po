@@ -71,12 +71,6 @@ msgstr "Documentatie"
 msgid "Duplicate prefix"
 msgstr "Dubbel prefix"
 
-msgid "Enter a valid network address and mask."
-msgstr "Voer een geldig netwerkadres en masker in."
-
-msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "Voer een IPv4- of IPv6-prefix met een expliciet CIDR-masker in."
-
 msgid "General"
 msgstr "Algemeen"
 
@@ -88,9 +82,6 @@ msgstr "Ongeldige veldvernieuwing."
 
 msgid "Mark utilized"
 msgstr "Markeren als gebruikt"
-
-msgid "NetBox does not permit a /0 prefix."
-msgstr "NetBox staat geen /0-prefix toe."
 
 msgid "Network Context"
 msgstr "Netwerkcontext"

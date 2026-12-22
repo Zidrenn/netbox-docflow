@@ -71,12 +71,6 @@ msgstr "ドキュメント"
 msgid "Duplicate prefix"
 msgstr "重複プレフィックス"
 
-msgid "Enter a valid network address and mask."
-msgstr "有効なネットワークアドレスとマスクを入力してください。"
-
-msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "明示的な CIDR マスク付きの IPv4 または IPv6 プレフィックスを入力してください。"
-
 msgid "General"
 msgstr "一般"
 
@@ -88,9 +82,6 @@ msgstr "無効なフィールド更新です。"
 
 msgid "Mark utilized"
 msgstr "使用済みとしてマーク"
-
-msgid "NetBox does not permit a /0 prefix."
-msgstr "NetBox では /0 プレフィックスは許可されていません。"
 
 msgid "Network Context"
 msgstr "ネットワークコンテキスト"

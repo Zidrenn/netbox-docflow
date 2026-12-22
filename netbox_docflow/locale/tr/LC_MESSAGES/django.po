@@ -71,12 +71,6 @@ msgstr "Dokümantasyon"
 msgid "Duplicate prefix"
 msgstr "Yinelenen önek"
 
-msgid "Enter a valid network address and mask."
-msgstr "Geçerli bir ağ adresi ve maske girin."
-
-msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "Açıkça belirtilmiş bir CIDR maskesiyle IPv4 veya IPv6 öneki girin."
-
 msgid "General"
 msgstr "Genel"
 
@@ -88,9 +82,6 @@ msgstr "Geçersiz alan yenilemesi."
 
 msgid "Mark utilized"
 msgstr "Kullanılıyor olarak işaretle"
-
-msgid "NetBox does not permit a /0 prefix."
-msgstr "NetBox /0 önekine izin vermez."
 
 msgid "Network Context"
 msgstr "Ağ Bağlamı"

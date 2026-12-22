@@ -72,12 +72,6 @@ msgstr "Dokumentācija"
 msgid "Duplicate prefix"
 msgstr "Dublēts prefikss"
 
-msgid "Enter a valid network address and mask."
-msgstr "Ievadiet derīgu tīkla adresi un masku."
-
-msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "Ievadiet IPv4 vai IPv6 prefiksu ar skaidri norādītu CIDR masku."
-
 msgid "General"
 msgstr "Vispārīgi"
 
@@ -89,9 +83,6 @@ msgstr "Nederīga lauka atsvaidzināšana."
 
 msgid "Mark utilized"
 msgstr "Atzīmēt kā izmantotu"
-
-msgid "NetBox does not permit a /0 prefix."
-msgstr "NetBox neatļauj /0 prefiksu."
 
 msgid "Network Context"
 msgstr "Tīkla konteksts"

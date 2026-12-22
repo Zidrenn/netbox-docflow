@@ -72,12 +72,6 @@ msgstr "Документация"
 msgid "Duplicate prefix"
 msgstr "Дублирующийся префикс"
 
-msgid "Enter a valid network address and mask."
-msgstr "Введите действительный сетевой адрес и маску."
-
-msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "Введите префикс IPv4 или IPv6 с явно указанной маской CIDR."
-
 msgid "General"
 msgstr "Общие"
 
@@ -89,9 +83,6 @@ msgstr "Недопустимое обновление поля."
 
 msgid "Mark utilized"
 msgstr "Отметить как использованный"
-
-msgid "NetBox does not permit a /0 prefix."
-msgstr "NetBox не допускает префикс /0."
 
 msgid "Network Context"
 msgstr "Сетевой контекст"

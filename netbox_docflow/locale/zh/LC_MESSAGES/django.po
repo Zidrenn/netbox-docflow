@@ -71,12 +71,6 @@ msgstr "文档"
 msgid "Duplicate prefix"
 msgstr "重复前缀"
 
-msgid "Enter a valid network address and mask."
-msgstr "请输入有效的网络地址和掩码。"
-
-msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "请输入带有明确 CIDR 掩码的 IPv4 或 IPv6 前缀。"
-
 msgid "General"
 msgstr "常规"
 
@@ -88,9 +82,6 @@ msgstr "无效的字段刷新。"
 
 msgid "Mark utilized"
 msgstr "标记为已使用"
-
-msgid "NetBox does not permit a /0 prefix."
-msgstr "NetBox 不允许 /0 前缀。"
 
 msgid "Network Context"
 msgstr "网络上下文"
