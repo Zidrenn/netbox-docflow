@@ -192,25 +192,21 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                 self.add_error("create_group", _("Choose either a new group or an existing group."))
             elif self.group_form is None:
                 self.add_error("create_group", _("Review the new VLAN Group fields."))
-            elif self.group_form.is_valid():
+            else:
+                self.group_form.is_valid()
                 group_instance = self.group_form.instance
+
                 if (
                     group_instance.scope_type_id != scope_type_id
                     or group_instance.scope_id != scope_id
                 ):
                     self.add_error("create_group", _("New group must match the exact Prefix scope."))
-                elif self.vlan_form is None:
+
+                if self.vlan_form is None:
                     self.add_error("create_group", _("Review the new VLAN fields."))
-                elif self.vlan_form.is_valid():
-                    vlan_instance = self.vlan_form.instance
-                    original_group = vlan_instance.group
-                    try:
-                        vlan_instance.group = group_instance
-                        vlan_instance.clean()
-                    except forms.ValidationError as exc:
-                        self.vlan_form.add_error(None, exc)
-                    finally:
-                        vlan_instance.group = original_group
+                else:
+                    self.vlan_form.is_valid()
+                    self.validate_new_vlan_range()
 
         elif self.data.get("create_vlan") and not self.cleaned_data.get("create_vlan"):
             if not self.user.has_perm("ipam.add_vlan"):
@@ -256,6 +252,37 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                     self.instance.vlan = vlan
 
         return self.cleaned_data
+
+    def validate_new_vlan_range(self):
+        """Validate the VLAN ID independently of unrelated form errors."""
+        ranges = self.group_form.cleaned_data.get("vid_ranges")
+        vid = self.vlan_form.cleaned_data.get("vid")
+
+        if not ranges or vid is None:
+            return
+
+        group = VLANGroup(
+            name=self.group_form.cleaned_data.get("name") or "",
+            vid_ranges=ranges,
+        )
+
+        # Only evaluate the relationship when the ranges are valid.
+        # Native model validation remains authoritative for persistence.
+        if self.group_form.has_error("vid_ranges"):
+            return
+
+        if not any(vid in interval for interval in ranges):
+            from utilities.data import ranges_to_string
+
+            self.vlan_form.add_error(
+                "vid",
+                forms.ValidationError(
+                    _("VID must be in ranges {ranges} for VLANs in group {group}").format(
+                        ranges=ranges_to_string(group.vid_ranges),
+                        group=group,
+                    )
+                ),
+            )
 
     def save(self, *args, **kwargs):
         raise NotImplementedError("This interface cannot persist objects.")

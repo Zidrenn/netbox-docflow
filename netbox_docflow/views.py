@@ -26,6 +26,39 @@ from .review import issue_review_token, review_digest, review_token_status
 logger = logging.getLogger(__name__)
 
 
+def remove_redundant_custom_field_errors(form):
+    """Suppress only model errors already represented by required field errors."""
+    errors = form.errors.as_data()
+    redundant = set()
+
+    for name, custom_field in form.custom_fields.items():
+        field = form.fields.get(name)
+        if field is None or field.widget.is_hidden:
+            continue
+
+        if not any(error.code == "required" for error in errors.get(name, [])):
+            continue
+
+        try:
+            custom_field.validate(None)
+        except ValidationError as exc:
+            redundant.add(
+                _("Invalid value for custom field '{name}': {error}").format(
+                    name=custom_field.name,
+                    error=exc.message,
+                )
+            )
+
+    if redundant and "__all__" in form.errors:
+        general_errors = form.errors["__all__"]
+        for message in redundant:
+            if message in general_errors:
+                general_errors.remove(message)
+
+        if not general_errors:
+            del form.errors["__all__"]
+
+
 def creation_failure_feedback(exc, identifiers):
     """Build safe user-facing feedback after transactional rollback."""
     feedback = {
@@ -654,6 +687,9 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         if "review_token" not in context:
                             context["review_token"] = issue_review_token(digest, owner=owner)
                     if not valid:
+                        for invalid_form in (form, form.group_form, form.vlan_form):
+                            if invalid_form is not None:
+                                remove_redundant_custom_field_errors(invalid_form)
                         context["native_validation_errors"] = True
         if request.headers.get("HX-Target") == "form_fields":
             return render(request, "netbox_docflow/network_documentation_fields.html", context)
