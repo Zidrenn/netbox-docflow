@@ -172,51 +172,89 @@ class NetworkDocumentationPreviewForm(PrefixForm):
 
         group = self.cleaned_data.get("vlan_group")
         vlan = self.cleaned_data.get("vlan_vid")
+        scope_type_id = getattr(self.cleaned_data.get("scope_type"), "pk", None)
+        scope_id = getattr(self.cleaned_data.get("scope"), "pk", None)
+
         if self.data.get("create_group") and not self.cleaned_data.get("create_group"):
             if (
                 not self.user.has_perm("ipam.add_vlangroup")
                 or not self.user.has_perm("ipam.add_vlan")
             ):
                 self.add_error("create_group", _("No permission"))
-            elif not any(
-                self.has_error(name) for name in ("scope_type", "scope")
-            ):
+            elif not any(self.has_error(name) for name in ("scope_type", "scope")):
                 self.add_error(
                     "create_group",
                     _("New VLAN Group creation is not permitted in this scope."),
                 )
+
         elif self.cleaned_data.get("create_group"):
             if self.data.get("vlan_group") or self.data.get("vlan_vid"):
                 self.add_error("create_group", _("Choose either a new group or an existing group."))
-            elif self.group_form is None or not self.group_form.is_valid():
+            elif self.group_form is None:
                 self.add_error("create_group", _("Review the new VLAN Group fields."))
-            elif self.group_form.instance.scope_type_id != getattr(self.cleaned_data.get("scope_type"), "pk", None) or self.group_form.instance.scope_id != getattr(self.cleaned_data.get("scope"), "pk", None):
-                self.add_error("create_group", _("New group must match the exact Prefix scope."))
-            elif self.vlan_form is None or not self.vlan_form.is_valid():
-                self.add_error("create_group", _("Review the new VLAN fields."))
-            elif not any(self.vlan_form.instance.vid in r for r in self.group_form.instance.vid_ranges):
-                self.add_error("create_group", _("VLAN ID must be within the new group ranges."))
+            elif self.group_form.is_valid():
+                group_instance = self.group_form.instance
+                if (
+                    group_instance.scope_type_id != scope_type_id
+                    or group_instance.scope_id != scope_id
+                ):
+                    self.add_error("create_group", _("New group must match the exact Prefix scope."))
+                elif self.vlan_form is None:
+                    self.add_error("create_group", _("Review the new VLAN fields."))
+                elif self.vlan_form.is_valid():
+                    vlan_instance = self.vlan_form.instance
+                    original_group = vlan_instance.group
+                    try:
+                        vlan_instance.group = group_instance
+                        vlan_instance.clean()
+                    except forms.ValidationError as exc:
+                        self.vlan_form.add_error(None, exc)
+                    finally:
+                        vlan_instance.group = original_group
+
         elif self.data.get("create_vlan") and not self.cleaned_data.get("create_vlan"):
-            self.add_error("create_vlan", _("Select an eligible VLAN Group and ensure VLAN add permission."))
+            if not self.user.has_perm("ipam.add_vlan"):
+                self.add_error("create_vlan", _("No permission"))
+            elif not self.has_error("vlan_group"):
+                self.add_error("vlan_group", _("This field is required."))
+
         elif self.cleaned_data.get("create_vlan"):
             if self.data.get("vlan_vid"):
                 self.add_error("vlan_vid", _("Choose either an existing VLAN or a new VLAN."))
-            if not group or self.vlan_form is None or not self.vlan_form.is_valid():
+            if not group:
+                if not self.has_error("vlan_group"):
+                    self.add_error("vlan_group", _("This field is required."))
+            elif self.vlan_form is None:
                 self.add_error("create_vlan", _("Review the new VLAN fields."))
-            elif group.scope_type_id != getattr(self.cleaned_data.get("scope_type"), "pk", None) or group.scope_id != getattr(self.cleaned_data.get("scope"), "pk", None):
+            elif (
+                group.scope_type_id != scope_type_id
+                or group.scope_id != scope_id
+            ):
                 self.add_error("vlan_group", _("Select a VLAN Group matching the exact Prefix scope."))
-        elif bool(group) != (vlan is not None):
-            self.add_error("vlan_vid", _("Select an explicit VLAN Group and select a VLAN ID, or leave both empty."))
-        elif group and vlan is not None:
-            scope = self.cleaned_data.get("scope")
-            scope_type = self.cleaned_data.get("scope_type")
-            if group.scope_type_id != getattr(scope_type, "pk", None) or group.scope_id != getattr(scope, "pk", None):
-                self.add_error("vlan_group", _("Select a VLAN Group matching the exact Prefix scope."))
-            else:
-                if vlan.group_id != group.pk:
-                    self.add_error("vlan_vid", _("No accessible VLAN matches this group and ID."))
+
+        elif not any(self.has_error(name) for name in ("vlan_group", "vlan_vid")):
+            if group and vlan is None:
+                self.add_error("vlan_vid", _("This field is required."))
+            elif vlan is not None and not group:
+                self.add_error("vlan_group", _("This field is required."))
+            elif group and vlan is not None:
+                if (
+                    group.scope_type_id != scope_type_id
+                    or group.scope_id != scope_id
+                ):
+                    self.add_error("vlan_group", _("Select a VLAN Group matching the exact Prefix scope."))
+                elif vlan.group_id != group.pk:
+                    self.add_error(
+                        "vlan_vid",
+                        forms.ValidationError(
+                            self.fields["vlan_vid"].error_messages["invalid_choice"],
+                            code="invalid_choice",
+                            params={"value": vlan.pk},
+                        ),
+                    )
                 else:
                     self.instance.vlan = vlan
+
         return self.cleaned_data
 
     def save(self, *args, **kwargs):
