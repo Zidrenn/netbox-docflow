@@ -50,7 +50,7 @@ class PackageTests(unittest.TestCase):
                 constraint.strip()
                 for constraint in metadata["Requires-Python"].split(",")
             },
-            {">=3.12", "<3.13"},
+            {">=3.12", "<3.15"},
         )
         self.assertEqual(metadata["License-Expression"], "MIT")
         self.assertFalse(metadata.get_all("Requires-Dist", []))
