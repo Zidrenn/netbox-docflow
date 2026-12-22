@@ -52,7 +52,7 @@ def visible_validation_fields(form, section):
     }
 
 
-def validation_feedback(source, target, *, restricted):
+def validation_feedback(source, target):
     """Prepare presentation-only errors without exposing restricted data."""
     fallback = False
     invalid_context = False
@@ -76,9 +76,8 @@ def validation_feedback(source, target, *, restricted):
 
         visible = visible_validation_fields(display, section)
 
-        if restricted:
-            display._errors = forms.utils.ErrorDict()
-            display.cleaned_data = {}
+        display._errors = forms.utils.ErrorDict()
+        display.cleaned_data = {}
 
         for name, entries in errors.as_data().items():
             if name == "__all__":
@@ -89,24 +88,23 @@ def validation_feedback(source, target, *, restricted):
                 invalid_context = True
                 continue
 
-            if restricted:
-                field = display.fields[name]
+            field = display.fields[name]
 
-                for error in entries:
-                    if error.code == "required":
-                        message = forms.Field.default_error_messages["required"]
-                    elif hasattr(field, "queryset"):
-                        message = _("Select a valid and permitted value.")
-                    else:
-                        message = _("Review the value entered for this field.")
+            for error in entries:
+                if error.code == "required":
+                    message = forms.Field.default_error_messages["required"]
+                elif hasattr(field, "queryset"):
+                    message = _("Select a valid and permitted value.")
+                else:
+                    message = _("Review the value entered for this field.")
 
-                    display.add_error(name, message)
+                display.add_error(name, message)
 
-                field.widget.attrs["aria-invalid"] = "true"
-                classes = field.widget.attrs.get("class", "").split()
-                if "is-invalid" not in classes:
-                    classes.append("is-invalid")
-                field.widget.attrs["class"] = " ".join(classes)
+            field.widget.attrs["aria-invalid"] = "true"
+            classes = field.widget.attrs.get("class", "").split()
+            if "is-invalid" not in classes:
+                classes.append("is-invalid")
+            field.widget.attrs["class"] = " ".join(classes)
 
             inline_errors = True
 
@@ -742,17 +740,13 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         if "review_token" not in context:
                             context["review_token"] = issue_review_token(digest, owner=owner)
                     if not valid:
-                        restricted = not request.user.is_superuser
-
-                        if restricted:
-                            context["form"] = NetworkDocumentationPreviewForm(
-                                user=request.user, submitted=request.POST
-                            )
+                        context["form"] = NetworkDocumentationPreviewForm(
+                            user=request.user, submitted=request.POST
+                        )
 
                         context.update(validation_feedback(
                             form,
                             context["form"],
-                            restricted=restricted,
                         ))
         if request.headers.get("HX-Target") == "form_fields":
             return render(request, "netbox_docflow/network_documentation_fields.html", context)
