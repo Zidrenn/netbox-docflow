@@ -76,7 +76,8 @@
         {% endif %}
         <input type="hidden" name="_review_token" value="{{ review_token }}">
         {% if prefix_information %}
-            <div class="alert alert-info bg-info-subtle d-block" role="status">
+            <div class="alert alert-info d-block" role="status"
+                 style="background-color: rgba(var(--tblr-info-rgb), 0.20); border-color: var(--tblr-info-border-subtle);">
                 <div class="d-flex align-items-center gap-2 mb-2">
                     <i class="mdi mdi-information-outline text-info" aria-hidden="true"></i>
                     <strong>{% translate "Information" %}</strong>
