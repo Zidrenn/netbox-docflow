@@ -51,11 +51,14 @@ def remove_redundant_custom_field_errors(form):
 
     if redundant and "__all__" in form.errors:
         general_errors = form.errors["__all__"]
-        for message in redundant:
-            if message in general_errors:
-                general_errors.remove(message)
+        remaining = [
+            error for error in general_errors.as_data()
+            if not all(message in redundant for message in error.messages)
+        ]
 
-        if not general_errors:
+        if remaining:
+            general_errors.data[:] = remaining
+        else:
             del form.errors["__all__"]
 
 
