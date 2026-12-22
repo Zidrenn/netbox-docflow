@@ -307,3 +307,9 @@ msgstr "Il sistema non è attualmente in grado di validare i dati inviati."
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Contattare l’amministratore di NetBox se il problema persiste."
+
+msgid "Reused"
+msgstr "Riutilizzato"
+
+msgid "Network documentation completed"
+msgstr "Documentazione di rete completata"

@@ -287,3 +287,9 @@ msgstr "現在、システムは送信されたデータを検証できません
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "問題が解決しない場合は、NetBox 管理者にお問い合わせください。"
+
+msgid "Reused"
+msgstr "再利用"
+
+msgid "Network documentation completed"
+msgstr "ネットワーク文書化完了"

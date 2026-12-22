@@ -295,3 +295,9 @@ msgstr "Sistem şu anda gönderdiğiniz verileri doğrulayamıyor."
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Sorun devam ederse NetBox yöneticinizle iletişime geçin."
+
+msgid "Reused"
+msgstr "Yeniden kullanıldı"
+
+msgid "Network documentation completed"
+msgstr "Ağ dokümantasyonu tamamlandı"

@@ -326,3 +326,9 @@ msgid "Contact your NetBox administrator if the problem persists."
 msgstr ""
 "Wenden Sie sich an Ihren NetBox-Administrator, wenn das Problem weiterhin "
 "besteht."
+
+msgid "Reused"
+msgstr "Wiederverwendet"
+
+msgid "Network documentation completed"
+msgstr "Netzwerkdokumentation abgeschlossen"

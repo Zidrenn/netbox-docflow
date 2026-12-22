@@ -26,6 +26,59 @@ from .review import issue_review_token, review_digest, review_token_status
 logger = logging.getLogger(__name__)
 
 
+def creation_success_message(obj, form, user):
+    """Report the completed operation using native object permissions."""
+    from django.utils.html import format_html, format_html_join
+
+    def object_label(instance, label):
+        visible = type(instance).objects.restrict(user, "view").filter(
+            pk=instance.pk
+        ).exists()
+        if visible:
+            return format_html(
+                '<a href="{}">{}</a>',
+                instance.get_absolute_url(),
+                label,
+            )
+        return "\u2014"
+
+    prefix_label = object_label(obj, str(obj.prefix))
+
+    if not obj.vlan_id:
+        return format_html(
+            _("Prefix created: %(prefix)s").replace("%(prefix)s", "{}"),
+            prefix_label,
+        )
+
+    vlan = obj.vlan
+    rows = [
+        (_("Prefix"), prefix_label, _("Created")),
+        (
+            _("VLAN"),
+            object_label(vlan, f"{vlan.vid} \u2014 {vlan.name}"),
+            _("Created") if form.cleaned_data.get("create_vlan") else _("Reused"),
+        ),
+    ]
+
+    if vlan.group_id:
+        group = vlan.group
+        rows.append((
+            _("VLAN Group"),
+            object_label(group, group.name),
+            _("Created") if form.cleaned_data.get("create_group") else _("Reused"),
+        ))
+
+    return format_html(
+        '<strong>{}</strong><ul class="mb-0 mt-2">{}</ul>',
+        _("Network documentation completed"),
+        format_html_join(
+            "",
+            "<li><strong>{}</strong>: {} \u2014 {}</li>",
+            rows,
+        ),
+    )
+
+
 def remove_redundant_custom_field_errors(form):
     """Suppress only model errors already represented by required field errors."""
     errors = form.errors.as_data()
@@ -682,7 +735,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                                 submitted=request.POST,
                                             )
                                         else:
-                                            messages.success(request, _("Prefix created: %(prefix)s") % {"prefix": str(obj.prefix)})
+                                            messages.success(request, creation_success_message(obj, form, request.user))
                                             return redirect(obj.get_absolute_url())
                                     else:
                                         context["confirmation_checked"] = True

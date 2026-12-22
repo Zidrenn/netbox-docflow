@@ -307,3 +307,9 @@ msgstr "Het systeem kan uw invoer momenteel niet valideren."
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Neem contact op met uw NetBox-beheerder als het probleem aanhoudt."
+
+msgid "Reused"
+msgstr "Hergebruikt"
+
+msgid "Network documentation completed"
+msgstr "Netwerkdocumentatie voltooid"

@@ -300,3 +300,9 @@ msgstr "Система в данный момент не может провер
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Если проблема сохраняется, обратитесь к администратору NetBox."
+
+msgid "Reused"
+msgstr "Повторно использовано"
+
+msgid "Network documentation completed"
+msgstr "Документирование сети завершено"

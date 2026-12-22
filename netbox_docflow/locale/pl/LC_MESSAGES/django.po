@@ -302,3 +302,9 @@ msgstr "System nie może obecnie zweryfikować przesłanych danych."
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr ""
 "Jeśli problem nadal występuje, skontaktuj się z administratorem NetBox."
+
+msgid "Reused"
+msgstr "Użyto ponownie"
+
+msgid "Network documentation completed"
+msgstr "Dokumentacja sieci zakończona"

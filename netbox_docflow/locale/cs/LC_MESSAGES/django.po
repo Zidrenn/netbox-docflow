@@ -296,3 +296,9 @@ msgstr "Systém momentálně nemůže ověřit odeslané údaje."
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Pokud problém přetrvává, kontaktujte správce NetBoxu."
+
+msgid "Reused"
+msgstr "Znovu použito"
+
+msgid "Network documentation completed"
+msgstr "Dokumentace sítě dokončena"

@@ -299,3 +299,9 @@ msgstr "Sistēma pašlaik nevar validēt iesniegtos datus."
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Ja problēma joprojām pastāv, sazinieties ar NetBox administratoru."
+
+msgid "Reused"
+msgstr "Atkārtoti izmantots"
+
+msgid "Network documentation completed"
+msgstr "Tīkla dokumentēšana pabeigta"

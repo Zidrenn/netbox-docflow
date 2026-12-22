@@ -296,3 +296,9 @@ msgstr "Systemet kan i øjeblikket ikke validere dine indsendte data."
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Kontakt din NetBox-administrator, hvis problemet fortsætter."
+
+msgid "Reused"
+msgstr "Genbrugt"
+
+msgid "Network documentation completed"
+msgstr "Netværksdokumentation fuldført"
