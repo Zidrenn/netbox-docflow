@@ -86,20 +86,20 @@
                 {% endfor %}
                 {% if duplicate_vrf_rows %}
                     <div class="table-responsive mt-2">
-                        <table class="table table-sm mb-0">
-                            <thead class="bg-transparent">
-                                <tr class="bg-transparent">
-                                    <th scope="col" class="bg-transparent">{% translate "Existing prefix" %}</th>
-                                    <th scope="col" class="bg-transparent">{% translate "VRF" %}</th>
-                                    <th scope="col" class="bg-transparent">{% translate "Scope" %}</th>
+                        <table class="table-sm mb-0 w-100">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{% translate "Existing prefix" %}</th>
+                                    <th scope="col">{% translate "VRF" %}</th>
+                                    <th scope="col">{% translate "Scope" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for row in duplicate_vrf_rows %}
-                                    <tr class="bg-transparent">
-                                        <td class="bg-transparent"><a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.prefix }}</a></td>
-                                        <td class="text-break bg-transparent">{{ row.vrf }}</td>
-                                        <td class="text-break bg-transparent">{{ row.scope }}</td>
+                                    <tr>
+                                        <td><a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.prefix }}</a></td>
+                                        <td class="text-break">{{ row.vrf }}</td>
+                                        <td class="text-break">{{ row.scope }}</td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
@@ -119,18 +119,18 @@
                 {% endfor %}
                 {% if duplicate_scope_rows %}
                     <div class="table-responsive mt-2">
-                        <table class="table table-sm mb-0">
-                            <thead class="bg-transparent">
-                                <tr class="bg-transparent">
-                                    <th scope="col" class="bg-transparent">{% translate "Existing prefix" %}</th>
-                                    <th scope="col" class="bg-transparent">{% translate "Scope" %}</th>
+                        <table class="table-sm mb-0 w-100">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{% translate "Existing prefix" %}</th>
+                                    <th scope="col">{% translate "Scope" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for row in duplicate_scope_rows %}
-                                    <tr class="bg-transparent">
-                                        <td class="bg-transparent"><a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.prefix }}</a></td>
-                                        <td class="text-break bg-transparent">{{ row.scope }}</td>
+                                    <tr>
+                                        <td><a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.prefix }}</a></td>
+                                        <td class="text-break">{{ row.scope }}</td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
