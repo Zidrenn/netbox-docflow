@@ -28,7 +28,7 @@
 ## Architecture
 
 - Keep the plugin independent of NetBox core. Never patch core files.
-- Prefer native NetBox models, forms, permissions, validation, and UI components.
+- Follow the mandatory Native First principle defined in [architecture.md](docs/architecture.md).
 - Avoid hardcoded organization-specific conventions and premature abstractions.
 - Verify compatibility against the targeted NetBox version and declare only tested compatibility.
 - Follow [architecture.md](docs/architecture.md).

@@ -8,7 +8,11 @@
 - Follow official, version-specific NetBox development guidance.
 - Use supported plugin interfaces.
 - Never modify NetBox core.
-- Prefer native NetBox components.
+- Native First, Custom When Necessary is mandatory.
+- Reuse existing native NetBox and Django functionality whenever applicable, including models, forms, fields, widgets, selectors, permissions, validation, error messages, translations, templates, and UI components.
+- Introduce custom implementations only when native functionality cannot satisfy an actual DocFlow requirement.
+- Remove redundant custom code, templates, helpers, and translations when native functionality replaces them.
+- Preserve authorization, confidentiality, data integrity, and transactional safeguards when simplifying implementations.
 - Keep dependencies minimal.
 - Introduce modules only when required.
 
@@ -88,7 +92,7 @@ NetBox or Python version within the corresponding ranges.
 ## Functional architecture
 
 - Separate presentation, authorization, validation, planning, and persistence where appropriate.
-- Prefer native NetBox forms, dynamic fields, selectors, and models.
+- Extend native forms and models only with the additional coordination required by DocFlow workflows.
 - Verify supported extension interfaces before reusing internal NetBox components.
 - Introduce shared services only when justified by actual functionality.
 - Avoid plugin-owned IPAM models, permission models, and speculative frameworks in the initial scope.
@@ -137,6 +141,8 @@ NetBox or Python version within the corresponding ranges.
 - Resolve translations through the active NetBox language context.
 - Use English source messages as stable translation identifiers.
 - Reuse native NetBox and Django translations whenever available.
+- Maintain plugin-specific translations only for messages that require a DocFlow-specific implementation.
+- Remove obsolete catalog entries and regenerate compiled catalogs when their source messages are removed.
 - Store plugin-specific catalogs under
   `netbox_docflow/locale/<language>/LC_MESSAGES/`.
 - Follow native NetBox locale identifiers.

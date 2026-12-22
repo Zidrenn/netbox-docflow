@@ -7,12 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: cs\n"
 "Language-Team: cs\n"
-"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -25,9 +25,6 @@ msgstr "%(vid)s — %(name)s (nová)"
 
 msgid "A new Prefix form is required."
 msgstr "Je vyžadován formulář nového prefixu."
-
-msgid "Acknowledge the warnings before confirming."
-msgstr "Před potvrzením přijměte varování."
 
 msgid "Additional Information"
 msgstr "Další informace"
@@ -50,9 +47,6 @@ msgstr "Společné vytváření vyžaduje sdílenou databázi."
 msgid "Confirmation Summary"
 msgstr "Souhrn k potvrzení"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "Před pokračováním opravte zvýrazněná pole."
-
 msgid "Create Objects"
 msgstr "Vytvořit objekty"
 
@@ -67,13 +61,6 @@ msgstr "Vytvořit novou VLAN"
 msgid "Create new VLAN Group"
 msgstr "Vytvořit novou skupinu VLAN"
 
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Vytváření selhalo. Při této operaci nebyly uloženy žádné objekty. "
-"Zkontrolujte aktuální údaje a oprávnění."
-
 msgid "Creation requires a full form submission."
 msgstr "Vytváření vyžaduje odeslání celého formuláře."
 
@@ -83,20 +70,8 @@ msgstr "Definujte, ověřujte a dokumentujte svou síť."
 msgid "Documentation"
 msgstr "Dokumentace"
 
-msgid "Duplicate prefix"
-msgstr "Duplicitní prefix"
-
-msgid "Enter a valid network address and mask."
-msgstr "Zadejte platnou síťovou adresu a masku."
-
-msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "Zadejte prefix IPv4 nebo IPv6 s explicitní maskou CIDR."
-
 msgid "General"
 msgstr "Obecné"
-
-msgid "I acknowledge the warnings."
-msgstr "Přijímám varování."
 
 msgid "Information"
 msgstr "Informace"
@@ -106,9 +81,6 @@ msgstr "Neplatná aktualizace pole."
 
 msgid "Mark utilized"
 msgstr "Označit jako využitý"
-
-msgid "NetBox does not permit a /0 prefix."
-msgstr "NetBox nepovoluje prefix /0."
 
 msgid "Network Context"
 msgstr "Kontext sítě"
@@ -133,9 +105,6 @@ msgstr "Vytvoření nové skupiny VLAN není v tomto rozsahu povoleno."
 
 msgid "New group must match the exact Prefix scope."
 msgstr "Nová skupina musí přesně odpovídat rozsahu prefixu."
-
-msgid "No accessible VLAN matches this group and ID."
-msgstr "Žádná dostupná VLAN neodpovídá této skupině a ID."
 
 msgid "No workflows are available with your current permissions."
 msgstr "S aktuálními oprávněními nejsou dostupné žádné pracovní postupy."
@@ -163,19 +132,6 @@ msgstr "Vytváření prefixů není povoleno."
 msgid "Prefix validation failed."
 msgstr "Ověření prefixu selhalo."
 
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"Platnost náhledu vypršela nebo se údaje změnily. Zkontrolujte aktualizovaný "
-"náhled a potvrďte jej znovu."
-
-msgid "Read-only validation is unavailable in this database context."
-msgstr "Ověření pouze pro čtení není v tomto kontextu databáze dostupné."
-
-msgid "Review the form context and try again."
-msgstr "Zkontrolujte kontext formuláře a zkuste to znovu."
-
 msgid "Review the new VLAN Group fields."
 msgstr "Zkontrolujte pole nové skupiny VLAN."
 
@@ -185,20 +141,12 @@ msgstr "Zkontrolujte pole nové VLAN."
 msgid "Review your network documentation before creating objects."
 msgstr "Před vytvořením objektů zkontrolujte dokumentaci sítě."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
 msgstr "Rozsah je zděděn z prefixu. V této skupině bude vytvořena nová VLAN."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Vyberte skupinu VLAN přesně odpovídající rozsahu prefixu."
-
-msgid "Select a valid scope type."
-msgstr "Vyberte platný typ rozsahu."
-
-msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr "Vyberte vhodnou skupinu VLAN a ověřte oprávnění k přidávání VLAN."
-
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr "Explicitně vyberte skupinu VLAN a ID VLAN nebo ponechte obě pole prázdná."
 
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
@@ -210,35 +158,121 @@ msgstr ""
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "Tento prefix již existuje ve stejné VRF a stejném rozsahu."
 
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Tento prefix již existuje ve stejné VRF, ale v jiném rozsahu."
-
 msgid "This prefix also exists in another VRF."
 msgstr "Tento prefix existuje také v jiné VRF."
-
-msgid "VLAN (reuse)"
-msgstr "VLAN (opětovné použití)"
-
-msgid "VLAN Group action"
-msgstr "Akce skupiny VLAN"
 
 msgid "VLAN Group creation is not permitted."
 msgstr "Vytváření skupin VLAN není povoleno."
 
-msgid "VLAN ID must be within the new group ranges."
-msgstr "ID VLAN musí být v rozsazích nové skupiny."
-
-msgid "VLAN action"
-msgstr "Akce VLAN"
-
 msgid "VLAN creation is not permitted."
 msgstr "Vytváření VLAN není povoleno."
 
-msgid "Validation failed"
-msgstr "Ověření selhalo"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr "Ověření selhalo. Zkontrolujte zadané údaje a povolený kontext."
-
 msgid "Warnings"
 msgstr "Varování"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "Tento prefix již existuje ve stejné VRF v jiném rozsahu."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "Tento prefix již existuje ve stejné VRF v různých rozsazích."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "Tento prefix existuje také v jiných VRF."
+
+msgid "Existing prefix"
+msgstr "Existující prefix"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "Zkontroloval jsem varování a chci pokračovat."
+
+msgid "Affected object"
+msgstr "Dotčený objekt"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "Neočekávaná chyba zabránila dokončení operace."
+
+msgid "Confirmation expired"
+msgstr "Platnost potvrzení vypršela"
+
+msgid "Confirmation no longer valid"
+msgstr "Potvrzení již není platné"
+
+msgid "Creation failed"
+msgstr "Vytvoření se nezdařilo"
+
+msgid "Data changed"
+msgstr "Data se změnila"
+
+msgid "No objects have been created."
+msgstr "Nebyly vytvořeny žádné objekty."
+
+msgid "Reason"
+msgstr "Důvod"
+
+msgid "Relevant data has changed since your last review."
+msgstr "Od vaší poslední kontroly se změnila relevantní data."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr ""
+"Před vytvořením objektů zkontrolujte a potvrďte níže uvedená varování."
+
+msgid "Review the VLAN Group details and try again."
+msgstr "Zkontrolujte údaje skupiny VLAN a zkuste to znovu."
+
+msgid "Review the VLAN details and try again."
+msgstr "Zkontrolujte údaje VLAN a zkuste to znovu."
+
+msgid "Review the prefix details and try again."
+msgstr "Zkontrolujte údaje prefixu a zkuste to znovu."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr "Zkontrolujte svá oprávnění nebo kontaktujte správce NetBoxu."
+
+msgid "The VLAN Group failed validation."
+msgstr "Ověření skupiny VLAN selhalo."
+
+msgid "The VLAN failed validation."
+msgstr "Ověření VLAN selhalo."
+
+msgid "The confirmation has expired after 60 minutes."
+msgstr "Platnost potvrzení vypršela po 60 minutách."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "Operaci nebylo možné dokončit. Nebyly vytvořeny žádné objekty."
+
+msgid "The prefix failed validation."
+msgstr "Ověření prefixu selhalo."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "Předchozí potvrzení již není platné."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "Souhrn byl aktualizován. Před pokračováním jej zkontrolujte."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Zkuste to znovu. Pokud problém přetrvává, kontaktujte správce NetBoxu."
+
+msgid "VLAN Group validation failed."
+msgstr "Ověření skupiny VLAN selhalo."
+
+msgid "VLAN validation failed."
+msgstr "Ověření VLAN selhalo."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr "Nemáte potřebná oprávnění k dokončení této operace."
+
+msgid "Validation unavailable"
+msgstr "Ověření není dostupné"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "Systém momentálně nemůže ověřit odeslané údaje."
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "Pokud problém přetrvává, kontaktujte správce NetBoxu."
+
+msgid "Reused"
+msgstr "Znovu použito"
+
+msgid "Network documentation completed"
+msgstr "Dokumentace sítě dokončena"

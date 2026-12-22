@@ -1,5 +1,7 @@
 """Views for NetBox DocFlow."""
 
+import logging
+
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import render, redirect
 from django.contrib import messages
@@ -11,13 +13,151 @@ from django.core.serializers.json import DjangoJSONEncoder
 from ipam.models import Prefix
 from django.views.generic import TemplateView
 from django.utils.translation import gettext as _
+from django.utils.crypto import salted_hmac
 from django.db.models import Model, QuerySet
 from netaddr import IPNetwork, IPAddress
 
 from .forms import NetworkDocumentationPreviewForm
-from .creation import save_validated_prefix
+from .creation import CreationValidationError, save_validated_prefix
 from .formatting import format_vlan_id_ranges
-from .review import issue_review_token, review_digest, verified_review_token
+from .review import issue_review_token, review_digest, review_token_status
+
+
+logger = logging.getLogger(__name__)
+
+
+def creation_success_message(obj, form, user):
+    """Report the completed operation using native object permissions."""
+    from django.utils.html import format_html, format_html_join
+
+    def object_label(instance, label):
+        visible = type(instance).objects.restrict(user, "view").filter(
+            pk=instance.pk
+        ).exists()
+        if visible:
+            return format_html(
+                '<a href="{}">{}</a>',
+                instance.get_absolute_url(),
+                label,
+            )
+        return "\u2014"
+
+    prefix_label = object_label(obj, str(obj.prefix))
+
+    if not obj.vlan_id:
+        return format_html(
+            _("Prefix created: %(prefix)s").replace("%(prefix)s", "{}"),
+            prefix_label,
+        )
+
+    vlan = obj.vlan
+    rows = [
+        (_("Prefix"), prefix_label, _("Created")),
+        (
+            _("VLAN"),
+            object_label(vlan, f"{vlan.vid} \u2014 {vlan.name}"),
+            _("Created") if form.cleaned_data.get("create_vlan") else _("Reused"),
+        ),
+    ]
+
+    if vlan.group_id:
+        group = vlan.group
+        rows.append((
+            _("VLAN Group"),
+            object_label(group, group.name),
+            _("Created") if form.cleaned_data.get("create_group") else _("Reused"),
+        ))
+
+    return format_html(
+        '<strong>{}</strong><ul class="mb-0 mt-2">{}</ul>',
+        _("Network documentation completed"),
+        format_html_join(
+            "",
+            "<li><strong>{}</strong>: {} \u2014 {}</li>",
+            rows,
+        ),
+    )
+
+
+def remove_redundant_custom_field_errors(form):
+    """Suppress only model errors already represented by required field errors."""
+    errors = form.errors.as_data()
+    redundant = set()
+
+    for name, custom_field in form.custom_fields.items():
+        field = form.fields.get(name)
+        if field is None or field.widget.is_hidden:
+            continue
+
+        if not any(error.code == "required" for error in errors.get(name, [])):
+            continue
+
+        try:
+            custom_field.validate(None)
+        except ValidationError as exc:
+            redundant.add(
+                _("Invalid value for custom field '{name}': {error}").format(
+                    name=custom_field.name,
+                    error=exc.message,
+                )
+            )
+
+    if redundant and "__all__" in form.errors:
+        general_errors = form.errors["__all__"]
+        remaining = [
+            error for error in general_errors.as_data()
+            if not all(message in redundant for message in error.messages)
+        ]
+
+        if remaining:
+            general_errors.data[:] = remaining
+        else:
+            del form.errors["__all__"]
+
+
+def creation_failure_feedback(exc, identifiers):
+    """Build safe user-facing feedback after transactional rollback."""
+    feedback = {
+        "level": "danger",
+        "title": _("Creation failed"),
+        "detail": _("The operation could not be completed. No objects were created."),
+        "reason": _("An unexpected error prevented the operation from completing."),
+        "guidance": _("Try again. If the problem persists, contact your NetBox administrator."),
+    }
+
+    if isinstance(exc, (PermissionDenied, PermissionsViolation)):
+        feedback.update({
+            "reason": _("You do not have the required permissions to complete this operation."),
+            "guidance": _("Review your permissions or contact your NetBox administrator."),
+        })
+    elif isinstance(exc, CreationValidationError):
+        details = {
+            "prefix": (
+                _("Prefix"),
+                _("The prefix failed validation."),
+                _("Review the prefix details and try again."),
+            ),
+            "vlan": (
+                _("VLAN"),
+                _("The VLAN failed validation."),
+                _("Review the VLAN details and try again."),
+            ),
+            "vlan_group": (
+                _("VLAN Group"),
+                _("The VLAN Group failed validation."),
+                _("Review the VLAN Group details and try again."),
+            ),
+        }
+        if exc.object_type in details:
+            label, reason, guidance = details[exc.object_type]
+            feedback.update({
+                "object_type": label,
+                "identifier": identifiers.get(exc.object_type),
+                "reason": reason,
+                "guidance": guidance,
+            })
+
+    return feedback
 
 
 def review_value(value):
@@ -55,6 +195,68 @@ def review_form_values(form):
         for name, field in form.fields.items()
         if not field.widget.is_hidden and name in form.cleaned_data
     }
+
+
+def visible_related_object(model, pk, user):
+    """Resolve related objects only through native view permissions."""
+    if model is None or pk is None:
+        return None
+
+    manager = model.objects
+    if not hasattr(manager, "restrict"):
+        return None
+
+    return manager.restrict(user, "view").filter(pk=pk).first()
+
+
+def duplicate_prefix_details(prefixes, user, include_vrf=False):
+    """Prepare permission-filtered display rows and review identities."""
+    rows = []
+    identities = []
+    contexts = set()
+
+    for prefix in prefixes.order_by("pk"):
+        contexts.add(
+            prefix.vrf_id if include_vrf
+            else (prefix.scope_type_id, prefix.scope_id)
+        )
+        scope = None
+        vrf = None
+
+        if prefix.scope_type_id and prefix.scope_id:
+            scope = visible_related_object(
+                prefix.scope_type.model_class(),
+                prefix.scope_id,
+                user,
+            )
+
+        if include_vrf and prefix.vrf_id:
+            vrf = visible_related_object(
+                Prefix._meta.get_field("vrf").remote_field.model,
+                prefix.vrf_id,
+                user,
+            )
+
+        rows.append({
+            "prefix": str(prefix.prefix),
+            "url": prefix.get_absolute_url(),
+            "scope": str(scope) if scope is not None else "\u2014",
+            "vrf": (
+                str(vrf) if vrf is not None
+                else _("Global") if prefix.vrf_id is None
+                else "\u2014"
+            ),
+        })
+
+        identities.append({
+            "prefix": review_value(prefix),
+            "scope": review_value(scope),
+            "vrf": review_value(vrf),
+            "scope_label": str(scope) if scope is not None else None,
+            "vrf_label": str(vrf) if vrf is not None else None,
+        })
+
+    return rows, identities, len(contexts)
 
 
 class HomeView(LoginRequiredMixin, TemplateView):
@@ -121,6 +323,11 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
             # PostgreSQL read-only transaction prevents accidental database
             # writes during native model validation on the default connection.
             if connection.vendor != "postgresql" or connection.in_atomic_block:
+                logger.warning(
+                    "DocFlow validation unavailable: vendor=%s, atomic=%s",
+                    connection.vendor,
+                    connection.in_atomic_block,
+                )
                 context["preview_unavailable"] = True
                 # Do not render a bound form whose errors trigger validation.
                 context["form"] = NetworkDocumentationPreviewForm(
@@ -132,6 +339,10 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         if not creating:
                             cursor.execute("SET TRANSACTION READ ONLY")
                     valid = form.is_valid()
+                    for child in (form.group_form, form.vlan_form):
+                        if child is not None:
+                            child_valid = child.is_valid()
+                            valid = valid and child_valid
                     if valid:
                         candidate = form.instance
                         visible = Prefix.objects.restrict(request.user, "view")
@@ -150,22 +361,48 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             warnings.append(
                                 _("This prefix already exists in the same VRF and scope.")
                             )
-                        if same_vrf.exclude(
+                        duplicate_details = {}
+
+                        different_scope = same_vrf.exclude(
                             scope_type_id=candidate.scope_type_id,
                             scope_id=candidate.scope_id,
-                        ).exists():
+                        )
+                        scope_rows, scope_identities, scope_count = duplicate_prefix_details(
+                            different_scope, request.user
+                        )
+
+                        if scope_rows:
                             warning_codes.append("duplicate_different_scope")
+
                             warnings.append(
-                                _("This prefix already exists in the same VRF but a different scope.")
+                                _("This prefix already exists in the same VRF under a different scope.")
+                                if scope_count == 1
+                                else _("This prefix already exists in the same VRF under different scopes.")
                             )
-                        if exact.exclude(vrf_id=candidate.vrf_id).exists():
+
+                            context["duplicate_scope_rows"] = scope_rows
+                            duplicate_details["different_scope"] = scope_identities
+
+                        other_vrf = exact.exclude(vrf_id=candidate.vrf_id)
+                        vrf_rows, vrf_identities, vrf_count = duplicate_prefix_details(
+                            other_vrf, request.user, include_vrf=True
+                        )
+
+                        if vrf_rows:
                             information_codes.append("duplicate_other_vrf")
-                            information.append(_("This prefix also exists in another VRF."))
+
+                            information.append(
+                                _("This prefix also exists in another VRF.")
+                                if vrf_count == 1
+                                else _("This prefix also exists in other VRFs.")
+                            )
+
+                            context["duplicate_vrf_rows"] = vrf_rows
+                            duplicate_details["other_vrf"] = vrf_identities
 
                         context["prefix_warnings"] = warnings
                         context["prefix_information"] = information
                         context["preview_valid"] = True
-                        context["canonical_prefix"] = str(candidate.prefix)
                         # Snapshot of validated core values, not an execution token.
                         # Use cleaned, permission-filtered selections, never raw POST.
                         cleaned = form.cleaned_data
@@ -179,7 +416,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             (_("Scope type"), str(scope_type) if scope_type else None),
                             (_("Scope"), str(scope) if scope else None),
                             (_("VLAN Group"), str(cleaned["vlan_group"]) if cleaned.get("vlan_group") else None),
-                            (_("VLAN (reuse)"), str(candidate.vlan) if candidate.vlan_id else None),
+                            (_("VLAN"), str(candidate.vlan) if candidate.vlan_id else None),
                             (_("Role"), str(cleaned["role"]) if cleaned.get("role") else None),
                             (_("Tenant group"), str(cleaned["tenant_group"]) if cleaned.get("tenant_group") else None),
                             (_("Tenant"), str(cleaned["tenant"]) if cleaned.get("tenant") else None),
@@ -223,8 +460,6 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         group_display_values = {}
 
                         if form.group_form is not None:
-                            row_keys.append("_action")
-                            confirmation_rows.append((_("VLAN Group action"), _("Create new VLAN Group")))
                             for name, field in form.group_form.fields.items():
                                 if name in ("scope_type", "scope") or field.widget.is_hidden or not field.label or name not in form.group_form.cleaned_data:
                                     continue
@@ -244,8 +479,6 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         vlan_start = group_end
 
                         if form.vlan_form is not None:
-                            row_keys.append("_action")
-                            confirmation_rows.append((_("VLAN action"), _("Create new VLAN")))
                             for name, field in form.vlan_form.fields.items():
                                 if name in ("group", "site") or field.widget.is_hidden or not field.label or name not in form.vlan_form.cleaned_data:
                                     continue
@@ -258,8 +491,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
 
                         vlan_end = len(confirmation_rows)
 
-                        context["confirmation_rows"] = confirmation_rows
-                        rows = context["confirmation_rows"]
+                        rows = confirmation_rows
 
                         context["confirmation_sections"] = [
                             {
@@ -346,30 +578,14 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         for section in context["confirmation_sections"]:
                             key = section["key"]
                             custom_values = section.pop("custom_field_values", {})
-                            display_rows = []
                             rendered_rows = []
 
                             for index, (label, value) in enumerate(section["rows"]):
                                 field_key = section["row_keys"][index]
                                 value = section.get("display_values", {}).get(index, value)
-                                if key == "new_vlan_group":
-                                    if field_key == "_action":
-                                        continue
-
-                                elif key == "new_vlan":
-                                    if field_key == "_action":
-                                        continue
-
-                                if key in ("new_vlan_group", "new_vlan"):
-                                    if not label:
-                                        continue
-
                                 if key == "prefix" and field_key == "role":
                                     if cleaned.get("role") is None:
                                         value = "\u2014"
-
-                                if key == "vlan_assignment" and field_key == "vlan":
-                                    label = _("VLAN")
 
                                 if key == "vlan_assignment":
                                     if field_key == "vlan_group" and form.group_form is not None:
@@ -388,14 +604,12 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                 ):
                                     value = "\u2014"
 
-                                display_rows.append((label, value))
                                 rendered_rows.append({
                                     "label": label,
                                     "value": value,
                                     "custom": custom_values.get(index),
                                 })
 
-                            section["rows"] = display_rows
                             section["display_rows"] = rendered_rows
 
                         # Bind the review to submitted inputs and validated state.
@@ -422,42 +636,91 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             "new_vlan_fields": sorted(form.vlan_form.fields) if form.vlan_form is not None else [],
                             "warnings": warning_codes,
                             "information": information_codes,
+                            "duplicate_details": duplicate_details,
                             "fields": sorted(form.fields),
                         }
                         digest = review_digest(snapshot, encoder=DjangoJSONEncoder)
+                        owner = salted_hmac(
+                            "netbox_docflow.review_owner",
+                            review_digest({
+                                "user": snapshot["user"],
+                                "session": snapshot["session"],
+                            }),
+                            algorithm="sha256",
+                        ).hexdigest()
                         if confirming:
-                            previous = verified_review_token(request.POST.get("_review_token", ""), digest)
-                            if previous is None:
-                                context["confirmation_error"] = (
-                                    _("Preview expired or data changed. Review the refreshed preview and confirm again.")
-                                )
+                            review_status, _review = review_token_status(
+                                request.POST.get("_review_token", ""),
+                                digest,
+                                owner=owner,
+                            )
+                            if review_status != "valid":
+                                feedback = {
+                                    "expired": (
+                                        _("Confirmation expired"),
+                                        _("The confirmation has expired after 60 minutes."),
+                                    ),
+                                    "changed": (
+                                        _("Data changed"),
+                                        _("Relevant data has changed since your last review."),
+                                    ),
+                                    "invalid": (
+                                        _("Confirmation no longer valid"),
+                                        _("The previous confirmation is no longer valid."),
+                                    ),
+                                }
+                                title, detail = feedback[review_status]
+                                context["confirmation_feedback"] = {
+                                    "level": "warning",
+                                    "title": title,
+                                    "detail": detail,
+                                    "outcome": _("No objects have been created."),
+                                    "guidance": _("The summary has been refreshed. Review it before continuing."),
+                                }
                             else:
                                 # Keep the original operation identity and expiry.
                                 # This is NOT a consumed execution receipt.
                                 if warning_codes and request.POST.getlist("_acknowledge_warnings") != ["1"]:
-                                    context["confirmation_error"] = _("Acknowledge the warnings before confirming.")
+                                    context["acknowledgement_error"] = _(
+                                        "Review and acknowledge the warnings below before creating the objects."
+                                    )
                                 else:
                                     if creating:
+                                        identifiers = {
+                                            "prefix": str(candidate.prefix),
+                                            "vlan": (
+                                                str(form.vlan_form.cleaned_data["vid"])
+                                                if form.vlan_form is not None else None
+                                            ),
+                                            "vlan_group": (
+                                                str(form.group_form.cleaned_data["name"])
+                                                if form.group_form is not None else None
+                                            ),
+                                        }
                                         try:
                                             obj = save_validated_prefix(form, request.user)
-                                        except (ValidationError, IntegrityError, PermissionDenied, AbortRequest, PermissionsViolation):
+                                        except (ValidationError, IntegrityError, PermissionDenied, AbortRequest, PermissionsViolation) as exc:
                                             clear_events.send(sender=self)
-                                            context["confirmation_error"] = _("Creation failed. No objects were saved by this operation. Review the current data and permissions.")
+                                            context["confirmation_feedback"] = creation_failure_feedback(
+                                                exc, identifiers
+                                            )
+                                            # Database rollback does not restore Python model instances.
+                                            # Rebuild the edit form without reusing mutated instances.
+                                            context["form"] = NetworkDocumentationPreviewForm(
+                                                user=request.user,
+                                                submitted=request.POST,
+                                            )
                                         else:
-                                            messages.success(request, _("Prefix created: %(prefix)s") % {"prefix": str(obj.prefix)})
+                                            messages.success(request, creation_success_message(obj, form, request.user))
                                             return redirect(obj.get_absolute_url())
-                                    else:
-                                        context["confirmation_checked"] = True
                                 context["review_token"] = request.POST["_review_token"]
                         if "review_token" not in context:
-                            context["review_token"] = issue_review_token(digest)
-                    # Native errors can include details about inaccessible
-                    # existing objects. Only expose those errors to superusers.
-                    if form.errors and not request.user.is_superuser:
-                        context["restricted_error"] = True
-                        context["form"] = NetworkDocumentationPreviewForm(
-                            user=request.user, submitted=request.POST
-                        )
+                            context["review_token"] = issue_review_token(digest, owner=owner)
+                    if not valid:
+                        for invalid_form in (form, form.group_form, form.vlan_form):
+                            if invalid_form is not None:
+                                remove_redundant_custom_field_errors(invalid_form)
+                        context["native_validation_errors"] = True
         if request.headers.get("HX-Target") == "form_fields":
             return render(request, "netbox_docflow/network_documentation_fields.html", context)
         return render(request, self.template_name, context)

@@ -7,13 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: uk\n"
 "Language-Team: uk\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -26,9 +25,6 @@ msgstr "%(vid)s — %(name)s (нова)"
 
 msgid "A new Prefix form is required."
 msgstr "Потрібна форма нового префікса."
-
-msgid "Acknowledge the warnings before confirming."
-msgstr "Прийміть попередження перед підтвердженням."
 
 msgid "Additional Information"
 msgstr "Додаткова інформація"
@@ -51,27 +47,18 @@ msgstr "Спільне створення потребує спільної ба
 msgid "Confirmation Summary"
 msgstr "Підсумок підтвердження"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "Виправте виділені поля перед продовженням."
-
 msgid "Create Objects"
 msgstr "Створити об’єкти"
 
 msgid "Create and document network resources through a guided workflow."
-msgstr "Створюйте й документуйте мережеві ресурси за допомогою покрокового процесу."
+msgstr ""
+"Створюйте й документуйте мережеві ресурси за допомогою покрокового процесу."
 
 msgid "Create new VLAN"
 msgstr "Створити нову VLAN"
 
 msgid "Create new VLAN Group"
 msgstr "Створити нову групу VLAN"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Не вдалося створити об’єкти. Під час цієї операції жоден об’єкт не було "
-"збережено. Перевірте поточні дані та права доступу."
 
 msgid "Creation requires a full form submission."
 msgstr "Для створення необхідно надіслати всю форму."
@@ -82,20 +69,8 @@ msgstr "Визначайте, перевіряйте й документуйте
 msgid "Documentation"
 msgstr "Документація"
 
-msgid "Duplicate prefix"
-msgstr "Дубльований префікс"
-
-msgid "Enter a valid network address and mask."
-msgstr "Введіть дійсну мережеву адресу та маску."
-
-msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "Введіть префікс IPv4 або IPv6 із явно зазначеною маскою CIDR."
-
 msgid "General"
 msgstr "Загальне"
-
-msgid "I acknowledge the warnings."
-msgstr "Я приймаю попередження."
 
 msgid "Information"
 msgstr "Інформація"
@@ -105,9 +80,6 @@ msgstr "Неприпустиме оновлення поля."
 
 msgid "Mark utilized"
 msgstr "Позначити як використаний"
-
-msgid "NetBox does not permit a /0 prefix."
-msgstr "NetBox не дозволяє префікс /0."
 
 msgid "Network Context"
 msgstr "Мережевий контекст"
@@ -132,9 +104,6 @@ msgstr "Створення нової групи VLAN у цій області �
 
 msgid "New group must match the exact Prefix scope."
 msgstr "Нова група має точно відповідати області префікса."
-
-msgid "No accessible VLAN matches this group and ID."
-msgstr "Немає доступної VLAN, що відповідає цій групі та ідентифікатору."
 
 msgid "No workflows are available with your current permissions."
 msgstr "З поточними правами доступу немає доступних робочих процесів."
@@ -162,19 +131,6 @@ msgstr "Створення префіксів не дозволено."
 msgid "Prefix validation failed."
 msgstr "Перевірка префікса не пройдена."
 
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"Термін дії попереднього перегляду минув або дані змінилися. Перевірте "
-"оновлений попередній перегляд і підтвердьте знову."
-
-msgid "Read-only validation is unavailable in this database context."
-msgstr "Перевірка в режимі лише читання недоступна в цьому контексті бази даних."
-
-msgid "Review the form context and try again."
-msgstr "Перевірте контекст форми та повторіть спробу."
-
 msgid "Review the new VLAN Group fields."
 msgstr "Перевірте поля нової групи VLAN."
 
@@ -184,62 +140,140 @@ msgstr "Перевірте поля нової VLAN."
 msgid "Review your network documentation before creating objects."
 msgstr "Перевірте мережеву документацію перед створенням об’єктів."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
-msgstr "Область успадковано від префікса. У цій групі буде створено нову VLAN."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgstr ""
+"Область успадковано від префікса. У цій групі буде створено нову VLAN."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Виберіть групу VLAN, що точно відповідає області префікса."
 
-msgid "Select a valid scope type."
-msgstr "Виберіть дійсний тип області."
-
-msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr ""
-"Виберіть відповідну групу VLAN і переконайтеся в наявності права додавання "
-"VLAN."
-
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr ""
-"Явно виберіть групу VLAN та ідентифікатор VLAN або залиште обидва поля "
-"порожніми."
-
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
 "independently."
-msgstr "Буде використано вибрану групу VLAN. Перевірте всі атрибути VLAN окремо."
+msgstr ""
+"Буде використано вибрану групу VLAN. Перевірте всі атрибути VLAN окремо."
 
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "Цей префікс уже існує в тій самій VRF і області."
 
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Цей префікс уже існує в тій самій VRF, але в іншій області."
-
 msgid "This prefix also exists in another VRF."
 msgstr "Цей префікс також існує в іншій VRF."
-
-msgid "VLAN (reuse)"
-msgstr "VLAN (повторне використання)"
-
-msgid "VLAN Group action"
-msgstr "Дія з групою VLAN"
 
 msgid "VLAN Group creation is not permitted."
 msgstr "Створення груп VLAN не дозволено."
 
-msgid "VLAN ID must be within the new group ranges."
-msgstr "Ідентифікатор VLAN має належати до діапазонів нової групи."
-
-msgid "VLAN action"
-msgstr "Дія з VLAN"
-
 msgid "VLAN creation is not permitted."
 msgstr "Створення VLAN не дозволено."
 
-msgid "Validation failed"
-msgstr "Перевірка не пройдена"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr "Перевірка не пройдена. Перевірте введені дані та дозволений контекст."
-
 msgid "Warnings"
 msgstr "Попередження"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "Цей префікс уже існує в тій самій VRF в іншій області."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "Цей префікс уже існує в тій самій VRF у різних областях."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "Цей префікс також існує в інших VRF."
+
+msgid "Existing prefix"
+msgstr "Наявний префікс"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "Я переглянув попередження та хочу продовжити."
+
+msgid "Affected object"
+msgstr "Об’єкт, якого стосується помилка"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "Неочікувана помилка завадила завершити операцію."
+
+msgid "Confirmation expired"
+msgstr "Термін дії підтвердження минув"
+
+msgid "Confirmation no longer valid"
+msgstr "Підтвердження більше не дійсне"
+
+msgid "Creation failed"
+msgstr "Не вдалося створити об’єкти"
+
+msgid "Data changed"
+msgstr "Дані змінено"
+
+msgid "No objects have been created."
+msgstr "Жодного об’єкта не створено."
+
+msgid "Reason"
+msgstr "Причина"
+
+msgid "Relevant data has changed since your last review."
+msgstr "Від часу останньої перевірки відповідні дані змінилися."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr ""
+"Перегляньте й підтвердьте наведені нижче попередження перед створенням "
+"об’єктів."
+
+msgid "Review the VLAN Group details and try again."
+msgstr "Перевірте дані групи VLAN і повторіть спробу."
+
+msgid "Review the VLAN details and try again."
+msgstr "Перевірте дані VLAN і повторіть спробу."
+
+msgid "Review the prefix details and try again."
+msgstr "Перевірте дані префікса й повторіть спробу."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr "Перевірте свої дозволи або зверніться до адміністратора NetBox."
+
+msgid "The VLAN Group failed validation."
+msgstr "Перевірка групи VLAN не пройдена."
+
+msgid "The VLAN failed validation."
+msgstr "Перевірка VLAN не пройдена."
+
+msgid "The confirmation has expired after 60 minutes."
+msgstr "Термін дії підтвердження минув через 60 хвилин."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "Не вдалося завершити операцію. Жодного об’єкта не створено."
+
+msgid "The prefix failed validation."
+msgstr "Перевірка префікса не пройдена."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "Попереднє підтвердження більше не дійсне."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "Підсумок оновлено. Перегляньте його, перш ніж продовжити."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Повторіть спробу. Якщо проблема не зникає, зверніться до адміністратора "
+"NetBox."
+
+msgid "VLAN Group validation failed."
+msgstr "Перевірка групи VLAN не пройдена."
+
+msgid "VLAN validation failed."
+msgstr "Перевірка VLAN не пройдена."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr "У вас немає необхідних дозволів для завершення цієї операції."
+
+msgid "Validation unavailable"
+msgstr "Перевірка недоступна"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "Система наразі не може перевірити надіслані дані."
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "Якщо проблема не зникає, зверніться до адміністратора NetBox."
+
+msgid "Reused"
+msgstr "Повторно використано"
+
+msgid "Network documentation completed"
+msgstr "Документування мережі завершено"

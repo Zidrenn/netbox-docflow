@@ -84,3 +84,37 @@ Independent language variants and translation settings were rejected
 to preserve consistency with NetBox and reduce maintenance overhead.
 
 English remains the source and fallback language.
+
+## Mandatory Native First alignment - 2026-12-22
+
+The maintainer strengthened Native First from a preference
+to a mandatory architectural principle across DocFlow.
+
+Native functionality takes precedence over custom implementations.
+Redundant custom code and messages must be removed rather than
+maintained alongside equivalent native functionality.
+
+This decision reduces maintenance overhead, improves consistency
+with NetBox, and avoids divergence from native behavior.
+
+Custom implementations remain justified for workflow-specific
+requirements and necessary safeguards without an adequate native
+equivalent.
+
+The authoritative implementation rules are maintained in
+[architecture.md](architecture.md).
+
+## Comprehensive validation feedback - 2026-12-22
+
+The maintainer approved presenting all safely determinable validation
+errors together while preserving native NetBox validation.
+
+Independent validation must not be unnecessarily delayed by unrelated
+field errors. Redundant general messages should be removed when native
+field-level feedback already explains the same problem.
+
+This approach reduces repeated correction cycles without weakening
+native validation or authorization requirements.
+
+The authoritative functional requirements remain in
+[network-documentation.md](network-documentation.md).

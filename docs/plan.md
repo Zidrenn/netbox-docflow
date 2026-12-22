@@ -34,6 +34,8 @@
 - Integrated VLAN Group, VLAN, and Prefix creation verified through
   the redesigned Confirmation Summary.
 - Replay protection, concurrency, and remaining acceptance obligations require resolution.
+- Native internationalization implemented for the reference NetBox language set.
+- Network Documentation messaging improvements have been implemented and functionally validated within the tested scope.
 - Broader compatibility and release readiness remain unverified.
 
 ## Outstanding foundation obligations
@@ -62,6 +64,33 @@ on the NetBox 4.4.9 reference environment.
 The implementation reuses native NetBox form rendering, validation,
 permission filtering, and confirmation value rendering. Custom-field
 values remain independent across Prefix, VLAN, and VLAN Group objects.
+
+Duplicate feedback, warning acknowledgement, confirmation recovery,
+and native validation feedback have been improved.
+
+The redundant validation-message substitution layer and custom CIDR
+validation have been removed in favor of native behavior.
+
+Workflow-specific validation feedback and creation outcome
+notifications have been implemented. All four core creation and
+reuse scenarios have been validated.
+
+Notification identifiers and links were also verified in an isolated
+test without object view permissions. Full restricted-user workflow
+validation remains outstanding.
+
+Remaining functional acceptance obligations require explicit
+reconciliation with Issue #27 and Project Control.
+
+Representative native scope validation and VLAN Group permission
+behavior have been confirmed. Confirmation expiration was validated
+using simulated elapsed time.
+
+Restricted-object selection was not retested after removal of the
+custom validation layer. Potential disclosure through native validation
+errors and errors associated with non-rendered fields require review.
+Creation failure presentation and transactional rollback were not
+revalidated during the messaging activity.
 
 Functional baseline integration does not constitute complete
 functional acceptance or release readiness.

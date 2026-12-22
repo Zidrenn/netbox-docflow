@@ -7,12 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: ja\n"
 "Language-Team: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -25,9 +25,6 @@ msgstr "%(vid)s — %(name)s（新規）"
 
 msgid "A new Prefix form is required."
 msgstr "新規プレフィックスのフォームが必要です。"
-
-msgid "Acknowledge the warnings before confirming."
-msgstr "確定する前に警告を了承してください。"
 
 msgid "Additional Information"
 msgstr "追加情報"
@@ -50,9 +47,6 @@ msgstr "一括作成には共有データベースが必要です。"
 msgid "Confirmation Summary"
 msgstr "確認の概要"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "続行する前に強調表示されたフィールドを修正してください。"
-
 msgid "Create Objects"
 msgstr "オブジェクトを作成"
 
@@ -65,11 +59,6 @@ msgstr "新規 VLAN を作成"
 msgid "Create new VLAN Group"
 msgstr "新規 VLAN グループを作成"
 
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr "作成に失敗しました。この操作ではオブジェクトは保存されませんでした。現在のデータと権限を確認してください。"
-
 msgid "Creation requires a full form submission."
 msgstr "作成にはフォーム全体の送信が必要です。"
 
@@ -79,20 +68,8 @@ msgstr "ネットワークを定義、検証、文書化します。"
 msgid "Documentation"
 msgstr "ドキュメント"
 
-msgid "Duplicate prefix"
-msgstr "重複プレフィックス"
-
-msgid "Enter a valid network address and mask."
-msgstr "有効なネットワークアドレスとマスクを入力してください。"
-
-msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "明示的な CIDR マスク付きの IPv4 または IPv6 プレフィックスを入力してください。"
-
 msgid "General"
 msgstr "一般"
-
-msgid "I acknowledge the warnings."
-msgstr "警告を了承します。"
 
 msgid "Information"
 msgstr "情報"
@@ -102,9 +79,6 @@ msgstr "無効なフィールド更新です。"
 
 msgid "Mark utilized"
 msgstr "使用済みとしてマーク"
-
-msgid "NetBox does not permit a /0 prefix."
-msgstr "NetBox では /0 プレフィックスは許可されていません。"
 
 msgid "Network Context"
 msgstr "ネットワークコンテキスト"
@@ -130,9 +104,6 @@ msgstr "このスコープでは新規 VLAN グループの作成は許可され
 msgid "New group must match the exact Prefix scope."
 msgstr "新規グループはプレフィックスのスコープと完全に一致する必要があります。"
 
-msgid "No accessible VLAN matches this group and ID."
-msgstr "このグループと ID に一致するアクセス可能な VLAN はありません。"
-
 msgid "No workflows are available with your current permissions."
 msgstr "現在の権限で利用可能なワークフローはありません。"
 
@@ -157,17 +128,6 @@ msgstr "プレフィックスの作成は許可されていません。"
 msgid "Prefix validation failed."
 msgstr "プレフィックスの検証に失敗しました。"
 
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr "プレビューの有効期限が切れたか、データが変更されました。更新されたプレビューを確認し、再度確定してください。"
-
-msgid "Read-only validation is unavailable in this database context."
-msgstr "このデータベースコンテキストでは読み取り専用の検証は利用できません。"
-
-msgid "Review the form context and try again."
-msgstr "フォームのコンテキストを確認して再試行してください。"
-
 msgid "Review the new VLAN Group fields."
 msgstr "新規 VLAN グループのフィールドを確認してください。"
 
@@ -177,20 +137,12 @@ msgstr "新規 VLAN のフィールドを確認してください。"
 msgid "Review your network documentation before creating objects."
 msgstr "オブジェクトを作成する前にネットワークドキュメントを確認してください。"
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
 msgstr "スコープはプレフィックスから継承されます。このグループに新規 VLAN が作成されます。"
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "プレフィックスのスコープと完全に一致する VLAN グループを選択してください。"
-
-msgid "Select a valid scope type."
-msgstr "有効なスコープタイプを選択してください。"
-
-msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr "適格な VLAN グループを選択し、VLAN の追加権限があることを確認してください。"
-
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr "VLAN グループと VLAN ID を明示的に選択するか、両方を空欄にしてください。"
 
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
@@ -200,35 +152,119 @@ msgstr "選択した VLAN グループが使用されます。VLAN の各属性�
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "このプレフィックスは同じ VRF とスコープに既に存在します。"
 
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "このプレフィックスは同じ VRF の異なるスコープに既に存在します。"
-
 msgid "This prefix also exists in another VRF."
 msgstr "このプレフィックスは別の VRF にも存在します。"
-
-msgid "VLAN (reuse)"
-msgstr "VLAN（再利用）"
-
-msgid "VLAN Group action"
-msgstr "VLAN グループの操作"
 
 msgid "VLAN Group creation is not permitted."
 msgstr "VLAN グループの作成は許可されていません。"
 
-msgid "VLAN ID must be within the new group ranges."
-msgstr "VLAN ID は新規グループの範囲内である必要があります。"
-
-msgid "VLAN action"
-msgstr "VLAN の操作"
-
 msgid "VLAN creation is not permitted."
 msgstr "VLAN の作成は許可されていません。"
 
-msgid "Validation failed"
-msgstr "検証に失敗しました"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr "検証に失敗しました。入力内容と許可されたコンテキストを確認してください。"
-
 msgid "Warnings"
 msgstr "警告"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "このプレフィックスは同じVRF内の異なるスコープに既に存在します。"
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "このプレフィックスは同じVRF内の複数の異なるスコープに既に存在します。"
+
+msgid "This prefix also exists in other VRFs."
+msgstr "このプレフィックスは他のVRFにも存在します。"
+
+msgid "Existing prefix"
+msgstr "既存のプレフィックス"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "警告を確認しました。続行します。"
+
+msgid "Affected object"
+msgstr "対象オブジェクト"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "予期しないエラーにより操作を完了できませんでした。"
+
+msgid "Confirmation expired"
+msgstr "確認の有効期限切れ"
+
+msgid "Confirmation no longer valid"
+msgstr "確認は無効です"
+
+msgid "Creation failed"
+msgstr "作成に失敗しました"
+
+msgid "Data changed"
+msgstr "データが変更されました"
+
+msgid "No objects have been created."
+msgstr "オブジェクトは作成されていません。"
+
+msgid "Reason"
+msgstr "理由"
+
+msgid "Relevant data has changed since your last review."
+msgstr "前回の確認以降に関連データが変更されました。"
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr "オブジェクトを作成する前に、以下の警告を確認して同意してください。"
+
+msgid "Review the VLAN Group details and try again."
+msgstr "VLAN グループの詳細を確認して再試行してください。"
+
+msgid "Review the VLAN details and try again."
+msgstr "VLAN の詳細を確認して再試行してください。"
+
+msgid "Review the prefix details and try again."
+msgstr "プレフィックスの詳細を確認して再試行してください。"
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr "権限を確認するか、NetBox 管理者にお問い合わせください。"
+
+msgid "The VLAN Group failed validation."
+msgstr "VLAN グループの検証に失敗しました。"
+
+msgid "The VLAN failed validation."
+msgstr "VLAN の検証に失敗しました。"
+
+msgid "The confirmation has expired after 60 minutes."
+msgstr "確認から60分が経過し、有効期限が切れました。"
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "操作を完了できませんでした。オブジェクトは作成されていません。"
+
+msgid "The prefix failed validation."
+msgstr "プレフィックスの検証に失敗しました。"
+
+msgid "The previous confirmation is no longer valid."
+msgstr "前回の確認は無効になりました。"
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "概要が更新されました。続行する前に確認してください。"
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr "再試行してください。問題が解決しない場合は、NetBox 管理者にお問い合わせください。"
+
+msgid "VLAN Group validation failed."
+msgstr "VLAN グループの検証に失敗しました。"
+
+msgid "VLAN validation failed."
+msgstr "VLAN の検証に失敗しました。"
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr "この操作を完了するために必要な権限がありません。"
+
+msgid "Validation unavailable"
+msgstr "検証を利用できません"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "現在、システムは送信されたデータを検証できません。"
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr "問題が解決しない場合は、NetBox 管理者にお問い合わせください。"
+
+msgid "Reused"
+msgstr "再利用"
+
+msgid "Network documentation completed"
+msgstr "ネットワーク文書化完了"

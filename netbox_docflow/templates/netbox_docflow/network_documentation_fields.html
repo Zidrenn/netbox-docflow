@@ -3,21 +3,17 @@
 {% csrf_token %}
 <div id="docflow_edit_step">
 <div id="docflow_validation">
+{% if native_validation_errors and form.non_field_errors %}
+    {% render_errors form %}
+{% endif %}
+
 {% if checked and not preview_valid %}
     {% if preview_unavailable %}
-        <div class="alert alert-warning">{% translate "Read-only validation is unavailable in this database context." %}</div>
-    {% elif restricted_error %}
-        <div class="alert alert-danger">{% translate "Validation failed. Check your input and permitted context." %}</div>
-    {% else %}
-        <div class="alert alert-danger" role="alert">
-            <div class="d-flex align-items-start gap-2">
-                <i class="mdi mdi-alert-circle-outline fs-3 text-danger" aria-hidden="true"></i>
-                <div>
-                    <strong>{% translate "Validation failed" %}</strong>
-                    <div>{% translate "Correct the highlighted fields before continuing." %}</div>
-                    {% include "netbox_docflow/form_general_errors.html" with error_form=form excluded_first="" excluded_second="" only %}
-                </div>
-            </div>
+        <div class="alert alert-danger bg-danger-subtle" role="alert">
+            <strong>{% translate "Validation unavailable" %}</strong>
+            <div>{% translate "The system is currently unable to validate your submission." %}</div>
+            <div>{% translate "No objects have been created." %}</div>
+            <div>{% translate "Contact your NetBox administrator if the problem persists." %}</div>
         </div>
     {% endif %}
 {% endif %}
@@ -28,24 +24,7 @@
             <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-lan text-primary" aria-hidden="true"></i>{% translate "Prefix" %}</h2>
             <div class="card-body">
                 {% render_field form.prefix %}
-                <div id="docflow_prefix_feedback">
-{% for warning in prefix_warnings %}
-                    <div class="alert alert-warning py-2" role="status">
-                        <div class="d-flex align-items-start gap-2">
-                            <i class="mdi mdi-alert-outline text-warning" aria-hidden="true"></i>
-                            <div>
-                                <strong>{% translate "Duplicate prefix" %}</strong>
-                                <div>{{ warning }}</div>
-                            </div>
-                        </div>
-                    </div>
-                {% endfor %}
-                {% for information in prefix_information %}
-                    <div class="alert alert-info py-2" role="status">
-                        <i class="mdi mdi-information-outline"></i> {{ information }}
-                    </div>
-                {% endfor %}
-</div>
+
 
                 <div class="row gx-3">
                     <div class="col-12 col-md-6">

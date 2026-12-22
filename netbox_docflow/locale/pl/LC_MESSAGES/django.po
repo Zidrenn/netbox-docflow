@@ -7,13 +7,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-21 00:00+0000\n"
 "PO-Revision-Date: 2026-12-21 00:00+0000\n"
 "Last-Translator: NetBox DocFlow translation contributors\n"
-"Language: pl\n"
 "Language-Team: pl\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10"
-" || n%100>=20) ? 1 : 2);\n"
+"Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #, python-format
@@ -26,9 +25,6 @@ msgstr "%(vid)s — %(name)s (nowy)"
 
 msgid "A new Prefix form is required."
 msgstr "Wymagany jest formularz nowego prefiksu."
-
-msgid "Acknowledge the warnings before confirming."
-msgstr "Zaakceptuj ostrzeżenia przed potwierdzeniem."
 
 msgid "Additional Information"
 msgstr "Informacje dodatkowe"
@@ -51,9 +47,6 @@ msgstr "Łączne tworzenie wymaga wspólnej bazy danych."
 msgid "Confirmation Summary"
 msgstr "Podsumowanie potwierdzenia"
 
-msgid "Correct the highlighted fields before continuing."
-msgstr "Popraw wyróżnione pola przed kontynuowaniem."
-
 msgid "Create Objects"
 msgstr "Utwórz obiekty"
 
@@ -66,13 +59,6 @@ msgstr "Utwórz nową sieć VLAN"
 msgid "Create new VLAN Group"
 msgstr "Utwórz nową grupę VLAN"
 
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Tworzenie nie powiodło się. Żaden obiekt nie został zapisany podczas tej "
-"operacji. Sprawdź bieżące dane i uprawnienia."
-
 msgid "Creation requires a full form submission."
 msgstr "Tworzenie wymaga przesłania całego formularza."
 
@@ -82,20 +68,8 @@ msgstr "Definiuj, sprawdzaj i dokumentuj swoją sieć."
 msgid "Documentation"
 msgstr "Dokumentacja"
 
-msgid "Duplicate prefix"
-msgstr "Zduplikowany prefiks"
-
-msgid "Enter a valid network address and mask."
-msgstr "Wprowadź prawidłowy adres sieci i maskę."
-
-msgid "Enter an IPv4 or IPv6 prefix with an explicit CIDR mask."
-msgstr "Wprowadź prefiks IPv4 lub IPv6 z jawną maską CIDR."
-
 msgid "General"
 msgstr "Ogólne"
-
-msgid "I acknowledge the warnings."
-msgstr "Akceptuję ostrzeżenia."
 
 msgid "Information"
 msgstr "Informacje"
@@ -105,9 +79,6 @@ msgstr "Nieprawidłowe odświeżenie pola."
 
 msgid "Mark utilized"
 msgstr "Oznacz jako wykorzystany"
-
-msgid "NetBox does not permit a /0 prefix."
-msgstr "NetBox nie zezwala na prefiks /0."
 
 msgid "Network Context"
 msgstr "Kontekst sieci"
@@ -132,9 +103,6 @@ msgstr "Tworzenie nowej grupy VLAN w tym zakresie jest niedozwolone."
 
 msgid "New group must match the exact Prefix scope."
 msgstr "Nowa grupa musi dokładnie odpowiadać zakresowi prefiksu."
-
-msgid "No accessible VLAN matches this group and ID."
-msgstr "Żadna dostępna sieć VLAN nie odpowiada tej grupie i identyfikatorowi."
 
 msgid "No workflows are available with your current permissions."
 msgstr "Przy obecnych uprawnieniach żadne procesy nie są dostępne."
@@ -162,19 +130,6 @@ msgstr "Tworzenie prefiksów jest niedozwolone."
 msgid "Prefix validation failed."
 msgstr "Weryfikacja prefiksu nie powiodła się."
 
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"Podgląd wygasł lub dane uległy zmianie. Sprawdź odświeżony podgląd i "
-"potwierdź ponownie."
-
-msgid "Read-only validation is unavailable in this database context."
-msgstr "Weryfikacja tylko do odczytu jest niedostępna w tym kontekście bazy danych."
-
-msgid "Review the form context and try again."
-msgstr "Sprawdź kontekst formularza i spróbuj ponownie."
-
 msgid "Review the new VLAN Group fields."
 msgstr "Sprawdź pola nowej grupy VLAN."
 
@@ -184,24 +139,14 @@ msgstr "Sprawdź pola nowej sieci VLAN."
 msgid "Review your network documentation before creating objects."
 msgstr "Sprawdź dokumentację sieci przed utworzeniem obiektów."
 
-msgid "Scope inherited from the Prefix. A new VLAN will be created in this group."
+msgid ""
+"Scope inherited from the Prefix. A new VLAN will be created in this group."
 msgstr ""
 "Zakres odziedziczony z prefiksu. W tej grupie zostanie utworzona nowa sieć "
 "VLAN."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Wybierz grupę VLAN dokładnie odpowiadającą zakresowi prefiksu."
-
-msgid "Select a valid scope type."
-msgstr "Wybierz prawidłowy typ zakresu."
-
-msgid "Select an eligible VLAN Group and ensure VLAN add permission."
-msgstr ""
-"Wybierz odpowiednią grupę VLAN i upewnij się, że masz uprawnienie do "
-"dodawania sieci VLAN."
-
-msgid "Select an explicit VLAN Group and select a VLAN ID, or leave both empty."
-msgstr "Wybierz jawnie grupę VLAN i identyfikator VLAN lub pozostaw oba pola puste."
 
 msgid ""
 "The selected VLAN Group will be used. Review all VLAN attributes "
@@ -213,35 +158,125 @@ msgstr ""
 msgid "This prefix already exists in the same VRF and scope."
 msgstr "Ten prefiks już istnieje w tej samej VRF i tym samym zakresie."
 
-msgid "This prefix already exists in the same VRF but a different scope."
-msgstr "Ten prefiks już istnieje w tej samej VRF, ale w innym zakresie."
-
 msgid "This prefix also exists in another VRF."
 msgstr "Ten prefiks istnieje również w innej VRF."
-
-msgid "VLAN (reuse)"
-msgstr "VLAN (ponowne użycie)"
-
-msgid "VLAN Group action"
-msgstr "Działanie dotyczące grupy VLAN"
 
 msgid "VLAN Group creation is not permitted."
 msgstr "Tworzenie grup VLAN jest niedozwolone."
 
-msgid "VLAN ID must be within the new group ranges."
-msgstr "Identyfikator VLAN musi należeć do zakresów nowej grupy."
-
-msgid "VLAN action"
-msgstr "Działanie dotyczące VLAN"
-
 msgid "VLAN creation is not permitted."
 msgstr "Tworzenie sieci VLAN jest niedozwolone."
 
-msgid "Validation failed"
-msgstr "Weryfikacja nie powiodła się"
-
-msgid "Validation failed. Check your input and permitted context."
-msgstr "Weryfikacja nie powiodła się. Sprawdź wprowadzone dane i dozwolony kontekst."
-
 msgid "Warnings"
 msgstr "Ostrzeżenia"
+
+msgid "This prefix already exists in the same VRF under a different scope."
+msgstr "Ten prefiks już istnieje w tym samym VRF w innym zakresie."
+
+msgid "This prefix already exists in the same VRF under different scopes."
+msgstr "Ten prefiks już istnieje w tym samym VRF w różnych zakresach."
+
+msgid "This prefix also exists in other VRFs."
+msgstr "Ten prefiks istnieje również w innych VRF."
+
+msgid "Existing prefix"
+msgstr "Istniejący prefiks"
+
+msgid "I have reviewed the warnings and wish to continue."
+msgstr "Zapoznałem się z ostrzeżeniami i chcę kontynuować."
+
+msgid "Affected object"
+msgstr "Obiekt, którego dotyczy błąd"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "Nieoczekiwany błąd uniemożliwił ukończenie operacji."
+
+msgid "Confirmation expired"
+msgstr "Potwierdzenie wygasło"
+
+msgid "Confirmation no longer valid"
+msgstr "Potwierdzenie nie jest już ważne"
+
+msgid "Creation failed"
+msgstr "Tworzenie nie powiodło się"
+
+msgid "Data changed"
+msgstr "Dane uległy zmianie"
+
+msgid "No objects have been created."
+msgstr "Nie utworzono żadnych obiektów."
+
+msgid "Reason"
+msgstr "Przyczyna"
+
+msgid "Relevant data has changed since your last review."
+msgstr "Istotne dane zmieniły się od ostatniej weryfikacji."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr ""
+"Przed utworzeniem obiektów zapoznaj się z poniższymi ostrzeżeniami i "
+"potwierdź je."
+
+msgid "Review the VLAN Group details and try again."
+msgstr "Sprawdź dane grupy VLAN i spróbuj ponownie."
+
+msgid "Review the VLAN details and try again."
+msgstr "Sprawdź dane sieci VLAN i spróbuj ponownie."
+
+msgid "Review the prefix details and try again."
+msgstr "Sprawdź dane prefiksu i spróbuj ponownie."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr ""
+"Sprawdź swoje uprawnienia lub skontaktuj się z administratorem NetBox."
+
+msgid "The VLAN Group failed validation."
+msgstr "Weryfikacja grupy VLAN nie powiodła się."
+
+msgid "The VLAN failed validation."
+msgstr "Weryfikacja sieci VLAN nie powiodła się."
+
+msgid "The confirmation has expired after 60 minutes."
+msgstr "Potwierdzenie wygasło po 60 minutach."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "Nie można było ukończyć operacji. Nie utworzono żadnych obiektów."
+
+msgid "The prefix failed validation."
+msgstr "Weryfikacja prefiksu nie powiodła się."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "Poprzednie potwierdzenie nie jest już ważne."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "Podsumowanie zostało zaktualizowane. Sprawdź je przed kontynuowaniem."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Spróbuj ponownie. Jeśli problem nadal występuje, skontaktuj się z "
+"administratorem NetBox."
+
+msgid "VLAN Group validation failed."
+msgstr "Weryfikacja grupy VLAN nie powiodła się."
+
+msgid "VLAN validation failed."
+msgstr "Weryfikacja sieci VLAN nie powiodła się."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr "Nie masz uprawnień wymaganych do ukończenia tej operacji."
+
+msgid "Validation unavailable"
+msgstr "Walidacja niedostępna"
+
+msgid "The system is currently unable to validate your submission."
+msgstr "System nie może obecnie zweryfikować przesłanych danych."
+
+msgid "Contact your NetBox administrator if the problem persists."
+msgstr ""
+"Jeśli problem nadal występuje, skontaktuj się z administratorem NetBox."
+
+msgid "Reused"
+msgstr "Użyto ponownie"
+
+msgid "Network documentation completed"
+msgstr "Dokumentacja sieci zakończona"

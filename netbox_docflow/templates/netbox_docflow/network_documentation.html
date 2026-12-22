@@ -7,7 +7,8 @@
 {% block content %}
 <style>
     #docflow_edit_step[hidden],
-    #docflow_edit_actions[hidden] {
+    #docflow_edit_actions[hidden],
+    #docflow_acknowledgement_error[hidden] {
         display: none !important;
     }
 
@@ -170,6 +171,14 @@
             if (button) {
                 button.disabled = Boolean(checkbox && !checkbox.checked);
             }
+
+            const acknowledgementError = document.getElementById(
+                "docflow_acknowledgement_error"
+            );
+
+            if (acknowledgementError && checkbox) {
+                acknowledgementError.hidden = checkbox.checked;
+            }
         }
 
         form.addEventListener("change", function (event) {
@@ -223,10 +232,8 @@
             const review = document.getElementById("docflow_review");
             if (review) review.replaceChildren();
 
-            ["docflow_validation", "docflow_prefix_feedback"].forEach(function (id) {
-                const feedback = document.getElementById(id);
-                if (feedback) feedback.replaceChildren();
-            });
+            const feedback = document.getElementById("docflow_validation");
+            if (feedback) feedback.replaceChildren();
 
             setReviewMode(false);
             scrollToTop();
