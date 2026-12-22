@@ -136,9 +136,6 @@ msgstr "Önek oluşturulmasına izin verilmez."
 msgid "Prefix validation failed."
 msgstr "Önek doğrulaması başarısız oldu."
 
-msgid "Review the form context and try again."
-msgstr "Form bağlamını gözden geçirin ve tekrar deneyin."
-
 msgid "Review the new VLAN Group fields."
 msgstr "Yeni VLAN Grubunun alanlarını gözden geçirin."
 
@@ -154,9 +151,6 @@ msgstr "Kapsam önekten devralınır. Bu grupta yeni bir VLAN oluşturulacaktır
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Önekin kapsamıyla tam olarak eşleşen bir VLAN Grubu seçin."
-
-msgid "Select a valid scope type."
-msgstr "Geçerli bir kapsam türü seçin."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
 msgstr ""
@@ -197,9 +191,6 @@ msgstr "VLAN işlemi"
 
 msgid "VLAN creation is not permitted."
 msgstr "VLAN oluşturulmasına izin verilmez."
-
-msgid "Validation failed"
-msgstr "Doğrulama başarısız oldu"
 
 msgid "Warnings"
 msgstr "Uyarılar"
@@ -296,12 +287,6 @@ msgstr "VLAN doğrulaması başarısız oldu."
 msgid "You do not have the required permissions to complete this operation."
 msgstr "Bu işlemi tamamlamak için gerekli izinlere sahip değilsiniz."
 
-msgid "Select a valid and permitted value."
-msgstr "Geçerli ve izin verilen bir değer seçin."
-
-msgid "Review the value entered for this field."
-msgstr "Bu alana girilen değeri kontrol edin."
-
 msgid "Validation unavailable"
 msgstr "Doğrulama kullanılamıyor"
 
@@ -310,23 +295,3 @@ msgstr "Sistem şu anda gönderdiğiniz verileri doğrulayamıyor."
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Sorun devam ederse NetBox yöneticinizle iletişime geçin."
-
-msgid "Invalid form context"
-msgstr "Geçersiz form bağlamı"
-
-msgid "One or more selections could not be validated."
-msgstr "Bir veya daha fazla seçim doğrulanamadı."
-
-msgid ""
-"Review your selections and try again. If the problem persists, contact your "
-"NetBox administrator."
-msgstr ""
-"Seçimlerinizi kontrol edin ve tekrar deneyin. Sorun devam ederse NetBox "
-"yöneticinizle iletişime geçin."
-
-msgid ""
-"The submitted data could not be validated. Review your selections and "
-"permissions before continuing."
-msgstr ""
-"Gönderilen veriler doğrulanamadı. Devam etmeden önce seçimlerinizi ve "
-"izinlerinizi kontrol edin."

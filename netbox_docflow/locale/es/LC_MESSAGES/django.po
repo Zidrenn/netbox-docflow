@@ -136,9 +136,6 @@ msgstr "No se permite crear prefijos."
 msgid "Prefix validation failed."
 msgstr "Error de validación del prefijo."
 
-msgid "Review the form context and try again."
-msgstr "Revisa el contexto del formulario e inténtalo de nuevo."
-
 msgid "Review the new VLAN Group fields."
 msgstr "Revisa los campos del nuevo grupo de VLAN."
 
@@ -156,9 +153,6 @@ msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr ""
 "Selecciona un grupo de VLAN que coincida exactamente con el ámbito del "
 "prefijo."
-
-msgid "Select a valid scope type."
-msgstr "Selecciona un tipo de ámbito válido."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
 msgstr ""
@@ -201,9 +195,6 @@ msgstr "Acción de VLAN"
 
 msgid "VLAN creation is not permitted."
 msgstr "No se permite crear VLAN."
-
-msgid "Validation failed"
-msgstr "Error de validación"
 
 msgid "Warnings"
 msgstr "Advertencias"
@@ -302,12 +293,6 @@ msgstr "Error de validación de la VLAN."
 msgid "You do not have the required permissions to complete this operation."
 msgstr "No tiene los permisos necesarios para completar esta operación."
 
-msgid "Select a valid and permitted value."
-msgstr "Seleccione un valor válido y permitido."
-
-msgid "Review the value entered for this field."
-msgstr "Revise el valor introducido en este campo."
-
 msgid "Validation unavailable"
 msgstr "Validación no disponible"
 
@@ -316,23 +301,3 @@ msgstr "El sistema no puede validar los datos enviados en este momento."
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Contacte con su administrador de NetBox si el problema persiste."
-
-msgid "Invalid form context"
-msgstr "Contexto del formulario no válido"
-
-msgid "One or more selections could not be validated."
-msgstr "No se pudieron validar una o más selecciones."
-
-msgid ""
-"Review your selections and try again. If the problem persists, contact your "
-"NetBox administrator."
-msgstr ""
-"Revise sus selecciones e inténtelo de nuevo. Si el problema persiste, "
-"contacte con su administrador de NetBox."
-
-msgid ""
-"The submitted data could not be validated. Review your selections and "
-"permissions before continuing."
-msgstr ""
-"No se pudieron validar los datos enviados. Revise sus selecciones y permisos"
-" antes de continuar."

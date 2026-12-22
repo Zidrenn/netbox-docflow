@@ -138,9 +138,6 @@ msgstr "Vytváření prefixů není povoleno."
 msgid "Prefix validation failed."
 msgstr "Ověření prefixu selhalo."
 
-msgid "Review the form context and try again."
-msgstr "Zkontrolujte kontext formuláře a zkuste to znovu."
-
 msgid "Review the new VLAN Group fields."
 msgstr "Zkontrolujte pole nové skupiny VLAN."
 
@@ -156,9 +153,6 @@ msgstr "Rozsah je zděděn z prefixu. V této skupině bude vytvořena nová VLA
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Vyberte skupinu VLAN přesně odpovídající rozsahu prefixu."
-
-msgid "Select a valid scope type."
-msgstr "Vyberte platný typ rozsahu."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
 msgstr "Vyberte vhodnou skupinu VLAN a ověřte oprávnění k přidávání VLAN."
@@ -198,9 +192,6 @@ msgstr "Akce VLAN"
 
 msgid "VLAN creation is not permitted."
 msgstr "Vytváření VLAN není povoleno."
-
-msgid "Validation failed"
-msgstr "Ověření selhalo"
 
 msgid "Warnings"
 msgstr "Varování"
@@ -297,12 +288,6 @@ msgstr "Ověření VLAN selhalo."
 msgid "You do not have the required permissions to complete this operation."
 msgstr "Nemáte potřebná oprávnění k dokončení této operace."
 
-msgid "Select a valid and permitted value."
-msgstr "Vyberte platnou a povolenou hodnotu."
-
-msgid "Review the value entered for this field."
-msgstr "Zkontrolujte hodnotu zadanou do tohoto pole."
-
 msgid "Validation unavailable"
 msgstr "Ověření není dostupné"
 
@@ -311,23 +296,3 @@ msgstr "Systém momentálně nemůže ověřit odeslané údaje."
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Pokud problém přetrvává, kontaktujte správce NetBoxu."
-
-msgid "Invalid form context"
-msgstr "Neplatný kontext formuláře"
-
-msgid "One or more selections could not be validated."
-msgstr "Jednu nebo více vybraných hodnot se nepodařilo ověřit."
-
-msgid ""
-"Review your selections and try again. If the problem persists, contact your "
-"NetBox administrator."
-msgstr ""
-"Zkontrolujte výběr a zkuste to znovu. Pokud problém přetrvává, kontaktujte "
-"správce NetBoxu."
-
-msgid ""
-"The submitted data could not be validated. Review your selections and "
-"permissions before continuing."
-msgstr ""
-"Odeslané údaje se nepodařilo ověřit. Před pokračováním zkontrolujte výběr a "
-"oprávnění."

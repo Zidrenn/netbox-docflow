@@ -136,9 +136,6 @@ msgstr "Oprettelse af præfikser er ikke tilladt."
 msgid "Prefix validation failed."
 msgstr "Validering af præfiks mislykkedes."
 
-msgid "Review the form context and try again."
-msgstr "Kontrollér formularens kontekst, og prøv igen."
-
 msgid "Review the new VLAN Group fields."
 msgstr "Gennemgå felterne for den nye VLAN-gruppe."
 
@@ -154,9 +151,6 @@ msgstr "Omfang arvet fra præfikset. Et nyt VLAN oprettes i denne gruppe."
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Vælg en VLAN-gruppe, der matcher præfiksets omfang nøjagtigt."
-
-msgid "Select a valid scope type."
-msgstr "Vælg en gyldig omfangstype."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
 msgstr ""
@@ -197,9 +191,6 @@ msgstr "VLAN-handling"
 
 msgid "VLAN creation is not permitted."
 msgstr "Oprettelse af VLAN er ikke tilladt."
-
-msgid "Validation failed"
-msgstr "Validering mislykkedes"
 
 msgid "Warnings"
 msgstr "Advarsler"
@@ -297,12 +288,6 @@ msgid "You do not have the required permissions to complete this operation."
 msgstr ""
 "Du har ikke de nødvendige tilladelser til at gennemføre denne handling."
 
-msgid "Select a valid and permitted value."
-msgstr "Vælg en gyldig og tilladt værdi."
-
-msgid "Review the value entered for this field."
-msgstr "Kontrollér værdien i dette felt."
-
 msgid "Validation unavailable"
 msgstr "Validering er ikke tilgængelig"
 
@@ -311,23 +296,3 @@ msgstr "Systemet kan i øjeblikket ikke validere dine indsendte data."
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Kontakt din NetBox-administrator, hvis problemet fortsætter."
-
-msgid "Invalid form context"
-msgstr "Ugyldig formularkontekst"
-
-msgid "One or more selections could not be validated."
-msgstr "Et eller flere valg kunne ikke valideres."
-
-msgid ""
-"Review your selections and try again. If the problem persists, contact your "
-"NetBox administrator."
-msgstr ""
-"Kontrollér dine valg, og prøv igen. Kontakt din NetBox-administrator, hvis "
-"problemet fortsætter."
-
-msgid ""
-"The submitted data could not be validated. Review your selections and "
-"permissions before continuing."
-msgstr ""
-"De indsendte data kunne ikke valideres. Kontrollér dine valg og tilladelser,"
-" før du fortsætter."

@@ -15,17 +15,6 @@
             <div>{% translate "No objects have been created." %}</div>
             <div>{% translate "Contact your NetBox administrator if the problem persists." %}</div>
         </div>
-    {% elif invalid_form_context %}
-        <div class="alert alert-danger bg-danger-subtle" role="alert">
-            <strong>{% translate "Invalid form context" %}</strong>
-            <div>{% translate "One or more selections could not be validated." %}</div>
-            <div>{% translate "Review your selections and try again. If the problem persists, contact your NetBox administrator." %}</div>
-        </div>
-    {% elif validation_fallback %}
-        <div class="alert alert-danger bg-danger-subtle" role="alert">
-            <strong>{% translate "Validation failed" %}</strong>
-            <div>{% translate "The submitted data could not be validated. Review your selections and permissions before continuing." %}</div>
-        </div>
     {% endif %}
 {% endif %}
 </div>

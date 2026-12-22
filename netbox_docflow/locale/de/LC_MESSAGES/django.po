@@ -142,9 +142,6 @@ msgstr "Das Erstellen von Präfixen ist nicht erlaubt."
 msgid "Prefix validation failed."
 msgstr "Präfixvalidierung fehlgeschlagen."
 
-msgid "Review the form context and try again."
-msgstr "Prüfen Sie den Formularkontext und versuchen Sie es erneut."
-
 msgid "Review the new VLAN Group fields."
 msgstr "Prüfen Sie die Felder der neuen VLAN-Gruppe."
 
@@ -164,9 +161,6 @@ msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr ""
 "Wählen Sie eine VLAN-Gruppe, die genau dem Geltungsbereich des Präfixes "
 "entspricht."
-
-msgid "Select a valid scope type."
-msgstr "Wählen Sie einen gültigen Geltungsbereichstyp."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
 msgstr ""
@@ -211,9 +205,6 @@ msgstr "VLAN-Aktion"
 
 msgid "VLAN creation is not permitted."
 msgstr "Das Erstellen von VLANs ist nicht erlaubt."
-
-msgid "Validation failed"
-msgstr "Validierung fehlgeschlagen"
 
 msgid "Warnings"
 msgstr "Warnungen"
@@ -325,12 +316,6 @@ msgstr ""
 "Sie verfügen nicht über die erforderlichen Berechtigungen, um diesen Vorgang"
 " abzuschließen."
 
-msgid "Select a valid and permitted value."
-msgstr "Wählen Sie einen gültigen und zulässigen Wert aus."
-
-msgid "Review the value entered for this field."
-msgstr "Überprüfen Sie den eingegebenen Wert für dieses Feld."
-
 msgid "Validation unavailable"
 msgstr "Validierung nicht verfügbar"
 
@@ -341,23 +326,3 @@ msgid "Contact your NetBox administrator if the problem persists."
 msgstr ""
 "Wenden Sie sich an Ihren NetBox-Administrator, wenn das Problem weiterhin "
 "besteht."
-
-msgid "Invalid form context"
-msgstr "Ungültiger Formularkontext"
-
-msgid "One or more selections could not be validated."
-msgstr "Eine oder mehrere Auswahlen konnten nicht validiert werden."
-
-msgid ""
-"Review your selections and try again. If the problem persists, contact your "
-"NetBox administrator."
-msgstr ""
-"Überprüfen Sie Ihre Auswahl und versuchen Sie es erneut. Wenden Sie sich an "
-"Ihren NetBox-Administrator, wenn das Problem weiterhin besteht."
-
-msgid ""
-"The submitted data could not be validated. Review your selections and "
-"permissions before continuing."
-msgstr ""
-"Die übermittelten Daten konnten nicht validiert werden. Überprüfen Sie Ihre "
-"Auswahl und Berechtigungen, bevor Sie fortfahren."

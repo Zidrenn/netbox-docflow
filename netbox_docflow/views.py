@@ -2,7 +2,6 @@
 
 import logging
 
-from django import forms
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import render, redirect
 from django.contrib import messages
@@ -25,121 +24,6 @@ from .review import issue_review_token, review_digest, review_token_status
 
 
 logger = logging.getLogger(__name__)
-
-
-def visible_validation_fields(form, section):
-    """Identify fields actually rendered by the workflow."""
-    if section == "prefix":
-        names = {
-            "prefix", "status", "role", "description",
-            "is_pool", "mark_utilized", "tags", "vrf",
-            "scope_type", "scope", "tenant_group", "tenant",
-            "vlan_group", "create_group", "vlan_vid",
-            "create_vlan", "comments", "changelog_message",
-        }
-        names.update(form.custom_fields)
-    else:
-        excluded = (
-            {"scope_type", "scope"} if section == "group"
-            else {"group", "site"}
-        )
-        names = set(form.fields) - excluded
-
-    return {
-        name for name in names
-        if name in form.fields
-        and not form.fields[name].widget.is_hidden
-    }
-
-
-def has_invalid_object_selection(form):
-    """Detect invalid selections using permission-restricted native fields."""
-    for current in (form, form.group_form, form.vlan_form):
-        if current is None or not current._errors:
-            continue
-        for name in current._errors:
-            field = current.fields.get(name)
-            if field is not None and hasattr(field, "queryset"):
-                return True
-    return False
-
-
-def has_restricted_duplicate(form, user):
-    """Protect native duplicate errors without changing native validation."""
-    candidate = form.instance
-
-    if not candidate.prefix or "prefix" not in form.errors:
-        return False
-
-    duplicates = candidate.get_duplicates()
-
-    visible_ids = Prefix.objects.restrict(user, "view").values("pk")
-
-    return duplicates.exclude(pk__in=visible_ids).exists()
-
-
-def validation_feedback(source, target):
-    """Prepare presentation-only errors without exposing restricted data."""
-    fallback = False
-    invalid_context = False
-    inline_errors = False
-
-    for section, original, display in (
-        ("prefix", source, target),
-        ("group", source.group_form, target.group_form),
-        ("vlan", source.vlan_form, target.vlan_form),
-    ):
-        if original is None:
-            continue
-
-        errors = original._errors
-        if not errors:
-            continue
-
-        if display is None:
-            invalid_context = True
-            continue
-
-        visible = visible_validation_fields(display, section)
-
-        display._errors = forms.utils.ErrorDict()
-        display.cleaned_data = {}
-
-        for name, entries in errors.as_data().items():
-            if name == "__all__":
-                fallback = True
-                continue
-
-            if name not in visible:
-                invalid_context = True
-                continue
-
-            field = display.fields[name]
-
-            for error in entries:
-                if hasattr(field, "queryset"):
-                    message = _("Select a valid and permitted value.")
-                elif section == "prefix" and name == "prefix":
-                    message = _("Review the value entered for this field.")
-                else:
-                    message = error
-
-                display.add_error(name, message)
-
-            field.widget.attrs["aria-invalid"] = "true"
-            classes = field.widget.attrs.get("class", "").split()
-            if "is-invalid" not in classes:
-                classes.append("is-invalid")
-            field.widget.attrs["class"] = " ".join(classes)
-
-            inline_errors = True
-
-    return {
-        "validation_fallback": fallback or (
-            not inline_errors and not invalid_context
-        ),
-        "invalid_form_context": invalid_context,
-    }
 
 
 def creation_failure_feedback(exc, identifiers):
@@ -366,6 +250,10 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         if not creating:
                             cursor.execute("SET TRANSACTION READ ONLY")
                     valid = form.is_valid()
+                    for child in (form.group_form, form.vlan_form):
+                        if child is not None:
+                            child_valid = child.is_valid()
+                            valid = valid and child_valid
                     if valid:
                         candidate = form.instance
                         visible = Prefix.objects.restrict(request.user, "view")
@@ -766,20 +654,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         if "review_token" not in context:
                             context["review_token"] = issue_review_token(digest, owner=owner)
                     if not valid:
-                        if (
-                            has_invalid_object_selection(form)
-                            or has_restricted_duplicate(form, request.user)
-                        ):
-                            context["form"] = NetworkDocumentationPreviewForm(
-                                user=request.user, submitted=request.POST
-                            )
-                            context.update(validation_feedback(
-                                form,
-                                context["form"],
-                            ))
-                        else:
-                            context["form"] = form
-                            context["native_validation_errors"] = True
+                        context["native_validation_errors"] = True
         if request.headers.get("HX-Target") == "form_fields":
             return render(request, "netbox_docflow/network_documentation_fields.html", context)
         return render(request, self.template_name, context)

@@ -134,9 +134,6 @@ msgstr "不允许创建前缀。"
 msgid "Prefix validation failed."
 msgstr "前缀验证失败。"
 
-msgid "Review the form context and try again."
-msgstr "请检查表单上下文并重试。"
-
 msgid "Review the new VLAN Group fields."
 msgstr "请检查新 VLAN 组的字段。"
 
@@ -152,9 +149,6 @@ msgstr "范围继承自前缀。将在此组中创建新的 VLAN。"
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "请选择与前缀范围完全一致的 VLAN 组。"
-
-msgid "Select a valid scope type."
-msgstr "请选择有效的范围类型。"
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
 msgstr "请选择符合条件的 VLAN 组，并确保具有添加 VLAN 的权限。"
@@ -191,9 +185,6 @@ msgstr "VLAN 操作"
 
 msgid "VLAN creation is not permitted."
 msgstr "不允许创建 VLAN。"
-
-msgid "Validation failed"
-msgstr "验证失败"
 
 msgid "Warnings"
 msgstr "警告"
@@ -288,12 +279,6 @@ msgstr "VLAN 验证失败。"
 msgid "You do not have the required permissions to complete this operation."
 msgstr "您没有完成此操作所需的权限。"
 
-msgid "Select a valid and permitted value."
-msgstr "请选择有效且允许的值。"
-
-msgid "Review the value entered for this field."
-msgstr "请检查此字段中输入的值。"
-
 msgid "Validation unavailable"
 msgstr "验证不可用"
 
@@ -302,19 +287,3 @@ msgstr "系统目前无法验证您提交的数据。"
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "如果问题仍然存在，请联系 NetBox 管理员。"
-
-msgid "Invalid form context"
-msgstr "表单上下文无效"
-
-msgid "One or more selections could not be validated."
-msgstr "无法验证一个或多个选项。"
-
-msgid ""
-"Review your selections and try again. If the problem persists, contact your "
-"NetBox administrator."
-msgstr "请检查您的选择并重试。如果问题仍然存在，请联系 NetBox 管理员。"
-
-msgid ""
-"The submitted data could not be validated. Review your selections and "
-"permissions before continuing."
-msgstr "无法验证提交的数据。继续之前，请检查您的选择和权限。"

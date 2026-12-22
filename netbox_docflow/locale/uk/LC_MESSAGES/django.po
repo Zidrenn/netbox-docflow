@@ -137,9 +137,6 @@ msgstr "Створення префіксів не дозволено."
 msgid "Prefix validation failed."
 msgstr "Перевірка префікса не пройдена."
 
-msgid "Review the form context and try again."
-msgstr "Перевірте контекст форми та повторіть спробу."
-
 msgid "Review the new VLAN Group fields."
 msgstr "Перевірте поля нової групи VLAN."
 
@@ -156,9 +153,6 @@ msgstr ""
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Виберіть групу VLAN, що точно відповідає області префікса."
-
-msgid "Select a valid scope type."
-msgstr "Виберіть дійсний тип області."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
 msgstr ""
@@ -200,9 +194,6 @@ msgstr "Дія з VLAN"
 
 msgid "VLAN creation is not permitted."
 msgstr "Створення VLAN не дозволено."
-
-msgid "Validation failed"
-msgstr "Перевірка не пройдена"
 
 msgid "Warnings"
 msgstr "Попередження"
@@ -301,12 +292,6 @@ msgstr "Перевірка VLAN не пройдена."
 msgid "You do not have the required permissions to complete this operation."
 msgstr "У вас немає необхідних дозволів для завершення цієї операції."
 
-msgid "Select a valid and permitted value."
-msgstr "Виберіть дійсне й дозволене значення."
-
-msgid "Review the value entered for this field."
-msgstr "Перевірте значення, введене в це поле."
-
 msgid "Validation unavailable"
 msgstr "Перевірка недоступна"
 
@@ -315,23 +300,3 @@ msgstr "Система наразі не може перевірити наді�
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Якщо проблема не зникає, зверніться до адміністратора NetBox."
-
-msgid "Invalid form context"
-msgstr "Недійсний контекст форми"
-
-msgid "One or more selections could not be validated."
-msgstr "Не вдалося перевірити одне або кілька вибраних значень."
-
-msgid ""
-"Review your selections and try again. If the problem persists, contact your "
-"NetBox administrator."
-msgstr ""
-"Перевірте вибрані значення та повторіть спробу. Якщо проблема не зникає, "
-"зверніться до адміністратора NetBox."
-
-msgid ""
-"The submitted data could not be validated. Review your selections and "
-"permissions before continuing."
-msgstr ""
-"Не вдалося перевірити надіслані дані. Перш ніж продовжити, перевірте вибрані"
-" значення та права доступу."

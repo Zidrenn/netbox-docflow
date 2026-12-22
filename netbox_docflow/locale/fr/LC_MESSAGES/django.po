@@ -140,9 +140,6 @@ msgstr "La création de préfixes n’est pas autorisée."
 msgid "Prefix validation failed."
 msgstr "Échec de la validation du préfixe."
 
-msgid "Review the form context and try again."
-msgstr "Vérifiez le contexte du formulaire et réessayez."
-
 msgid "Review the new VLAN Group fields."
 msgstr "Vérifiez les champs du nouveau groupe de VLAN."
 
@@ -161,9 +158,6 @@ msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr ""
 "Sélectionnez un groupe de VLAN correspondant exactement au périmètre du "
 "préfixe."
-
-msgid "Select a valid scope type."
-msgstr "Sélectionnez un type de périmètre valide."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
 msgstr ""
@@ -206,9 +200,6 @@ msgstr "Action du VLAN"
 
 msgid "VLAN creation is not permitted."
 msgstr "La création de VLAN n’est pas autorisée."
-
-msgid "Validation failed"
-msgstr "Échec de la validation"
 
 msgid "Warnings"
 msgstr "Avertissements"
@@ -310,12 +301,6 @@ msgstr ""
 "Vous ne disposez pas des autorisations nécessaires pour effectuer cette "
 "opération."
 
-msgid "Select a valid and permitted value."
-msgstr "Sélectionnez une valeur valide et autorisée."
-
-msgid "Review the value entered for this field."
-msgstr "Vérifiez la valeur saisie dans ce champ."
-
 msgid "Validation unavailable"
 msgstr "Validation indisponible"
 
@@ -324,23 +309,3 @@ msgstr "Le système ne peut actuellement pas valider les données soumises."
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Contactez votre administrateur NetBox si le problème persiste."
-
-msgid "Invalid form context"
-msgstr "Contexte du formulaire invalide"
-
-msgid "One or more selections could not be validated."
-msgstr "Une ou plusieurs sélections n’ont pas pu être validées."
-
-msgid ""
-"Review your selections and try again. If the problem persists, contact your "
-"NetBox administrator."
-msgstr ""
-"Vérifiez vos sélections et réessayez. Si le problème persiste, contactez "
-"votre administrateur NetBox."
-
-msgid ""
-"The submitted data could not be validated. Review your selections and "
-"permissions before continuing."
-msgstr ""
-"Les données soumises n’ont pas pu être validées. Vérifiez vos sélections et "
-"vos autorisations avant de continuer."

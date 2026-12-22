@@ -137,9 +137,6 @@ msgstr "Создание префиксов не разрешено."
 msgid "Prefix validation failed."
 msgstr "Проверка префикса не пройдена."
 
-msgid "Review the form context and try again."
-msgstr "Проверьте контекст формы и повторите попытку."
-
 msgid "Review the new VLAN Group fields."
 msgstr "Проверьте поля новой группы VLAN."
 
@@ -156,9 +153,6 @@ msgstr ""
 
 msgid "Select a VLAN Group matching the exact Prefix scope."
 msgstr "Выберите группу VLAN, точно соответствующую области префикса."
-
-msgid "Select a valid scope type."
-msgstr "Выберите допустимый тип области."
 
 msgid "Select an eligible VLAN Group and ensure VLAN add permission."
 msgstr ""
@@ -200,9 +194,6 @@ msgstr "Действие с VLAN"
 
 msgid "VLAN creation is not permitted."
 msgstr "Создание VLAN не разрешено."
-
-msgid "Validation failed"
-msgstr "Проверка не пройдена"
 
 msgid "Warnings"
 msgstr "Предупреждения"
@@ -301,12 +292,6 @@ msgstr "Проверка VLAN не пройдена."
 msgid "You do not have the required permissions to complete this operation."
 msgstr "У вас нет необходимых прав для завершения этой операции."
 
-msgid "Select a valid and permitted value."
-msgstr "Выберите допустимое и разрешённое значение."
-
-msgid "Review the value entered for this field."
-msgstr "Проверьте значение, введённое в это поле."
-
 msgid "Validation unavailable"
 msgstr "Проверка недоступна"
 
@@ -315,23 +300,3 @@ msgstr "Система в данный момент не может провер
 
 msgid "Contact your NetBox administrator if the problem persists."
 msgstr "Если проблема сохраняется, обратитесь к администратору NetBox."
-
-msgid "Invalid form context"
-msgstr "Недопустимый контекст формы"
-
-msgid "One or more selections could not be validated."
-msgstr "Не удалось проверить одно или несколько выбранных значений."
-
-msgid ""
-"Review your selections and try again. If the problem persists, contact your "
-"NetBox administrator."
-msgstr ""
-"Проверьте выбранные значения и повторите попытку. Если проблема сохраняется,"
-" обратитесь к администратору NetBox."
-
-msgid ""
-"The submitted data could not be validated. Review your selections and "
-"permissions before continuing."
-msgstr ""
-"Не удалось проверить отправленные данные. Перед продолжением проверьте "
-"выбранные значения и права доступа."
