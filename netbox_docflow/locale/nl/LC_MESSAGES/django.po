@@ -26,9 +26,6 @@ msgstr "%(vid)s — %(name)s (nieuw)"
 msgid "A new Prefix form is required."
 msgstr "Een formulier voor een nieuw prefix is vereist."
 
-msgid "Acknowledge the warnings before confirming."
-msgstr "Bevestig de waarschuwingen voordat u verdergaat."
-
 msgid "Additional Information"
 msgstr "Aanvullende informatie"
 
@@ -64,13 +61,6 @@ msgstr "Nieuwe VLAN aanmaken"
 
 msgid "Create new VLAN Group"
 msgstr "Nieuwe VLAN-groep aanmaken"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Aanmaken mislukt. Er zijn bij deze bewerking geen objecten opgeslagen. "
-"Controleer de huidige gegevens en machtigingen."
 
 msgid "Creation requires a full form submission."
 msgstr "Voor het aanmaken moet het volledige formulier worden verzonden."
@@ -159,13 +149,6 @@ msgstr "Het aanmaken van prefixes is niet toegestaan."
 
 msgid "Prefix validation failed."
 msgstr "Prefixvalidatie mislukt."
-
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"Het voorbeeld is verlopen of de gegevens zijn gewijzigd. Controleer het "
-"vernieuwde voorbeeld en bevestig opnieuw."
 
 msgid "Read-only validation is unavailable in this database context."
 msgstr "Alleen-lezenvalidatie is niet beschikbaar in deze databasecontext."
@@ -259,3 +242,86 @@ msgstr "Bestaand prefix"
 
 msgid "I have reviewed the warnings and wish to continue."
 msgstr "Ik heb de waarschuwingen bekeken en wil doorgaan."
+
+msgid "Affected object"
+msgstr "Betrokken object"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "Een onverwachte fout heeft verhinderd dat de bewerking werd voltooid."
+
+msgid "Confirmation expired"
+msgstr "Bevestiging verlopen"
+
+msgid "Confirmation no longer valid"
+msgstr "Bevestiging niet meer geldig"
+
+msgid "Creation failed"
+msgstr "Aanmaken mislukt"
+
+msgid "Data changed"
+msgstr "Gegevens gewijzigd"
+
+msgid "No objects have been created."
+msgstr "Er zijn geen objecten aangemaakt."
+
+msgid "Reason"
+msgstr "Reden"
+
+msgid "Relevant data has changed since your last review."
+msgstr "Relevante gegevens zijn gewijzigd sinds uw laatste controle."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr ""
+"Controleer en bevestig de onderstaande waarschuwingen voordat u de objecten "
+"aanmaakt."
+
+msgid "Review the VLAN Group details and try again."
+msgstr "Controleer de gegevens van de VLAN-groep en probeer het opnieuw."
+
+msgid "Review the VLAN details and try again."
+msgstr "Controleer de gegevens van het VLAN en probeer het opnieuw."
+
+msgid "Review the prefix details and try again."
+msgstr "Controleer de gegevens van het prefix en probeer het opnieuw."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr ""
+"Controleer uw machtigingen of neem contact op met uw NetBox-beheerder."
+
+msgid "The VLAN Group failed validation."
+msgstr "Validatie van de VLAN-groep mislukt."
+
+msgid "The VLAN failed validation."
+msgstr "Validatie van het VLAN mislukt."
+
+msgid "The confirmation has expired after 15 minutes."
+msgstr "De bevestiging is na 15 minuten verlopen."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr ""
+"De bewerking kon niet worden voltooid. Er zijn geen objecten aangemaakt."
+
+msgid "The prefix failed validation."
+msgstr "Validatie van het prefix mislukt."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "De vorige bevestiging is niet meer geldig."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "Het overzicht is bijgewerkt. Controleer het voordat u doorgaat."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Probeer het opnieuw. Neem contact op met uw NetBox-beheerder als het "
+"probleem aanhoudt."
+
+msgid "VLAN Group validation failed."
+msgstr "Validatie van de VLAN-groep mislukt."
+
+msgid "VLAN validation failed."
+msgstr "VLAN-validatie mislukt."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr ""
+"U beschikt niet over de vereiste machtigingen om deze bewerking te "
+"voltooien."

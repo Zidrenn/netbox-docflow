@@ -11,13 +11,59 @@ from django.core.serializers.json import DjangoJSONEncoder
 from ipam.models import Prefix
 from django.views.generic import TemplateView
 from django.utils.translation import gettext as _
+from django.utils.crypto import salted_hmac
 from django.db.models import Model, QuerySet
 from netaddr import IPNetwork, IPAddress
 
 from .forms import NetworkDocumentationPreviewForm
-from .creation import save_validated_prefix
+from .creation import CreationValidationError, save_validated_prefix
 from .formatting import format_vlan_id_ranges
-from .review import issue_review_token, review_digest, verified_review_token
+from .review import issue_review_token, review_digest, review_token_status
+
+
+def creation_failure_feedback(exc, identifiers):
+    """Build safe user-facing feedback after transactional rollback."""
+    feedback = {
+        "level": "danger",
+        "title": _("Creation failed"),
+        "detail": _("The operation could not be completed. No objects were created."),
+        "reason": _("An unexpected error prevented the operation from completing."),
+        "guidance": _("Try again. If the problem persists, contact your NetBox administrator."),
+    }
+
+    if isinstance(exc, (PermissionDenied, PermissionsViolation)):
+        feedback.update({
+            "reason": _("You do not have the required permissions to complete this operation."),
+            "guidance": _("Review your permissions or contact your NetBox administrator."),
+        })
+    elif isinstance(exc, CreationValidationError):
+        details = {
+            "prefix": (
+                _("Prefix"),
+                _("The prefix failed validation."),
+                _("Review the prefix details and try again."),
+            ),
+            "vlan": (
+                _("VLAN"),
+                _("The VLAN failed validation."),
+                _("Review the VLAN details and try again."),
+            ),
+            "vlan_group": (
+                _("VLAN Group"),
+                _("The VLAN Group failed validation."),
+                _("Review the VLAN Group details and try again."),
+            ),
+        }
+        if exc.object_type in details:
+            label, reason, guidance = details[exc.object_type]
+            feedback.update({
+                "object_type": label,
+                "identifier": identifiers.get(exc.object_type),
+                "reason": reason,
+                "guidance": guidance,
+            })
+
+    return feedback
 
 
 def review_value(value):
@@ -515,24 +561,76 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             "fields": sorted(form.fields),
                         }
                         digest = review_digest(snapshot, encoder=DjangoJSONEncoder)
+                        owner = salted_hmac(
+                            "netbox_docflow.review_owner",
+                            review_digest({
+                                "user": snapshot["user"],
+                                "session": snapshot["session"],
+                            }),
+                            algorithm="sha256",
+                        ).hexdigest()
                         if confirming:
-                            previous = verified_review_token(request.POST.get("_review_token", ""), digest)
-                            if previous is None:
-                                context["confirmation_error"] = (
-                                    _("Preview expired or data changed. Review the refreshed preview and confirm again.")
-                                )
+                            review_status, _review = review_token_status(
+                                request.POST.get("_review_token", ""),
+                                digest,
+                                owner=owner,
+                            )
+                            if review_status != "valid":
+                                feedback = {
+                                    "expired": (
+                                        _("Confirmation expired"),
+                                        _("The confirmation has expired after 15 minutes."),
+                                    ),
+                                    "changed": (
+                                        _("Data changed"),
+                                        _("Relevant data has changed since your last review."),
+                                    ),
+                                    "invalid": (
+                                        _("Confirmation no longer valid"),
+                                        _("The previous confirmation is no longer valid."),
+                                    ),
+                                }
+                                title, detail = feedback[review_status]
+                                context["confirmation_feedback"] = {
+                                    "level": "warning",
+                                    "title": title,
+                                    "detail": detail,
+                                    "outcome": _("No objects have been created."),
+                                    "guidance": _("The summary has been refreshed. Review it before continuing."),
+                                }
                             else:
                                 # Keep the original operation identity and expiry.
                                 # This is NOT a consumed execution receipt.
                                 if warning_codes and request.POST.getlist("_acknowledge_warnings") != ["1"]:
-                                    context["confirmation_error"] = _("Acknowledge the warnings before confirming.")
+                                    context["acknowledgement_error"] = _(
+                                        "Review and acknowledge the warnings below before creating the objects."
+                                    )
                                 else:
                                     if creating:
+                                        identifiers = {
+                                            "prefix": str(candidate.prefix),
+                                            "vlan": (
+                                                str(form.vlan_form.cleaned_data["vid"])
+                                                if form.vlan_form is not None else None
+                                            ),
+                                            "vlan_group": (
+                                                str(form.group_form.cleaned_data["name"])
+                                                if form.group_form is not None else None
+                                            ),
+                                        }
                                         try:
                                             obj = save_validated_prefix(form, request.user)
-                                        except (ValidationError, IntegrityError, PermissionDenied, AbortRequest, PermissionsViolation):
+                                        except (ValidationError, IntegrityError, PermissionDenied, AbortRequest, PermissionsViolation) as exc:
                                             clear_events.send(sender=self)
-                                            context["confirmation_error"] = _("Creation failed. No objects were saved by this operation. Review the current data and permissions.")
+                                            context["confirmation_feedback"] = creation_failure_feedback(
+                                                exc, identifiers
+                                            )
+                                            # Database rollback does not restore Python model instances.
+                                            # Rebuild the edit form without reusing mutated instances.
+                                            context["form"] = NetworkDocumentationPreviewForm(
+                                                user=request.user,
+                                                submitted=request.POST,
+                                            )
                                         else:
                                             messages.success(request, _("Prefix created: %(prefix)s") % {"prefix": str(obj.prefix)})
                                             return redirect(obj.get_absolute_url())
@@ -540,7 +638,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                         context["confirmation_checked"] = True
                                 context["review_token"] = request.POST["_review_token"]
                         if "review_token" not in context:
-                            context["review_token"] = issue_review_token(digest)
+                            context["review_token"] = issue_review_token(digest, owner=owner)
                     # Native errors can include details about inaccessible
                     # existing objects. Only expose those errors to superusers.
                     if form.errors and not request.user.is_superuser:

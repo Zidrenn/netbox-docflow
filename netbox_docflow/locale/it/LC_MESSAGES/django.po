@@ -26,9 +26,6 @@ msgstr "%(vid)s — %(name)s (nuova)"
 msgid "A new Prefix form is required."
 msgstr "È richiesto un modulo per un nuovo prefisso."
 
-msgid "Acknowledge the warnings before confirming."
-msgstr "Accetta gli avvisi prima di confermare."
-
 msgid "Additional Information"
 msgstr "Informazioni aggiuntive"
 
@@ -65,13 +62,6 @@ msgstr "Crea nuova VLAN"
 
 msgid "Create new VLAN Group"
 msgstr "Crea nuovo gruppo VLAN"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Creazione non riuscita. Nessun oggetto è stato salvato da questa operazione."
-" Controlla i dati e le autorizzazioni attuali."
 
 msgid "Creation requires a full form submission."
 msgstr "La creazione richiede l'invio completo del modulo."
@@ -160,13 +150,6 @@ msgstr "La creazione di prefissi non è consentita."
 
 msgid "Prefix validation failed."
 msgstr "Convalida del prefisso non riuscita."
-
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"L'anteprima è scaduta o i dati sono cambiati. Controlla l'anteprima "
-"aggiornata e conferma di nuovo."
 
 msgid "Read-only validation is unavailable in this database context."
 msgstr ""
@@ -264,3 +247,84 @@ msgstr "Prefisso esistente"
 
 msgid "I have reviewed the warnings and wish to continue."
 msgstr "Ho esaminato gli avvisi e desidero continuare."
+
+msgid "Affected object"
+msgstr "Oggetto interessato"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "Un errore imprevisto ha impedito il completamento dell’operazione."
+
+msgid "Confirmation expired"
+msgstr "Conferma scaduta"
+
+msgid "Confirmation no longer valid"
+msgstr "Conferma non più valida"
+
+msgid "Creation failed"
+msgstr "Creazione non riuscita"
+
+msgid "Data changed"
+msgstr "Dati modificati"
+
+msgid "No objects have been created."
+msgstr "Nessun oggetto è stato creato."
+
+msgid "Reason"
+msgstr "Motivo"
+
+msgid "Relevant data has changed since your last review."
+msgstr "I dati rilevanti sono cambiati dall’ultima verifica."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr ""
+"Esaminare e confermare gli avvisi seguenti prima di creare gli oggetti."
+
+msgid "Review the VLAN Group details and try again."
+msgstr "Verificare i dati del gruppo VLAN e riprovare."
+
+msgid "Review the VLAN details and try again."
+msgstr "Verificare i dati della VLAN e riprovare."
+
+msgid "Review the prefix details and try again."
+msgstr "Verificare i dati del prefisso e riprovare."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr ""
+"Verificare le proprie autorizzazioni o contattare l’amministratore di "
+"NetBox."
+
+msgid "The VLAN Group failed validation."
+msgstr "Convalida del gruppo VLAN non riuscita."
+
+msgid "The VLAN failed validation."
+msgstr "Convalida della VLAN non riuscita."
+
+msgid "The confirmation has expired after 15 minutes."
+msgstr "La conferma è scaduta dopo 15 minuti."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "Impossibile completare l’operazione. Nessun oggetto è stato creato."
+
+msgid "The prefix failed validation."
+msgstr "Convalida del prefisso non riuscita."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "La conferma precedente non è più valida."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "Il riepilogo è stato aggiornato. Verificarlo prima di continuare."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Riprovare. Se il problema persiste, contattare l’amministratore di NetBox."
+
+msgid "VLAN Group validation failed."
+msgstr "Convalida del gruppo VLAN non riuscita."
+
+msgid "VLAN validation failed."
+msgstr "Convalida della VLAN non riuscita."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr ""
+"Non si dispone delle autorizzazioni necessarie per completare questa "
+"operazione."

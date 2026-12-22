@@ -26,9 +26,6 @@ msgstr "%(vid)s — %(name)s（新規）"
 msgid "A new Prefix form is required."
 msgstr "新規プレフィックスのフォームが必要です。"
 
-msgid "Acknowledge the warnings before confirming."
-msgstr "確定する前に警告を了承してください。"
-
 msgid "Additional Information"
 msgstr "追加情報"
 
@@ -64,11 +61,6 @@ msgstr "新規 VLAN を作成"
 
 msgid "Create new VLAN Group"
 msgstr "新規 VLAN グループを作成"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr "作成に失敗しました。この操作ではオブジェクトは保存されませんでした。現在のデータと権限を確認してください。"
 
 msgid "Creation requires a full form submission."
 msgstr "作成にはフォーム全体の送信が必要です。"
@@ -154,11 +146,6 @@ msgstr "プレフィックスの作成は許可されていません。"
 msgid "Prefix validation failed."
 msgstr "プレフィックスの検証に失敗しました。"
 
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr "プレビューの有効期限が切れたか、データが変更されました。更新されたプレビューを確認し、再度確定してください。"
-
 msgid "Read-only validation is unavailable in this database context."
 msgstr "このデータベースコンテキストでは読み取り専用の検証は利用できません。"
 
@@ -243,3 +230,78 @@ msgstr "??????????"
 
 msgid "I have reviewed the warnings and wish to continue."
 msgstr "????????????????"
+
+msgid "Affected object"
+msgstr "対象オブジェクト"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "予期しないエラーにより操作を完了できませんでした。"
+
+msgid "Confirmation expired"
+msgstr "確認の有効期限切れ"
+
+msgid "Confirmation no longer valid"
+msgstr "確認は無効です"
+
+msgid "Creation failed"
+msgstr "作成に失敗しました"
+
+msgid "Data changed"
+msgstr "データが変更されました"
+
+msgid "No objects have been created."
+msgstr "オブジェクトは作成されていません。"
+
+msgid "Reason"
+msgstr "理由"
+
+msgid "Relevant data has changed since your last review."
+msgstr "前回の確認以降に関連データが変更されました。"
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr "オブジェクトを作成する前に、以下の警告を確認して同意してください。"
+
+msgid "Review the VLAN Group details and try again."
+msgstr "VLAN グループの詳細を確認して再試行してください。"
+
+msgid "Review the VLAN details and try again."
+msgstr "VLAN の詳細を確認して再試行してください。"
+
+msgid "Review the prefix details and try again."
+msgstr "プレフィックスの詳細を確認して再試行してください。"
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr "権限を確認するか、NetBox 管理者にお問い合わせください。"
+
+msgid "The VLAN Group failed validation."
+msgstr "VLAN グループの検証に失敗しました。"
+
+msgid "The VLAN failed validation."
+msgstr "VLAN の検証に失敗しました。"
+
+msgid "The confirmation has expired after 15 minutes."
+msgstr "確認から15分が経過し、有効期限が切れました。"
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "操作を完了できませんでした。オブジェクトは作成されていません。"
+
+msgid "The prefix failed validation."
+msgstr "プレフィックスの検証に失敗しました。"
+
+msgid "The previous confirmation is no longer valid."
+msgstr "前回の確認は無効になりました。"
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "概要が更新されました。続行する前に確認してください。"
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr "再試行してください。問題が解決しない場合は、NetBox 管理者にお問い合わせください。"
+
+msgid "VLAN Group validation failed."
+msgstr "VLAN グループの検証に失敗しました。"
+
+msgid "VLAN validation failed."
+msgstr "VLAN の検証に失敗しました。"
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr "この操作を完了するために必要な権限がありません。"

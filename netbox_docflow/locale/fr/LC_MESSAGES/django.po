@@ -26,9 +26,6 @@ msgstr "%(vid)s — %(name)s (nouveau)"
 msgid "A new Prefix form is required."
 msgstr "Un formulaire de nouveau préfixe est requis."
 
-msgid "Acknowledge the warnings before confirming."
-msgstr "Acceptez les avertissements avant de confirmer."
-
 msgid "Additional Information"
 msgstr "Informations supplémentaires"
 
@@ -65,13 +62,6 @@ msgstr "Créer un nouveau VLAN"
 
 msgid "Create new VLAN Group"
 msgstr "Créer un nouveau groupe de VLAN"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Échec de la création. Aucun objet n’a été enregistré par cette opération. "
-"Vérifiez les données et les permissions actuelles."
 
 msgid "Creation requires a full form submission."
 msgstr "La création nécessite l’envoi complet du formulaire."
@@ -161,13 +151,6 @@ msgstr "La création de préfixes n’est pas autorisée."
 
 msgid "Prefix validation failed."
 msgstr "Échec de la validation du préfixe."
-
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"L’aperçu a expiré ou les données ont changé. Vérifiez l’aperçu actualisé et "
-"confirmez à nouveau."
 
 msgid "Read-only validation is unavailable in this database context."
 msgstr ""
@@ -267,3 +250,84 @@ msgstr "Pr?fixe existant"
 
 msgid "I have reviewed the warnings and wish to continue."
 msgstr "J'ai examin? les avertissements et souhaite continuer."
+
+msgid "Affected object"
+msgstr "Objet concerné"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "Une erreur inattendue a empêché l’exécution complète de l’opération."
+
+msgid "Confirmation expired"
+msgstr "Confirmation expirée"
+
+msgid "Confirmation no longer valid"
+msgstr "Confirmation non valide"
+
+msgid "Creation failed"
+msgstr "Échec de la création"
+
+msgid "Data changed"
+msgstr "Données modifiées"
+
+msgid "No objects have been created."
+msgstr "Aucun objet n’a été créé."
+
+msgid "Reason"
+msgstr "Motif"
+
+msgid "Relevant data has changed since your last review."
+msgstr ""
+"Des données pertinentes ont changé depuis votre dernière vérification."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr ""
+"Vérifiez et confirmez les avertissements ci-dessous avant de créer les "
+"objets."
+
+msgid "Review the VLAN Group details and try again."
+msgstr "Vérifiez les données du groupe de VLAN et réessayez."
+
+msgid "Review the VLAN details and try again."
+msgstr "Vérifiez les données du VLAN et réessayez."
+
+msgid "Review the prefix details and try again."
+msgstr "Vérifiez les données du préfixe et réessayez."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr "Vérifiez vos autorisations ou contactez votre administrateur NetBox."
+
+msgid "The VLAN Group failed validation."
+msgstr "Échec de la validation du groupe de VLAN."
+
+msgid "The VLAN failed validation."
+msgstr "Échec de la validation du VLAN."
+
+msgid "The confirmation has expired after 15 minutes."
+msgstr "La confirmation a expiré après 15 minutes."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "L’opération n’a pas pu aboutir. Aucun objet n’a été créé."
+
+msgid "The prefix failed validation."
+msgstr "Échec de la validation du préfixe."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "La confirmation précédente n’est plus valide."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "Le récapitulatif a été actualisé. Vérifiez-le avant de continuer."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Réessayez. Si le problème persiste, contactez votre administrateur NetBox."
+
+msgid "VLAN Group validation failed."
+msgstr "Échec de la validation du groupe de VLAN."
+
+msgid "VLAN validation failed."
+msgstr "Échec de la validation du VLAN."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr ""
+"Vous ne disposez pas des autorisations nécessaires pour effectuer cette "
+"opération."

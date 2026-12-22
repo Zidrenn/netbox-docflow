@@ -26,9 +26,6 @@ msgstr "%(vid)s — %(name)s (ny)"
 msgid "A new Prefix form is required."
 msgstr "En formular til et nyt præfiks er påkrævet."
 
-msgid "Acknowledge the warnings before confirming."
-msgstr "Acceptér advarslerne, før du bekræfter."
-
 msgid "Additional Information"
 msgstr "Yderligere oplysninger"
 
@@ -64,13 +61,6 @@ msgstr "Opret nyt VLAN"
 
 msgid "Create new VLAN Group"
 msgstr "Opret ny VLAN-gruppe"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Oprettelse mislykkedes. Ingen objekter blev gemt ved denne handling. "
-"Kontrollér de aktuelle data og tilladelser."
 
 msgid "Creation requires a full form submission."
 msgstr "Oprettelse kræver indsendelse af hele formularen."
@@ -157,13 +147,6 @@ msgstr "Oprettelse af præfikser er ikke tilladt."
 
 msgid "Prefix validation failed."
 msgstr "Validering af præfiks mislykkedes."
-
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"Forhåndsvisningen er udløbet, eller data er ændret. Gennemgå den opdaterede "
-"forhåndsvisning, og bekræft igen."
 
 msgid "Read-only validation is unavailable in this database context."
 msgstr ""
@@ -256,3 +239,81 @@ msgstr "Eksisterende pr?fiks"
 
 msgid "I have reviewed the warnings and wish to continue."
 msgstr "Jeg har gennemg?et advarslerne og ?nsker at forts?tte."
+
+msgid "Affected object"
+msgstr "Berørt objekt"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "En uventet fejl forhindrede handlingen i at blive gennemført."
+
+msgid "Confirmation expired"
+msgstr "Bekræftelsen er udløbet"
+
+msgid "Confirmation no longer valid"
+msgstr "Bekræftelsen er ikke længere gyldig"
+
+msgid "Creation failed"
+msgstr "Oprettelsen mislykkedes"
+
+msgid "Data changed"
+msgstr "Data er ændret"
+
+msgid "No objects have been created."
+msgstr "Der er ikke oprettet nogen objekter."
+
+msgid "Reason"
+msgstr "Årsag"
+
+msgid "Relevant data has changed since your last review."
+msgstr "Relevante data er ændret siden din seneste gennemgang."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr "Gennemgå og bekræft advarslerne nedenfor, før objekterne oprettes."
+
+msgid "Review the VLAN Group details and try again."
+msgstr "Gennemgå oplysningerne om VLAN-gruppen, og prøv igen."
+
+msgid "Review the VLAN details and try again."
+msgstr "Gennemgå oplysningerne om VLAN, og prøv igen."
+
+msgid "Review the prefix details and try again."
+msgstr "Gennemgå oplysningerne om præfikset, og prøv igen."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr "Kontrollér dine tilladelser, eller kontakt din NetBox-administrator."
+
+msgid "The VLAN Group failed validation."
+msgstr "Validering af VLAN-gruppen mislykkedes."
+
+msgid "The VLAN failed validation."
+msgstr "Validering af VLAN mislykkedes."
+
+msgid "The confirmation has expired after 15 minutes."
+msgstr "Bekræftelsen er udløbet efter 15 minutter."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr ""
+"Handlingen kunne ikke gennemføres. Der blev ikke oprettet nogen objekter."
+
+msgid "The prefix failed validation."
+msgstr "Validering af præfikset mislykkedes."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "Den tidligere bekræftelse er ikke længere gyldig."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "Oversigten er blevet opdateret. Gennemgå den, før du fortsætter."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Prøv igen. Kontakt din NetBox-administrator, hvis problemet fortsætter."
+
+msgid "VLAN Group validation failed."
+msgstr "Validering af VLAN-gruppe mislykkedes."
+
+msgid "VLAN validation failed."
+msgstr "Validering af VLAN mislykkedes."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr ""
+"Du har ikke de nødvendige tilladelser til at gennemføre denne handling."

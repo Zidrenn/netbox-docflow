@@ -26,9 +26,6 @@ msgstr "%(vid)s — %(name)s (nová)"
 msgid "A new Prefix form is required."
 msgstr "Je vyžadován formulář nového prefixu."
 
-msgid "Acknowledge the warnings before confirming."
-msgstr "Před potvrzením přijměte varování."
-
 msgid "Additional Information"
 msgstr "Další informace"
 
@@ -66,13 +63,6 @@ msgstr "Vytvořit novou VLAN"
 
 msgid "Create new VLAN Group"
 msgstr "Vytvořit novou skupinu VLAN"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Vytváření selhalo. Při této operaci nebyly uloženy žádné objekty. "
-"Zkontrolujte aktuální údaje a oprávnění."
 
 msgid "Creation requires a full form submission."
 msgstr "Vytváření vyžaduje odeslání celého formuláře."
@@ -159,13 +149,6 @@ msgstr "Vytváření prefixů není povoleno."
 
 msgid "Prefix validation failed."
 msgstr "Ověření prefixu selhalo."
-
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"Platnost náhledu vypršela nebo se údaje změnily. Zkontrolujte aktualizovaný "
-"náhled a potvrďte jej znovu."
 
 msgid "Read-only validation is unavailable in this database context."
 msgstr "Ověření pouze pro čtení není v tomto kontextu databáze dostupné."
@@ -254,3 +237,80 @@ msgstr "Existuj?c? prefix"
 
 msgid "I have reviewed the warnings and wish to continue."
 msgstr "Zkontroloval jsem varov?n? a chci pokra?ovat."
+
+msgid "Affected object"
+msgstr "Dotčený objekt"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "Neočekávaná chyba zabránila dokončení operace."
+
+msgid "Confirmation expired"
+msgstr "Platnost potvrzení vypršela"
+
+msgid "Confirmation no longer valid"
+msgstr "Potvrzení již není platné"
+
+msgid "Creation failed"
+msgstr "Vytvoření se nezdařilo"
+
+msgid "Data changed"
+msgstr "Data se změnila"
+
+msgid "No objects have been created."
+msgstr "Nebyly vytvořeny žádné objekty."
+
+msgid "Reason"
+msgstr "Důvod"
+
+msgid "Relevant data has changed since your last review."
+msgstr "Od vaší poslední kontroly se změnila relevantní data."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr ""
+"Před vytvořením objektů zkontrolujte a potvrďte níže uvedená varování."
+
+msgid "Review the VLAN Group details and try again."
+msgstr "Zkontrolujte údaje skupiny VLAN a zkuste to znovu."
+
+msgid "Review the VLAN details and try again."
+msgstr "Zkontrolujte údaje VLAN a zkuste to znovu."
+
+msgid "Review the prefix details and try again."
+msgstr "Zkontrolujte údaje prefixu a zkuste to znovu."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr "Zkontrolujte svá oprávnění nebo kontaktujte správce NetBoxu."
+
+msgid "The VLAN Group failed validation."
+msgstr "Ověření skupiny VLAN selhalo."
+
+msgid "The VLAN failed validation."
+msgstr "Ověření VLAN selhalo."
+
+msgid "The confirmation has expired after 15 minutes."
+msgstr "Platnost potvrzení vypršela po 15 minutách."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "Operaci nebylo možné dokončit. Nebyly vytvořeny žádné objekty."
+
+msgid "The prefix failed validation."
+msgstr "Ověření prefixu selhalo."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "Předchozí potvrzení již není platné."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "Souhrn byl aktualizován. Před pokračováním jej zkontrolujte."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Zkuste to znovu. Pokud problém přetrvává, kontaktujte správce NetBoxu."
+
+msgid "VLAN Group validation failed."
+msgstr "Ověření skupiny VLAN selhalo."
+
+msgid "VLAN validation failed."
+msgstr "Ověření VLAN selhalo."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr "Nemáte potřebná oprávnění k dokončení této operace."

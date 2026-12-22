@@ -26,9 +26,6 @@ msgstr "%(vid)s — %(name)s (yeni)"
 msgid "A new Prefix form is required."
 msgstr "Yeni bir önek formu gereklidir."
 
-msgid "Acknowledge the warnings before confirming."
-msgstr "Onaylamadan önce uyarıları kabul edin."
-
 msgid "Additional Information"
 msgstr "Ek Bilgiler"
 
@@ -64,13 +61,6 @@ msgstr "Yeni VLAN oluştur"
 
 msgid "Create new VLAN Group"
 msgstr "Yeni VLAN Grubu oluştur"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Oluşturma başarısız oldu. Bu işlemde hiçbir nesne kaydedilmedi. Mevcut "
-"verileri ve izinleri gözden geçirin."
 
 msgid "Creation requires a full form submission."
 msgstr "Oluşturma işlemi formun tamamının gönderilmesini gerektirir."
@@ -157,13 +147,6 @@ msgstr "Önek oluşturulmasına izin verilmez."
 
 msgid "Prefix validation failed."
 msgstr "Önek doğrulaması başarısız oldu."
-
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"Önizlemenin süresi doldu veya veriler değişti. Güncellenen önizlemeyi gözden"
-" geçirin ve tekrar onaylayın."
 
 msgid "Read-only validation is unavailable in this database context."
 msgstr "Bu veritabanı bağlamında salt okunur doğrulama kullanılamıyor."
@@ -255,3 +238,80 @@ msgstr "Mevcut ?nek"
 
 msgid "I have reviewed the warnings and wish to continue."
 msgstr "Uyar?lar? inceledim ve devam etmek istiyorum."
+
+msgid "Affected object"
+msgstr "Etkilenen nesne"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "Beklenmeyen bir hata işlemin tamamlanmasını engelledi."
+
+msgid "Confirmation expired"
+msgstr "Onayın süresi doldu"
+
+msgid "Confirmation no longer valid"
+msgstr "Onay artık geçerli değil"
+
+msgid "Creation failed"
+msgstr "Oluşturma başarısız oldu"
+
+msgid "Data changed"
+msgstr "Veriler değişti"
+
+msgid "No objects have been created."
+msgstr "Hiçbir nesne oluşturulmadı."
+
+msgid "Reason"
+msgstr "Neden"
+
+msgid "Relevant data has changed since your last review."
+msgstr "Son incelemenizden bu yana ilgili veriler değişti."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr ""
+"Nesneleri oluşturmadan önce aşağıdaki uyarıları inceleyin ve onaylayın."
+
+msgid "Review the VLAN Group details and try again."
+msgstr "VLAN Grubu ayrıntılarını inceleyin ve yeniden deneyin."
+
+msgid "Review the VLAN details and try again."
+msgstr "VLAN ayrıntılarını inceleyin ve yeniden deneyin."
+
+msgid "Review the prefix details and try again."
+msgstr "Önek ayrıntılarını inceleyin ve yeniden deneyin."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr "İzinlerinizi kontrol edin veya NetBox yöneticinizle iletişime geçin."
+
+msgid "The VLAN Group failed validation."
+msgstr "VLAN Grubu doğrulaması başarısız oldu."
+
+msgid "The VLAN failed validation."
+msgstr "VLAN doğrulaması başarısız oldu."
+
+msgid "The confirmation has expired after 15 minutes."
+msgstr "Onayın süresi 15 dakika sonra doldu."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "İşlem tamamlanamadı. Hiçbir nesne oluşturulmadı."
+
+msgid "The prefix failed validation."
+msgstr "Önek doğrulaması başarısız oldu."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "Önceki onay artık geçerli değil."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "Özet güncellendi. Devam etmeden önce özeti inceleyin."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Yeniden deneyin. Sorun devam ederse NetBox yöneticinizle iletişime geçin."
+
+msgid "VLAN Group validation failed."
+msgstr "VLAN Grubu doğrulaması başarısız oldu."
+
+msgid "VLAN validation failed."
+msgstr "VLAN doğrulaması başarısız oldu."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr "Bu işlemi tamamlamak için gerekli izinlere sahip değilsiniz."

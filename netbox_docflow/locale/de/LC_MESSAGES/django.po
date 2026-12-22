@@ -26,9 +26,6 @@ msgstr "%(vid)s — %(name)s (neu)"
 msgid "A new Prefix form is required."
 msgstr "Ein Formular für ein neues Präfix ist erforderlich."
 
-msgid "Acknowledge the warnings before confirming."
-msgstr "Bestätigen Sie die Warnungen vor dem Fortfahren."
-
 msgid "Additional Information"
 msgstr "Zusätzliche Informationen"
 
@@ -66,13 +63,6 @@ msgstr "Neues VLAN erstellen"
 
 msgid "Create new VLAN Group"
 msgstr "Neue VLAN-Gruppe erstellen"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Erstellung fehlgeschlagen. Bei diesem Vorgang wurden keine Objekte "
-"gespeichert. Prüfen Sie die aktuellen Daten und Berechtigungen."
 
 msgid "Creation requires a full form submission."
 msgstr "Die Erstellung erfordert das vollständige Absenden des Formulars."
@@ -163,13 +153,6 @@ msgstr "Das Erstellen von Präfixen ist nicht erlaubt."
 
 msgid "Prefix validation failed."
 msgstr "Präfixvalidierung fehlgeschlagen."
-
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"Die Vorschau ist abgelaufen oder die Daten wurden geändert. Prüfen Sie die "
-"aktualisierte Vorschau und bestätigen Sie erneut."
 
 msgid "Read-only validation is unavailable in this database context."
 msgstr ""
@@ -275,3 +258,91 @@ msgstr "Vorhandenes Pr?fix"
 
 msgid "I have reviewed the warnings and wish to continue."
 msgstr "Ich habe die Warnungen gepr?ft und m?chte fortfahren."
+
+msgid "Affected object"
+msgstr "Betroffenes Objekt"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "Ein unerwarteter Fehler hat den Abschluss des Vorgangs verhindert."
+
+msgid "Confirmation expired"
+msgstr "Bestätigung abgelaufen"
+
+msgid "Confirmation no longer valid"
+msgstr "Bestätigung nicht mehr gültig"
+
+msgid "Creation failed"
+msgstr "Erstellung fehlgeschlagen"
+
+msgid "Data changed"
+msgstr "Daten geändert"
+
+msgid "No objects have been created."
+msgstr "Es wurden keine Objekte erstellt."
+
+msgid "Reason"
+msgstr "Grund"
+
+msgid "Relevant data has changed since your last review."
+msgstr "Relevante Daten wurden seit Ihrer letzten Überprüfung geändert."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr ""
+"Überprüfen und bestätigen Sie die folgenden Warnungen, bevor Sie die Objekte"
+" erstellen."
+
+msgid "Review the VLAN Group details and try again."
+msgstr ""
+"Überprüfen Sie die Angaben zur VLAN-Gruppe und versuchen Sie es erneut."
+
+msgid "Review the VLAN details and try again."
+msgstr "Überprüfen Sie die Angaben zum VLAN und versuchen Sie es erneut."
+
+msgid "Review the prefix details and try again."
+msgstr "Überprüfen Sie die Angaben zum Präfix und versuchen Sie es erneut."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr ""
+"Überprüfen Sie Ihre Berechtigungen oder wenden Sie sich an Ihren NetBox-"
+"Administrator."
+
+msgid "The VLAN Group failed validation."
+msgstr "Die Validierung der VLAN-Gruppe ist fehlgeschlagen."
+
+msgid "The VLAN failed validation."
+msgstr "Die Validierung des VLANs ist fehlgeschlagen."
+
+msgid "The confirmation has expired after 15 minutes."
+msgstr "Die Bestätigung ist nach 15 Minuten abgelaufen."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr ""
+"Der Vorgang konnte nicht abgeschlossen werden. Es wurden keine Objekte "
+"erstellt."
+
+msgid "The prefix failed validation."
+msgstr "Die Validierung des Präfixes ist fehlgeschlagen."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "Die vorherige Bestätigung ist nicht mehr gültig."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr ""
+"Die Zusammenfassung wurde aktualisiert. Überprüfen Sie sie, bevor Sie "
+"fortfahren."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Versuchen Sie es erneut. Wenn das Problem weiterhin besteht, wenden Sie sich"
+" an Ihren NetBox-Administrator."
+
+msgid "VLAN Group validation failed."
+msgstr "Validierung der VLAN-Gruppe fehlgeschlagen."
+
+msgid "VLAN validation failed."
+msgstr "VLAN-Validierung fehlgeschlagen."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr ""
+"Sie verfügen nicht über die erforderlichen Berechtigungen, um diesen Vorgang"
+" abzuschließen."

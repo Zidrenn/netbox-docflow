@@ -26,9 +26,6 @@ msgstr "%(vid)s — %(name)s (nowy)"
 msgid "A new Prefix form is required."
 msgstr "Wymagany jest formularz nowego prefiksu."
 
-msgid "Acknowledge the warnings before confirming."
-msgstr "Zaakceptuj ostrzeżenia przed potwierdzeniem."
-
 msgid "Additional Information"
 msgstr "Informacje dodatkowe"
 
@@ -64,13 +61,6 @@ msgstr "Utwórz nową sieć VLAN"
 
 msgid "Create new VLAN Group"
 msgstr "Utwórz nową grupę VLAN"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Tworzenie nie powiodło się. Żaden obiekt nie został zapisany podczas tej "
-"operacji. Sprawdź bieżące dane i uprawnienia."
 
 msgid "Creation requires a full form submission."
 msgstr "Tworzenie wymaga przesłania całego formularza."
@@ -157,13 +147,6 @@ msgstr "Tworzenie prefiksów jest niedozwolone."
 
 msgid "Prefix validation failed."
 msgstr "Weryfikacja prefiksu nie powiodła się."
-
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"Podgląd wygasł lub dane uległy zmianie. Sprawdź odświeżony podgląd i "
-"potwierdź ponownie."
 
 msgid "Read-only validation is unavailable in this database context."
 msgstr ""
@@ -258,3 +241,83 @@ msgstr "Istniej?cy prefiks"
 
 msgid "I have reviewed the warnings and wish to continue."
 msgstr "Zapozna?em si? z ostrze?eniami i chc? kontynuowa?."
+
+msgid "Affected object"
+msgstr "Obiekt, którego dotyczy błąd"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "Nieoczekiwany błąd uniemożliwił ukończenie operacji."
+
+msgid "Confirmation expired"
+msgstr "Potwierdzenie wygasło"
+
+msgid "Confirmation no longer valid"
+msgstr "Potwierdzenie nie jest już ważne"
+
+msgid "Creation failed"
+msgstr "Tworzenie nie powiodło się"
+
+msgid "Data changed"
+msgstr "Dane uległy zmianie"
+
+msgid "No objects have been created."
+msgstr "Nie utworzono żadnych obiektów."
+
+msgid "Reason"
+msgstr "Przyczyna"
+
+msgid "Relevant data has changed since your last review."
+msgstr "Istotne dane zmieniły się od ostatniej weryfikacji."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr ""
+"Przed utworzeniem obiektów zapoznaj się z poniższymi ostrzeżeniami i "
+"potwierdź je."
+
+msgid "Review the VLAN Group details and try again."
+msgstr "Sprawdź dane grupy VLAN i spróbuj ponownie."
+
+msgid "Review the VLAN details and try again."
+msgstr "Sprawdź dane sieci VLAN i spróbuj ponownie."
+
+msgid "Review the prefix details and try again."
+msgstr "Sprawdź dane prefiksu i spróbuj ponownie."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr ""
+"Sprawdź swoje uprawnienia lub skontaktuj się z administratorem NetBox."
+
+msgid "The VLAN Group failed validation."
+msgstr "Weryfikacja grupy VLAN nie powiodła się."
+
+msgid "The VLAN failed validation."
+msgstr "Weryfikacja sieci VLAN nie powiodła się."
+
+msgid "The confirmation has expired after 15 minutes."
+msgstr "Potwierdzenie wygasło po 15 minutach."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "Nie można było ukończyć operacji. Nie utworzono żadnych obiektów."
+
+msgid "The prefix failed validation."
+msgstr "Weryfikacja prefiksu nie powiodła się."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "Poprzednie potwierdzenie nie jest już ważne."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "Podsumowanie zostało zaktualizowane. Sprawdź je przed kontynuowaniem."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Spróbuj ponownie. Jeśli problem nadal występuje, skontaktuj się z "
+"administratorem NetBox."
+
+msgid "VLAN Group validation failed."
+msgstr "Weryfikacja grupy VLAN nie powiodła się."
+
+msgid "VLAN validation failed."
+msgstr "Weryfikacja sieci VLAN nie powiodła się."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr "Nie masz uprawnień wymaganych do ukończenia tej operacji."

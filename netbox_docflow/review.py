@@ -36,19 +36,53 @@ REVIEW_SALT = "netbox_docflow.prefix_review.v2"
 REVIEW_MAX_AGE = 900
 
 
-def issue_review_token(digest):
+def issue_review_token(digest, *, owner=None):
     """Sign a fresh review with its independent identity."""
     from django.core import signing
 
-    return signing.dumps({"id": new_review_id(), "digest": digest}, salt=REVIEW_SALT)
+    payload = {"id": new_review_id(), "digest": digest}
+    if owner is not None:
+        payload["owner"] = owner
+    return signing.dumps(payload, salt=REVIEW_SALT)
 
 
-def verified_review_token(token, digest):
-    """Return the matching signed review, or None without renewing its age."""
+def review_token_status(token, digest, *, owner=None):
+    """Classify a signed review without renewing its validity."""
     from django.core import signing
 
     try:
         review = signing.loads(token, salt=REVIEW_SALT, max_age=REVIEW_MAX_AGE)
+    except signing.SignatureExpired:
+        return "expired", None
     except signing.BadSignature:
-        return None
-    return review if matches_review(review, digest) else None
+        return "invalid", None
+
+    if not isinstance(review, dict):
+        return "invalid", None
+
+    identity = review.get("id")
+    previous = review.get("digest")
+
+    if (
+        not isinstance(identity, str)
+        or len(identity) != 64
+        or any(char not in "0123456789abcdef" for char in identity)
+        or not isinstance(previous, str)
+        or len(previous) != 64
+        or any(char not in "0123456789abcdef" for char in previous)
+    ):
+        return "invalid", None
+
+    if review.get("owner") != owner:
+        return "invalid", None
+
+    if not matches_review(review, digest):
+        return "changed", None
+
+    return "valid", review
+
+
+def verified_review_token(token, digest, *, owner=None):
+    """Return the matching signed review, or None without renewing its age."""
+    status, review = review_token_status(token, digest, owner=owner)
+    return review if status == "valid" else None

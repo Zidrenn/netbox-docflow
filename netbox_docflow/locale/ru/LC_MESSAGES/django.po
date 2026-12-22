@@ -26,9 +26,6 @@ msgstr "%(vid)s — %(name)s (новая)"
 msgid "A new Prefix form is required."
 msgstr "Необходима форма нового префикса."
 
-msgid "Acknowledge the warnings before confirming."
-msgstr "Примите предупреждения перед подтверждением."
-
 msgid "Additional Information"
 msgstr "Дополнительная информация"
 
@@ -65,13 +62,6 @@ msgstr "Создать новую VLAN"
 
 msgid "Create new VLAN Group"
 msgstr "Создать новую группу VLAN"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Не удалось создать объекты. В ходе этой операции ни один объект не был "
-"сохранён. Проверьте текущие данные и права доступа."
 
 msgid "Creation requires a full form submission."
 msgstr "Для создания необходимо отправить форму целиком."
@@ -158,13 +148,6 @@ msgstr "Создание префиксов не разрешено."
 
 msgid "Prefix validation failed."
 msgstr "Проверка префикса не пройдена."
-
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"Срок действия предварительного просмотра истёк или данные изменились. "
-"Проверьте обновлённый предварительный просмотр и подтвердите снова."
 
 msgid "Read-only validation is unavailable in this database context."
 msgstr ""
@@ -258,3 +241,82 @@ msgstr "???????????? ???????"
 
 msgid "I have reviewed the warnings and wish to continue."
 msgstr "? ??????????? ? ???????????????? ? ???? ??????????."
+
+msgid "Affected object"
+msgstr "Затронутый объект"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "Непредвиденная ошибка помешала завершить операцию."
+
+msgid "Confirmation expired"
+msgstr "Срок подтверждения истёк"
+
+msgid "Confirmation no longer valid"
+msgstr "Подтверждение больше не действительно"
+
+msgid "Creation failed"
+msgstr "Не удалось создать объекты"
+
+msgid "Data changed"
+msgstr "Данные изменились"
+
+msgid "No objects have been created."
+msgstr "Ни один объект не был создан."
+
+msgid "Reason"
+msgstr "Причина"
+
+msgid "Relevant data has changed since your last review."
+msgstr "С момента последней проверки соответствующие данные изменились."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr ""
+"Проверьте и подтвердите приведённые ниже предупреждения перед созданием "
+"объектов."
+
+msgid "Review the VLAN Group details and try again."
+msgstr "Проверьте данные группы VLAN и повторите попытку."
+
+msgid "Review the VLAN details and try again."
+msgstr "Проверьте данные VLAN и повторите попытку."
+
+msgid "Review the prefix details and try again."
+msgstr "Проверьте данные префикса и повторите попытку."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr "Проверьте свои права доступа или обратитесь к администратору NetBox."
+
+msgid "The VLAN Group failed validation."
+msgstr "Проверка группы VLAN не пройдена."
+
+msgid "The VLAN failed validation."
+msgstr "Проверка VLAN не пройдена."
+
+msgid "The confirmation has expired after 15 minutes."
+msgstr "Срок действия подтверждения истёк через 15 минут."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "Не удалось завершить операцию. Ни один объект не был создан."
+
+msgid "The prefix failed validation."
+msgstr "Проверка префикса не пройдена."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "Предыдущее подтверждение больше не действительно."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "Сводка обновлена. Проверьте её перед продолжением."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Повторите попытку. Если проблема сохраняется, обратитесь к администратору "
+"NetBox."
+
+msgid "VLAN Group validation failed."
+msgstr "Проверка группы VLAN не пройдена."
+
+msgid "VLAN validation failed."
+msgstr "Проверка VLAN не пройдена."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr "У вас нет необходимых прав для завершения этой операции."

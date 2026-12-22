@@ -26,9 +26,6 @@ msgstr "%(vid)s — %(name)s（新建）"
 msgid "A new Prefix form is required."
 msgstr "需要填写新前缀表单。"
 
-msgid "Acknowledge the warnings before confirming."
-msgstr "确认前请先接受警告。"
-
 msgid "Additional Information"
 msgstr "附加信息"
 
@@ -64,11 +61,6 @@ msgstr "创建新 VLAN"
 
 msgid "Create new VLAN Group"
 msgstr "创建新 VLAN 组"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr "创建失败。此次操作未保存任何对象。请检查当前数据和权限。"
 
 msgid "Creation requires a full form submission."
 msgstr "创建操作需要提交完整表单。"
@@ -154,11 +146,6 @@ msgstr "不允许创建前缀。"
 msgid "Prefix validation failed."
 msgstr "前缀验证失败。"
 
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr "预览已过期或数据已更改。请检查更新后的预览并再次确认。"
-
 msgid "Read-only validation is unavailable in this database context."
 msgstr "当前数据库上下文不支持只读验证。"
 
@@ -243,3 +230,78 @@ msgstr "????"
 
 msgid "I have reviewed the warnings and wish to continue."
 msgstr "????????????"
+
+msgid "Affected object"
+msgstr "受影响的对象"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "意外错误导致操作无法完成。"
+
+msgid "Confirmation expired"
+msgstr "确认已过期"
+
+msgid "Confirmation no longer valid"
+msgstr "确认不再有效"
+
+msgid "Creation failed"
+msgstr "创建失败"
+
+msgid "Data changed"
+msgstr "数据已更改"
+
+msgid "No objects have been created."
+msgstr "未创建任何对象。"
+
+msgid "Reason"
+msgstr "原因"
+
+msgid "Relevant data has changed since your last review."
+msgstr "自上次检查以来，相关数据已更改。"
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr "请在创建对象前查看并确认以下警告。"
+
+msgid "Review the VLAN Group details and try again."
+msgstr "请检查 VLAN 组的详细信息，然后重试。"
+
+msgid "Review the VLAN details and try again."
+msgstr "请检查 VLAN 的详细信息，然后重试。"
+
+msgid "Review the prefix details and try again."
+msgstr "请检查前缀的详细信息，然后重试。"
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr "请检查您的权限，或联系 NetBox 管理员。"
+
+msgid "The VLAN Group failed validation."
+msgstr "VLAN 组验证失败。"
+
+msgid "The VLAN failed validation."
+msgstr "VLAN 验证失败。"
+
+msgid "The confirmation has expired after 15 minutes."
+msgstr "确认已在 15 分钟后过期。"
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "无法完成操作。未创建任何对象。"
+
+msgid "The prefix failed validation."
+msgstr "前缀验证失败。"
+
+msgid "The previous confirmation is no longer valid."
+msgstr "上次确认已失效。"
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "摘要已刷新。请在继续之前查看。"
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr "请重试。如果问题仍然存在，请联系 NetBox 管理员。"
+
+msgid "VLAN Group validation failed."
+msgstr "VLAN 组验证失败。"
+
+msgid "VLAN validation failed."
+msgstr "VLAN 验证失败。"
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr "您没有完成此操作所需的权限。"

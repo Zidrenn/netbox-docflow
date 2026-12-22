@@ -26,9 +26,6 @@ msgstr "%(vid)s — %(name)s (jauns)"
 msgid "A new Prefix form is required."
 msgstr "Nepieciešama jauna prefiksa veidlapa."
 
-msgid "Acknowledge the warnings before confirming."
-msgstr "Pirms apstiprināšanas pieņemiet brīdinājumus."
-
 msgid "Additional Information"
 msgstr "Papildu informācija"
 
@@ -65,13 +62,6 @@ msgstr "Izveidot jaunu VLAN"
 
 msgid "Create new VLAN Group"
 msgstr "Izveidot jaunu VLAN grupu"
-
-msgid ""
-"Creation failed. No objects were saved by this operation. Review the current"
-" data and permissions."
-msgstr ""
-"Izveide neizdevās. Šīs darbības laikā netika saglabāts neviens objekts. "
-"Pārbaudiet pašreizējos datus un atļaujas."
 
 msgid "Creation requires a full form submission."
 msgstr "Izveidei jāiesniedz visa veidlapa."
@@ -158,13 +148,6 @@ msgstr "Prefiksu izveide nav atļauta."
 
 msgid "Prefix validation failed."
 msgstr "Prefiksa pārbaude neizdevās."
-
-msgid ""
-"Preview expired or data changed. Review the refreshed preview and confirm "
-"again."
-msgstr ""
-"Priekšskatījuma derīguma termiņš ir beidzies vai dati ir mainīti. Pārbaudiet"
-" atjaunināto priekšskatījumu un apstipriniet vēlreiz."
 
 msgid "Read-only validation is unavailable in this database context."
 msgstr ""
@@ -256,3 +239,82 @@ msgstr "Eso?ais prefikss"
 
 msgid "I have reviewed the warnings and wish to continue."
 msgstr "Esmu p?rskat?jis br?din?jumus un v?los turpin?t."
+
+msgid "Affected object"
+msgstr "Ietekmētais objekts"
+
+msgid "An unexpected error prevented the operation from completing."
+msgstr "Neparedzēta kļūda neļāva pabeigt darbību."
+
+msgid "Confirmation expired"
+msgstr "Apstiprinājuma derīguma termiņš beidzies"
+
+msgid "Confirmation no longer valid"
+msgstr "Apstiprinājums vairs nav derīgs"
+
+msgid "Creation failed"
+msgstr "Izveide neizdevās"
+
+msgid "Data changed"
+msgstr "Dati ir mainīti"
+
+msgid "No objects have been created."
+msgstr "Neviens objekts nav izveidots."
+
+msgid "Reason"
+msgstr "Iemesls"
+
+msgid "Relevant data has changed since your last review."
+msgstr "Kopš pēdējās pārskatīšanas ir mainīti attiecīgie dati."
+
+msgid "Review and acknowledge the warnings below before creating the objects."
+msgstr ""
+"Pirms objektu izveides pārskatiet un apstipriniet tālāk norādītos "
+"brīdinājumus."
+
+msgid "Review the VLAN Group details and try again."
+msgstr "Pārskatiet VLAN grupas informāciju un mēģiniet vēlreiz."
+
+msgid "Review the VLAN details and try again."
+msgstr "Pārskatiet VLAN informāciju un mēģiniet vēlreiz."
+
+msgid "Review the prefix details and try again."
+msgstr "Pārskatiet prefiksa informāciju un mēģiniet vēlreiz."
+
+msgid "Review your permissions or contact your NetBox administrator."
+msgstr "Pārbaudiet savas atļaujas vai sazinieties ar NetBox administratoru."
+
+msgid "The VLAN Group failed validation."
+msgstr "VLAN grupas pārbaude neizdevās."
+
+msgid "The VLAN failed validation."
+msgstr "VLAN pārbaude neizdevās."
+
+msgid "The confirmation has expired after 15 minutes."
+msgstr "Apstiprinājuma derīguma termiņš beidzās pēc 15 minūtēm."
+
+msgid "The operation could not be completed. No objects were created."
+msgstr "Darbību neizdevās pabeigt. Neviens objekts netika izveidots."
+
+msgid "The prefix failed validation."
+msgstr "Prefiksa pārbaude neizdevās."
+
+msgid "The previous confirmation is no longer valid."
+msgstr "Iepriekšējais apstiprinājums vairs nav derīgs."
+
+msgid "The summary has been refreshed. Review it before continuing."
+msgstr "Kopsavilkums ir atjaunināts. Pārskatiet to pirms turpināšanas."
+
+msgid "Try again. If the problem persists, contact your NetBox administrator."
+msgstr ""
+"Mēģiniet vēlreiz. Ja problēma joprojām pastāv, sazinieties ar NetBox "
+"administratoru."
+
+msgid "VLAN Group validation failed."
+msgstr "VLAN grupas pārbaude neizdevās."
+
+msgid "VLAN validation failed."
+msgstr "VLAN pārbaude neizdevās."
+
+msgid "You do not have the required permissions to complete this operation."
+msgstr "Jums nav nepieciešamo atļauju šīs darbības pabeigšanai."
