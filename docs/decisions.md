@@ -84,3 +84,22 @@ Independent language variants and translation settings were rejected
 to preserve consistency with NetBox and reduce maintenance overhead.
 
 English remains the source and fallback language.
+
+## Mandatory Native First alignment - 2026-12-22
+
+The maintainer strengthened Native First from a preference
+to a mandatory architectural principle across DocFlow.
+
+Native functionality takes precedence over custom implementations.
+Redundant custom code and messages must be removed rather than
+maintained alongside equivalent native functionality.
+
+This decision reduces maintenance overhead, improves consistency
+with NetBox, and avoids divergence from native behavior.
+
+Custom implementations remain justified for workflow-specific
+requirements and necessary safeguards without an adequate native
+equivalent.
+
+The authoritative implementation rules are maintained in
+[architecture.md](architecture.md).
