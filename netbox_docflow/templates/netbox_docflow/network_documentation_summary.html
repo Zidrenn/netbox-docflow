@@ -87,8 +87,8 @@
                 {% if duplicate_vrf_rows %}
                     <div class="table-responsive mt-2">
                         <table class="table table-sm mb-0">
-                            <thead>
-                                <tr>
+                            <thead class="bg-transparent">
+                                <tr class="bg-transparent">
                                     <th scope="col" class="bg-transparent">{% translate "Existing prefix" %}</th>
                                     <th scope="col" class="bg-transparent">{% translate "VRF" %}</th>
                                     <th scope="col" class="bg-transparent">{% translate "Scope" %}</th>
@@ -96,7 +96,7 @@
                             </thead>
                             <tbody>
                                 {% for row in duplicate_vrf_rows %}
-                                    <tr>
+                                    <tr class="bg-transparent">
                                         <td class="bg-transparent"><a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.prefix }}</a></td>
                                         <td class="text-break bg-transparent">{{ row.vrf }}</td>
                                         <td class="text-break bg-transparent">{{ row.scope }}</td>
@@ -120,15 +120,15 @@
                 {% if duplicate_scope_rows %}
                     <div class="table-responsive mt-2">
                         <table class="table table-sm mb-0">
-                            <thead>
-                                <tr>
+                            <thead class="bg-transparent">
+                                <tr class="bg-transparent">
                                     <th scope="col" class="bg-transparent">{% translate "Existing prefix" %}</th>
                                     <th scope="col" class="bg-transparent">{% translate "Scope" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for row in duplicate_scope_rows %}
-                                    <tr>
+                                    <tr class="bg-transparent">
                                         <td class="bg-transparent"><a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.prefix }}</a></td>
                                         <td class="text-break bg-transparent">{{ row.scope }}</td>
                                     </tr>
