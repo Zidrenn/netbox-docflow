@@ -57,12 +57,17 @@ Verify resource inclusion in distribution artifacts.
 
 ## Compatibility baseline
 
-- Initial NetBox reference: 4.4.9.
-- Initial Python requirement: `>=3.12,<3.13`.
-- Validated reference interpreter: Python 3.12.16.
+- Historical NetBox reference: 4.4.9.
+- Historical Python requirement: `>=3.12,<3.13`.
+- Current development reference: NetBox 4.7.7 / Python 3.12.16.
+- Target NetBox series: 4.7.x.
+- Development NetBox bounds: 4.7.0 through 4.7.99.
+- Python package requirement: `>=3.12,<3.15`.
+- NetBox versions earlier than 4.7 are outside the support target.
+- Use the native combined scope field without legacy form adapters.
 
-These references do not establish compatibility with every
-NetBox or Python version within the corresponding ranges.
+Development bounds permit compatibility testing and do not establish
+verified public support. Release bounds require compatibility evidence.
 
 ## Plugin registration
 

@@ -53,8 +53,15 @@ Features are not commitments to specific versions or release dates.
 
 ## Distribution
 
-- Native NetBox installation.
-- NetBox Docker support using the same Python package.
+| Planned release | Distribution and compatibility scope |
+|---|---|
+| v1.0.0 | Native installation on NetBox 4.7.x. |
+| v1.1.0 | Add NetBox Docker support using the same Python package. |
+| v1.2.0b1 | Experimental NetBox 4.8 compatibility. |
+| v1.2.0 | Stable NetBox 4.8 compatibility while retaining 4.7 support. |
+
+All release targets remain subject to validation and maintainer approval.
+
 - Python package distribution.
 - Evaluate PyPI publication.
 
