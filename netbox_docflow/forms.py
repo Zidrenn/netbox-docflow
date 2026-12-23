@@ -8,13 +8,7 @@ from ipam.models import VLAN, VLANGroup
 from utilities.forms import restrict_form_fields
 from utilities.forms.fields import DynamicModelChoiceField
 
-from .compatibility import (
-    cleaned_scope_identity,
-    restrict_scope_object,
-    scope_input_names,
-    scope_type_field,
-    uses_combined_scope,
-)
+from .scope import cleaned_scope_identity, restrict_scope_object
 
 
 class NetworkDocumentationPreviewForm(PrefixForm):
@@ -28,8 +22,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
     def __init__(self, *, user, submitted=None, validate=False):
         self.user = user
         initial = {}
-        self.combined_scope = uses_combined_scope(self.base_fields)
-        type_input, object_input = scope_input_names(self.base_fields)
+        type_input, object_input = "scope_content_type", "scope_object_id"
         self.invalid_scope_type = False
         self.invalid_scope_type_value = None
         self.invalid_scope_object = False
@@ -39,7 +32,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         if submitted is not None:
             raw_scope = submitted.get(type_input, "")
             if raw_scope.isascii() and raw_scope.isdecimal() and len(raw_scope) <= 10:
-                scope_type = scope_type_field(self.base_fields).queryset.filter(
+                scope_type = self.base_fields["scope"].content_type_field.queryset.filter(
                     pk=int(raw_scope), app_label="dcim"
                 ).first()
                 if scope_type:
@@ -50,7 +43,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                 submitted = submitted.copy()
                 submitted[type_input] = ""
 
-        if self.combined_scope and submitted is not None:
+        if submitted is not None:
             raw_object = submitted.get(object_input, "")
             if (
                 type_input in initial
@@ -78,12 +71,9 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         if scope_type_id and scope_id and scope_id.isascii() and scope_id.isdecimal() and len(scope_id) <= 18:
             try:
                 scope_field = self.fields["scope"]
-                if self.combined_scope:
-                    permitted_scope = scope_field.clean(
-                        [str(scope_type_id), scope_id]
-                    )
-                else:
-                    permitted_scope = scope_field.clean(scope_id)
+                permitted_scope = scope_field.clean(
+                    [str(scope_type_id), scope_id]
+                )
 
                 permitted_scope = restrict_scope_object(permitted_scope, user)
             except (forms.ValidationError, ValueError, TypeError):
@@ -94,7 +84,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         else:
             self.fields["vlan_group"].queryset = self.fields["vlan_group"].queryset.none()
 
-        if self.combined_scope and not validate:
+        if not validate:
             self.initial[object_input] = (
                 permitted_scope.pk if permitted_scope is not None else None
             )
@@ -124,7 +114,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
             vlan_field.widget.add_query_params({"id": 0})
 
         for name, field in self.fields.items():
-            if name != "scope_type" and hasattr(field, "queryset"):
+            if hasattr(field, "queryset"):
                 if not hasattr(field.queryset, "restrict"):
                     field.queryset = field.queryset.none()
             # This preview must not offer related-object creation.
@@ -181,8 +171,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
         if submitted is not None and not validate:
             for name, field in self.fields.items():
                 if (
-                    name == "scope_type"
-                    or (self.combined_scope and name == "scope")
+                    name == "scope"
                     or field.disabled
                     or field.widget.value_omitted_from_data(submitted, {}, name)
                 ):
@@ -220,30 +209,18 @@ class NetworkDocumentationPreviewForm(PrefixForm):
 
     def clean(self):
         super().clean()
-        type_input, object_input = scope_input_names(self.fields)
-        error_field = "scope" if self.combined_scope else "scope_type"
+        error_field = "scope"
 
         if self.invalid_scope_type:
             if not self.has_error(error_field):
                 self.add_error(
                     error_field,
                     forms.ValidationError(
-                        scope_type_field(self.fields).error_messages["invalid_choice"],
+                        self.fields["scope"].content_type_field.error_messages["invalid_choice"],
                         code="invalid_choice",
                         params={"value": self.invalid_scope_type_value},
                     ),
                 )
-        elif (
-            not self.combined_scope
-            and self.data.get(object_input)
-            and not self.cleaned_data.get("scope_type")
-            and not self.has_error(error_field)
-        ):
-            self.add_error(
-                error_field,
-                _("Cannot set scope_id without scope_type."),
-            )
-
         if self.invalid_scope_object and not self.has_error("scope"):
             self.add_error(
                 "scope",
@@ -268,7 +245,7 @@ class NetworkDocumentationPreviewForm(PrefixForm):
                 or not self.user.has_perm("ipam.add_vlan")
             ):
                 self.add_error("create_group", _("No permission"))
-            elif not any(self.has_error(name) for name in ("scope_type", "scope")):
+            elif not self.has_error("scope"):
                 self.add_error(
                     "create_group",
                     _("New VLAN Group creation is not permitted in this scope."),
@@ -422,10 +399,9 @@ def build_group_form(user, submitted, scope_type_id, permitted_scope, validate):
     """Native group form; scope is inherited, never accepted from child inputs."""
     data = submitted.copy()
     opened = "new_group-name" not in submitted
-    combined_scope = uses_combined_scope(VLANGroupForm.base_fields)
-    type_input, object_input = scope_input_names(VLANGroupForm.base_fields)
+    type_input, object_input = "scope_content_type", "scope_object_id"
 
-    for name in ("scope_type", "scope", "scope_content_type", "scope_object_id"):
+    for name in ("scope", "scope_content_type", "scope_object_id"):
         data.pop("new_group-" + name, None)
 
     scope_id = permitted_scope.pk if permitted_scope is not None else None
@@ -436,14 +412,11 @@ def build_group_form(user, submitted, scope_type_id, permitted_scope, validate):
 
     instance = VLANGroup(scope=permitted_scope)
 
-    if combined_scope:
-        initial = {
-            "scope": [scope_type_id, scope_id],
-            type_input: scope_type_id,
-            object_input: scope_id,
-        }
-    else:
-        initial = {"scope_type": scope_type_id, "scope": scope_id}
+    initial = {
+        "scope": [scope_type_id, scope_id],
+        type_input: scope_type_id,
+        object_input: scope_id,
+    }
 
     form = VLANGroupForm(data=data if validate else None, prefix="new_group", initial=initial, instance=instance)
     restrict_form_fields(form, user)
@@ -454,7 +427,7 @@ def build_group_form(user, submitted, scope_type_id, permitted_scope, validate):
         form.fields["scope"].queryset = type(permitted_scope).objects.restrict(user, "view").filter(pk=scope_id)
     form.fields["scope"].disabled = True
     for name, field in form.fields.items():
-        if name in ("scope_type", "scope"):
+        if name == "scope":
             field.disabled = True
             continue
         if hasattr(field, "queryset") and not hasattr(field.queryset, "restrict"):
