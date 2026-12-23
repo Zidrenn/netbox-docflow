@@ -1,11 +1,14 @@
 {% load form_helpers %}
 
-{% include 'netbox_docflow/network_documentation_vlan.html' %}
-
 {% if refresh_scope %}
-<div id="docflow_scope" hx-swap-oob="innerHTML">
+<div id="scope">
     {% render_field form.scope %}
 </div>
+<div id="docflow_vlan_fields" hx-swap-oob="innerHTML">
+    {% include 'netbox_docflow/network_documentation_vlan.html' %}
+</div>
+{% else %}
+    {% include 'netbox_docflow/network_documentation_vlan.html' %}
 {% endif %}
 
 <div id="docflow_validation" hx-swap-oob="innerHTML"></div>

@@ -133,30 +133,37 @@ class NetworkDocumentationPreviewForm(PrefixForm):
             if hasattr(field.widget, "quick_add_context"):
                 field.widget.quick_add_context = None
 
-        # Use a non-writing POST for scope refresh instead of putting inputs
-        # (including custom fields) in the URL.
-        refresh_widgets = {
-            name: self.fields[name].widget
-            for name in ("vlan_group", "create_vlan", "create_group")
-        }
+        # Preserve the native Scope type swap while using POST
+        # to keep submitted form values out of the URL.
+        scope_field = self.fields["scope"]
+        type_widget = scope_field.content_type_field.widget
 
-        if self.combined_scope:
-            scope_field = self.fields["scope"]
-            refresh_widgets.update({
-                "scope_type": scope_field.content_type_field.widget,
-                "scope": scope_field.object_field.widget,
-            })
-        else:
-            refresh_widgets.update({
+        type_widget.attrs.pop("hx-get", None)
+        type_widget.attrs.update({
+            "hx-post": ".",
+            "hx-vals": '{"_refresh_vlan": "scope_type"}',
+            "hx-sync": "closest form:replace",
+        })
+
+        # Refresh only the DocFlow VLAN workflow when its
+        # dependent selections change.
+        refresh_widgets = {
+            "scope": scope_field.object_field.widget,
+            **{
                 name: self.fields[name].widget
-                for name in ("scope_type", "scope")
-            })
+                for name in ("vlan_group", "create_vlan", "create_group")
+            },
+        }
 
         for name, widget in refresh_widgets.items():
             widget.attrs.pop("hx-get", None)
+            widget.attrs.pop("hx-select", None)
             widget.attrs.update({
-                "hx-post": ".", "hx-include": "#form_fields",
-                "hx-target": "#docflow_vlan_fields", "hx-trigger": "change",
+                "hx-post": ".",
+                "hx-include": "#form_fields",
+                "hx-target": "#docflow_vlan_fields",
+                "hx-swap": "innerHTML",
+                "hx-trigger": "change",
                 "hx-vals": '{"_refresh_vlan": "' + name + '"}',
                 "hx-sync": "closest form:replace",
             })
