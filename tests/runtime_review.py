@@ -1,9 +1,13 @@
 """Non-writing token tests; run via NetBox manage.py shell."""
+
 import unittest
 from unittest.mock import patch
 
 from netbox_docflow.review import (
-    REVIEW_MAX_AGE, issue_review_token, review_digest, verified_review_token,
+    REVIEW_MAX_AGE,
+    issue_review_token,
+    review_digest,
+    verified_review_token,
 )
 
 

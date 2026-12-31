@@ -1,9 +1,7 @@
 """Native NetBox navigation for DocFlow."""
 
 from django.utils.translation import gettext_lazy as _
-
 from netbox.plugins import PluginMenu, PluginMenuItem
-
 
 menu = PluginMenu(
     label="DocFlow",

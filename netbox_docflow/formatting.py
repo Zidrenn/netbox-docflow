@@ -19,8 +19,6 @@ def format_vlan_id_ranges(ranges):
         first = lower if interval.lower_inc else lower + 1
         last = upper if interval.upper_inc else upper - 1
 
-        formatted.append(
-            str(first) if first == last else f"{first}-{last}"
-        )
+        formatted.append(str(first) if first == last else f"{first}-{last}")
 
     return ", ".join(formatted)

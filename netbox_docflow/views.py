@@ -2,26 +2,25 @@
 
 import logging
 
-from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
-from django.shortcuts import render, redirect
-from django.contrib import messages
-from django.db import connection, transaction, IntegrityError
-from django.core.exceptions import PermissionDenied, ValidationError
 from core.signals import clear_events
-from utilities.exceptions import AbortRequest, PermissionsViolation
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.serializers.json import DjangoJSONEncoder
-from ipam.models import Prefix
-from django.views.generic import TemplateView
-from django.utils.translation import gettext as _
-from django.utils.crypto import salted_hmac
+from django.db import IntegrityError, connection, transaction
 from django.db.models import Model, QuerySet
-from netaddr import IPNetwork, IPAddress
+from django.shortcuts import redirect, render
+from django.utils.crypto import salted_hmac
+from django.utils.translation import gettext as _
+from django.views.generic import TemplateView
+from ipam.models import Prefix
+from netaddr import IPAddress, IPNetwork
+from utilities.exceptions import AbortRequest, PermissionsViolation
 
-from .forms import NetworkDocumentationPreviewForm
 from .creation import CreationValidationError, save_validated_prefix
 from .formatting import format_vlan_id_ranges
+from .forms import NetworkDocumentationPreviewForm
 from .review import issue_review_token, review_digest, review_token_status
-
 
 logger = logging.getLogger(__name__)
 
@@ -31,9 +30,7 @@ def creation_success_message(obj, form, user):
     from django.utils.html import format_html, format_html_join
 
     def object_label(instance, label):
-        visible = type(instance).objects.restrict(user, "view").filter(
-            pk=instance.pk
-        ).exists()
+        visible = type(instance).objects.restrict(user, "view").filter(pk=instance.pk).exists()
         if visible:
             return format_html(
                 '<a href="{}">{}</a>',
@@ -62,11 +59,13 @@ def creation_success_message(obj, form, user):
 
     if vlan.group_id:
         group = vlan.group
-        rows.append((
-            _("VLAN Group"),
-            object_label(group, group.name),
-            _("Created") if form.cleaned_data.get("create_group") else _("Reused"),
-        ))
+        rows.append(
+            (
+                _("VLAN Group"),
+                object_label(group, group.name),
+                _("Created") if form.cleaned_data.get("create_group") else _("Reused"),
+            )
+        )
 
     return format_html(
         '<strong>{}</strong><ul class="mb-0 mt-2">{}</ul>',
@@ -105,8 +104,7 @@ def remove_redundant_custom_field_errors(form):
     if redundant and "__all__" in form.errors:
         general_errors = form.errors["__all__"]
         remaining = [
-            error for error in general_errors.as_data()
-            if not all(message in redundant for message in error.messages)
+            error for error in general_errors.as_data() if not all(message in redundant for message in error.messages)
         ]
 
         if remaining:
@@ -126,10 +124,12 @@ def creation_failure_feedback(exc, identifiers):
     }
 
     if isinstance(exc, (PermissionDenied, PermissionsViolation)):
-        feedback.update({
-            "reason": _("You do not have the required permissions to complete this operation."),
-            "guidance": _("Review your permissions or contact your NetBox administrator."),
-        })
+        feedback.update(
+            {
+                "reason": _("You do not have the required permissions to complete this operation."),
+                "guidance": _("Review your permissions or contact your NetBox administrator."),
+            }
+        )
     elif isinstance(exc, CreationValidationError):
         details = {
             "prefix": (
@@ -150,12 +150,14 @@ def creation_failure_feedback(exc, identifiers):
         }
         if exc.object_type in details:
             label, reason, guidance = details[exc.object_type]
-            feedback.update({
-                "object_type": label,
-                "identifier": identifiers.get(exc.object_type),
-                "reason": reason,
-                "guidance": guidance,
-            })
+            feedback.update(
+                {
+                    "object_type": label,
+                    "identifier": identifiers.get(exc.object_type),
+                    "reason": reason,
+                    "guidance": guidance,
+                }
+            )
 
     return feedback
 
@@ -216,10 +218,7 @@ def duplicate_prefix_details(prefixes, user, include_vrf=False):
     contexts = set()
 
     for prefix in prefixes.order_by("pk"):
-        contexts.add(
-            prefix.vrf_id if include_vrf
-            else (prefix.scope_type_id, prefix.scope_id)
-        )
+        contexts.add(prefix.vrf_id if include_vrf else (prefix.scope_type_id, prefix.scope_id))
         scope = None
         vrf = None
 
@@ -237,24 +236,24 @@ def duplicate_prefix_details(prefixes, user, include_vrf=False):
                 user,
             )
 
-        rows.append({
-            "prefix": str(prefix.prefix),
-            "url": prefix.get_absolute_url(),
-            "scope": str(scope) if scope is not None else "\u2014",
-            "vrf": (
-                str(vrf) if vrf is not None
-                else _("Global") if prefix.vrf_id is None
-                else "\u2014"
-            ),
-        })
+        rows.append(
+            {
+                "prefix": str(prefix.prefix),
+                "url": prefix.get_absolute_url(),
+                "scope": str(scope) if scope is not None else "\u2014",
+                "vrf": (str(vrf) if vrf is not None else _("Global") if prefix.vrf_id is None else "\u2014"),
+            }
+        )
 
-        identities.append({
-            "prefix": review_value(prefix),
-            "scope": review_value(scope),
-            "vrf": review_value(vrf),
-            "scope_label": str(scope) if scope is not None else None,
-            "vrf_label": str(vrf) if vrf is not None else None,
-        })
+        identities.append(
+            {
+                "prefix": review_value(prefix),
+                "scope": review_value(scope),
+                "vrf": review_value(vrf),
+                "scope_label": str(scope) if scope is not None else None,
+                "vrf_label": str(vrf) if vrf is not None else None,
+            }
+        )
 
     return rows, identities, len(contexts)
 
@@ -270,7 +269,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
 
     permission_required = "ipam.add_prefix"
     template_name = "netbox_docflow/network_documentation.html"
-    http_method_names = ["get", "post", "head", "options"]
+    http_method_names = ["get", "post", "head", "options"]  # noqa: RUF012
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -281,13 +280,18 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
         submitted = request.POST
         refresh = submitted.get("_refresh_vlan")
         if refresh in ("scope_type", "scope", "vlan_group", "create_vlan", "create_group"):
-            expected_target = (
-                "scope" if refresh == "scope_type" else "docflow_vlan_fields"
-            )
+            expected_target = "scope" if refresh == "scope_type" else "docflow_vlan_fields"
             if request.headers.get("HX-Target") != expected_target:
                 raise PermissionDenied(_("Invalid field refresh."))
             submitted = submitted.copy()
-            for key in ("_preview", "_confirm_preview", "_create_prefix", "_review_token", "_acknowledge_warnings", "vlan_vid"):
+            for key in (
+                "_preview",
+                "_confirm_preview",
+                "_create_prefix",
+                "_review_token",
+                "_acknowledge_warnings",
+                "vlan_vid",
+            ):
                 submitted.pop(key, None)
             if refresh in ("scope_type", "scope", "vlan_group", "create_group"):
                 if refresh != "create_group":
@@ -304,19 +308,21 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
             if refresh == "scope_type":
                 submitted.pop("scope", None)
                 submitted.pop("scope_object_id", None)
-            return render(request, "netbox_docflow/network_documentation_refresh.html", {
-                "form": NetworkDocumentationPreviewForm(user=request.user, submitted=submitted),
-                "refresh_scope": refresh == "scope_type",
-            })
+            return render(
+                request,
+                "netbox_docflow/network_documentation_refresh.html",
+                {
+                    "form": NetworkDocumentationPreviewForm(user=request.user, submitted=submitted),
+                    "refresh_scope": refresh == "scope_type",
+                },
+            )
         creating = "_create_prefix" in request.POST
         if creating and request.headers.get("HX-Target"):
             raise PermissionDenied(_("Creation requires a full form submission."))
         confirming = creating or "_confirm_preview" in request.POST
         checking = confirming or "_preview" in request.POST
         context = {
-            "form": NetworkDocumentationPreviewForm(
-                user=request.user, submitted=request.POST, validate=checking
-            ),
+            "form": NetworkDocumentationPreviewForm(user=request.user, submitted=request.POST, validate=checking),
             "checked": checking,
         }
         if checking:
@@ -334,9 +340,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                 )
                 context["preview_unavailable"] = True
                 # Do not render a bound form whose errors trigger validation.
-                context["form"] = NetworkDocumentationPreviewForm(
-                    user=request.user, submitted=request.POST
-                )
+                context["form"] = NetworkDocumentationPreviewForm(user=request.user, submitted=request.POST)
             else:
                 with transaction.atomic():
                     with connection.cursor() as cursor:
@@ -362,9 +366,7 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         information_codes = []
                         if same_scope.exists():
                             warning_codes.append("duplicate_same_scope")
-                            warnings.append(
-                                _("This prefix already exists in the same VRF and scope.")
-                            )
+                            warnings.append(_("This prefix already exists in the same VRF and scope."))
                         duplicate_details = {}
 
                         different_scope = same_vrf.exclude(
@@ -431,7 +433,24 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             (_("Comments"), cleaned.get("comments") or "—"),
                             (_("Changelog message"), cleaned.get("changelog_message") or "—"),
                         ]
-                        row_keys = ["prefix", "status", "vrf", "scope_type", "scope", "vlan_group", "vlan", "role", "tenant_group", "tenant", "description", "is_pool", "mark_utilized", "tags", "comments", "changelog_message"]
+                        row_keys = [
+                            "prefix",
+                            "status",
+                            "vrf",
+                            "scope_type",
+                            "scope",
+                            "vlan_group",
+                            "vlan",
+                            "role",
+                            "tenant_group",
+                            "tenant",
+                            "description",
+                            "is_pool",
+                            "mark_utilized",
+                            "tags",
+                            "comments",
+                            "changelog_message",
+                        ]
                         custom_field_values = {}
 
                         def capture_custom_field(form, name, value):
@@ -465,14 +484,17 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
 
                         if form.group_form is not None:
                             for name, field in form.group_form.fields.items():
-                                if name in ("scope_type", "scope") or field.widget.is_hidden or not field.label or name not in form.group_form.cleaned_data:
+                                if (
+                                    name in ("scope_type", "scope")
+                                    or field.widget.is_hidden
+                                    or not field.label
+                                    or name not in form.group_form.cleaned_data
+                                ):
                                     continue
                                 value = form.group_form.cleaned_data[name]
                                 capture_custom_field(form.group_form, name, value)
                                 if name == "vid_ranges":
-                                    group_display_values[
-                                        len(confirmation_rows) - group_start
-                                    ] = format_vlan_id_ranges(
+                                    group_display_values[len(confirmation_rows) - group_start] = format_vlan_id_ranges(
                                         form.group_form.instance.vid_ranges
                                     )
                                 if hasattr(value, "all"):
@@ -484,14 +506,21 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
 
                         if form.vlan_form is not None:
                             for name, field in form.vlan_form.fields.items():
-                                if name in ("group", "site") or field.widget.is_hidden or not field.label or name not in form.vlan_form.cleaned_data:
+                                if (
+                                    name in ("group", "site")
+                                    or field.widget.is_hidden
+                                    or not field.label
+                                    or name not in form.vlan_form.cleaned_data
+                                ):
                                     continue
                                 value = form.vlan_form.cleaned_data[name]
                                 capture_custom_field(form.vlan_form, name, value)
                                 if hasattr(value, "all"):
                                     value = ", ".join(str(item) for item in value)
                                 row_keys.append(name)
-                                confirmation_rows.append((str(field.label), "—" if value is None or value == "" else str(value)))
+                                confirmation_rows.append(
+                                    (str(field.label), "—" if value is None or value == "" else str(value))
+                                )
 
                         vlan_end = len(confirmation_rows)
 
@@ -534,49 +563,59 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             ("custom_fields", _("Custom Fields"), "mdi-form-textbox", custom_start, custom_end),
                         ):
                             if start < end:
-                                context["confirmation_sections"].append({
-                                    "key": key,
-                                    "title": title,
-                                    "icon": icon,
-                                    "rows": rows[start:end],
-                                    "row_keys": row_keys[start:end],
-                                    "custom_field_values": {
-                                        index - start: custom_field_values[index]
-                                        for index in range(start, end)
-                                        if index in custom_field_values
-                                    },
-                                    "display_values": group_display_values if key == "new_vlan_group" else {},
-                                })
+                                context["confirmation_sections"].append(
+                                    {
+                                        "key": key,
+                                        "title": title,
+                                        "icon": icon,
+                                        "rows": rows[start:end],
+                                        "row_keys": row_keys[start:end],
+                                        "custom_field_values": {
+                                            index - start: custom_field_values[index]
+                                            for index in range(start, end)
+                                            if index in custom_field_values
+                                        },
+                                        "display_values": group_display_values if key == "new_vlan_group" else {},
+                                    }
+                                )
 
-                        context["confirmation_sections"].append({
-                            "key": "additional_information",
-                            "title": _("Additional Information"),
-                            "icon": "mdi-information-outline",
-                            "rows": rows[14:16],
-                            "row_keys": row_keys[14:16],
-                        })
+                        context["confirmation_sections"].append(
+                            {
+                                "key": "additional_information",
+                                "title": _("Additional Information"),
+                                "icon": "mdi-information-outline",
+                                "rows": rows[14:16],
+                                "row_keys": row_keys[14:16],
+                            }
+                        )
 
                         context["objects_to_create"] = []
 
                         if form.group_form is not None:
-                            context["objects_to_create"].append((
-                                "vlan_group",
-                                _("VLAN Group"),
-                                str(form.group_form.cleaned_data.get("name") or ""),
-                            ))
+                            context["objects_to_create"].append(
+                                (
+                                    "vlan_group",
+                                    _("VLAN Group"),
+                                    str(form.group_form.cleaned_data.get("name") or ""),
+                                )
+                            )
 
                         if form.vlan_form is not None:
-                            context["objects_to_create"].append((
-                                "vlan",
-                                _("VLAN"),
-                                str(form.vlan_form.cleaned_data.get("name") or ""),
-                            ))
+                            context["objects_to_create"].append(
+                                (
+                                    "vlan",
+                                    _("VLAN"),
+                                    str(form.vlan_form.cleaned_data.get("name") or ""),
+                                )
+                            )
 
-                        context["objects_to_create"].append((
-                            "prefix",
-                            _("Prefix"),
-                            str(candidate.prefix),
-                        ))
+                        context["objects_to_create"].append(
+                            (
+                                "prefix",
+                                _("Prefix"),
+                                str(candidate.prefix),
+                            )
+                        )
 
                         # Presentation-only refinements.
                         for section in context["confirmation_sections"]:
@@ -587,9 +626,8 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             for index, (label, value) in enumerate(section["rows"]):
                                 field_key = section["row_keys"][index]
                                 value = section.get("display_values", {}).get(index, value)
-                                if key == "prefix" and field_key == "role":
-                                    if cleaned.get("role") is None:
-                                        value = "\u2014"
+                                if key == "prefix" and field_key == "role" and cleaned.get("role") is None:
+                                    value = "\u2014"
 
                                 if key == "vlan_assignment":
                                     if field_key == "vlan_group" and form.group_form is not None:
@@ -597,31 +635,38 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
 
                                     if field_key == "vlan" and form.vlan_form is not None:
                                         vlan_data = form.vlan_form.cleaned_data
-                                        value = _("%(vid)s — %(name)s (new)") % {"vid": vlan_data["vid"], "name": vlan_data["name"]}
+                                        value = _("%(vid)s — %(name)s (new)") % {
+                                            "vid": vlan_data["vid"],
+                                            "name": vlan_data["name"],
+                                        }
 
                                 if key == "new_vlan" and field_key == "status":
                                     value = form.vlan_form.instance.get_status_display()
 
-                                if (
-                                    value is None
-                                    or value == ""
-                                ):
+                                if value is None or value == "":
                                     value = "\u2014"
 
-                                rendered_rows.append({
-                                    "label": label,
-                                    "value": value,
-                                    "custom": custom_values.get(index),
-                                })
+                                rendered_rows.append(
+                                    {
+                                        "label": label,
+                                        "value": value,
+                                        "custom": custom_values.get(index),
+                                    }
+                                )
 
                             section["display_rows"] = rendered_rows
 
                         # Bind the review to submitted inputs and validated state.
                         # The signed token contains only a digest, not form data.
-                        controls = {"csrfmiddlewaretoken", "_preview", "_confirm_preview",
-                                    "_review_token", "_acknowledge_warnings", "_create_prefix"}
-                        inputs = sorted((key, values) for key, values in request.POST.lists()
-                                        if key not in controls)
+                        controls = {
+                            "csrfmiddlewaretoken",
+                            "_preview",
+                            "_confirm_preview",
+                            "_review_token",
+                            "_acknowledge_warnings",
+                            "_create_prefix",
+                        }
+                        inputs = sorted((key, values) for key, values in request.POST.lists() if key not in controls)
                         snapshot = {
                             "user": str(request.user.pk),
                             "session": request.session.session_key,
@@ -631,12 +676,18 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                             "new_vlan_validated": review_form_values(form.vlan_form),
                             "prefix": str(candidate.prefix),
                             "status": candidate.status,
-                            "group_ranges": review_value(form.group_form.instance.vid_ranges) if form.group_form is not None else None,
+                            "group_ranges": review_value(form.group_form.instance.vid_ranges)
+                            if form.group_form is not None
+                            else None,
                             "custom": candidate.custom_field_data,
                             "vlan_id": candidate.vlan_id,
-                            "new_group_custom": form.group_form.instance.custom_field_data if form.group_form is not None else None,
+                            "new_group_custom": form.group_form.instance.custom_field_data
+                            if form.group_form is not None
+                            else None,
                             "new_group_fields": sorted(form.group_form.fields) if form.group_form is not None else [],
-                            "new_vlan_custom": form.vlan_form.instance.custom_field_data if form.vlan_form is not None else None,
+                            "new_vlan_custom": form.vlan_form.instance.custom_field_data
+                            if form.vlan_form is not None
+                            else None,
                             "new_vlan_fields": sorted(form.vlan_form.fields) if form.vlan_form is not None else [],
                             "warnings": warning_codes,
                             "information": information_codes,
@@ -646,10 +697,12 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                         digest = review_digest(snapshot, encoder=DjangoJSONEncoder)
                         owner = salted_hmac(
                             "netbox_docflow.review_owner",
-                            review_digest({
-                                "user": snapshot["user"],
-                                "session": snapshot["session"],
-                            }),
+                            review_digest(
+                                {
+                                    "user": snapshot["user"],
+                                    "session": snapshot["session"],
+                                }
+                            ),
                             algorithm="sha256",
                         ).hexdigest()
                         if confirming:
@@ -694,16 +747,24 @@ class NetworkDocumentationView(LoginRequiredMixin, PermissionRequiredMixin, Temp
                                             "prefix": str(candidate.prefix),
                                             "vlan": (
                                                 str(form.vlan_form.cleaned_data["vid"])
-                                                if form.vlan_form is not None else None
+                                                if form.vlan_form is not None
+                                                else None
                                             ),
                                             "vlan_group": (
                                                 str(form.group_form.cleaned_data["name"])
-                                                if form.group_form is not None else None
+                                                if form.group_form is not None
+                                                else None
                                             ),
                                         }
                                         try:
                                             obj = save_validated_prefix(form, request.user)
-                                        except (ValidationError, IntegrityError, PermissionDenied, AbortRequest, PermissionsViolation) as exc:
+                                        except (
+                                            ValidationError,
+                                            IntegrityError,
+                                            PermissionDenied,
+                                            AbortRequest,
+                                            PermissionsViolation,
+                                        ) as exc:
                                             clear_events.send(sender=self)
                                             context["confirmation_feedback"] = creation_failure_feedback(
                                                 exc, identifiers

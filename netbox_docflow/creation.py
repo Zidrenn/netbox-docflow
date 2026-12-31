@@ -1,11 +1,10 @@
 """Native Prefix creation primitives."""
 
-from django.utils.translation import gettext as _
-
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import router, transaction
+from django.utils.translation import gettext as _
 from ipam.forms import PrefixForm
-from ipam.models import Prefix, VLAN, VLANGroup
+from ipam.models import VLAN, Prefix, VLANGroup
 
 from .forms import NetworkDocumentationPreviewForm
 

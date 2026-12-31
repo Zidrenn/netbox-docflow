@@ -7,7 +7,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.http import QueryDict
 from django.test import TestCase
-from ipam.models import Prefix, VLAN, VLANGroup
+from ipam.models import VLAN, Prefix, VLANGroup
 from users.models import ObjectPermission
 
 from netbox_docflow.creation import prepare_prefix_creation, save_validated_prefix
@@ -21,7 +21,8 @@ class NativeCreationTests(TestCase):
         cls.denied = User.objects.create_user(username="docflow-test-denied")
         cls.constrained = User.objects.create_user(username="docflow-test-constrained")
         permission = ObjectPermission.objects.create(
-            name="DocFlow test prefix add", actions=["add"],
+            name="DocFlow test prefix add",
+            actions=["add"],
             constraints={"description": "Allowed"},
         )
         permission.object_types.add(ContentType.objects.get_for_model(Prefix))
@@ -66,16 +67,20 @@ class NativeCreationTests(TestCase):
             self.form(self.admin).save()
         self.assertEqual(Prefix.objects.count(), before)
 
-
     def combined_form(self):
         group = VLANGroup.objects.create(name="DocFlow test group", slug="docflow-test-group")
         data = QueryDict("", mutable=True)
-        data.update({
-            "prefix": "198.51.100.0/24", "status": "active",
-            "vlan_group": str(group.pk), "create_vlan": "on",
-            "new_vlan-vid": "300", "new_vlan-name": "DocFlow test VLAN",
-            "new_vlan-status": "active",
-        })
+        data.update(
+            {
+                "prefix": "198.51.100.0/24",
+                "status": "active",
+                "vlan_group": str(group.pk),
+                "create_vlan": "on",
+                "new_vlan-vid": "300",
+                "new_vlan-name": "DocFlow test VLAN",
+                "new_vlan-status": "active",
+            }
+        )
         return prepare_prefix_creation(self.admin, data), group
 
     def test_combined_vlan_creation(self):
@@ -91,8 +96,10 @@ class NativeCreationTests(TestCase):
         form, group = self.combined_form()
         self.assertTrue(form.is_valid(), form.errors)
         before = Prefix.objects.count()
-        with patch("netbox_docflow.creation.PrefixForm.save", side_effect=ValidationError("Forced failure")):
-            with self.assertRaises(ValidationError):
-                save_validated_prefix(form, self.admin)
+        with (
+            patch("netbox_docflow.creation.PrefixForm.save", side_effect=ValidationError("Forced failure")),
+            self.assertRaises(ValidationError),
+        ):
+            save_validated_prefix(form, self.admin)
         self.assertFalse(VLAN.objects.filter(group=group, vid=300).exists())
         self.assertEqual(Prefix.objects.count(), before)

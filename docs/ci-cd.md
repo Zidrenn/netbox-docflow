@@ -91,3 +91,12 @@ Release automation requires separate authorization.
 - Verify successful and failed CI execution scenarios.
 - Do not use privileged workflows to execute untrusted PR code.
 - Do not publish PR artifacts as release assets.
+
+## Quality and Security Execution
+
+- Keep automated package validation and standalone tests in the existing CI workflow.
+- Run Ruff and Gitleaks locally when relevant to the changes.
+- Audit resolved runtime dependencies before public release.
+- Perform native functional validation in the NetBox test environment.
+- Do not introduce additional automated jobs or paid services without maintainer approval.
+- Keep additional GitHub Actions expenditure at zero.
