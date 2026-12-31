@@ -52,12 +52,9 @@
             <h2 class="card-header d-flex align-items-center gap-2"><i class="mdi mdi-earth text-primary" aria-hidden="true"></i>{% translate "Network Context" %}</h2>
             <div class="card-body">
                 {% render_field form.vrf %}
-                {% if not form.combined_scope %}
-                    {% render_field form.scope_type %}
-                {% endif %}
-                <div id="docflow_scope">
-{% render_field form.scope %}
-</div>
+                <div id="scope">
+                    {% render_field form.scope %}
+                </div>
 
             </div>
         </div>

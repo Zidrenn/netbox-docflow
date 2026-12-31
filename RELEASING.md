@@ -35,6 +35,13 @@ Branch integration does not automatically authorize a version change or release.
 - Document installation, upgrade, removal, and rollback procedures.
 - Document breaking changes, configuration changes, and migration requirements.
 - Define the public compatibility contract before v1.0.0.
+- Distinguish development compatibility bounds from validated public support.
+- Use pre-releases for experimental compatibility with upcoming NetBox series.
+- Use PEP 440-compatible pre-release identifiers, such as `1.2.0b1`.
+- Promote experimental compatibility to stable support only after validation.
+- Validate native installation before v1.0.0.
+- Validate Docker installation before v1.1.0.
+- Follow the planned release sequence in ROADMAP.md.
 
 ## Release process
 

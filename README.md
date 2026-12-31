@@ -77,14 +77,17 @@ No independent language configuration is required.
 
 ## Compatibility
 
-| Component | Validated reference |
-|---|---|
-| NetBox | 4.4.9 |
-| Python | 3.12.16 |
-| Deployment | Native installation |
+| Component | Development target | Current reference |
+|---|---|---|
+| NetBox | 4.7.x | 4.7.7 |
+| Python | 3.12-3.14 | 3.12.16 |
+| Deployment | Native installation | Native test environment |
 
-Broader compatibility, Docker support, and production
-installation remain unverified.
+Development targets do not constitute verified public compatibility.
+Full release validation remains outstanding.
+
+Docker support is planned for v1.1.0.
+NetBox 4.8 support is planned for v1.2.0.
 
 ## Development installation
 

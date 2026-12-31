@@ -15,8 +15,8 @@ class NetBoxDocFlowConfig(PluginConfig):
     version = version("netbox-docflow")
     base_url = "docflow"
 
-    min_version = "4.4.9"
-    max_version = "4.7.7"
+    min_version = "4.7.0"
+    max_version = "4.7.99"
 
     required_settings = []
     default_settings = {}

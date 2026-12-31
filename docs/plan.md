@@ -38,6 +38,12 @@
 - Network Documentation messaging improvements have been implemented and functionally validated within the tested scope.
 - Broader compatibility and release readiness remain unverified.
 
+The development baseline has moved to NetBox 4.7.7.
+Legacy scope form compatibility has been removed.
+Native scope selection, dependent VLAN filtering, and preview
+behavior have been validated within the tested scope.
+Creation and restricted-user regression validation remain outstanding.
+
 ## Outstanding foundation obligations
 
 | Issue | Activity | Disposition |
@@ -99,8 +105,11 @@ functional acceptance or release readiness.
 
 - Rebuild distribution artifacts from the final release revision.
 - Validate native wheel installation.
-- Before v1.0.0, validate fresh installations using the same distributed
-  Python package on supported native NetBox and NetBox Docker environments.
+- Before v1.0.0, validate fresh installations using the distributed
+  Python package on supported native NetBox environments.
+- Before v1.1.0, validate NetBox Docker installation using the same
+  Python package and preserve native installation compatibility.
+- Before v1.2.0, validate NetBox 4.8 compatibility.
 - Verify installation, activation, dependencies, documented operational
   steps, and safe removal without instance-specific prerequisites or
   NetBox core modifications.
@@ -124,7 +133,7 @@ Validate each environment independently before relying on it for development or 
 |---|---|
 | Branch protection enforcement | Verify before public release. |
 | Historical prototype ownership and accuracy | Verify suitability and obtain authorization before reusing proprietary code. |
-| Limited NetBox and Python compatibility validation | Extend validation beyond NetBox 4.4.9 / Python 3.12.16. |
+| Limited NetBox and Python compatibility validation | Validate the targeted NetBox 4.7 series and supported Python versions before v1.0.0. |
 | Deployment and release artifact validation | Validate remaining environments and distribution artifacts. |
 | Vulnerability reporting channel | Establish before public distribution. |
 | Authorization and data integrity | Complete validation of permissions, native constraints, custom fields, auditing, concurrency, replay protection, and rollback. Resolve mandatory merge blockers before integration. |
