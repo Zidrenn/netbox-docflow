@@ -1,10 +1,8 @@
-
 """NetBox DocFlow plugin configuration."""
-
-from django.utils.translation import gettext_lazy as _
 
 from importlib.metadata import version
 
+from django.utils.translation import gettext_lazy as _
 from netbox.plugins import PluginConfig
 
 
@@ -18,8 +16,8 @@ class NetBoxDocFlowConfig(PluginConfig):
     min_version = "4.7.0"
     max_version = "4.7.99"
 
-    required_settings = []
-    default_settings = {}
+    required_settings = []  # noqa: RUF012
+    default_settings = {}  # noqa: RUF012
 
 
 config = NetBoxDocFlowConfig

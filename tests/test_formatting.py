@@ -1,10 +1,9 @@
 """Standalone tests for VLAN ID range presentation."""
 
 import importlib.util
+import unittest
 from pathlib import Path
 from types import SimpleNamespace
-import unittest
-
 
 spec = importlib.util.spec_from_file_location(
     "docflow_formatting",
@@ -38,20 +37,24 @@ class VLANIDRangeFormattingTests(unittest.TestCase):
 
     def test_multiple_ranges(self):
         self.assertEqual(
-            formatting.format_vlan_id_ranges([
-                interval(100, 201),
-                interval(300, 401),
-            ]),
+            formatting.format_vlan_id_ranges(
+                [
+                    interval(100, 201),
+                    interval(300, 401),
+                ]
+            ),
             "100-200, 300-400",
         )
 
     def test_mixed_ranges(self):
         self.assertEqual(
-            formatting.format_vlan_id_ranges([
-                interval(100, 201),
-                interval(250, 251),
-                interval(300, 401),
-            ]),
+            formatting.format_vlan_id_ranges(
+                [
+                    interval(100, 201),
+                    interval(250, 251),
+                    interval(300, 401),
+                ]
+            ),
             "100-200, 250, 300-400",
         )
 
@@ -63,17 +66,21 @@ class VLANIDRangeFormattingTests(unittest.TestCase):
 
     def test_inclusive_upper_bound(self):
         self.assertEqual(
-            formatting.format_vlan_id_ranges([
-                interval(100, 200, upper_inc=True),
-            ]),
+            formatting.format_vlan_id_ranges(
+                [
+                    interval(100, 200, upper_inc=True),
+                ]
+            ),
             "100-200",
         )
 
     def test_exclusive_lower_bound(self):
         self.assertEqual(
-            formatting.format_vlan_id_ranges([
-                interval(99, 201, lower_inc=False),
-            ]),
+            formatting.format_vlan_id_ranges(
+                [
+                    interval(99, 201, lower_inc=False),
+                ]
+            ),
             "100-200",
         )
 

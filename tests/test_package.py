@@ -1,11 +1,9 @@
-
 """Standalone checks for the installed NetBox DocFlow distribution."""
 
 import gettext
 import unittest
 from importlib.metadata import distribution
 from pathlib import Path
-
 
 SOURCE_ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_ROOT = SOURCE_ROOT / "netbox_docflow"
@@ -16,18 +14,14 @@ class PackageTests(unittest.TestCase):
 
     def setUp(self):
         self.installed = distribution("netbox-docflow")
-        self.installed_files = {
-            path.as_posix() for path in self.installed.files or []
-        }
+        self.installed_files = {path.as_posix() for path in self.installed.files or []}
 
     def assert_installed_resource(self, source_path):
         relative_path = source_path.relative_to(SOURCE_ROOT).as_posix()
 
         self.assertIn(relative_path, self.installed_files)
 
-        installed_path = Path(
-            self.installed.locate_file(relative_path)
-        )
+        installed_path = Path(self.installed.locate_file(relative_path))
 
         self.assertTrue(installed_path.is_file())
         self.assertEqual(
@@ -46,10 +40,7 @@ class PackageTests(unittest.TestCase):
             r"^\d+\.\d+\.\d+(?:[a-zA-Z0-9.+-]*)$",
         )
         self.assertEqual(
-            {
-                constraint.strip()
-                for constraint in metadata["Requires-Python"].split(",")
-            },
+            {constraint.strip() for constraint in metadata["Requires-Python"].split(",")},
             {">=3.12", "<3.15"},
         )
         self.assertEqual(metadata["License-Expression"], "MIT")
@@ -69,17 +60,13 @@ class PackageTests(unittest.TestCase):
                 )
 
     def test_installed_templates(self):
-        templates = sorted(
-            (PACKAGE_ROOT / "templates").rglob("*.html")
-        )
+        templates = sorted((PACKAGE_ROOT / "templates").rglob("*.html"))
         self.assertTrue(templates)
 
         for source in templates:
             with self.subTest(path=source):
                 installed = self.assert_installed_resource(source)
-                self.assertTrue(
-                    installed.read_text(encoding="utf-8").strip()
-                )
+                self.assertTrue(installed.read_text(encoding="utf-8").strip())
 
     def test_installed_translations(self):
         locale_root = PACKAGE_ROOT / "locale"
@@ -95,13 +82,9 @@ class PackageTests(unittest.TestCase):
         for source in catalogs:
             with self.subTest(path=source):
                 installed = self.assert_installed_resource(source)
-                self.assertTrue(
-                    installed.read_text(encoding="utf-8").strip()
-                )
+                self.assertTrue(installed.read_text(encoding="utf-8").strip())
 
-                compiled_path = self.assert_installed_resource(
-                    source.with_suffix(".mo")
-                )
+                compiled_path = self.assert_installed_resource(source.with_suffix(".mo"))
 
                 with compiled_path.open("rb") as catalog:
                     gettext.GNUTranslations(catalog)

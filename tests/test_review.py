@@ -1,8 +1,8 @@
 """Regression tests for review identity and snapshot matching."""
 
 import importlib.util
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(
     "docflow_review", Path(__file__).resolve().parents[1] / "netbox_docflow" / "review.py"
